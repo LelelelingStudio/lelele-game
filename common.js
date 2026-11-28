@@ -662,6 +662,22 @@ function leleleOnReady(fn) {
     const getLang = () => document.documentElement.getAttribute('data-lang') || 'zh';
 
     // ==================== 全局多语言切换 ====================
+    // 标题跟随语言：页面用 <html data-title-zh="…" data-title-en="…"> 声明，
+    // 没声明的页面保持原来的中文标题不动。
+    function applyLangTitle(lang) {
+        try {
+            const html = document.documentElement;
+            const t = lang === 'en' ? html.getAttribute('data-title-en') : html.getAttribute('data-title-zh');
+            if (t) document.title = t;
+        } catch (e) {}
+    }
+    // 首屏按当前语言套一次标题（页面自身可能已带 ?lang=en）
+    (function () {
+        const run = () => applyLangTitle(getLang());
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+        else run();
+    })();
+
     window.setLang = function(lang) {
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
@@ -672,6 +688,7 @@ function leleleOnReady(fn) {
         
         try { localStorage.setItem('lelele_lang', lang); } catch (e) {}
 
+        applyLangTitle(lang);
         injectFooter();
         updateFloatingTooltips();
         

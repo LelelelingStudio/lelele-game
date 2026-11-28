@@ -403,6 +403,8 @@
             .banner-icon { font-size: 4rem; }
             .top-bar { padding: 10px 16px; }
             .screenshots-grid { grid-template-columns: 1fr; }
+            /* 底部悬浮的「上一个/下一个」圆钮会压住按钮区，给按钮区留出让位 */
+            .content-area { padding-bottom: 84px; }
         }
 
         /* 4.1.0 / 规则 5.0.0：详情页法律协议入口（挂在卡片外层，避免 overflow:hidden 裁切气泡） */
@@ -1067,7 +1069,7 @@
         function renderGamePage(game) {
             const en = isEn();
             const gameName = en ? (game.name_en || game.name_zh || game.name) : (game.name_zh || game.name_en || game.name);
-            document.title = `${gameName || (en ? 'Unknown' : '未知游戏')} · 了了了游`;
+            document.title = `${gameName || (en ? 'Unknown' : '未知游戏')} · ${en ? 'Lelele Game' : '了了了游'}`;
 
             const bannerArea = document.getElementById('bannerArea');
             const bannerIcon = document.getElementById('bannerIcon');

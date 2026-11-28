@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.7.7",
+    "date": "2026-11-28",
+    "content_zh": "4.7.7（分支 feat/all-frontend-todo）：手机端一轮体检后的修补。① 修了开发者文档 / 统计页 / SDK 文档在手机上「整页被撑宽、能横向乱滑」的问题（根因是 body 的 flex 居中让一段长代码把版面推出屏幕）；② 游戏详情页底部的「上一个 / 下一个」悬浮钮不再压住「开始游戏」；③ 全站标题跟着语言走，英文模式下不再显示「了了了游」（带 ?lang=en 直开也一样）；④ 收藏榜、标签页、SDK 文档、守则 4.0.1 / 4.0.2 归档页补上了深色模式；⑤ 站点 Logo 的 SVG 从 129KB 压到 79KB（图形不变），并把它和无用的 232KB 大图从离线预缓存里摘掉。",
+    "content_en": "4.7.7 (branch feat/all-frontend-todo): fixes from a mobile pass. The developer docs, stats and SDK pages no longer push the whole layout wider than the phone screen (body's centred flex let one long code line stretch the page); the “prev / next” floating buttons on game pages stop covering “Play Game”; document titles now follow the language, so English mode no longer shows the Chinese site name (including direct ?lang=en links); dark mode reaches the favorites board, tag page, SDK docs and the 4.0.1 / 4.0.2 rules archives; the logo SVG drops from 129KB to 79KB with no visual change, and the unused 232KB PNG leaves the offline pre-cache."
+  },
+  {
     "version": "4.7.6",
     "date": "2026-11-28",
     "content_zh": "4.7.6（分支 feat/all-frontend-todo）：把剩下能纯前端做掉的全做了。① 新增「游戏守则历史版本」索引页 rules-history.html，现行 5.1.0 与 4.0.0 / 4.0.1 / 4.0.2 归档都能一页找到，守则页尾也加了入口；② 修了「在首页切深色、进个人中心/登录页又变白」的问题——新增 theme-init.js，在样式加载前就把深色定下来，13 个页面接上，顺手把滚动条和输入框也交给系统配色；③ 深色下几个白底补丁（周榜小卡、论坛外框）补齐；④ 冬季雪树 860KB 换成 WebP 57KB，苹果桌面图标从 2190×2190 / 232KB 缩到 180×180 / 22KB；⑤ 新增双语一致性检查脚本 scripts/check-i18n.mjs，一条命令能查出「只写中文没写英文」的漏翻译。全部只改前端，主分支线上样式不受影响。",

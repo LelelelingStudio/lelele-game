@@ -43,6 +43,16 @@
 
     apply();
 
+    // 标题跟随语言：页面用 <html data-title-zh="…" data-title-en="…"> 声明。
+    // 放在这里是因为有些页面（tag.html / sitemap.html）根本没引 common.js，
+    // 但都引了这个脚本；没声明的页面保持原中文标题不动。
+    try {
+        var html = document.documentElement;
+        var lang = html.getAttribute('data-lang') || 'zh';
+        var t = lang === 'en' ? html.getAttribute('data-title-en') : html.getAttribute('data-title-zh');
+        if (t) document.title = t;
+    } catch (e) {}
+
     if (window.matchMedia) {
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
         var onChange = function () { if (readMode() === 'auto') apply(); };
