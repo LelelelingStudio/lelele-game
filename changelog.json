@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.7.8",
+    "date": "2026-11-28",
+    "content_zh": "4.7.8（分支 feat/all-frontend-todo）：把 supabase-js（215KB）的下载优先级降到最后，首页和详情页先出内容、登录相关能力晚一步就绪（功能不变，实测登录页 supabase 仍然正常可用）；顺手删掉了仓库里误传的 4.3MB PDF。common.css 不压缩、不引入构建步骤。",
+    "content_en": "4.7.8 (branch feat/all-frontend-todo): the 215KB supabase-js download is deprioritised so pages paint content first and auth features arrive a moment later (behaviour unchanged; verified supabase still available on login pages). Also removed a 4.3MB PDF accidentally committed to the repo. common.css stays uncompressed with no build step."
+  },
+  {
     "version": "4.7.7",
     "date": "2026-11-28",
     "content_zh": "4.7.7（分支 feat/all-frontend-todo）：手机端一轮体检后的修补。① 修了开发者文档 / 统计页 / SDK 文档在手机上「整页被撑宽、能横向乱滑」的问题（根因是 body 的 flex 居中让一段长代码把版面推出屏幕）；② 游戏详情页底部的「上一个 / 下一个」悬浮钮不再压住「开始游戏」；③ 全站标题跟着语言走，英文模式下不再显示「了了了游」（带 ?lang=en 直开也一样）；④ 收藏榜、标签页、SDK 文档、守则 4.0.1 / 4.0.2 归档页补上了深色模式；⑤ 站点 Logo 的 SVG 从 129KB 压到 79KB（图形不变），并把它和无用的 232KB 大图从离线预缓存里摘掉。",
