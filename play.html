@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="zh-CN" data-lang="zh" data-title-zh="了了了游 · 游戏播放器" data-title-en="Lelele Game · Player">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -412,6 +412,9 @@
   function applyLang(lang) {
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    document.title = lang === 'en'
+      ? (document.documentElement.getAttribute('data-title-en') || 'Lelele Game · Player')
+      : (document.documentElement.getAttribute('data-title-zh') || '了了了游 · 游戏播放器');
     save('lelele_lang', lang);
     // 同步语言给游戏子页里的 common.js（若它加载了）
     try {

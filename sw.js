@@ -1,6 +1,11 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.53 —— 全站体检4个小毛病：① 删除 1.6MB 零引用残留 winter-banner.png（WebP 版本仍在，可回滚）；
+ *   ② play.html 标题跟随语言（data-title-zh/en + applyLang 同步 document.title）；
+ *   ③ sitemap.html 「了了了游戏」→「了了了游」两处错字；④ 本地 CORS 属白名单预期行为，未改代码。
+ *   预缓存内 play.html/sitemap.html 字节变化，升 CACHE_NAME。
+ *
  * ★ v1.52 —— 分享卡：水印小图标改用站点 logo（/lelelegame.svg，纯图形无文字，异步到达重绘预览、
  *   未就绪用「了」字兜底）；面板新增「复制图片」（Clipboard API image/png）与「发布到 X」
  *   （同步开窗避免拦截 + 复制图 + intent 带文案链接，复制失败退化为下载）。预缓存内 sharecard.js
@@ -209,7 +214,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.52';
+const CACHE_NAME = 'lelele-pwa-v1.53';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
