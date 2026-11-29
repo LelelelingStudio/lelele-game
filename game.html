@@ -1074,6 +1074,32 @@
             }
         }
 
+
+        // 试用期横幅渲染（放在 renderGamePage 外，便于列表兜底后再刷新）
+        var _lgTrialLast = null;
+        function lgTrialRender(trial) {
+            if (trial !== undefined) _lgTrialLast = trial;
+            var tv = _lgTrialLast || null;
+            var banner = document.getElementById('trialBanner');
+            if (!banner) return;
+            var st = tv && tv.status;
+            var days = (tv && typeof tv.daysLeft === 'number' && isFinite(tv.daysLeft)) ? Math.max(0, Math.round(tv.daysLeft)) : null;
+            banner.hidden = !(st === 'trial' || st === 'expired');
+            if (banner.hidden) return;
+            var zhTxt, enTxt;
+            if (st === 'expired') {
+                zhTxt = '🧪 这款游戏的<b>测试期已结束</b>，现按正式收录规则展示。';
+                enTxt = "🧪 This game's <b>trial period has ended</b>; it is now listed under the regular rules.";
+            } else if (days !== null && days > 0) {
+                zhTxt = '🧪 这款游戏处于<b>试用阶段</b>（还剩 <b>' + days + '</b> 天）：功能与规则可能调整，存档有被清空的可能。';
+                enTxt = '🧪 This game is in its <b>trial period</b> (' + days + ' days left): features and rules may change, and saves may be cleared.';
+            } else {
+                zhTxt = '🧪 这款游戏处于<b>试用阶段</b>：功能与规则可能调整，存档有被清空的可能。';
+                enTxt = '🧪 This game is in its <b>trial period</b>: features and rules may change, and saves may be cleared.';
+            }
+            banner.innerHTML = '<span class="zh-inline">' + zhTxt + '</span><span class="en-inline">' + enTxt + '</span>';
+        }
+
         function renderGamePage(game) {
             const en = isEn();
             const gameName = en ? (game.name_en || game.name_zh || game.name) : (game.name_zh || game.name_en || game.name);
@@ -1152,28 +1178,8 @@
             renderAdaptiveTitle(document.getElementById('gameTitle'), gameName);
 
             // 试用期横幅：只信 trial.status，不按日期自己算
-            var trialBanner = document.getElementById('trialBanner');
-            if (trialBanner) {
-                var tv = game.trial || null;
-                var tvStatus = tv && tv.status;
-                var tvDays = (tv && typeof tv.daysLeft === 'number' && isFinite(tv.daysLeft)) ? Math.max(0, Math.round(tv.daysLeft)) : null;
-                trialBanner.hidden = !(tvStatus === 'trial' || tvStatus === 'expired');
-                if (!trialBanner.hidden) {
-                    var zhTxt, enTxt;
-                    if (tvStatus === 'expired') {
-                        zhTxt = '🧪 这款游戏的<b>测试期已结束</b>，现按正式收录规则展示。';
-                        enTxt = '🧪 This game\'s <b>trial period has ended</b>; it is now listed under the regular rules.';
-                    } else if (tvDays !== null && tvDays > 0) {
-                        zhTxt = '🧪 这款游戏处于<b>试用阶段</b>（还剩 <b>' + tvDays + '</b> 天）：功能与规则可能调整，存档有被清空的可能。';
-                        enTxt = '🧪 This game is in its <b>trial period</b> (' + tvDays + ' days left): features and rules may change, and saves may be cleared.';
-                    } else {
-                        zhTxt = '🧪 这款游戏处于<b>试用阶段</b>：功能与规则可能调整，存档有被清空的可能。';
-                        enTxt = '🧪 This game is in its <b>trial period</b>: features and rules may change, and saves may be cleared.';
-                    }
-                    trialBanner.innerHTML = '<span class="zh-inline">' + zhTxt + '</span><span class="en-inline">' + enTxt + '</span>';
-                }
-            }
-            
+            lgTrialRender(game.trial);
+
             const gameCat = en ? (game.category_en || game.category_zh || game.category) : (game.category_zh || game.category_en || game.category);
             const gameAge = en ? (game.ageRating_en || game.ageRating_zh || game.ageRating) : (game.ageRating_zh || game.ageRating_en || game.ageRating);
             
@@ -1493,7 +1499,18 @@
             // 与详情请求并行发出，不串行等待；SW 已缓存主列表，开销近乎为零
             window.leleleFetch('lelegame_data.json')
                 .then(r => r.ok ? r.json() : [])
-                .then(list => { if (Array.isArray(list)) { gameCatalogCache = list; mountGamePager(); } })
+                .then(list => {
+                    if (Array.isArray(list)) {
+                        gameCatalogCache = list;
+                        mountGamePager();
+                        // 详情 json 可能没带 trial（数据中心只写一处更省事）：用主列表同 id 的 trial 兜底
+                        var cur = currentGameData;
+                        if (cur && !cur.trial) {
+                            var hit = list.find(function (x) { return String(x.id) === String(cur.id); });
+                            if (hit && hit.trial) { cur.trial = hit.trial; lgTrialRender(hit.trial); }
+                        }
+                    }
+                })
                 .catch(() => {});
 
             try {
