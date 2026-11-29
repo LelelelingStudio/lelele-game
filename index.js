@@ -632,9 +632,18 @@ window.renderGames = function() {
 
 // 试用期角标：只信 trial.status（后端给），绝不按日期自己算，避免改系统时间骗过
 function trialBadgeHtml(g) {
-    if (!g || !g.trial || g.trial.status !== 'trial') return '';
+    var t = g && g.trial;
+    if (!t || (t.status !== 'trial' && t.status !== 'expired')) return '';
     var isEn = document.documentElement.getAttribute('data-lang') === 'en';
-    return `<span class="trial-badge" title="${isEn ? 'In trial period' : '试用阶段，规则与功能可能调整'}">🧪 ${isEn ? 'Trial' : '测试中'}</span>`;
+    if (t.status === 'expired') {
+        return `<span class="trial-badge ended" title="${isEn ? 'Trial has ended' : '测试期已结束'}">🧪 ${isEn ? 'Trial ended' : '测试已结束'}</span>`;
+    }
+    // 剩余天数只用平台下发的 trial.daysLeft（服务端算），绝不拿本地日期减 start —— 改系统时间就能骗过
+    var d = (typeof t.daysLeft === 'number' && isFinite(t.daysLeft)) ? Math.max(0, Math.round(t.daysLeft)) : null;
+    var label = (d !== null && d > 0)
+        ? (isEn ? 'Trial · ' + d + 'd left' : '测试中 · 还剩 ' + d + ' 天')
+        : (isEn ? 'Trial' : '测试中');
+    return `<span class="trial-badge" title="${isEn ? 'In trial period' : '试用阶段，规则与功能可能调整'}">🧪 ${label}</span>`;
 }
 
 function renderGameCard(item, isEn, showAuthor) {

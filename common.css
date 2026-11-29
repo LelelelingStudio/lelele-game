@@ -1689,6 +1689,10 @@ html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
 .for-you-card {
   position: relative;
 }
+.trial-badge.ended {
+  background: rgba(148, 163, 184, .92);
+  color: #1f2937;
+}
 .trial-banner {
   display: flex;
   align-items: center;

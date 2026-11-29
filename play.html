@@ -508,10 +508,13 @@
 
         // 试用阶段：进入播放页给 3 秒提示（只信 trial.status）
         if (game.trial && game.trial.status === 'trial') {
+          var td = game.trial.daysLeft;
+          var tdNum = (typeof td === 'number' && isFinite(td)) ? Math.max(0, Math.round(td)) : null;
+          var tdTail = (tdNum !== null && tdNum > 0) ? (isEn() ? ' — ' + tdNum + ' days left' : '（还剩 ' + tdNum + ' 天）') : '';
           setTimeout(function () {
-            showNote(isEn()
+            showNote((isEn()
               ? '🧪 Trial game — features may change, saves may be cleared'
-              : '🧪 试用阶段的游戏，功能可能调整，存档有被清空的可能');
+              : '🧪 试用阶段的游戏，功能可能调整，存档有被清空的可能') + tdTail);
           }, 300);
         }
 
