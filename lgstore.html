@@ -64,6 +64,12 @@
                 <button type="button" class="lg-btn primary" id="lgImportBtn">
                     <span class="zh-inline">导入 .lgstore</span><span class="en-inline">Import .lgstore</span>
                 </button>
+                <button type="button" class="lg-btn" id="lgBackupBtn">
+                    <span class="zh-inline">⬇ 备份全部</span><span class="en-inline">⬇ Back up all</span>
+                </button>
+                <button type="button" class="lg-btn" id="lgRestoreBtn">
+                    <span class="zh-inline">⬆ 恢复备份</span><span class="en-inline">⬆ Restore</span>
+                </button>
                 <a class="lg-btn" href="/index.html">
                     <span class="zh-inline">回首页</span><span class="en-inline">Home</span>
                 </a>
@@ -74,6 +80,7 @@
             <span class="en-inline">Games saved on this device show up below and run offline. They do not carry over to another device or after clearing browser data.</span>
         </p>
         <div class="lg-list" id="lgList"></div>
+        <input type="file" id="lgBackupInput" accept=".json,application/json" hidden>
     </div>
 
     <div class="lg-player" id="lgPlayer">
@@ -165,9 +172,70 @@
                 await refresh();
                 if (typeof window.toast === 'function') window.toast(isEn() ? 'Imported' : '导入成功');
             } catch (err) {
-                if (typeof window.toast === 'function') window.toast(isEn() ? 'That file is not a valid .lgstore' : '这个文件不是有效的 .lgstore');
+                var msg = (Store.packErrorText && Store.packErrorText(String((err && err.message) || 'not-pack'))) ||
+                    (isEn() ? 'That file is not a valid .lgstore' : '这个文件不是有效的 .lgstore');
+                if (typeof window.toast === 'function') window.toast(msg, 3200);
             }
             input.value = '';
+        });
+
+        // ---- 备份全部 / 恢复备份（2026-11-29 新增）----
+        var backupInput = document.getElementById('lgBackupInput');
+
+        document.getElementById('lgBackupBtn').addEventListener('click', async function () {
+            var btn = this;
+            if (btn.disabled) return;
+            btn.disabled = true;
+            var old = btn.innerHTML;
+            btn.textContent = isEn() ? 'Packing…' : '打包中…';
+            try {
+                var pack = await Store.exportAll();
+                if (!pack.count) {
+                    if (typeof window.toast === 'function') window.toast(isEn() ? 'Nothing saved yet' : '还没有存过游戏', 2600);
+                    return;
+                }
+                var name = Store.downloadBackup(pack);
+                if (typeof window.toast === 'function') {
+                    window.toast((isEn() ? 'Backup saved: ' : '备份已保存：') + name, 3400);
+                }
+            } catch (e) {
+                if (typeof window.toast === 'function') window.toast(isEn() ? 'Backup failed' : '备份失败，稍后再试', 3000);
+            } finally {
+                btn.innerHTML = old;
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('lgRestoreBtn').addEventListener('click', function () {
+            backupInput.click();
+        });
+
+        backupInput.addEventListener('change', async function () {
+            var file = backupInput.files && backupInput.files[0];
+            if (!file) return;
+            var overwrite = false;
+            if (typeof window.confirm === 'function') {
+                overwrite = window.confirm(isEn()
+                    ? 'Restore this backup?\n\nOK = replace existing copies with the backup\nCancel = only add missing ones'
+                    : '要恢复这个备份吗？\n\n确定 = 覆盖已有的同名离线游戏\n取消 = 只补上缺失的');
+            }
+            var t0 = Date.now();
+            try {
+                var res = await Store.importBackup(file, { overwrite: overwrite });
+                await refresh();
+                var msg = isEn()
+                    ? 'Restored ' + res.added + ', skipped ' + res.skipped + ', failed ' + res.failed
+                    : '已恢复 ' + res.added + ' 个，跳过 ' + res.skipped + ' 个，失败 ' + res.failed + ' 个';
+                if (res.over) msg += isEn() ? ' (' + res.over + ' skipped: storage full)' : '（' + res.over + ' 个因空间不足跳过）';
+                if (typeof window.toast === 'function') window.toast(msg, 4000);
+            } catch (err) {
+                var code = String((err && err.message) || 'not-pack');
+                var m2 = code === 'not-pack'
+                    ? (isEn() ? 'That is not a Lelele Game backup file' : '这个文件不是了了了游的备份文件')
+                    : (Store.packErrorText ? Store.packErrorText(code) : (isEn() ? 'Restore failed' : '恢复失败'));
+                if (typeof window.toast === 'function') window.toast(m2, 3400);
+            }
+            backupInput.value = '';
         });
 
         refresh();

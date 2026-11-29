@@ -185,12 +185,139 @@
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     }
 
+
+    /* ---------------- 导入校验 + 全量备份（2026-11-29 新增） ---------------- */
+    var MAX_IMPORT_BYTES = 80 * 1024 * 1024;   // 单个 .lgstore 上限
+    var MAX_BACKUP_ITEMS = 300;                // 备份最多 300 款
+    var MAX_BACKUP_BYTES = 200 * 1024 * 1024;  // 备份总上限
+
+    // 返回 {ok:true} 或 {ok:false, code}；code 用于给用户一句人话
+    function validatePack(obj) {
+        if (!obj || typeof obj !== 'object') return { ok: false, code: 'not-pack' };
+        if (obj.app !== 'lelele-game' || obj.kind !== 'lgstore') return { ok: false, code: 'not-pack' };
+        if (Number(obj.v) > 1) return { ok: false, code: 'too-new' };     // 版本比现在新：别硬着头皮读
+        if (!obj.id || typeof obj.id !== 'string') return { ok: false, code: 'no-id' };
+        if (!obj.payload || typeof obj.payload !== 'string') return { ok: false, code: 'no-payload' };
+        if (obj.payload.length > MAX_IMPORT_BYTES) return { ok: false, code: 'too-big' };
+        // 完整性：payload 必须真能解出 HTML，否则就是被截断/篡改的包
+        try {
+            var txt = b64ToText(obj.payload);
+            if (!txt || txt.length < 200) return { ok: false, code: 'corrupt' };
+            if (!/<html|<HTML|<!DOCTYPE|<!doctype/.test(txt)) return { ok: false, code: 'corrupt' };
+        } catch (e) { return { ok: false, code: 'corrupt' }; }
+        return { ok: true, code: 'ok' };
+    }
+
+    function packErrorText(code) {
+        var zh = {
+            'not-pack': '这个文件不是了了了游的离线包',
+            'too-new': '这个离线包版本过新，请先刷新页面更新站点',
+            'no-id': '离线包缺少游戏信息，文件可能损坏',
+            'no-payload': '离线包里没有游戏内容，文件可能损坏',
+            'too-big': '离线包超过 80MB，暂不支持导入',
+            'corrupt': '离线包内容不完整或被修改过，无法导入',
+            'no-space': '本机存储空间不够了，先删掉一些离线游戏再试'
+        };
+        var en = {
+            'not-pack': 'This file is not a Lelele Game offline pack',
+            'too-new': 'This pack is newer than this site build — refresh and try again',
+            'no-id': 'The pack is missing game info and may be damaged',
+            'no-payload': 'The pack has no game content and may be damaged',
+            'too-big': 'Packs over 80MB are not supported',
+            'corrupt': 'The pack is incomplete or modified and cannot be imported',
+            'no-space': 'Not enough storage left — remove some offline games first'
+        };
+        return t(zh[code] || '导入失败', en[code] || 'Import failed');
+    }
+
     async function importFile(file) {
-        var text = await file.text();
-        var obj = JSON.parse(text);
-        if (!obj || obj.kind !== 'lgstore' || !obj.id || !obj.payload) throw new Error('bad-file');
+        if (file.size > MAX_IMPORT_BYTES) throw new Error('too-big');
+        var text;
+        try { text = await file.text(); } catch (e) { throw new Error('corrupt'); }
+        var obj;
+        try { obj = JSON.parse(text); } catch (e) { throw new Error('not-pack'); }
+        var v = validatePack(obj);
+        if (!v.ok) throw new Error(v.code);
+        // 空间预检：留 1.5 倍余量，别把浏览器存储塞爆
+        try {
+            if (navigator.storage && navigator.storage.estimate) {
+                var est = await navigator.storage.estimate();
+                var free = (est.quota || 0) - (est.usage || 0);
+                if (free > 0 && free < obj.payload.length * 1.5) throw new Error('no-space');
+            }
+        } catch (e) { if (e && e.message === 'no-space') throw e; }
         await saveToCache(obj);
         return obj;
+    }
+
+    // ---- 全量备份：把所有离线包打成一个 JSON（base64，不用 zip，零依赖）----
+    async function exportAll() {
+        var metas = await listSaved();
+        var items = [];
+        var total = 0;
+        for (var i = 0; i < metas.length; i++) {
+            var full = await getSaved(metas[i].id);
+            if (!full) continue;
+            items.push(full);
+            total += (full.payload || '').length;
+            if (items.length >= MAX_BACKUP_ITEMS) break;
+            if (total >= MAX_BACKUP_BYTES) break;
+        }
+        return {
+            format: 'lelele-backup',
+            version: 1,
+            app: 'lelele-game',
+            created: new Date().toISOString(),
+            count: items.length,
+            totalPayload: total,
+            items: items
+        };
+    }
+
+    function downloadBackup(obj) {
+        var blob = new Blob([JSON.stringify(obj)], { type: 'application/json' });
+        var d = new Date();
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        var name = '了了了游离线备份-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.lelele-backup.json';
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        var revoke = a.href;
+        setTimeout(function () { URL.revokeObjectURL(revoke); a.remove(); }, 3000);
+        return name;
+    }
+
+    // ---- 恢复：默认「只补缺失」，可选覆盖 ----
+    async function importBackup(file, opts) {
+        opts = opts || {};
+        if (file.size > MAX_BACKUP_BYTES) throw new Error('too-big');
+        var text;
+        try { text = await file.text(); } catch (e) { throw new Error('corrupt'); }
+        var obj;
+        try { obj = JSON.parse(text); } catch (e) { throw new Error('not-pack'); }
+        if (!obj || obj.format !== 'lelele-backup' || !Array.isArray(obj.items)) throw new Error('not-pack');
+        if (Number(obj.version) > 1) throw new Error('too-new');
+        if (obj.items.length > MAX_BACKUP_ITEMS) throw new Error('too-big');
+        var existing = {};
+        var have = await listSaved();
+        for (var i = 0; i < have.length; i++) existing[String(have[i].id)] = true;
+        var added = 0, skipped = 0, failed = 0, over = 0, lastCode = '';
+        for (var j = 0; j < obj.items.length; j++) {
+            var item = obj.items[j];
+            var v = validatePack(item);
+            if (!v.ok) { failed++; lastCode = v.code; continue; }
+            if (existing[String(item.id)] && !opts.overwrite) { skipped++; continue; }
+            try {
+                var est = (navigator.storage && navigator.storage.estimate) ? await navigator.storage.estimate() : null;
+                if (est && (est.quota || 0) - (est.usage || 0) > 0 &&
+                    (est.quota - est.usage) < (item.payload || '').length * 1.5) { over++; continue; }
+                await saveToCache(item);
+                added++;
+            } catch (e) { failed++; }
+        }
+        return { added: added, skipped: skipped, failed: failed, over: over, total: obj.items.length, code: lastCode };
     }
 
     function toastSmall(msg) {
@@ -265,6 +392,11 @@
         getSaved: getSaved,
         removeSaved: removeSaved,
         importFile: importFile,
+        validatePack: validatePack,
+        packErrorText: packErrorText,
+        exportAll: exportAll,
+        downloadBackup: downloadBackup,
+        importBackup: importBackup,
         downloadBlob: downloadBlob,
         b64ToText: b64ToText
     };
