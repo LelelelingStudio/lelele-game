@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.55 —— 试用期收尾：规则 1.9 补 expired 出处与 daysLeft 口径；changelog 4.8.0 补 daysLeft；
+ *   合并 feat/player-tools（倍速/截图/减弱动画/清理向导/lgstore 备份/试用角标）与
+ *   feat/trial-rules-docs。无新增预缓存文件（仍 71 项），改了预缓存内 html/js 字节，升 CACHE_NAME。
+ *
  * ★ v1.54 —— 守则 5.2.0 与开发者文档：三形态（外链/前端包/带后端）+ 测试期（3/7 天）+ 带后端
  *   CORS 两来源/专属域名；game_rules.html 中英改写、rules-history 现行卡换 5.2.0 并把 5.1.0
  *   原样导出为 game_rules5-1-0.html 归档（已进预缓存）；developer_docs 第三章重写、sdk-docs
@@ -219,7 +223,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.54';
+const CACHE_NAME = 'lelele-pwa-v1.55';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
