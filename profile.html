@@ -147,6 +147,46 @@
         .reset-field-label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 600; }
         .reset-hint { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 12px; }
         .reset-msg { margin-top: 10px; font-size: 0.88rem; min-height: 18px; }
+        /* ===== 最近打开（2026-11-29 新增）===== */
+        .section-title:has(.recent-clear) { display: flex; align-items: center; gap: 8px; }
+        .section-title .recent-clear {
+            margin-left: auto;
+            padding: 4px 9px;
+            font-size: 11px;
+            font-family: inherit;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: transparent;
+            color: var(--text-muted, #64748b);
+            cursor: pointer;
+        }
+        .section-title .recent-clear:hover { color: #ef4444; border-color: rgba(239,68,68,.45); }
+        .recent-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 6px;
+            scrollbar-width: thin;
+        }
+        .recent-chip {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 168px;
+            padding: 7px 11px 7px 8px;
+            border-radius: 11px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: inherit;
+            text-decoration: none;
+            font-size: 12px;
+            transition: border-color .15s, transform .15s;
+        }
+        .recent-chip:hover { border-color: var(--accent, #4f46e5); transform: translateY(-1px); }
+        .recent-emoji { font-size: 15px; line-height: 1; }
+        .recent-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     </style>
 </head>
 <body>
@@ -200,6 +240,17 @@
                         <span class="zh-inline">退出登录</span><span class="en-inline">Sign out</span>
                     </button>
                 </div>
+            </div>
+
+            <!-- 最近打开（本地记录，不登录也有） -->
+            <div class="card" id="recentCard" hidden>
+                <div class="section-title">
+                    <span class="zh-inline">最近打开</span><span class="en-inline">Recently opened</span>
+                    <button type="button" class="recent-clear" id="recentClear" title="Clear / 清除">
+                        <span class="zh-inline">清除</span><span class="en-inline">Clear</span>
+                    </button>
+                </div>
+                <div class="recent-strip" id="recentStrip"></div>
             </div>
 
             <!-- 我的收藏 -->
@@ -382,7 +433,52 @@
             document.getElementById('profileRoot').hidden = false;
 
             await renderFavorites();
+            renderRecent();
             renderLocalStats();
+        }
+
+        // ===== 最近打开（读 play.html 早就写好的 lelele_recent，最多显示 12 个）=====
+        const RECENT_KEY = 'lelele_recent';
+        function readRecent() {
+            try {
+                const v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+                return Array.isArray(v) ? v.map(String).slice(0, 12) : [];
+            } catch (e) { return []; }
+        }
+        async function renderRecent() {
+            const card = document.getElementById('recentCard');
+            const strip = document.getElementById('recentStrip');
+            if (!card || !strip) return;
+            const ids = readRecent();
+            strip.innerHTML = '';
+            if (!ids.length) { card.hidden = true; return; }
+            let games = [];
+            try {
+                const r = await fetch('/lelegame_data.json', { cache: 'force-cache' });
+                if (r.ok) games = await r.json();
+            } catch (e) { games = []; }
+            const matched = ids.map(id => games.find(g => String(g.id) === String(id))).filter(Boolean);
+            if (!matched.length) { card.hidden = true; return; }
+            card.hidden = false;
+            const suffix = isEn() ? '&lang=en' : '';
+            matched.forEach(g => {
+                const a = document.createElement('a');
+                a.className = 'recent-chip';
+                a.href = 'game.html?id=' + encodeURIComponent(g.id) + suffix;
+                const name = isEn() ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
+                a.title = name;
+                a.innerHTML = '<span class="recent-emoji">' + escapeHtml(g.icon || '🎮') + '</span>' +
+                    '<span class="recent-label">' + escapeHtml(name) + '</span>';
+                strip.appendChild(a);
+            });
+        }
+        const recentClearBtn = document.getElementById('recentClear');
+        if (recentClearBtn) {
+            recentClearBtn.addEventListener('click', () => {
+                if (!window.confirm(isEn() ? 'Clear the recently opened list?' : '清除「最近打开」记录？')) return;
+                try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+                renderRecent();
+            });
         }
 
         async function onLogout() {

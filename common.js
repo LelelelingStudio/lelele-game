@@ -1617,6 +1617,116 @@ function leleleOnReady(fn) {
         }
     }
 
+    // ==================== 动画偏好（跟随系统 / 减弱 / 正常）====================
+    // 键：lelele_motion = auto|reduce|full。reduce 或 auto+系统减弱 → html.reduced-motion
+    function getMotionMode() {
+        let v = 'auto';
+        try { v = localStorage.getItem('lelele_motion') || 'auto'; } catch (e) {}
+        return (v === 'reduce' || v === 'full') ? v : 'auto';
+    }
+    function applyMotion(mode) {
+        const prefersReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const reduce = mode === 'reduce' || (mode === 'auto' && prefersReduce);
+        document.documentElement.classList.toggle('reduced-motion', reduce);
+        document.querySelectorAll('.lelele-motion-btn').forEach((b) => b.classList.toggle('active', b.dataset.motion === mode));
+        return reduce;
+    }
+    function initMotion() {
+        applyMotion(getMotionMode());
+        if (window.matchMedia) {
+            const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const onChange = () => { if (getMotionMode() === 'auto') applyMotion('auto'); };
+            if (mq.addEventListener) mq.addEventListener('change', onChange);
+            else if (mq.addListener) mq.addListener(onChange);
+        }
+    }
+
+    // ==================== 本地存储清理向导 ====================
+    // 三组，各自显示估算体积；清除后立即刷新数字，不整页重载
+    const CLEAN_GROUPS = [
+        {
+            id: 'history',
+            label: () => tr('浏览历史', 'Browsing history'),
+            hint: () => tr('最近游玩记录、讨论区阅读位置', 'Recent plays, forum reading positions'),
+            match: (k) => k === 'lelele_recent' || k === 'lelele_played' || k.indexOf('lelele_forum_scroll_') === 0
+        },
+        {
+            id: 'stats',
+            label: () => tr('收藏与统计', 'Favorites & stats'),
+            hint: () => tr('收藏、收藏分组、游玩时长、徽章等本地数据', 'Favorites, groups, playtime, badges and other local data'),
+            match: (k) => k === 'lelele_favs' || k === 'lelele_fav_groups' || k === 'em:fav-rounds:v1' ||
+                k === 'lelele_playtime' || k.indexOf('lelele_autosave_') === 0 || k.indexOf('lelele_badge') === 0 ||
+                k === 'lelele_share_card_theme' || k === 'lelele_search_history'
+        },
+        {
+            id: 'offline',
+            label: () => tr('离线游戏', 'Offline games'),
+            hint: () => tr('CacheStorage 里的离线包（不影响账号）', 'Offline packs in CacheStorage (account untouched)'),
+            match: (k) => k.indexOf('lelele_lgstore') === 0
+        }
+    ];
+    function bytesOf(str) { try { return new Blob([str]).size; } catch (e) { return str.length; } }
+    function groupSize(g) {
+        let total = 0;
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && g.match(k)) total += bytesOf(localStorage.getItem(k) || '');
+            }
+        } catch (e) {}
+        return total;
+    }
+    function fmtSize(n) {
+        if (n < 1024) return n + ' B';
+        if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+        return (n / 1048576).toFixed(2) + ' MB';
+    }
+    function clearGroup(g) {
+        try {
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && g.match(k)) keys.push(k);
+            }
+            keys.forEach((k) => localStorage.removeItem(k));
+        } catch (e) {}
+        if (g.id === 'offline') {
+            try {
+                if (window.caches && caches.keys) {
+                    caches.keys().then((ks) => ks.forEach((k) => {
+                        if (/lgstore/.test(k)) caches.delete(k);
+                    })).catch(() => {});
+                }
+            } catch (e) {}
+        }
+    }
+    function renderCleanupSizes(root) {
+        if (!root) return;
+        CLEAN_GROUPS.forEach((g) => {
+            const el = root.querySelector('[data-clean-size="' + g.id + '"]');
+            if (el) el.textContent = fmtSize(groupSize(g));
+        });
+        const totalEl = root.querySelector('[data-clean-total]');
+        if (totalEl) totalEl.textContent = fmtSize(CLEAN_GROUPS.reduce((s, g) => s + groupSize(g), 0));
+    }
+    function bindCleanup(root) {
+        CLEAN_GROUPS.forEach((g) => {
+            const btn = root.querySelector('[data-clean="' + g.id + '"]');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const size = fmtSize(groupSize(g));
+                const ok = window.confirm(tr(
+                    '确定清除「' + g.label() + '」吗？约 ' + size + '，清掉后无法恢复。',
+                    'Clear “' + g.label() + '”? About ' + size + ', this cannot be undone.'
+                ));
+                if (!ok) return;
+                clearGroup(g);
+                renderCleanupSizes(root);
+                toast(tr('已清除：' + g.label(), 'Cleared: ' + g.label()));
+            });
+        });
+    }
+
     // ==================== 离线提示条 ====================
     function initOfflineBanner() {
         let bar = document.getElementById('leleleOfflineBar');
@@ -1870,6 +1980,26 @@ function leleleOnReady(fn) {
                     '<div class="lelele-settings-label">' + tr('游戏方块大小', 'Game card size') + '</div>' +
                     sizeSlider('card', tr('游戏方块', 'Game cards')) +
                 '</div>' +
+                '<div class="lelele-settings-section">' +
+                    '<div class="lelele-settings-label">' + tr('动画', 'Motion') + '</div>' +
+                    '<p class="lelele-settings-hint">' + tr('容易晕动的话可以减弱界面动画', 'Reduce interface animation if motion makes you uncomfortable') + '</p>' +
+                    '<div class="lelele-motion-row">' +
+                        '<button class="lelele-motion-btn' + (getMotionMode() === 'auto' ? ' active' : '') + '" data-motion="auto">' + tr('跟随系统', 'System') + '</button>' +
+                        '<button class="lelele-motion-btn' + (getMotionMode() === 'reduce' ? ' active' : '') + '" data-motion="reduce">' + tr('减弱', 'Reduced') + '</button>' +
+                        '<button class="lelele-motion-btn' + (getMotionMode() === 'full' ? ' active' : '') + '" data-motion="full">' + tr('正常', 'Full') + '</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="lelele-settings-section" id="leleleCleanupSection">' +
+                    '<div class="lelele-settings-label">' + tr('清理本地数据 · 共 ', 'Clear local data · ') + '<span data-clean-total>0 B</span></div>' +
+                    '<p class="lelele-settings-hint">' + tr('只清这台设备上的记录，不动账号与云端数据', 'Only clears records on this device — account and cloud data untouched') + '</p>' +
+                    CLEAN_GROUPS.map((g) =>
+                        '<div class="lelele-clean-row">' +
+                            '<div class="lelele-clean-text"><strong>' + g.label() + '</strong><span>' + g.hint() + '</span></div>' +
+                            '<span class="lelele-clean-size" data-clean-size="' + g.id + '">—</span>' +
+                            '<button type="button" class="lelele-clean-btn" data-clean="' + g.id + '">' + tr('清除', 'Clear') + '</button>' +
+                        '</div>'
+                    ).join('') +
+                '</div>' +
                 '<div class="lelele-settings-section" id="leleleCaptchaSection">' +
                     '<div class="lelele-settings-label">' + tr('账号安全', 'Account security') + '</div>' +
                     '<div class="lelele-captcha-row">' +
@@ -1905,6 +2035,15 @@ function leleleOnReady(fn) {
         });
         panel.querySelector('.lelele-bg-clear').addEventListener('click', clearCustomBg);
         bindManualCaptcha(panel);
+        // 动画偏好
+        panel.querySelectorAll('.lelele-motion-btn').forEach((b) => b.addEventListener('click', () => {
+            const mode = b.dataset.motion;
+            try { localStorage.setItem('lelele_motion', mode); } catch (e) {}
+            applyMotion(mode);
+        }));
+        // 清理向导：先渲染体积，再绑定按钮
+        const cleanRoot = panel.querySelector('#leleleCleanupSection');
+        if (cleanRoot) { renderCleanupSizes(cleanRoot); bindCleanup(cleanRoot); }
         panel.querySelectorAll('.lelele-size-range').forEach((r) => {
             r.addEventListener('input', () => {
                 const key = r.dataset.key, v = parseFloat(r.value);
@@ -1988,7 +2127,12 @@ function leleleOnReady(fn) {
         });
     }
 
-    function openSettings() { buildSettingsPanel().classList.add('active'); }
+    function openSettings() {
+        const p = buildSettingsPanel();
+        p.classList.add('active');
+        const cr = p.querySelector('#leleleCleanupSection');
+        if (cr) renderCleanupSizes(cr); // 每次打开刷新体积，避免显示过期数字
+    }
     function closeSettings() { const p = document.getElementById('leleleSettings'); if (p) p.classList.remove('active'); }
     function initSettings() {
         const btn = document.getElementById('openSettingsBtn'); if (btn) btn.addEventListener('click', openSettings);
@@ -2036,6 +2180,7 @@ function leleleOnReady(fn) {
 
     // 外观模式尽早生效，避免先亮一下白屏再变深色
     initThemeMode();
+    initMotion();
 
     // ==================== 注册 PWA Service Worker ====================
     // 4.0.12：不再挂在 window.load（外部脚本曾把它无限推迟，导致 SW 迟迟注册不上、

@@ -39,6 +39,18 @@
         root.classList.toggle('dark-mode', dark);
         // 让原生控件（滚动条、输入框、日期选择器）跟着变深
         root.style.colorScheme = dark ? 'dark' : 'light';
+        applyMotion();
+    }
+
+    // 动画偏好提前应用：避免「先动一下再静止」。
+    // lelele_motion = auto（跟随系统）| reduce | full
+    function applyMotion() {
+        try {
+            var m = localStorage.getItem('lelele_motion') || 'auto';
+            var prefersReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            var reduce = m === 'reduce' || (m === 'auto' && prefersReduce);
+            document.documentElement.classList.toggle('reduced-motion', reduce);
+        } catch (e) {}
     }
 
     apply();
@@ -63,5 +75,13 @@
     // 同一标签页里在别的页面改过模式后，返回时立刻生效
     window.addEventListener('storage', function (e) {
         if (e.key === 'lelele_theme_mode' || e.key === 'lelele_theme') apply();
+        if (e.key === 'lelele_motion') applyMotion();
     });
+
+    if (window.matchMedia) {
+        var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var onMotionChange = function () { applyMotion(); };
+        if (mqReduce.addEventListener) mqReduce.addEventListener('change', onMotionChange);
+        else if (mqReduce.addListener) mqReduce.addListener(onMotionChange);
+    }
 })();

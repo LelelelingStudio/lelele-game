@@ -628,6 +628,9 @@
                             <span class="en-inline" data-forum-subject-en>Talk with other players — tips, thoughts, and finding people to play with.</span>
                         </p>
                     </div>
+                    <button type="button" class="forum-link-btn" id="forumLinkBtn" title="Copy a direct link to this discussion / 复制这个讨论区的直达链接">
+                        🔗 <span class="zh-inline">复制链接</span><span class="en-inline">Copy link</span>
+                    </button>
                 </div>
                 <p class="forum-tip">
                     <span class="zh-inline">💡 留言发不出去？先刷新一下页面再试——刚打开页面时评论区可能还没连上。</span>
@@ -1603,6 +1606,94 @@
                 }
             });
         });
+    </script>
+    <script>
+    /* 讨论区：直达链接复制 + 阅读位置记忆（2026-11-29 新增）
+       - 复制：game.html?id=X&to=forum，对方打开会自动滚到讨论区
+       - 位置：只记外层文档滚动（评论区是 iframe，跨域碰不到内部滚动） */
+    (function () {
+        function getId() {
+            try { return (new URLSearchParams(location.search).get('id') || '').trim(); } catch (e) { return ''; }
+        }
+        var gameId = getId();
+        var KEY = 'lelele_forum_scroll_' + gameId;
+        var section = document.querySelector('.forum-section');
+
+        // ---- 1. 复制直达链接 ----
+        var btn = document.getElementById('forumLinkBtn');
+        if (btn) {
+            btn.addEventListener('click', function () {
+                var url = location.origin + location.pathname + '?id=' + encodeURIComponent(gameId) + '&to=forum';
+                function done() {
+                    btn.classList.add('copied');
+                    var zh = btn.querySelector('.zh-inline'), en = btn.querySelector('.en-inline');
+                    var oldZh = zh && zh.textContent, oldEn = en && en.textContent;
+                    if (zh) zh.textContent = '已复制';
+                    if (en) en.textContent = 'Copied';
+                    setTimeout(function () {
+                        btn.classList.remove('copied');
+                        if (zh && oldZh) zh.textContent = oldZh;
+                        if (en && oldEn) en.textContent = oldEn;
+                    }, 1800);
+                    if (typeof window.toast === 'function') {
+                        window.toast('链接已复制，可直接发群里', 2600);
+                    }
+                }
+                function fallback() {
+                    var ta = document.createElement('textarea');
+                    ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    try { document.execCommand('copy'); done(); } catch (e) {}
+                    ta.remove();
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(done).catch(fallback);
+                } else { fallback(); }
+            });
+        }
+
+        // ---- 2. to=forum 直接滚到讨论区 ----
+        if (gameId && /(^|&)to=forum(&|$)/.test(location.search) && section) {
+            setTimeout(function () {
+                section.scrollIntoView({ block: 'start' });
+                section.classList.add('forum-flash');
+                setTimeout(function () { section.classList.remove('forum-flash'); }, 1600);
+            }, 1200); // 等讨论区 iframe 撑开高度
+        }
+
+        // ---- 3. 阅读位置记忆 ----
+        if (!gameId || !section) return;
+        var saveTimer = null;
+        function forumTop() { return section.getBoundingClientRect().top + window.scrollY; }
+        function save() {
+            try {
+                // 只有在讨论区真正进入视口下半部分时才记，避免把首页位置记成「阅读位置」
+                if (window.scrollY < forumTop() - 200) return;
+                localStorage.setItem(KEY, JSON.stringify({
+                    y: Math.round(window.scrollY),
+                    ts: Date.now(),
+                    h: Math.round(document.documentElement.scrollHeight)
+                }));
+            } catch (e) {}
+        }
+        window.addEventListener('scroll', function () {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(save, 400);
+        }, { passive: true });
+
+        // 恢复：24 小时内 + 总高度变化 < 15% 才跳，否则回顶部（内容变多时硬跳很吓人）
+        try {
+            var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+            if (saved && saved.y && saved.ts && Date.now() - saved.ts < 864e5) {
+                setTimeout(function () {
+                    var hNow = document.documentElement.scrollHeight;
+                    if (!saved.h || Math.abs(hNow - saved.h) / saved.h < 0.15) {
+                        window.scrollTo({ top: saved.y, behavior: 'auto' });
+                    }
+                }, 1600);
+            }
+        } catch (e) {}
+    })();
     </script>
 </body>
 </html>

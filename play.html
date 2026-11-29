@@ -85,6 +85,26 @@
   .stage { flex:1; min-height:0; position:relative; background:#fff; }
   /* 不设 sandbox：同源游戏的 localStorage 存档必须可用 */
   #gameFrame { width:100%; height:100%; border:0; display:block; background:#fff; }
+  /* 播放器工具（倍速 / 截图）：只对同源游戏出现，浮在右下角，不遮游戏主体 */
+  .ptools { position:absolute; right:12px; bottom:12px; z-index:60; display:flex; gap:6px; align-items:flex-end; }
+  .ptools button { padding:7px 11px; font-size:12px; line-height:1; border-radius:12px;
+    background:rgba(15,23,42,.78); color:#e2e8f0; border:1px solid rgba(148,163,184,.45); cursor:pointer;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .ptools button:hover { background:rgba(30,41,59,.92); }
+  .ptools button[aria-expanded="true"] { background:#4f46e5; border-color:#6366f1; color:#fff; }
+  .ptool-note { position:absolute; right:12px; bottom:52px; z-index:60; max-width:240px;
+    font-size:11px; line-height:1.5; color:#cbd5e1; background:rgba(15,23,42,.82);
+    border:1px solid rgba(148,163,184,.35); border-radius:10px; padding:6px 9px; display:none; }
+  .ptool-note.show { display:block; }
+  #ratePanel { position:absolute; right:12px; bottom:52px; z-index:61; display:none;
+    padding:6px; border-radius:12px; background:rgba(15,23,42,.9); border:1px solid rgba(148,163,184,.4);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  #ratePanel.open { display:flex; flex-direction:column; gap:4px; }
+  #ratePanel button { padding:6px 14px; font-size:12px; border-radius:8px; background:transparent; color:#cbd5e1;
+    border:1px solid transparent; cursor:pointer; }
+  #ratePanel button:hover { background:rgba(99,102,241,.2); }
+  #ratePanel button.active { background:#4f46e5; color:#fff; border-color:#6366f1; }
+  @media (max-width:640px) { .ptools button { padding:6px 9px; font-size:11px; } }
   /* 沉浸全屏：iframe 自己全屏，外壳（顶栏/底栏/地址栏）完全消失，只留游戏画面 */
   #gameFrame:fullscreen, #gameFrame:-webkit-full-screen { width:100vw; height:100vh; }
   /* 外链 iframe 无法自行全屏时改为根节点全屏，同时隐藏播放器外壳。 */
@@ -158,6 +178,12 @@
   </div>
   <div class="stage">
     <iframe id="gameFrame" title="Game" allow="autoplay; fullscreen; pointer-lock; gamepad; microphone; camera; clipboard-write; accelerometer; gyroscope" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="ptools" id="ptools" hidden>
+      <button type="button" id="rateBtn" aria-expanded="false" aria-controls="ratePanel" title="Playback speed / 播放速度">1×</button>
+      <button type="button" id="shotBtn" title="Save a screenshot / 保存截图">📷</button>
+    </div>
+    <div id="ratePanel" role="menu" aria-label="Playback speed / 播放速度"></div>
+    <div class="ptool-note" id="ptoolNote"></div>
     <div class="msg" id="msgBox" data-loader><span class="zh-inline">正在读取游戏信息…</span><span class="en-inline">Loading game…</span></div>
   </div>
   <div class="pfoot">
@@ -477,6 +503,9 @@
         $('msgBox').style.display = 'none';
         $('gameFrame').src = frameSrc(targetUrl);
 
+        // 同源游戏才显示倍速/截图工具（跨域 iframe 无法访问内部）
+        initPlayerTools();
+
         // 简略版详情：名称 + 作者 + 收藏 + 跳详情页
         refreshInfo();
         if (game.author) {
@@ -493,6 +522,176 @@
       })
       .catch(function (e) { showMsg((isEn() ? 'Failed to load game: ' : '游戏加载失败：') + e.message); });
   }
+
+  // ===== 播放器工具：倍速 / 截图（仅同源游戏；跨域 iframe 不可控，直接隐藏）=====
+  // iframe 每次 load（含重载/换游戏）都重新打补丁：重载会换掉 window 对象，旧补丁随之消失。
+  // 监听在脚本执行时就绑上，早于 loadGame() 设置 src，缓存命中也不会漏。
+  (function bindRateOnFrameLoad() {
+    var f = $('gameFrame');
+    if (!f) return;
+    f.addEventListener('load', function () {
+      if (game && sameOrigin) injectRate(f, currentRate);
+    });
+  })();
+
+  var RATES = [0.5, 1, 1.5, 2];
+  var currentRate = 1;
+  function toolStorage(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, val);
+    } catch (e) {}
+    return null;
+  }
+  function showNote(text, ms) {
+    var n = $('ptoolNote'); if (!n) return;
+    n.textContent = text; n.classList.add('show');
+    clearTimeout(n.__t);
+    n.__t = setTimeout(function () { n.classList.remove('show'); }, ms || 3200);
+  }
+  // 倍速注入：r<1 同时「跳帧 + 时钟缩放」（跳帧管按帧计数的游戏，缩放管按 dt 计时的游戏）；
+  // r>1 只能缩放时钟（受屏幕刷新率限制，无法真的多渲染帧）。
+  function injectRate(f, r) {
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      if (!w || !d || !w.requestAnimationFrame) return false;
+      if (!w.__lgRatePatch) {
+        var origRAF = w.requestAnimationFrame.bind(w);
+        var frameNo = 0;
+        var realPerfNow = w.performance.now.bind(w.performance);
+        var realDateNow = w.Date.now.bind(w.Date);
+        w.__lgRate = 1;
+        w.__lgRatePatch = { t0p: realPerfNow(), t0d: realDateNow(), rate: 1 };
+        w.requestAnimationFrame = function (cb) {
+          var rate = w.__lgRate || 1;
+          frameNo++;
+          if (rate < 1) {
+            var step = Math.round(1 / rate);
+            if (frameNo % step !== 0) return origRAF(function () {});
+          }
+          return origRAF(cb);
+        };
+        try {
+          Object.defineProperty(w.performance, 'now', {
+            configurable: true,
+            value: function () {
+              var p = w.__lgRatePatch;
+              return p.t0p + (realPerfNow() - p.t0p) * (w.__lgRate || 1);
+            }
+          });
+        } catch (e1) {}
+        try {
+          w.Date.now = function () {
+            var p = w.__lgRatePatch;
+            return p.t0d + (realDateNow() - p.t0d) * (w.__lgRate || 1);
+          };
+        } catch (e2) {}
+      }
+      // 换速时把基准点挪到「当前」，避免时间跳变
+      var p = w.__lgRatePatch;
+      p.t0p = w.performance.now();
+      p.t0d = w.Date.now();
+      w.__lgRate = r;
+      w.__lgRateApplied = true;
+      return true;
+    } catch (e) {
+      return false; // 跨域 / 页面禁止注入
+    }
+  }
+  function applyRate(r, silent) {
+    currentRate = r;
+    var f = $('gameFrame');
+    var ok = f ? injectRate(f, r) : false;
+    var btn = $('rateBtn');
+    if (btn) { btn.textContent = (r === 1 ? '1×' : r + '×'); }
+    Array.prototype.forEach.call(document.querySelectorAll('#ratePanel button'), function (b) {
+      b.classList.toggle('active', parseFloat(b.dataset.rate) === r);
+    });
+    try { toolStorage('lelele_play_rate_' + gameId, String(r)); } catch (e) {}
+    if (!silent && r !== 1) showNote(isEn()
+      ? 'Speed ' + r + '× — may affect feel and scores.'
+      : '倍速 ' + r + '× — 可能影响手感与成绩。');
+    return ok;
+  }
+  function buildRatePanel() {
+    var panel = $('ratePanel'); if (!panel || panel.__built) return;
+    panel.__built = true;
+    RATES.forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'menuitem');
+      b.dataset.rate = String(r);
+      b.textContent = (r === 1 ? '1× (Normal)' : r + '×');
+      b.addEventListener('click', function () {
+        var ok = applyRate(r);
+        panel.classList.remove('open');
+        $('rateBtn').setAttribute('aria-expanded', 'false');
+        if (!ok) showNote(isEn() ? 'This game does not support speed control.' : '这个游戏不支持调速。');
+      });
+      panel.appendChild(b);
+    });
+  }
+  function initPlayerTools() {
+    var tools = $('ptools');
+    if (!tools) return;
+    if (!game || !sameOrigin) { tools.hidden = true; return; }
+    tools.hidden = false;
+    buildRatePanel();
+    var saved = parseFloat(toolStorage('lelele_play_rate_' + gameId) || '1');
+    if (RATES.indexOf(saved) < 0) saved = 1;
+    currentRate = saved;
+    applyRate(saved, true);
+    // 有些游戏的加载顺序让首帧 load 早于脚本可用，补几轮重试（10 秒内每秒检查一次，成功即停）
+    var tries = 0;
+    var retryInject = setInterval(function () {
+      tries++;
+      var f2 = $('gameFrame');
+      try {
+        if (f2 && f2.contentWindow && !f2.contentWindow.__lgRateApplied) injectRate(f2, currentRate);
+        if (f2 && f2.contentWindow && f2.contentWindow.__lgRateApplied) { clearInterval(retryInject); }
+      } catch (e) {}
+      if (tries > 10) clearInterval(retryInject);
+    }, 1000);
+  }
+  $('rateBtn') && $('rateBtn').addEventListener('click', function () {
+    var panel = $('ratePanel');
+    var open = panel.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // 截图：取同源 iframe 里面积最大的 canvas；canvas 被跨域贴图污染时友好提示
+  $('shotBtn') && $('shotBtn').addEventListener('click', function () {
+    var f = $('gameFrame');
+    var canvas = null, area = 0;
+    try {
+      var d = f && f.contentDocument;
+      if (d) {
+        Array.prototype.forEach.call(d.querySelectorAll('canvas'), function (c) {
+          var a = (c.width || 0) * (c.height || 0);
+          if (a > area) { area = a; canvas = c; }
+        });
+      }
+    } catch (e) { canvas = null; }
+    if (!canvas || !area) {
+      showNote(isEn() ? 'No canvas found in this game — cannot screenshot.' : '这个游戏里没有画布，截不了图。');
+      return;
+    }
+    var url;
+    try { url = canvas.toDataURL('image/png'); }
+    catch (e) {
+      showNote(isEn()
+        ? 'This game uses cross-origin images, so the canvas cannot be exported.'
+        : '这个游戏用了跨域素材，画布不允许导出，截不了图。');
+      return;
+    }
+    var stamp = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var name = ((isEn() ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en)) || 'lelele') +
+      '-截图-' + stamp.getFullYear() + pad(stamp.getMonth() + 1) + pad(stamp.getDate()) + '-' +
+      pad(stamp.getHours()) + pad(stamp.getMinutes()) + pad(stamp.getSeconds()) + '.png';
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    showNote(isEn() ? 'Screenshot saved: ' + name : '截图已保存：' + name);
+  });
 
   function reload() { if (targetUrl) $('gameFrame').src = frameSrc(targetUrl); }
   $('reloadBtn').addEventListener('click', reload);
