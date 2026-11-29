@@ -411,7 +411,7 @@
         <p>为控制风险、便于玩家反馈，新收录游戏设有测试期；测试期只以平台记录的 <code>trial.status</code> 为准，前端不得依据本地日期自行推断：</p>
         <ul>
             <li><strong>时长：</strong>普通游戏（A / B 形态）测试期 <strong>3 天</strong>；带后端游戏（C 形态）测试期 <strong>7 天</strong>。自平台上架之日起算。</li>
-            <li><strong>标注义务：</strong>测试期内游戏卡片与详情页须显示「🧪 测试中」标识；C 形态还须显示剩余天数。标识照常参与展示与排名，不置灰、不降权。</li>
+            <li><strong>标注义务：</strong>测试期内游戏卡片与详情页须显示「🧪 测试中」标识；C 形态还须显示剩余天数。剩余天数一律取平台下发的 <code>trial.daysLeft</code> 字段（由平台按 start / days 计算），前端不得按本地日期自行推算；取不到该字段的时代码应只显示「🧪 测试中」，不得估算或写死。标识照常参与展示与排名，不置灰、不降权。</li>
             <li><strong>到期转正式：</strong>测试期满且无未处理违规的，自动转为正式收录（<code>status: active</code>），标识移除，无需投稿者另行申请。</li>
             <li><strong>测试期限制：</strong>测试期内不得收费、不得进行任何形式的交易或诱导付费；不得超出投稿声明的范围收集、使用用户数据。违反者按第七章处理，平台可立即终止测试期并下架。</li>
             <li><strong>存档风险提示：</strong>测试期内玩家的存档、进度与本地数据<strong>可能被清空或重置</strong>（包括测试提前结束、转正式或游戏调整时）；投稿者须在测试期游戏的显著位置提示玩家这一点，避免争议。</li>
@@ -653,7 +653,7 @@
         <p>Newly indexed games have a trial period to manage risk and gather feedback. The trial status is determined solely by the Platform's recorded <code>trial.status</code>; the front end must never infer it from local dates:</p>
         <ul>
             <li><strong>Duration:</strong> ordinary games (forms A / B) have a <strong>3-day</strong> trial; games with a backend (form C) have a <strong>7-day</strong> trial, counted from the listing date.</li>
-            <li><strong>Labeling duty:</strong> during the trial, the game card and detail page must show a "🧪 Testing" label; form C must also show days remaining. The label participates in display and ranking normally — it does not gray out or deprioritize the game.</li>
+            <li><strong>Labeling duty:</strong> during the trial, the game card and detail page must show a "🧪 Testing" label; form C must also show days remaining. That number must come solely from the platform-provided <code>trial.daysLeft</code> field (computed by the platform from start / days); the front end must never estimate it from local dates, and must fall back to the plain "🧪 Testing" label when the field is absent. The label participates in display and ranking normally — it does not gray out or deprioritize the game.</li>
             <li><strong>Automatic promotion:</strong> on expiry, games with no unresolved violations are automatically promoted to full listing (<code>status: active</code>) and the label is removed without any action by the submitter.</li>
             <li><strong>Trial restrictions:</strong> during the trial, no charges, transactions or payment inducement are allowed, and user data must not be collected or used beyond the declared scope. Violations are handled under Chapter 7; the Platform may terminate the trial and delist the game immediately.</li>
             <li><strong>Save-data risk:</strong> during the trial, players' saves, progress and local data <strong>may be cleared or reset</strong> (including on early termination, promotion to full listing or game adjustments). Submitters must disclose this prominently in the game during the trial to avoid disputes.</li>
