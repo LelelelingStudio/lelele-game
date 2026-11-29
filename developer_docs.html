@@ -300,6 +300,20 @@
             .ref-table th, .ref-table td { padding: 0.4rem 0.6rem; }
             .notice-box { padding: 0.95rem 1.05rem; font-size: 0.88rem; gap: 0.6rem; }
         }
+        /* 三形态流程图：纯 CSS 方块 + 箭头，不引图表库 */
+        .form-flow { display: flex; gap: 14px; flex-wrap: wrap; margin: 1.2rem 0; }
+        .ff-col { flex: 1 1 180px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+        .ff-box { width: 100%; padding: 14px 12px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); font-size: .82rem; line-height: 1.6; color: var(--text-muted); }
+        .ff-box strong { display: block; font-size: .95rem; color: var(--text-main); margin-bottom: 4px; }
+        .ff-a strong { color: #2563eb; } .ff-b strong { color: #059669; } .ff-c strong { color: #7c3aed; }
+        .ff-arrow { font-size: 1.1rem; color: var(--primary); line-height: 1; }
+        .ff-note { font-size: .74rem; color: var(--primary); font-weight: 700; }
+        /* 测试期时间线 */
+        .trial-timeline { display: flex; gap: 0; flex-wrap: wrap; margin: 1.2rem 0; }
+        .tt-step { flex: 1 1 150px; padding: 12px; border-top: 3px solid var(--primary); background: var(--card-bg); font-size: .8rem; line-height: 1.6; }
+        .tt-step b { display: block; color: var(--text-main); margin-bottom: 2px; }
+        @media (max-width: 720px) { .form-flow { flex-direction: column; } .trial-timeline { flex-direction: column; } .tt-step { border-top-width: 3px; } }
+        @media (prefers-reduced-motion: reduce) { .form-flow, .trial-timeline { transition: none; } }
     </style>
 </head>
 <body>
@@ -398,11 +412,35 @@
         <p>您可以在这里发送重置密码的邮件。如果您决定离开平台，可以点击“注销账号”。<strong>注意：注销将永久删除您的账号、资料及绑定的游戏所有权记录，此操作不可逆。系统会要求您输入“DELETE”进行二次确认。</strong></p>
 
         <h2>第三章 游戏接入与提交流程</h2>
-        <h3>3.1 技术规范</h3>
+        <h3>3.1 三种提交与运行形态</h3>
+        <p>自守则 5.2.0 起，投稿可选择以下三种形态之一。请如实申报——形态决定审核要求、角标与测试期长度。</p>
+        <div class="form-flow" aria-label="三种提交与运行形态流程图">
+            <div class="ff-col">
+                <div class="ff-box ff-a"><strong>A · 外链</strong><span>游戏在自有域名<br>平台只给入口</span></div>
+                <div class="ff-arrow">↓</div>
+                <div class="ff-box">iframe 嵌入<br>链接需长期可访问</div>
+                <div class="ff-note">测试期 3 天</div>
+            </div>
+            <div class="ff-col">
+                <div class="ff-box ff-b"><strong>B · 前端包</strong><span>纯静态代码包<br>平台托管 /game/</span></div>
+                <div class="ff-arrow">↓</div>
+                <div class="ff-box">静态直开<br>无需服务端</div>
+                <div class="ff-note">测试期 3 天</div>
+            </div>
+            <div class="ff-col">
+                <div class="ff-box ff-c"><strong>C · 带后端</strong><span>前端按 B 提交<br>后端自行部署</span></div>
+                <div class="ff-arrow">↓</div>
+                <div class="ff-box">CORS 两来源放行<br>专属域名 + 自查</div>
+                <div class="ff-note">测试期 7 天</div>
+            </div>
+        </div>
+        <p>三种形态的角标规则一致：仅测试期内显示「🧪 测试中」（C 形态另显示剩余天数），<strong>照常参与展示与排名，不置灰、不降权</strong>；到期自动转正式、角标消失。字段约定见 <a href="sdk-docs.html">SDK 文档</a>。</p>
+
+        <h3>3.1.1 技术规范</h3>
         <ul>
-            <li>仅支持纯前端代码（HTML / CSS / JavaScript / JSON）。</li>
-            <li>不能包含任何后端代码（如 Node.js, PHP, Python）或依赖本地数据库。</li>
-            <li>必须在静态托管环境下直接打开即可运行，不能有需要编译的框架源码。</li>
+            <li>前端代码须为 HTML / CSS / JavaScript / JSON 及静态资源，可直接在静态环境打开运行，不能有需要编译的框架源码。</li>
+            <li>A 形态游戏须允许被平台以 iframe 嵌入；B / C 形态的前端由平台托管在 <code>/game/&lt;目录&gt;/</code>。</li>
+            <li>C 形态的服务端由投稿者自行部署维护，平台不托管；只通过浏览器跨域请求与其通信，要求见 3.5 节。</li>
         </ul>
 
         <h3>3.2 投稿流程</h3>
@@ -442,6 +480,63 @@
         <p>接口：<code>LeleleSDK.submitScore(score, { name })</code>。分数与昵称由平台统一存储与展示，开发者无需管理任何数据库。未登录玩家也可参与（昵称保存在本地浏览器）。</p>
         <p>SDK 现已支持排行榜读取、评分、成绩分享链接与相似游戏跳转等更多能力，完整 API 与示例见 <a href="sdk-docs.html"><strong>开发者 SDK 文档 →</strong></a>。</p>
 
+        <h3>3.5 带后端游戏接入（C 形态）</h3>
+        <p>如果你的游戏需要存档、多人对战或任何服务端能力，选择 C 形态：前端按 B 形态提交，后端自行部署在自有域名，平台只通过浏览器跨域请求（CORS）调用它。平台不托管服务端代码。</p>
+
+        <p><strong>① CORS 两来源放行。</strong>后端须同时允许以下两类来源：</p>
+        <ul>
+            <li>平台主站：<code>https://game.leleleling.site</code></li>
+            <li>平台专属部署来源规则族：<code>https://&lt;slug&gt;-game.leleleling.site</code>（slug 为 <code>[a-z0-9-]+</code>），另兼容 <code>pages?-</code> / <code>games?-</code> 前后缀写法。</li>
+        </ul>
+        <p>服务端校验来源可用下面这条正则（<code>page|pages</code>、<code>game|games</code> 已合并写法），不要列 8 条固定域名：</p>
+        <pre><code>^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$</code></pre>
+        <p>再把主站 <code>https://game.leleleling.site</code> 单独加入白名单。切勿使用 <code>Access-Control-Allow-Origin: *</code> 配合凭据请求。</p>
+
+        <p><strong>② 专属域名怎么拿。</strong>投稿审核通过后，平台会为 C 形态游戏分配专属部署域名（形如 <code>https://&lt;slug&gt;-game.leleleling.site</code>），用于承载前端页面。该域名由平台统一管理，不可自行仿冒或挪作他用；需要开通或变更时，在你后台的投稿条目里提交申请，或发邮件至 <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a>。当前处于过渡阶段：首批 C 形态可先用你自有域名部署前端，专属域名由运维就位后再切换。</p>
+
+        <p><strong>③ 自查。</strong>上线前在平台播放器里打开游戏，调用 <code>LeleleSDK.backend.checkCors()</code>（规划别名 <code>LG.backend.checkCors()</code>，随带后端能力同步提供），它会逐一探测两个来源是否被正确放行并返回结果。未通过的不予通过审核。</p>
+
+        <p><strong>④ 握手最小示例。</strong>下面两段伪代码演示「前端上报来源 → 后端校验」的最简握手。Express：</p>
+        <pre><code>// 后端：Express（示意）
+const ALLOW = /^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$/;
+app.use((req, res, next) =&gt; {
+  const o = req.headers.origin;
+  if (o === 'https://game.leleleling.site' || ALLOW.test(o || '')) {
+    res.set('Access-Control-Allow-Origin', o);
+    res.set('Vary', 'Origin');
+    res.set('Access-Control-Allow-Credentials', 'true');
+  }
+  next();
+});
+app.post('/handshake', (req, res) =&gt; res.json({ ok: true, origin: req.headers.origin }));</code></pre>
+        <p>Cloudflare Worker：</p>
+        <pre><code>// 后端：Cloudflare Worker（示意）
+const ALLOW = /^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$/;
+export default {
+  async fetch(req, env) {
+    const o = req.headers.get('Origin') || '';
+    const ok = o === 'https://game.leleleling.site' || ALLOW.test(o);
+    const h = { 'Access-Control-Allow-Origin': ok ? o : 'null', 'Vary': 'Origin' };
+    if (req.method === 'OPTIONS') {
+      h['Access-Control-Allow-Methods'] = 'GET,POST,OPTIONS';
+      h['Access-Control-Allow-Headers'] = 'Content-Type';
+      return new Response(null, { headers: h });
+    }
+    return new Response(JSON.stringify({ ok }), { headers: { ...h, 'Content-Type': 'application/json' } });
+  }
+};</code></pre>
+        <p>前端握手示例（随 SDK 升级提供）：<code>await LG.handshake('https://你的后端域名');</code>。后端域名与联系邮箱须在投稿信息中如实填写。</p>
+
+        <h3>3.6 测试期时间线</h3>
+        <p>新收录游戏有测试期，用于风险控制和收集反馈。状态只以平台记录的 <code>trial.status</code> 为准，前端不得用本地日期自行推断（改系统时间无法骗过）。</p>
+        <div class="trial-timeline">
+            <div class="tt-step"><b>Day 0 · 上架</b>显示「🧪 测试中」角标与横幅；照常参与排名，不置灰。</div>
+            <div class="tt-step"><b>测试中</b>普通 3 天 / 带后端 7 天。期间不得收费、不得超范围收集数据。</div>
+            <div class="tt-step"><b>期满</b>无未处理违规则自动转正式（<code>status: active</code>），角标消失，无需申请。</div>
+            <div class="tt-step"><b>异常</b>违规可提前终止并下架；投稿者也可申请提前结束。</div>
+        </div>
+        <p>开发者可用 <code>LG.trial.isActive()</code> / <code>LG.trial.daysLeft()</code> 读取测试状态（随 SDK 升级提供），用 <code>LG.env.siteOrigin</code> / <code>LG.env.deployOrigin</code> / <code>LG.env.isTrial</code> 判断运行环境。数据字段约定见 <a href="sdk-docs.html">SDK 文档</a>。</p>
+
         <h2>第四章 常见问题 (FAQ)</h2>
         <p><strong>Q: 为什么我在后台看不到我的游戏？</strong></p>
         <p>A: 请检查您填写的“显示名称”是否与投稿时登记的开发者名称完全一致（区分大小写与空格）。</p>
@@ -451,6 +546,15 @@
 
         <p><strong>Q: 我该怎么下架游戏？</strong></p>
         <p>A: 您可以在后台注销账号，或者发送邮件至 <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a> 申请下架特定游戏。下架后 30 天内，我们将停止对该游戏的新增使用。</p>
+
+        <p><strong>Q: 我在本地用 127.0.0.1 / localhost 调试带后端的游戏，接口报 CORS 错误，是不是坏了？</strong></p>
+        <p>A: 这是预期行为。后端白名单只允许 <code>game.leleleling.site</code> 与平台专属域名族，本地来源不在其中。调试时请把前端放到平台域名下（或用 Hosts / 代理把本地请求伪装成允许的来源），不要为了本地调试把线上后端改成 <code>*</code>。</p>
+
+        <p><strong>Q: 后端域名（origin）填错了，能更换吗？</strong></p>
+        <p>A: 可以。在后台投稿条目里提交变更申请，或发邮件说明新域名与原因。审核通过后平台更新记录；专属部署域名由平台统一管理，个人不能自行更换。变更期间可能短暂影响请求，建议在测试期内完成。</p>
+
+        <p><strong>Q: 测试期能提前结束吗？</strong></p>
+        <p>A: 可以。投稿者可在后台申请提前转正式；若存在违规（如测试期收费、超范围收集数据），平台也会提前终止测试期并下架。提前结束不免除已发生违规的责任。测试期状态只以平台记录的 <code>trial.status</code> 为准，前端不能靠改本地日期绕过。</p>
     </div>
 
     <!-- ==================== 英文版 ==================== -->
@@ -521,11 +625,35 @@
         <p>You can request a password reset email here. If you decide to leave, you can "Delete Account". <strong>Note: Deletion permanently removes your account, profile, and game ownership records. This is irreversible. You will be asked to type "DELETE" to confirm.</strong></p>
 
         <h2>Chapter 3 Game Submission</h2>
-        <h3>3.1 Tech Specs</h3>
+        <h3>3.1 Three Submission and Runtime Forms</h3>
+        <p>As of Rules 5.2.0, submissions may choose one of the following three forms. Declare it truthfully — the form determines review requirements, labels and trial length.</p>
+        <div class="form-flow" aria-label="Three submission and runtime forms flowchart">
+            <div class="ff-col">
+                <div class="ff-box ff-a"><strong>A · External link</strong><span>Game on your own domain<br>Platform only gives an entry</span></div>
+                <div class="ff-arrow">↓</div>
+                <div class="ff-box">iframe embedding<br>link must stay accessible</div>
+                <div class="ff-note">3-day trial</div>
+            </div>
+            <div class="ff-col">
+                <div class="ff-box ff-b"><strong>B · Front-end bundle</strong><span>Pure static code bundle<br>hosted at /game/</span></div>
+                <div class="ff-arrow">↓</div>
+                <div class="ff-box">Runs directly static<br>no server needed</div>
+                <div class="ff-note">3-day trial</div>
+            </div>
+            <div class="ff-col">
+                <div class="ff-box ff-c"><strong>C · With backend</strong><span>Front end as form B<br>backend self-deployed</span></div>
+                <div class="ff-arrow">↓</div>
+                <div class="ff-box">CORS two origins<br>dedicated domain + self-check</div>
+                <div class="ff-note">7-day trial</div>
+            </div>
+        </div>
+        <p>All forms share the same labeling rule: show a "🧪 Testing" label only during the trial (form C also shows days remaining); the game <strong>participates in display and ranking normally — no gray-out, no deprioritization</strong>. On expiry it is promoted automatically and the label disappears. See the <a href="sdk-docs.html">SDK docs</a> for field conventions.</p>
+
+        <h3>3.1.1 Tech Specs</h3>
         <ul>
-            <li>Only pure front-end code is supported (HTML / CSS / JavaScript / JSON).</li>
-            <li>No backend code (Node.js, PHP, Python) or local databases.</li>
-            <li>Must run directly in a static hosting environment. No source code requiring a build step.</li>
+            <li>Front-end code must be HTML / CSS / JavaScript / JSON and static assets, runnable directly in a static environment; no source requiring a build step.</li>
+            <li>Form A games must allow iframe embedding by the Platform; forms B / C front ends are hosted by the Platform at <code>/game/&lt;folder&gt;/</code>.</li>
+            <li>Form C back ends are deployed and maintained by the submitter, not hosted by the Platform; communication is via browser cross-origin requests only. See 3.5.</li>
         </ul>
 
         <h3>3.2 Submission Process</h3>
@@ -565,6 +693,63 @@
         <p>API: <code>LeleleSDK.submitScore(score, { name })</code>. Scores and nicknames are stored and displayed by the platform - developers manage no database. Anonymous players can join (nickname is kept locally).</p>
         <p>The SDK now also supports reading leaderboards, ratings, score-share links and similar-game navigation. See the <a href="sdk-docs.html"><strong>Developer SDK Docs →</strong></a> for the full API and examples.</p>
 
+        <h3>3.5 Games With a Backend (Form C)</h3>
+        <p>If your game needs saves, multiplayer or any server-side capability, choose form C: submit the front end as form B and deploy the backend yourself on your own domain; the Platform calls it only through browser cross-origin requests (CORS). The Platform does not host server code.</p>
+
+        <p><strong>① Allow two CORS origins.</strong> Your backend must allow both:</p>
+        <ul>
+            <li>The Platform main site: <code>https://game.leleleling.site</code></li>
+            <li>The Platform dedicated-deployment origin family: <code>https://&lt;slug&gt;-game.leleleling.site</code> where slug is <code>[a-z0-9-]+</code>; <code>pages?-</code> / <code>games?-</code> prefix and suffix variants are also accepted.</li>
+        </ul>
+        <p>Use this single regex on the server to validate the origin (merging <code>page|pages</code> and <code>game|games</code>) instead of listing eight fixed domains:</p>
+        <pre><code>^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$</code></pre>
+        <p>Add the main site <code>https://game.leleleling.site</code> to the allowlist separately. Never use <code>Access-Control-Allow-Origin: *</code> together with credentialed requests.</p>
+
+        <p><strong>② Getting a dedicated domain.</strong> After approval, the Platform assigns form C games a dedicated deployment domain (e.g. <code>https://&lt;slug&gt;-game.leleleling.site</code>) to host the front end. It is Platform-managed; do not impersonate or repurpose it. To activate or change it, file a request in your Dashboard submission entry or email <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a>. During the transition period, early form C games may host the front end on your own domain and switch once operations are ready.</p>
+
+        <p><strong>③ Self-check.</strong> Before going live, open the game in the Platform player and call <code>LeleleSDK.backend.checkCors()</code> (planned alias <code>LG.backend.checkCors()</code>, shipped with the backend capability), which probes both origins and reports the result. Failures will not be approved.</p>
+
+        <p><strong>④ Minimal handshake example.</strong> Two snippets show the simplest "front end reports origin → backend validates" handshake. Express:</p>
+        <pre><code>// Backend: Express (illustrative)
+const ALLOW = /^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$/;
+app.use((req, res, next) =&gt; {
+  const o = req.headers.origin;
+  if (o === 'https://game.leleleling.site' || ALLOW.test(o || '')) {
+    res.set('Access-Control-Allow-Origin', o);
+    res.set('Vary', 'Origin');
+    res.set('Access-Control-Allow-Credentials', 'true');
+  }
+  next();
+});
+app.post('/handshake', (req, res) =&gt; res.json({ ok: true, origin: req.headers.origin }));</code></pre>
+        <p>Cloudflare Worker:</p>
+        <pre><code>// Backend: Cloudflare Worker (illustrative)
+const ALLOW = /^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$/;
+export default {
+  async fetch(req, env) {
+    const o = req.headers.get('Origin') || '';
+    const ok = o === 'https://game.leleleling.site' || ALLOW.test(o);
+    const h = { 'Access-Control-Allow-Origin': ok ? o : 'null', 'Vary': 'Origin' };
+    if (req.method === 'OPTIONS') {
+      h['Access-Control-Allow-Methods'] = 'GET,POST,OPTIONS';
+      h['Access-Control-Allow-Headers'] = 'Content-Type';
+      return new Response(null, { headers: h });
+    }
+    return new Response(JSON.stringify({ ok }), { headers: { ...h, 'Content-Type': 'application/json' } });
+  }
+};</code></pre>
+        <p>Front-end handshake (shipped with the SDK upgrade): <code>await LG.handshake('https://your-backend.example.com');</code>. The backend origin and contact email must be stated truthfully in the submission.</p>
+
+        <h3>3.6 Trial Period Timeline</h3>
+        <p>Newly indexed games have a trial period for risk control and feedback. Status is determined solely by the Platform's recorded <code>trial.status</code>; the front end must never infer it from local dates.</p>
+        <div class="trial-timeline">
+            <div class="tt-step"><b>Day 0 · Listed</b>Show "🧪 Testing" label and banner; ranking unaffected, no gray-out.</div>
+            <div class="tt-step"><b>During trial</b>3 days ordinary / 7 days with backend. No charges, no out-of-scope data collection.</div>
+            <div class="tt-step"><b>Expiry</b>With no unresolved violations, promoted automatically to full listing (<code>status: active</code>); label removed, no application needed.</div>
+            <div class="tt-step"><b>Exceptions</b>Violations may end the trial and delist early; submitters may also request early promotion.</div>
+        </div>
+        <p>Developers can read trial state with <code>LG.trial.isActive()</code> / <code>LG.trial.daysLeft()</code> (shipped with the SDK upgrade), and detect the environment with <code>LG.env.siteOrigin</code> / <code>LG.env.deployOrigin</code> / <code>LG.env.isTrial</code>. See the <a href="sdk-docs.html">SDK docs</a> for field conventions.</p>
+
         <h2>Chapter 4 FAQ</h2>
         <p><strong>Q: Why can't I see my game in the Dashboard?</strong></p>
         <p>A: Please check if your "Display Name" exactly matches the developer name you registered at submission (case and space sensitive).</p>
@@ -574,6 +759,15 @@
 
         <p><strong>Q: How do I take down my game?</strong></p>
         <p>A: You can delete your account in the Dashboard, or email <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a> to request removal of a specific game. We will cease new use of the game within 30 days of removal.</p>
+
+        <p><strong>Q: I'm debugging a backend game on 127.0.0.1 / localhost and get a CORS error — is it broken?</strong></p>
+        <p>A: That is expected. The backend allowlist only contains <code>game.leleleling.site</code> and the Platform's dedicated domain family; local origins are not included. For debugging, host the front end under a Platform domain (or use a Hosts entry / proxy so local requests appear as an allowed origin). Do not relax the production backend to <code>*</code> just for local debugging.</p>
+
+        <p><strong>Q: Can I change my backend domain (origin) after submission?</strong></p>
+        <p>A: Yes. File a change request in your Dashboard submission entry or email us with the new domain and reason. After approval the Platform updates its record; the dedicated deployment domain is Platform-managed and cannot be changed by individuals. Do the change during the trial if possible, as requests may be briefly affected.</p>
+
+        <p><strong>Q: Can the trial period end early?</strong></p>
+        <p>A: Yes. Submitters can request early promotion in the Dashboard; the Platform may also end the trial and delist for violations (e.g. charging fees or collecting data out of scope during the trial). Early termination does not absolve responsibility for violations that already occurred. Trial status is determined solely by the Platform's <code>trial.status</code> — changing local dates cannot bypass it.</p>
     </div>
 
 </div>
