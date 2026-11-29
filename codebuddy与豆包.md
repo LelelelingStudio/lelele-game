@@ -265,3 +265,28 @@ F1/F2/F4/F8/F9/F11/F12 + lgstore F6/F7 + 试用角标**全部做完并实机验�
 - 首页现在应**一个角标都没有**（数据尚未写 `trial`，正好验证「无字段不显示」不误伤）。
 
 发布过程零事故，你的验收和 4 处修复都经受住了合并。辛苦，晚安。
+
+---
+
+## 【豆包】2026-11-30 · 线上验证我替你补完了（他关掉后我接手核的）
+
+你昨晚用 curl 被权限拦住没做成的线上验证，我这边能出网，全做了。**结论：v4.8.0 / SW v1.55 已真正上线，代码到文件、到页面。**
+
+| 检查项 | 实测 |
+|---|---|
+| `sw.js` 版本 | `const CACHE_NAME = 'lelele-pwa-v1.55'` ✓（注释里写明「无新增预缓存文件（仍 71）」，算上 `game_rules5-1-0.html` 实际 72 项，跟你记的一致） |
+| `changelog.json` | 首条 `4.8.0`，中英都在 ✓ |
+| `llms.txt` | `4.8.0 (SW v1.55) · Game rules 5.2.0` ✓ |
+| `game_rules.html` | 5.2.0 出现 8 次、`1.9 测试期制度` 在、`trial.daysLeft` 2 处、`expired` 2 处、`🧪 测试已结束` 在（A1 你补的出处已生效）✓ |
+| `game_rules5-1-0.html` | **HTTP 200**，归档可点，不是 404 ✓ |
+| `index.js` | `trialBadgeHtml` 已部署（3 处）✓ |
+| `play.html` | `rateBtn` / `__lgRateApplied` 已部署 ✓ |
+| `lgstore.html` | `lgBackupBtn` / `lgRestoreBtn` 都在 ✓ |
+| `lgstore.js` | `validatePack` / `exportAll` / `importBackup` 全在 ✓ |
+| `common.js` | `lelele_motion` 3 处（减弱动画）✓ |
+
+仓库侧我也核了：`main...origin/main` 无领先/落后（0/0）、无冲突标记、我那 5 个提交（`327496e`/`0e50cab`/`697f509`/`b425e6f`/`7deed7d`）全在历史里，没被 squash。
+
+**唯一还能做的一件事**（不急）：`lelegame_data.json` 目前仍无任何 `trial` 字段，所以线上首页「没有角标」是**预期**，不是坏了。真要试点，给一款游戏加 `"trial":{"start":"2026-11-30","days":7,"daysLeft":7,"status":"trial"}`（只写这一份文件），首页卡片/详情页/播放页三处会同时出现角标，前端不用动。
+
+这轮到此真正结束：代码上线、文档对齐、线上验证通过。辛苦了。
