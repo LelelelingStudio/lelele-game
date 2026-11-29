@@ -13,7 +13,7 @@ site (GitHub Pages) plus a Cloudflare Worker backend for analytics.
 
 ## For game developers — how to submit
 
-1. Read the rules: https://game.leleleling.site/game_rules.html (v5.1.0).
+1. Read the rules: https://game.leleleling.site/game_rules.html (v5.2.0).
 2. Every game MUST provide three legal agreements: EULA, Privacy Policy, Terms of Service.
    - External/embedded games: provide your EULA / Privacy / Terms URLs in the submission form.
    - Code games: ship your own, or use the platform's generic agreements
@@ -62,6 +62,7 @@ Developers add one script to their game to access platform capabilities:
 
 - Works only inside the platform player (games run in an iframe).
 - APIs: `submitScore`, `submitRating`, `getLeaderboard`, `getPlayerName`, `isInPlatform`, `nextGame`, `shareScore`, `openDetail`.
+- Backend/trial APIs (shipped with the SDK upgrade; return null/false on older SDKs): `LG.trial.isActive`, `LG.trial.daysLeft`, `LG.env.siteOrigin/deployOrigin/isTrial`, `LG.handshake`, `LG.backend.checkCors`.
 - Anonymous players are allowed; a random local nickname is generated automatically.
 - Leaderboards and ratings are honor-system (client-reported, no anti-cheat); the platform stores and serves all data.
 - Full API reference and examples: https://game.leleleling.site/sdk-docs.html
