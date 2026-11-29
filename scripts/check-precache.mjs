@@ -8,9 +8,21 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const sw = readFileSync(resolve(root, 'sw.js'), 'utf8');
+const swPath = resolve(root, 'sw.js');
+const sw = readFileSync(swPath, 'utf8');
+
+// 先做真实 JS 语法检查：曾出现 ASSETS_TO_CACHE 漏逗号，文本扫描仍报 OK，
+// 但浏览器加载 SW 会 SyntaxError → 整个 SW 注册失败。这里用 node --check 兜住。
+const syntax = spawnSync(process.execPath, ['--check', swPath], { encoding: 'utf8' });
+if (syntax.status !== 0) {
+  console.error('[check-precache] sw.js has a JavaScript syntax error:');
+  console.error((syntax.stderr || '').trim());
+  process.exit(2);
+}
+
 const match = sw.match(/const\s+ASSETS_TO_CACHE\s*=\s*\[([\s\S]*?)\];/);
 if (!match) {
   console.error('[check-precache] Cannot find ASSETS_TO_CACHE in sw.js');
