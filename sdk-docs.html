@@ -71,6 +71,7 @@
         <nav class="doc-nav">
             <a href="#quick"><span class="zh-inline">快速开始</span><span class="en-inline">Quick start</span></a>
             <a href="#api"><span class="zh-inline">API 参考</span><span class="en-inline">API reference</span></a>
+            <a href="#backend"><span class="zh-inline">带后端的游戏</span><span class="en-inline">Games with a backend</span></a>
             <a href="#runtime"><span class="zh-inline">运行环境</span><span class="en-inline">Runtime</span></a>
             <a href="#faq"><span class="zh-inline">常见问题</span><span class="en-inline">FAQ</span></a>
         </nav>
@@ -130,6 +131,50 @@
                 <div class="api-sig">openDetail() <span class="api-ret">boolean</span></div>
                 <p class="api-desc"><span class="zh-inline">从游戏内打开本游戏的详情页，查看简介与更新日志。</span><span class="en-inline">Open this game's detail page from inside the game for its description and update log.</span></p>
             </div>
+        </section>
+
+        <section class="doc-section" id="backend">
+            <h2>🧩 <span class="zh-inline">带后端的游戏（C 形态）</span><span class="en-inline">Games with a backend (form C)</span></h2>
+            <div class="doc-note">
+                <span class="zh-inline">本节 API 随「带后端」形态与 SDK 升级同步提供；未升级的 SDK 调用这些函数不会报错，但返回 <code>null</code> / <code>false</code>。测试状态只以平台记录的 <code>trial.status</code> 为准，前端不得用本地日期自行推断。</span>
+                <span class="en-inline">The APIs below ship together with the backend form and the SDK upgrade; calling them on an older SDK is safe and returns <code>null</code> / <code>false</code>. Trial state is determined solely by the Platform's recorded <code>trial.status</code>; never infer it from local dates.</span>
+            </div>
+
+            <h3><span class="zh-inline">测试期与环境 API</span><span class="en-inline">Trial and environment API</span></h3>
+            <div class="api-card">
+                <div class="api-sig">LG.trial.isActive() <span class="api-ret">boolean</span></div>
+                <p class="api-desc"><span class="zh-inline">当前是否处于测试期（仅 <code>status === 'trial'</code> 为真）。</span><span class="en-inline">Whether currently in trial (true only when <code>status === 'trial'</code>).</span></p>
+            </div>
+            <div class="api-card">
+                <div class="api-sig">LG.trial.daysLeft() <span class="api-ret">number</span></div>
+                <p class="api-desc"><span class="zh-inline">测试期剩余天数；非测试期返回 0。</span><span class="en-inline">Days remaining in the trial; 0 outside a trial.</span></p>
+            </div>
+            <div class="api-card">
+                <div class="api-sig">LG.env.siteOrigin / deployOrigin / isTrial <span class="api-ret">object</span></div>
+                <p class="api-desc"><span class="zh-inline"><code>siteOrigin</code> 为主站来源，<code>deployOrigin</code> 为专属部署来源，<code>isTrial</code> 等价于 <code>trial.isActive()</code>。</span><span class="en-inline"><code>siteOrigin</code> is the main-site origin, <code>deployOrigin</code> the dedicated deployment origin, <code>isTrial</code> equals <code>trial.isActive()</code>.</span></p>
+            </div>
+            <div class="api-card">
+                <div class="api-sig">LG.handshake(origin) <span class="api-ret">Promise&lt;object&gt;</span></div>
+                <p class="api-desc"><span class="zh-inline">向你的后端发起一次握手，返回其 CORS 校验结果；用于确认后端已正确放行两个来源。</span><span class="en-inline">Perform a handshake with your backend and return its CORS validation result, to confirm both origins are allowed.</span></p>
+                <div class="code">await LG.handshake('https://api.example.com');</div>
+            </div>
+            <div class="api-card">
+                <div class="api-sig">LG.backend.checkCors() <span class="api-ret">Promise&lt;object&gt;</span></div>
+                <p class="api-desc"><span class="zh-inline">逐一探测主站与专属部署来源是否被后端正确放行，返回每个来源的通过情况。审核前须通过。</span><span class="en-inline">Probe whether the main-site and dedicated-deployment origins are correctly allowed by your backend, reporting each origin's result. Must pass before approval.</span></p>
+            </div>
+
+            <h3><span class="zh-inline">数据字段（lelegame_data.json，向后兼容）</span><span class="en-inline">Data fields (lelegame_data.json, backward compatible)</span></h3>
+            <div class="code">"kind": "external" | "bundle" | "backend",<br>"backend": { "origin": "https://api.example.com", "corsVerifiedAt": "2026-11-29" },<br>"deploy":  { "origin": "https://slug-game.leleleling.site" },<br>"trial":   { "start": "2026-11-29", "days": 7, "status": "trial" | "active" | "expired" }</div>
+            <ul>
+                <li><span class="zh-inline">缺省字段一律按老游戏处理（无角标）；<code>status === 'trial'</code> 才有角标/横幅，<code>active</code> 无痕，<code>expired</code> 显示「已结束测试」。</span><span class="en-inline">Missing fields mean a legacy game (no label); only <code>status === 'trial'</code> gets a label/banner, <code>active</code> is silent, <code>expired</code> shows "trial ended".</span></li>
+                <li><span class="zh-inline">角标只放封面左上角、不改卡片尺寸、不置灰、不降权；横幅为单行窄条、可关闭。</span><span class="en-inline">The label sits only at the top-left of the cover, does not change card size, gray out or deprioritize; the banner is a single dismissible strip.</span></li>
+            </ul>
+
+            <h3><span class="zh-inline">CORS 规则族（不是死名单）</span><span class="en-inline">CORS origin family (not a fixed list)</span></h3>
+            <p><span class="zh-inline">允许来源 = 主站 <code>https://game.leleleling.site</code>，加上匹配下列正则的专属域名（<code>&lt;slug&gt;</code> = <code>[a-z0-9-]+</code>）：</span><span class="en-inline">Allowed origins = the main site <code>https://game.leleleling.site</code>, plus dedicated domains matching this regex (<code>&lt;slug&gt;</code> = <code>[a-z0-9-]+</code>):</span></p>
+            <div class="code">^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$</div>
+            <p><span class="zh-inline">下面是一段可直接复制到 Cloudflare Worker 的校验代码：</span><span class="en-inline">The following is a ready-to-copy Cloudflare Worker validator:</span></p>
+            <div class="code">const ALLOW = /^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$/;<br>export default {<br>&nbsp;&nbsp;async fetch(req, env) {<br>&nbsp;&nbsp;&nbsp;&nbsp;const o = req.headers.get('Origin') || '';<br>&nbsp;&nbsp;&nbsp;&nbsp;const ok = o === 'https://game.leleleling.site' || ALLOW.test(o);<br>&nbsp;&nbsp;&nbsp;&nbsp;const h = { 'Access-Control-Allow-Origin': ok ? o : 'null', 'Vary': 'Origin' };<br>&nbsp;&nbsp;&nbsp;&nbsp;if (req.method === 'OPTIONS') {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h['Access-Control-Allow-Methods'] = 'GET,POST,OPTIONS';<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h['Access-Control-Allow-Headers'] = 'Content-Type';<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return new Response(null, { headers: h });<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;return new Response(JSON.stringify({ ok }), { headers: { ...h, 'Content-Type': 'application/json' } });<br>&nbsp;&nbsp;}<br>};</div>
         </section>
 
         <section class="doc-section" id="runtime">

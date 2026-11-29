@@ -370,24 +370,52 @@
     <div class="zh-text">
         <h1>📜 了了了游游戏守则</h1>
         <div class="subhead">
-            <span><span class="highlight">版本 5.1.0</span> · 最后更新：2026 年 11 月 24 日</span>
+            <span><span class="highlight">版本 5.2.0</span> · 最后更新：2026 年 11 月 29 日</span>
             <span class="version">📌 适用于所有投稿及展示游戏</span>
         </div>
 
         <div class="notice-box">
             <div class="notice-icon">📢</div>
             <div class="notice-body">
-                <strong>生效提示：</strong>本守则（版本 5.1.0）将于 <strong>2026 年 11 月 28 日</strong> 正式生效，核心变化为「自 2026 年 11 月 28 日起新投稿的游戏须接入了了了游开发者 SDK」。此前 5.0.0 版要求的「所有游戏必须具备用户协议、隐私政策与服务条款」继续有效。历史版本可在页尾「历史版本」索引查阅。具体更新信息请查看 <a href="https://game.leleleling.site" class="notice-link">了了了游官网</a> 发布的公告通知。
+                <strong>生效提示：</strong>本守则（版本 5.2.0）将于 <strong>2026 年 12 月 6 日</strong> 正式生效，核心变化为「明确投稿的三种提交与运行形态（外链 / 前端包 / 带后端），并引入测试期制度（普通 3 天、带后端 7 天）」。此前 5.1.0 版要求的「新投稿须接入开发者 SDK」及 5.0.0 版要求的「所有游戏必须具备用户协议、隐私政策与服务条款」继续有效。历史版本可在页尾「历史版本」索引查阅。具体更新信息请查看 <a href="https://game.leleleling.site" class="notice-link">了了了游官网</a> 发布的公告通知。
             </div>
         </div>
 
         <h2>第一章 总则</h2>
         <p><span class="badge">1.1</span> 了了了游（以下简称“本平台”）是了了了岭工作室（以下简称“工作室”）旗下的游戏聚合导航站，部署于 <a href="https://game.leleleling.site" class="legal-link" target="_blank" rel="noopener">game.leleleling.site</a>，为玩家提供游戏发现入口，并为独立游戏开发者、小型团队及个人创作者提供作品展示机会。</p>
-        <p><span class="badge">1.2</span> 本平台仅托管纯前端代码，包括 HTML、CSS、JavaScript、JSON 及配套的图片、音频、字体等静态资源。本平台不接收、不托管、不运行以下类型的代码或项目：带有服务端逻辑的代码（如 Node.js、Python、Java、PHP、Go 后端服务）、需要数据库支撑的项目、需要构建步骤才能产出可运行产物的框架项目（如 React、Vue、Angular 等 SPA 的源码工程），以及任何需要服务器环境才能启动的完整项目。投稿者提交前应确保代码可在纯静态环境下直接打开运行。</p>
+        <p><span class="badge">1.2</span> 本平台自身仅托管静态资源，包括 HTML、CSS、JavaScript、JSON 及配套的图片、音频、字体等。平台不托管、不运行投稿者自带的服务端代码；需要构建步骤才能产出可运行产物的框架项目（如 React、Vue、Angular 等 SPA 的源码工程）亦不在接收范围。自版本 5.2.0 起，投稿可采用<a href="#submission-forms" class="notice-link">三种提交与运行形态</a>（外链 / 前端包 / 带后端）：其中「带后端」形态的服务端程序由投稿者自行部署与维护，平台仅通过浏览器跨域请求（CORS）与其通信，具体见 1.7、1.8 条。无论何种形态，前端部分都须能直接在静态环境下打开运行。</p>
         <p><span class="badge">1.3</span> 本守则适用于所有在本平台投稿、展示、推荐或通过任何形式收录的游戏，以及使用本平台服务的所有用户。凡使用本平台服务者，即视为已阅读并同意本守则及 <a href="terms.html" class="legal-link">《服务条款》</a>；投稿者另须在提交投稿时单独确认《投稿授权与撤回规则》（见第四章）。</p>
         <p><span class="badge">1.4</span> 本平台严格遵守《中华人民共和国网络安全法》《中华人民共和国未成年人保护法》《未成年人网络保护条例》《中华人民共和国个人信息保护法》《中华人民共和国著作权法》《中华人民共和国民法典》《互联网信息服务管理办法》及国家新闻出版署、国家互联网信息办公室发布的相关规定，坚持“健康、积极、创新、合规”的内容导向。</p>
         <p><span class="badge">1.5</span> 本平台保留根据法律法规变化及运营需要修订本守则的权利。修订版本将提前在 <a href="https://game.leleleling.site" class="legal-link" target="_blank" rel="noopener">game.leleleling.site</a> 公告，自公告之日起生效。涉及投稿者权利义务实质性变更的条款，平台将以站内公告和邮件双重方式提示。</p>
         <p><span class="badge">1.6</span> 自 <strong>2026 年 11 月 28 日</strong> 起新投稿的游戏，须接入<a href="https://game.leleleling.site/sdk-docs.html" class="notice-link" target="_blank" rel="noopener"><strong>了了了游开发者 SDK</strong></a>（至少实现分数上报 <code>submitScore</code>），以便平台统一展示全服榜单、评分与成绩分享。此前已收录的游戏不受此条款约束；接入方式见 <a href="https://game.leleleling.site/sdk-docs.html" class="notice-link" target="_blank" rel="noopener">SDK 文档</a>。仅接入 SDK 不构成内容豁免，仍须遵守本守则其余全部条款。</p>
+
+        <h3 id="submission-forms">1.7 提交与运行形态</h3>
+        <p>投稿游戏按提交与运行方式分为三类，投稿时须如实选择并按对应要求接入：</p>
+        <ul>
+            <li><strong>A · 外链（external）：</strong>游戏主体托管在投稿者自有域名，平台仅提供指向该链接的入口。须保证链接长期可访问，且页面允许被平台以 iframe 嵌入；是否需要接入 SDK 见 1.6 条。</li>
+            <li><strong>B · 前端包（bundle）：</strong>投稿者提交纯静态代码包（HTML / CSS / JS / JSON 及静态资源），由平台托管在 <code>/game/&lt;目录&gt;/</code> 下，无需服务端。代码须可直接在静态环境运行，不得包含需构建或需服务端环境才能启动的项目。</li>
+            <li><strong>C · 带后端（backend）：</strong>前端按 B 形态提交，另由投稿者自行部署后端服务，前端通过跨域请求调用。后端不在平台托管，投稿者对其可用性、数据安全与合规负全部责任；接入要求见 1.8 条，并须遵守 1.9 条测试期制度。</li>
+        </ul>
+        <p>未如实申报形态、或以带后端方式实际运行却申报为纯前端的，按第七章违规处理。</p>
+
+        <h3>1.8 带后端接入要求</h3>
+        <p>C 形态游戏的后端须同时满足以下要求：</p>
+        <ul>
+            <li><strong>CORS 两来源放行：</strong>后端须允许来自 <code>https://game.leleleling.site</code> 的跨域请求，并允许来自平台分配的专属部署来源（形如 <code>https://&lt;slug&gt;-game.leleleling.site</code> 的规则族）；不得使用 <code>Access-Control-Allow-Origin: *</code> 配合凭据请求。规则族正则与自查方法见 <a href="https://game.leleleling.site/sdk-docs.html" class="notice-link" target="_blank" rel="noopener">SDK 文档</a>。</li>
+            <li><strong>专属域名：</strong>平台为通过审核的 C 形态游戏分配专属部署域名供其前端使用；该域名由平台统一管理，投稿者不得自行仿冒或用于游戏以外用途。专属域名的开通与变更由平台运维办理，投稿者须在投稿资料中如实填写后端来源 <code>origin</code>。</li>
+            <li><strong>自查义务：</strong>投稿前须使用 <code>LeleleSDK.backend.checkCors()</code> 完成跨域自检，并在投稿信息中提供后端域名与联系邮箱；自检未通过的不予通过审核。</li>
+            <li><strong>数据与合规：</strong>后端收集用户数据须遵循最小必要原则，明示用途并取得同意；不得将平台用户数据用于游戏功能以外的目的。</li>
+        </ul>
+
+        <h3>1.9 测试期制度</h3>
+        <p>为控制风险、便于玩家反馈，新收录游戏设有测试期；测试期只以平台记录的 <code>trial.status</code> 为准，前端不得依据本地日期自行推断：</p>
+        <ul>
+            <li><strong>时长：</strong>普通游戏（A / B 形态）测试期 <strong>3 天</strong>；带后端游戏（C 形态）测试期 <strong>7 天</strong>。自平台上架之日起算。</li>
+            <li><strong>标注义务：</strong>测试期内游戏卡片与详情页须显示「🧪 测试中」标识；C 形态还须显示剩余天数。标识照常参与展示与排名，不置灰、不降权。</li>
+            <li><strong>到期转正式：</strong>测试期满且无未处理违规的，自动转为正式收录（<code>status: active</code>），标识移除，无需投稿者另行申请。</li>
+            <li><strong>测试期限制：</strong>测试期内不得收费、不得进行任何形式的交易或诱导付费；不得超出投稿声明的范围收集、使用用户数据。违反者按第七章处理，平台可立即终止测试期并下架。</li>
+            <li><strong>提前结束：</strong>因违规或投稿者主动申请，平台可提前结束测试期；提前结束不免除违规责任。</li>
+        </ul>
 
         <h2>第二章 游戏内容规范</h2>
         <p>所有投稿至本平台的游戏，必须遵守以下内容标准。</p>
@@ -548,6 +576,7 @@
             <li><span class="badge-outline">下架</span> <strong>严重违规：</strong>立即下架，暂停投稿资格。</li>
             <li><span class="badge-outline">永久封禁</span> <strong>重大违规：</strong>涉及违法、色情、赌博、恶意代码的，永久禁止投稿，并向监管部门报告。</li>
             <li><span class="badge-outline">通报</span> <strong>社会影响恶劣：</strong>在官方渠道通报违规情况。</li>
+            <li><span class="badge-outline">终止测试</span> <strong>形态与测试期违规：</strong>未如实申报提交形态、C 形态未通过 CORS 自查即上线、测试期内收费或超范围收集用户数据、伪造测试状态的，平台可立即终止测试期并下架，视情节暂停或永久取消投稿资格。</li>
         </ul>
         <p>处理时说明所依据的条款。被处理方有权依据 4.5 条申诉。</p>
 
@@ -582,24 +611,52 @@
     <div class="en-text">
         <h1>📜 lelele Game Rules</h1>
         <div class="subhead">
-            <span><span class="highlight">Version 5.1.0</span> · Last updated: November 24, 2026</span>
+            <span><span class="highlight">Version 5.2.0</span> · Last updated: November 29, 2026</span>
             <span class="version">📌 Applies to all submitted and displayed games</span>
         </div>
 
         <div class="notice-box">
             <div class="notice-icon">📢</div>
             <div class="notice-body">
-                <strong>Effective Notice:</strong> These Rules (Version 5.1.0) will officially take effect on <strong>November 28, 2026</strong>. The core change is that games newly submitted from November 28, 2026 must integrate the lelele Game Developer SDK. The 5.0.0 requirement that every game provide an EULA, a Privacy Policy and Terms of Service remains in effect. Previous versions are available via the version-history index at the foot of this page. For detailed update information, please refer to the announcement published on the <a href="https://game.leleleling.site" class="notice-link">lelele Game official website</a>.
+                <strong>Effective Notice:</strong> These Rules (Version 5.2.0) will officially take effect on <strong>December 6, 2026</strong>. The core change is the formal definition of three submission and runtime forms (external link / front-end bundle / with backend) together with a trial-period system (3 days for ordinary games, 7 days for games with a backend). The 5.1.0 requirement to integrate the Developer SDK and the 5.0.0 requirement for an EULA, Privacy Policy and Terms of Service remain in effect. Previous versions are available via the version-history index at the foot of this page. For detailed update information, please refer to the announcement published on the <a href="https://game.leleleling.site" class="notice-link">lelele Game official website</a>.
             </div>
         </div>
 
         <h2>Chapter 1 General Provisions</h2>
         <p><span class="badge">1.1</span> lelele Game (the “Platform”) is a game aggregation and navigation site operated by leleleling Studio (the “Studio”), deployed at <a href="https://game.leleleling.site" class="legal-link" target="_blank" rel="noopener">game.leleleling.site</a>. It provides game discovery for players and exhibition opportunities for independent developers, small teams, and individual creators.</p>
-        <p><span class="badge">1.2</span> The Platform hosts <strong>pure front-end code only</strong>, including HTML, CSS, JavaScript, JSON, and accompanying static assets such as images, audio, and fonts. The Platform does not accept, host, or run code or projects that contain server-side logic (e.g., Node.js, Python, Java, PHP, Go backends), require a database, require a build step to produce a runnable artifact (e.g., React, Vue, Angular SPA source projects), or require a server environment to start. Submitters must ensure their code runs directly in a static hosting environment.</p>
+        <p><span class="badge">1.2</span> The Platform itself hosts static resources only: HTML, CSS, JavaScript, JSON, and accompanying assets such as images, audio, and fonts. The Platform does not host or run submitters' server-side code, and projects requiring a build step to produce a runnable artifact (e.g., React, Vue, Angular SPA source projects) are not accepted. As of Version 5.2.0, submissions may use <a href="#submission-forms" class="notice-link">three submission and runtime forms</a> (external link / front-end bundle / with backend): for the "with backend" form, the server-side program is deployed and maintained by the submitter, and the Platform communicates with it only through browser cross-origin requests (CORS); see clauses 1.7 and 1.8. Regardless of form, the front end must run directly in a static environment.</p>
         <p><span class="badge">1.3</span> These Rules apply to all games submitted, displayed, recommended, or indexed on the Platform, and to all users. Use of the Platform constitutes acceptance of these Rules and our <a href="terms.html?lang=en" class="legal-link">Terms of Service</a>. Submitters must separately confirm the Submission License and Withdrawal Rules (Chapter 4) at the time of submission.</p>
         <p><span class="badge">1.4</span> The Platform complies with the Cybersecurity Law, the Law on the Protection of Minors, the Regulations on the Protection of Minors in Cyberspace, the Personal Information Protection Law, the Copyright Law, the Civil Code, the Measures for the Administration of Internet Information Services, and relevant regulations issued by the National Press and Publication Administration and the Cyberspace Administration of China.</p>
         <p><span class="badge">1.5</span> The Platform may revise these Rules based on legal and operational needs. Revised versions will be announced in advance at <a href="https://game.leleleling.site" class="legal-link" target="_blank" rel="noopener">game.leleleling.site</a> and take effect upon announcement. Material changes affecting submitters’ rights will be notified via site announcement and email.</p>
         <p><span class="badge">1.6</span> Games newly submitted from <strong>November 28, 2026</strong> must integrate the <a href="https://game.leleleling.site/sdk-docs.html" class="notice-link" target="_blank" rel="noopener"><strong>lelele Game Developer SDK</strong></a> (at minimum score reporting via <code>submitScore</code>), so the Platform can present unified global leaderboards, ratings and score sharing. Games already indexed before that date are not subject to this clause. See the <a href="https://game.leleleling.site/sdk-docs.html" class="notice-link" target="_blank" rel="noopener">SDK docs</a> for integration. SDK integration does not exempt a game from any other provision of these Rules.</p>
+
+        <h3 id="submission-forms-en">1.7 Submission and Runtime Forms</h3>
+        <p>Submissions fall into three forms by how they are delivered and run. Submitters must declare the form truthfully and comply with its requirements:</p>
+        <ul>
+            <li><strong>A · External link:</strong> the game itself is hosted on the submitter's own domain and the Platform only provides an entry link. The link must remain accessible and allow embedding by the Platform in an iframe; SDK requirements follow clause 1.6.</li>
+            <li><strong>B · Front-end bundle:</strong> the submitter provides a pure static code bundle (HTML / CSS / JS / JSON and static assets), hosted by the Platform under <code>/game/&lt;folder&gt;/</code> with no server. The code must run directly in a static environment and must not include projects requiring a build step or a server environment.</li>
+            <li><strong>C · With backend:</strong> the front end is submitted as form B and the submitter separately deploys a backend service that the front end calls cross-origin. The backend is not hosted by the Platform; the submitter bears full responsibility for its availability, data security and compliance. Integration requirements are in clause 1.8 and the trial-period system in clause 1.9 applies.</li>
+        </ul>
+        <p>Misrepresenting the form, or running a backend while declaring a pure front-end game, is subject to Chapter 7 enforcement.</p>
+
+        <h3>1.8 Requirements for Backend Integration</h3>
+        <p>Backend services for form C must meet all of the following:</p>
+        <ul>
+            <li><strong>Two allowed CORS origins:</strong> the backend must allow cross-origin requests from <code>https://game.leleleling.site</code> and from the Platform-assigned deployment origin family (of the form <code>https://&lt;slug&gt;-game.leleleling.site</code>). <code>Access-Control-Allow-Origin: *</code> together with credentialed requests is not permitted. The origin-family regex and self-check method are in the <a href="https://game.leleleling.site/sdk-docs.html" class="notice-link" target="_blank" rel="noopener">SDK docs</a>.</li>
+            <li><strong>Dedicated domain:</strong> the Platform assigns a dedicated deployment domain to approved form C games. This domain is managed by the Platform; submitters must not impersonate it or use it for purposes outside the game. Activation and changes are handled by Platform operations, and the backend origin must be stated truthfully in the submission.</li>
+            <li><strong>Self-check duty:</strong> before submission, run <code>LeleleSDK.backend.checkCors()</code> and provide the backend origin and contact email; submissions failing the self-check will not be approved.</li>
+            <li><strong>Data and compliance:</strong> backend collection of user data must follow data-minimization, state its purpose and obtain consent; Platform user data must not be used outside the game's stated functionality.</li>
+        </ul>
+
+        <h3>1.9 Trial Period</h3>
+        <p>Newly indexed games have a trial period to manage risk and gather feedback. The trial status is determined solely by the Platform's recorded <code>trial.status</code>; the front end must never infer it from local dates:</p>
+        <ul>
+            <li><strong>Duration:</strong> ordinary games (forms A / B) have a <strong>3-day</strong> trial; games with a backend (form C) have a <strong>7-day</strong> trial, counted from the listing date.</li>
+            <li><strong>Labeling duty:</strong> during the trial, the game card and detail page must show a "🧪 Testing" label; form C must also show days remaining. The label participates in display and ranking normally — it does not gray out or deprioritize the game.</li>
+            <li><strong>Automatic promotion:</strong> on expiry, games with no unresolved violations are automatically promoted to full listing (<code>status: active</code>) and the label is removed without any action by the submitter.</li>
+            <li><strong>Trial restrictions:</strong> during the trial, no charges, transactions or payment inducement are allowed, and user data must not be collected or used beyond the declared scope. Violations are handled under Chapter 7; the Platform may terminate the trial and delist the game immediately.</li>
+            <li><strong>Early termination:</strong> the Platform may end the trial early due to violations or on the submitter's request; early termination does not absolve violation responsibility.</li>
+        </ul>
 
         <h2>Chapter 2 Content Standards</h2>
         <h3>2.1 Prohibited Content</h3>
@@ -715,6 +772,7 @@
             <li><span class="badge-outline">Removal</span> <strong>Serious violations:</strong> immediate removal and suspension of submission privileges.</li>
             <li><span class="badge-outline">Permanent ban</span> <strong>Major violations:</strong> involving illegality, pornography, gambling, or malicious code—permanent disqualification and reporting to regulators.</li>
             <li><span class="badge-outline">Public notice</span> <strong>Severe social impact:</strong> public notice on official channels.</li>
+            <li><span class="badge-outline">End trial</span> <strong>Form and trial violations:</strong> misrepresenting the submission form, launching a form C game without passing the CORS self-check, charging fees or collecting user data beyond scope during the trial, or falsifying trial status—the Platform may end the trial immediately and delist the game, and may suspend or permanently revoke submission privileges depending on severity.</li>
         </ul>
         <p>Enforcement decisions state the provision relied upon. Affected parties may appeal under 4.5.</p>
 
@@ -770,8 +828,8 @@
 
     <!-- 4.0.16：版本历史索引，便于随时查看历史版本规则 -->
     <div class="version-history" role="contentinfo" style="margin:28px 0 8px;text-align:center;font-size:.88rem;color:var(--text-muted,#64748b)">
-        <span class="zh-text">📚 历史版本：<a href="rules-history.html">全部版本索引</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a>（当前 5.1.0）</span>
-        <span class="en-text">📚 Previous versions: <a href="rules-history.html">all versions</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a> (current 5.1.0)</span>
+        <span class="zh-text">📚 历史版本：<a href="rules-history.html">全部版本索引</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a>（当前 5.2.0）</span>
+        <span class="en-text">📚 Previous versions: <a href="rules-history.html">all versions</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a> (current 5.2.0)</span>
     </div>
 
 </body>

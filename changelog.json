@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.8.0",
+    "date": "2026-11-29",
+    "content_zh": "中版本 4.8.0：《游戏守则》升级至 5.2.0，明确三种提交与运行形态（外链 / 前端包 / 带后端），引入测试期制度（普通 3 天、带后端 7 天，到期自动转正式、期间不得收费与超范围收集数据），并规定带后端的 CORS 两来源与专属域名要求。开发者文档第三章重写（三形态流程图 + 后端握手示例 + 测试期时间线 + FAQ 三条），SDK 文档新增「带后端的游戏」一节。5.1.0 守则已原样归档为独立页面。",
+    "content_en": "Minor version 4.8.0: Game Rules upgraded to 5.2.0 — three submission and runtime forms are formally defined (external link / front-end bundle / with backend), a trial-period system is introduced (3 days ordinary, 7 days with backend, automatic promotion on expiry, no charging or out-of-scope data collection during the trial), and CORS/dedicated-domain requirements for backends are specified. Developer Docs chapter 3 rewritten (forms flowchart, backend handshake examples, trial timeline, three FAQ entries); SDK Docs gains a 'Games with a backend' section. Rules 5.1.0 archived as a standalone page."
+  },
+  {
     "version": "4.7.9",
     "date": "2026-11-29",
     "content_zh": "4.7.9（分支 feat/all-frontend-todo）：浏览器实机验收一圈修掉的 4 个小问题。① 深色模式首页还有三处发白（游戏列表大底板、排行榜空态、论坛加载条），现在都跟深色调成一致；② 个人中心未登录跳登录页时会丢掉当前语言（英文模式跳过去变中文），现在会带上；③ 分享图里的游戏图标颜色太淡几乎看不见，改成正常彩色；④ 离线缓存版本升到 v1.51，让这几处改动正式生效。",

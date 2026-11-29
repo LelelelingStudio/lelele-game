@@ -3,7 +3,7 @@
 > Read this file first. It explains the platform from a **game developer / integrator** point of view.
 > You do NOT need to read the repository source code to build or integrate a game here.
 > Site: https://game.leleleling.site · Analytics: https://analytics.leleleling.site
-> Version baseline: 4.7.9 (SW v1.53) · Game rules 5.1.0 · Data: 45 games / 10 authors.
+> Version baseline: 4.8.0 (SW v1.54) · Game rules 5.2.0 · Data: 45 games / 10 authors.
 
 ## What this site is
 
@@ -66,7 +66,7 @@ Developers add one script to their game to access platform capabilities:
 - Leaderboards and ratings are honor-system (client-reported, no anti-cheat); the platform stores and serves all data.
 - Full API reference and examples: https://game.leleleling.site/sdk-docs.html
 
-Games newly submitted from 2026-11-28 must integrate the SDK (at minimum submitScore); see the Game Rules.
+Games newly submitted from 2026-11-28 must integrate the SDK (at minimum submitScore); see the Game Rules. From Rules 5.2.0, three submission forms (external / bundle / backend) and a trial period (3 or 7 days) apply; backend games must allow two CORS origins.
 
 Ranking score ("rank points") = net favorites × 5 + plays.
 
