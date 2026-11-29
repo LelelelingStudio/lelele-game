@@ -333,7 +333,9 @@
 
             const session = await loadSession();
             if (!session) {
-                window.location.replace('user-login.html');
+                // 未登录跳登录页时把语言一起带过去，否则用户带 ?lang=en 进来会被重置成中文
+                const lang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+                window.location.replace('user-login.html?lang=' + lang);
                 return;
             }
             currentUser = session.user;

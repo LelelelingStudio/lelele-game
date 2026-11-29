@@ -1608,3 +1608,19 @@ html.dark-mode .forum-tip {
     code { overflow-wrap: anywhere; }
     img, video, iframe, table { max-width: 100%; }
 }
+
+/* 深色：首页「游戏库」大底板 / 排行榜空态 / 论坛加载占位
+   这三处之前是写死的半透明白或纯白，深色下会成为灰白大块，现补深色值。 */
+html.dark-mode .games-container {
+    background: rgba(30, 41, 59, 0.55);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+html.dark-mode .rank-empty {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.28);
+    color: #94a3b8;
+}
+html.dark-mode .forum-loading {
+    background: #0f172a;
+    color: #94a3b8;
+}

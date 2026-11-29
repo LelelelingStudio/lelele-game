@@ -120,6 +120,9 @@
         ctx.font = '112px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'center';
+        // 彩色 emoji 会走字形颜色；当字体回退成单色字形时，沿用圆角底的半透明色会把图标画得几乎看不见，
+        // 所以这里显式给一个实色（深色主题用白、纸白用深墨），保证单色回退也清晰。
+        ctx.fillStyle = th.id === 'paper' ? th.ink : '#ffffff';
         ctx.fillText(game.icon || '🎮', 156, 160);
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
