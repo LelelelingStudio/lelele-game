@@ -17,6 +17,17 @@
 
     var W = 1200, H = 630;
 
+    // 水印小图标用站点 logo（同源 SVG，纯图形无文字）。预加载；未就绪时 drawCard 用「了」字兜底。
+    var logoImg = null;
+    try {
+        logoImg = new Image();
+        logoImg.onload = function () {
+            // logo 到达时若分享面板正开着，重绘预览让 logo 立即出现
+            if (window.__scRepaint) window.__scRepaint();
+        };
+        logoImg.src = '/lelelegame.svg';
+    } catch (e) { logoImg = null; }
+
     /* 配色：from→to 是竖向渐变，ink 正文色，sub 副标题色，badge 水印牌底色 */
     var THEMES = [
         {
@@ -165,18 +176,27 @@
         roundRect(ctx, bx, by, badgeW, badgeH, 18);
         ctx.fillStyle = th.badge;
         ctx.fill();
-        // 印章感 logo：细边圆角方框 + 一个「了」字，比纯色方块更像 mark
-        roundRect(ctx, bx + 20, by + 21, 36, 36, 9);
-        ctx.strokeStyle = th.badgeInk;
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        // 小图标：优先画站点 logo（同源 /lelelegame.svg，纯图形无文字）；logo 未就绪时用「了」字兜底。
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'center';
-        ctx.font = '700 23px ' + FONT;
-        ctx.fillStyle = th.badgeInk;
-        ctx.fillText('了', bx + 38, by + badgeH / 2 + 1);
+        if (logoImg && logoImg.complete && logoImg.naturalWidth) {
+            // 纸白主题用深墨描边的 logo 不好取色，统一在半透明白底圆角牌里画原色 logo
+            roundRect(ctx, bx + 18, by + 19, 40, 40, 10);
+            ctx.fillStyle = 'rgba(255,255,255,0.92)';
+            ctx.fill();
+            ctx.drawImage(logoImg, bx + 20, by + 21, 36, 36);
+        } else {
+            roundRect(ctx, bx + 20, by + 21, 36, 36, 9);
+            ctx.strokeStyle = th.badgeInk;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.font = '700 23px ' + FONT;
+            ctx.fillStyle = th.badgeInk;
+            ctx.fillText('了', bx + 38, by + badgeH / 2 + 1);
+        }
         ctx.textAlign = 'left';
         ctx.font = '700 29px ' + FONT;
+        ctx.fillStyle = th.badgeInk;
         ctx.fillText('了了了游', bx + 68, by + badgeH / 2 + 1);
         ctx.textBaseline = 'top';
 
@@ -227,12 +247,14 @@
             ' display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;',
             ' text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 2px 8px rgba(15,23,42,.12);}',
             '.sc-sw[data-on="1"]{border-color:#4338ca;box-shadow:0 0 0 3px rgba(67,56,202,.18);}',
-            '.sc-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;}',
-            '.sc-btn{font:inherit;font-size:.86rem;font-weight:700;border-radius:10px;padding:9px 16px;',
+            '.sc-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px;}',
+            '.sc-btn{font:inherit;font-size:.86rem;font-weight:700;border-radius:10px;padding:9px 14px;',
             ' border:1px solid transparent;cursor:pointer;}',
             '.sc-btn--primary{background:#4f46e5;color:#fff;}',
             '.sc-btn--primary:hover{background:#4338ca;}',
             '.sc-btn--ghost{background:#f1f5f9;color:#334155;border-color:#e2e8f0;}',
+            '.sc-btn--x{background:#0f172a;color:#fff;}',
+            '.sc-btn--x:hover{background:#1e293b;}',
             'html.dark-mode .sc-panel{background:#111827;color:#e2e8f0;}',
             'html.dark-mode .sc-panel p{color:#94a3b8;}',
             'html.dark-mode .sc-btn--ghost{background:#1f2937;color:#e2e8f0;border-color:#374151;}',
@@ -256,6 +278,8 @@
             '<div class="sc-swatches" role="radiogroup"></div>' +
             '<div class="sc-actions">' +
             '<button type="button" class="sc-btn sc-btn--ghost" data-act="close">' + t('关闭', 'Close') + '</button>' +
+            '<button type="button" class="sc-btn sc-btn--ghost" data-act="copy">' + t('复制图片', 'Copy image') + '</button>' +
+            '<button type="button" class="sc-btn sc-btn--x" data-act="x">𝕏 ' + t('发布到 X', 'Post to X') + '</button>' +
             '<button type="button" class="sc-btn sc-btn--primary" data-act="save">' + t('下载图片', 'Download') + '</button>' +
             '</div></div>';
 
@@ -273,6 +297,9 @@
             });
         }
 
+        // logo 异步到达时由全局钩子重绘当前预览（关闭时清除，避免泄漏）
+        window.__scRepaint = function () { paint(currentThemeId); };
+
         THEMES.forEach(function (theme) {
             var b = document.createElement('button');
             b.type = 'button';
@@ -288,6 +315,7 @@
 
         function close() {
             document.removeEventListener('keydown', onKey);
+            if (window.__scRepaint) window.__scRepaint = null;
             if (mask.parentNode) mask.parentNode.removeChild(mask);
         }
         function onKey(e) { if (e.key === 'Escape') close(); }
@@ -296,6 +324,18 @@
         mask.querySelector('[data-act="close"]').addEventListener('click', close);
         mask.querySelector('[data-act="save"]').addEventListener('click', function () {
             download(game, findTheme(currentThemeId));
+        });
+        mask.querySelector('[data-act="copy"]').addEventListener('click', function () {
+            copyImageToClipboard(game, findTheme(currentThemeId)).then(function (ok) {
+                if (window.toast) {
+                    window.toast(ok
+                        ? t('图片已复制，可直接粘贴到聊天里', 'Image copied — paste it anywhere')
+                        : t('此浏览器不支持复制图片，请用「下载图片」', 'Copy image unsupported — use Download instead'));
+                }
+            });
+        });
+        mask.querySelector('[data-act="x"]').addEventListener('click', function () {
+            postToX(game, findTheme(currentThemeId));
         });
         document.addEventListener('keydown', onKey);
         document.body.appendChild(mask);
@@ -323,6 +363,53 @@
                 window.toast(t('分享图已保存，可以直接发群里', 'Share card saved — post it anywhere'));
             }
         }, 'image/jpeg', 0.92); // JPEG：1200x630 渐变底用 PNG 要 780KB，JPEG 只要一百多 KB
+    }
+
+    // 复制图片到剪贴板（Clipboard API，仅 image/png；失败返回 false）
+    function copyImageToClipboard(game, theme) {
+        var th = theme || findTheme(DEFAULT_THEME);
+        return new Promise(function (resolve) {
+            if (!navigator.clipboard || typeof ClipboardItem === 'undefined' ||
+                !navigator.clipboard.write || !HTMLCanvasElement.prototype.toBlob) { resolve(false); return; }
+            drawCard(game, th).toBlob(function (blob) {
+                if (!blob) { resolve(false); return; }
+                try {
+                    navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+                        .then(function () { resolve(true); }).catch(function () { resolve(false); });
+                } catch (e) { resolve(false); }
+            }, 'image/png');
+        });
+    }
+
+    function gameShareUrl(game) {
+        var id = encodeURIComponent(game.id || '');
+        var lang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        return window.location.origin + '/game.html?id=' + id + '&lang=' + lang;
+    }
+
+    // 发布到 X：X 的 intent 不支持直接附图，先把图片复制进剪贴板，再打开带文案+链接的发帖页，
+    // 让用户在 X 里 Ctrl/Cmd+V 粘贴图。复制失败则退化为下载图片 + 提示。
+    function postToX(game, theme) {
+        // 弹窗必须在点击的同步手势里开，否则异步 .then 里会被弹窗拦截器拦掉：
+        // 先同步开空白页拿到引用，等图片复制完再设置它的地址。
+        var win = null;
+        try { win = window.open('', '_blank'); } catch (e) { win = null; }
+        copyImageToClipboard(game, theme).then(function (copied) {
+            if (!copied) download(game, theme); // 兜底：至少把图存下来
+            var name = (document.documentElement.getAttribute('data-lang') === 'en'
+                ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en)) || '';
+            var text = (document.documentElement.getAttribute('data-lang') === 'en'
+                ? 'Check out ' + name + ' on lelele Game! ' : '我在了了了游发现一款游戏：' + name + ' ');
+            var intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) +
+                '&url=' + encodeURIComponent(gameShareUrl(game));
+            if (win) { try { win.location.href = intent; } catch (e) {} }
+            else window.open(intent, '_blank', 'noopener,noreferrer'); // 同步开失败时才退化为直接打开
+            if (window.toast) {
+                window.toast(copied
+                    ? t('图片已复制，在 X 里按 Ctrl/Cmd+V 粘贴', 'Image copied — paste it with Ctrl/Cmd+V on X')
+                    : t('图片已下载，请在 X 里选择它', 'Image downloaded — attach it on X'));
+            }
+        });
     }
 
     function mount() {

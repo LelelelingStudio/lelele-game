@@ -1,6 +1,11 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.52 —— 分享卡：水印小图标改用站点 logo（/lelelegame.svg，纯图形无文字，异步到达重绘预览、
+ *   未就绪用「了」字兜底）；面板新增「复制图片」（Clipboard API image/png）与「发布到 X」
+ *   （同步开窗避免拦截 + 复制图 + intent 带文案链接，复制失败退化为下载）。预缓存内 sharecard.js
+ *   字节变化，升 CACHE_NAME。
+ *
  * ★ v1.40 —— 统一加载动画模块：新增 loader.css/loader.js（window.LeleleLoader：show/progress/
  *   finish/fail/hide + 自动接管 [data-loader]）。全站所有裸加载态迁移到统一动画（logo+🎮沿进度条
  *   跑、走过的路涂色、百分比）；失败态统一为「🎮转圈后摔下去 + 文案 + 重新加载按钮」。
@@ -204,7 +209,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.51';
+const CACHE_NAME = 'lelele-pwa-v1.52';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
