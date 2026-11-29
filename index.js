@@ -375,6 +375,7 @@ function stripCardHtml(g, isEn, badge) {
     const tagHtml = tags.map(t => `<span class="for-you-tag">${escapeHtml(t)}</span>`).join('');
     return `<a class="for-you-card" href="game.html?id=${encodeURIComponent(g.id)}">
         ${badge ? `<span class="strip-badge">${escapeHtml(badge)}</span>` : ''}
+        ${trialBadgeHtml(g)}
         ${coverMediaHtml(g, 'cover-media')}
         <span class="for-you-name">${name}</span>
         <span class="for-you-author">${author}</span>
@@ -629,6 +630,13 @@ window.renderGames = function() {
     filtered.forEach(item => renderGameCard(item, isEn, false));
 };
 
+// 试用期角标：只信 trial.status（后端给），绝不按日期自己算，避免改系统时间骗过
+function trialBadgeHtml(g) {
+    if (!g || !g.trial || g.trial.status !== 'trial') return '';
+    var isEn = document.documentElement.getAttribute('data-lang') === 'en';
+    return `<span class="trial-badge" title="${isEn ? 'In trial period' : '试用阶段，规则与功能可能调整'}">🧪 ${isEn ? 'Trial' : '测试中'}</span>`;
+}
+
 function renderGameCard(item, isEn, showAuthor) {
     const grid = document.getElementById('gamesGrid');
     const g = item.game || item;
@@ -650,6 +658,7 @@ function renderGameCard(item, isEn, showAuthor) {
         <button type="button" class="card-watch${marked ? ' marked' : ''}" data-watch-id="${escapeHtml(g.id)}" aria-label="${marked ? '移出想玩清单' : '加入想玩清单'}" title="${marked ? '移出想玩清单' : '加入想玩清单'}">${marked ? '🔖' : '📌'}</button>
         <a class="card-discuss" href="game.html?id=${encodeURIComponent(g.id)}&to=forum" aria-label="去讨论这款游戏" title="去讨论这款游戏">💬</a>
         ${coverMediaHtml(iconG, 'game-icon game-icon-cover')}
+        ${trialBadgeHtml(g)}
         <div class="game-name">${finalHtmlName}</div>
         ${authorHtml}
     `;

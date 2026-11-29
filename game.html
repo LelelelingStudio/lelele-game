@@ -583,6 +583,11 @@
                     <h1 class="game-title" id="gameTitle"></h1>
                 </div>
 
+                <div class="trial-banner" id="trialBanner" hidden>
+                    <span class="zh-inline">🧪 这款游戏处于<b>试用阶段</b>：功能与规则可能调整，存档有被清空的可能。</span>
+                    <span class="en-inline">🧪 This game is in its <b>trial period</b>: features and rules may change, and saves may be cleared.</span>
+                </div>
+
                 <div class="section-title">
                     <span class="zh-inline">📖 游戏简介</span><span class="en-inline">📖 Description</span>
                 </div>
@@ -1145,6 +1150,10 @@
 
             // 标题自适应：≤10 字单行（字多缩小），>10 字每 6 字一行；均不超出标题框
             renderAdaptiveTitle(document.getElementById('gameTitle'), gameName);
+
+            // 试用期横幅：只信 trial.status，不按日期自己算
+            var trialBanner = document.getElementById('trialBanner');
+            if (trialBanner) trialBanner.hidden = !(game.trial && game.trial.status === 'trial');
             
             const gameCat = en ? (game.category_en || game.category_zh || game.category) : (game.category_zh || game.category_en || game.category);
             const gameAge = en ? (game.ageRating_en || game.ageRating_zh || game.ageRating) : (game.ageRating_zh || game.ageRating_en || game.ageRating);

@@ -506,6 +506,15 @@
         // 同源游戏才显示倍速/截图工具（跨域 iframe 无法访问内部）
         initPlayerTools();
 
+        // 试用阶段：进入播放页给 3 秒提示（只信 trial.status）
+        if (game.trial && game.trial.status === 'trial') {
+          setTimeout(function () {
+            showNote(isEn()
+              ? '🧪 Trial game — features may change, saves may be cleared'
+              : '🧪 试用阶段的游戏，功能可能调整，存档有被清空的可能');
+          }, 300);
+        }
+
         // 简略版详情：名称 + 作者 + 收藏 + 跳详情页
         refreshInfo();
         if (game.author) {

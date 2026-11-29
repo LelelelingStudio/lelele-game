@@ -1669,3 +1669,47 @@ html.reduced-motion .lelele-cmdk {
 html.dark-mode .lelele-clean-size { color: #94a3b8; opacity: 1; }
 html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
 @media (max-width: 520px) { .lelele-clean-row { flex-wrap: wrap; } .lelele-clean-size { order: 3; } }
+
+/* ===== 试用期角标 / 横幅（2026-11-29 新增） ===== */
+.trial-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(255, 176, 32, .92);
+  color: #3a2a00;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+  pointer-events: none;
+}
+.for-you-card {
+  position: relative;
+}
+.trial-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  background: rgba(255, 176, 32, .13);
+  border: 1px solid rgba(255, 176, 32, .38);
+  color: inherit;
+}
+[data-theme="dark"] .trial-banner {
+  background: rgba(255, 176, 32, .1);
+  border-color: rgba(255, 176, 32, .3);
+}
+[data-theme="dark"] .trial-badge {
+  background: rgba(255, 186, 60, .9);
+  color: #2a1e00;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trial-badge { transition: none; }
+}
