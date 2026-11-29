@@ -251,10 +251,10 @@ const ASSETS_TO_CACHE = [
     '/forum.js',
     '/lgstore.js',
     '/sharecard.js',
-    '/apple-touch-icon.png'
-    '/winter-tree.webp'
-    '/rules-history.html'
-    '/theme-init.js'
+    '/apple-touch-icon.png',
+    '/winter-tree.webp',
+    '/rules-history.html',
+    '/theme-init.js',
     '/lgstore.html',
     '/mycollection.html',
     '/effects.css',
