@@ -1419,41 +1419,70 @@ function leleleOnReady(fn) {
         syncTheme();
         new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
-        // 出现/消失：迟滞 + 冷却；滚动速度驱动实时模糊
-        var SHOW_AT = 240, HIDE_AT = 140, COOL = 420;
-        var shown = false, lastToggle = 0, lastY = window.scrollY, ticking = false;
+        // 出现/消失：迟滞（无冷却，避免快速回滚时卡在岛状态）
+        // 渐进morph：从原顶栏高度之后开始淡入，边滚边变透明/变糊/缩小成岛
+        var bar = document.querySelector('.top-bar');
+        var barH = bar ? bar.getBoundingClientRect().height : 240;
+        function recalc() {
+            barH = bar ? bar.getBoundingClientRect().height : 240;
+            SHOW_AT = Math.max(90, barH - 30);
+            HIDE_AT = Math.max(40, SHOW_AT - 90);
+        }
+        var SHOW_AT = Math.max(90, barH - 30), HIDE_AT = Math.max(40, SHOW_AT - 90);
+        var shown = false, lastY = Math.max(0, window.scrollY), ticking = false, morph = 0;
+
+        function applyOn(on) {
+            if (on === shown) return;
+            shown = on;
+            island.classList.toggle('is-on', shown);
+            document.body.classList.toggle('lg-island-on', shown);
+            if (!shown) {
+                setExpanded(false);
+                if (island._lgCloseSearch) island._lgCloseSearch();
+                island.style.setProperty('--lg-morph', '0');
+            }
+        }
+
         function frame() {
             ticking = false;
-            var y = window.scrollY;
+            var y = Math.max(0, window.scrollY);
             var dy = Math.abs(y - lastY);
             lastY = y;
-            // 实时高斯模糊：越快越糊（上限 26px），静止回到 18px
-            var blur = 18;
-            if (dy > 2) blur = Math.min(26, 16 + dy / 6);
-            island.style.setProperty('--lg-blur', blur.toFixed(1) + 'px');
-            // 轻微景深：快滚时略压暗一点，模拟玻璃厚度
-            island.style.setProperty('--lg-tint', (0.55 + Math.min(0.18, dy / 400)).toFixed(2));
 
-            var target = shown;
-            if (!shown && y > SHOW_AT) target = true;
-            else if (shown && y < HIDE_AT) target = false;
-            if (target !== shown) {
-                var now = Date.now();
-                if (now - lastToggle < COOL) return;
-                lastToggle = now;
-                shown = target;
-                island.classList.toggle('is-on', shown);
-                // 岛接管导航：出现时淡出原来的顶栏（原来那堆按钮在手机上会挤成 4 行并压住内容）
-                document.body.classList.toggle('lg-island-on', shown);
-                if (!shown) {
-                    setExpanded(false);
-                    if (island._lgCloseSearch) island._lgCloseSearch();
-                }
+            // 回到最顶端：无条件复位（这就是「拉到顶还是岛」的修复）
+            if (y <= 2) {
+                applyOn(false);
+                island.style.setProperty('--lg-blur', '10px');
+                island.style.setProperty('--lg-morph', '0');
+                island.style.setProperty('--lg-a1', '.92');
+                island.style.setProperty('--lg-a2', '.78');
+                island.style.setProperty('--lg-a3', '.70');
+                return;
             }
+
+            if (!shown && y > SHOW_AT) applyOn(true);
+            else if (shown && y < HIDE_AT) applyOn(false);
+
+            // 0 → 1：从「刚出现」到「完全收缩成小岛」
+            var span = 220;
+            morph = Math.max(0, Math.min(1, (y - SHOW_AT) / span));
+            island.style.setProperty('--lg-morph', morph.toFixed(3));
+
+            // 越滚越糊：静态 10→22px，快速滚动再叠加速度项（上限 30px）
+            var speed = dy > 2 ? Math.min(8, dy / 14) : 0;
+            island.style.setProperty('--lg-blur', (10 + 12 * morph + speed).toFixed(1) + 'px');
+
+            // 越滚越透明：白底 alpha 从 .92 收到 .42（糊 + 透 = 玻璃感）
+            island.style.setProperty('--lg-a1', (0.92 - 0.50 * morph).toFixed(3));
+            island.style.setProperty('--lg-a2', (0.78 - 0.42 * morph).toFixed(3));
+            island.style.setProperty('--lg-a3', (0.70 - 0.36 * morph).toFixed(3));
         }
         window.addEventListener('scroll', function () {
             if (!ticking) { ticking = true; requestAnimationFrame(frame); }
         }, { passive: true });
+        window.addEventListener('resize', function () { recalc(); frame(); }, { passive: true });
+        // 滚动结束后再兜一次：防止某些浏览器（尤其触控板回弹）不发最后一帧
+        window.addEventListener('scrollend', function () { frame(); }, { passive: true });
 
         // 兜底：不支持 backdrop-filter 时用实色，保证可读性
         var supports = CSS.supports && (CSS.supports('backdrop-filter', 'blur(10px)') || CSS.supports('-webkit-backdrop-filter', 'blur(10px)'));

@@ -1939,14 +1939,16 @@
         }, { passive: true });
 
         // 恢复：24 小时内 + 总高度变化 < 15% 才跳，否则回顶部（内容变多时硬跳很吓人）
+        // 额外限制：上次停在讨论区里的位置不自动恢复——否则不带 to=forum 进详情页也会被拽到论坛
+        // （用户报的「没传参却强制拉到论坛」就是这个记录在作祟）
         try {
             var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
             if (saved && saved.y && saved.ts && Date.now() - saved.ts < 864e5) {
                 setTimeout(function () {
                     var hNow = document.documentElement.scrollHeight;
-                    if (!saved.h || Math.abs(hNow - saved.h) / saved.h < 0.15) {
-                        window.scrollTo({ top: saved.y, behavior: 'auto' });
-                    }
+                    if (saved.h && Math.abs(hNow - saved.h) / saved.h >= 0.15) return;
+                    if (!/to=forum/.test(location.search) && saved.y > forumTop() - 120) return;
+                    window.scrollTo({ top: saved.y, behavior: 'auto' });
                 }, 1600);
             }
         } catch (e) {}

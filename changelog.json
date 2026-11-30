@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.9.1",
+    "date": "2026-11-30",
+    "content_zh": "两个体验修复：① 灵动岛改为渐进 morph——从原顶栏滚出后开始出现，越往下越透明、越糊、越小（白底不透明度 .92→.42、模糊 10→22px、缩放 1→0.88）；同时修掉「快速回滚到顶部还卡在岛状态、原顶栏被隐藏留出一条空白」的旧问题，回到最顶端无条件复位，并补 scrollend 兜底。② 详情页「阅读位置记忆」不再把上次停在讨论区的位置自动恢复，只有带 `to=forum` 才会跳到论坛——修复「没传参进详情页却被强制拉去论坛」。SW 升至 v1.60。",
+    "content_en": "Two UX fixes: (1) The floating nav now morphs progressively — it appears once the original header scrolls away and becomes increasingly translucent, blurred and compact as you scroll (white opacity .92→.42, blur 10→22px, scale 1→0.88). Also fixed the old bug where a quick scroll back to the top left the island stuck on with the real header hidden and a blank band; returning to the very top now always resets, with a scrollend fallback. (2) The detail page's reading-position memory no longer restores a position inside the discussion section; only `to=forum` jumps to the forum, fixing 'entering without the parameter still drags me to the forum'. SW bumped to v1.60."
+  },
+  {
     "version": "4.9.0",
     "date": "2026-11-30",
     "content_zh": "分享体系与公测抽签：① 分享卡修正——左下品牌统一为 `LeleleGame`、域名补全 `https://`、英文卡作者改用英文名、英文卡右下印章改为「logo + LeleleGame」（牌宽随文字自适应），作者为官方时增加 ⭐ 官方角标；② 分享渠道主区恒定 5 个，按语言与时区智能判断（中文/中国时区 → 保存图片·系统分享·复制链接·微博·QQ空间；海外 → 保存/下载·系统分享·复制图片·X·复制链接；判不出走默认），手机端首项显示「保存到相册」；另设「更多」二级面板（Telegram/WhatsApp/Facebook/Reddit/LinkedIn/Pinterest/Tumblr/Bluesky/Mastodon/LINE/VK/邮箱/短信/文案）；③ `share.html` 重做成成绩大图页——进来先看到 1200×630 比例的分享大图（区分「接收者版」与「分享者版」）、分数、游戏信息、官方/公测角标、「进入游戏详情」按钮、自报成绩说明与 Top10，无效链接有专门提示；④ 新增每款游戏的静态预览页 `s/<id>.html` 与 1200×630 预览图 `og/<id>.jpg`（`scripts/gen-og.mjs` 生成），分享链接改为指向静态页，聊天软件里能看到大图预览；⑤ 公测（trial）游戏：详情页仅保留游戏名清晰、其余文字与图片模糊/马赛克，主按钮改「🔒 公测中」，附锁定说明与相似推荐（手机 3 / 桌面 6，公测游戏不进推荐池），未中签不可评分与收藏但可分享；播放器同样拦截。抽签为确定性分桶（指纹+游戏 id+测试开始日期，比例取游戏详情 `beta.percent`，缺省 25，0 关闭 / 100 公开），隐私模式或指纹不可用时一律未中签且不写缓存；分享卡只要是公测游戏就强制像素化+马赛克并带 🧪 角标（中签玩家也一样）。SW 升至 v1.58。",
