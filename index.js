@@ -641,8 +641,8 @@ function trialBadgeHtml(g) {
     // 剩余天数只用平台下发的 trial.daysLeft（服务端算），绝不拿本地日期减 start —— 改系统时间就能骗过
     var d = (typeof t.daysLeft === 'number' && isFinite(t.daysLeft)) ? Math.max(0, Math.round(t.daysLeft)) : null;
     var label = (d !== null && d > 0)
-        ? (isEn ? 'Trial · ' + d + 'd left' : '测试中 · 还剩 ' + d + ' 天')
-        : (isEn ? 'Trial' : '测试中');
+        ? (isEn ? 'Closed beta · ' + d + 'd left' : '公测中 · 还剩 ' + d + ' 天')
+        : (isEn ? 'Closed beta' : '公测中');
     return `<span class="trial-badge" title="${isEn ? 'In trial period' : '试用阶段，规则与功能可能调整'}">🧪 ${label}</span>`;
 }
 
