@@ -1866,9 +1866,9 @@
         });
     </script>
     <script>
-    /* 讨论区：直达链接复制 + 阅读位置记忆（2026-11-29 新增）
+    /* 讨论区：直达链接复制 + to=forum 跳转
        - 复制：game.html?id=X&to=forum，对方打开会自动滚到讨论区
-       - 位置：只记外层文档滚动（评论区是 iframe，跨域碰不到内部滚动） */
+       - 2026-11-30 起取消「阅读位置记忆」：它会让不带 to=forum 的打开也被拽到论坛 */
     (function () {
         function getId() {
             try { return (new URLSearchParams(location.search).get('id') || '').trim(); } catch (e) { return ''; }
@@ -1919,40 +1919,12 @@
             }, 1200); // 等讨论区 iframe 撑开高度
         }
 
-        // ---- 3. 阅读位置记忆 ----
-        if (!gameId || !section) return;
-        var saveTimer = null;
-        function forumTop() { return section.getBoundingClientRect().top + window.scrollY; }
-        function save() {
-            try {
-                // 只有在讨论区真正进入视口下半部分时才记，避免把首页位置记成「阅读位置」
-                if (window.scrollY < forumTop() - 200) return;
-                localStorage.setItem(KEY, JSON.stringify({
-                    y: Math.round(window.scrollY),
-                    ts: Date.now(),
-                    h: Math.round(document.documentElement.scrollHeight)
-                }));
-            } catch (e) {}
-        }
-        window.addEventListener('scroll', function () {
-            clearTimeout(saveTimer);
-            saveTimer = setTimeout(save, 400);
-        }, { passive: true });
-
-        // 恢复：24 小时内 + 总高度变化 < 15% 才跳，否则回顶部（内容变多时硬跳很吓人）
-        // 额外限制：上次停在讨论区里的位置不自动恢复——否则不带 to=forum 进详情页也会被拽到论坛
-        // （用户报的「没传参却强制拉到论坛」就是这个记录在作祟）
-        try {
-            var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-            if (saved && saved.y && saved.ts && Date.now() - saved.ts < 864e5) {
-                setTimeout(function () {
-                    var hNow = document.documentElement.scrollHeight;
-                    if (saved.h && Math.abs(hNow - saved.h) / saved.h >= 0.15) return;
-                    if (!/to=forum/.test(location.search) && saved.y > forumTop() - 120) return;
-                    window.scrollTo({ top: saved.y, behavior: 'auto' });
-                }, 1600);
-            }
-        } catch (e) {}
+        // ---- 3. 不再做「阅读位置记忆」 ----（2026-11-30 移除）
+        // 旧实现会在 1.6s 后把上次的滚动位置还原。那个记录很容易落在讨论区附近：
+        // 换设备/换宽度、讨论区 iframe 展开后高度变化，都会让「还原点」正好是论坛，
+        // 于是「没传 to=forum 也会被拽到论坛」。这个功能的收益远小于它带来的困惑，
+        // 直接去掉：详情页永远从顶部打开；想去讨论区请用 to=forum 或点讨论区按钮。
+        try { localStorage.removeItem(KEY); } catch (e) {}
     })();
     </script>
 </body>

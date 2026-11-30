@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.9.5",
+    "date": "2026-11-30",
+    "content_zh": "彻底修掉「打开游戏详情页被自动拉到讨论区」：根因不是 `to=forum`，而是上一版留下的「阅读位置记忆」——它会在 1.6 秒后还原上次滚动位置，而那个位置常常正好落在讨论区（换设备/换窗口宽度、讨论区 iframe 展开后高度变化都会放大这个偏移）。该功能收益远小于困惑，现已整体移除：详情页永远从顶部打开，旧的 `lelele_forum_scroll_*` 记录在进入页面时自动清理；想去讨论区仍然用 `?to=forum` 或页面里的讨论区按钮。SW 升至 v1.64。",
+    "content_en": "Fixed the detail page being dragged to the discussion section on open. The cause was not `to=forum` but the previous release's scroll-position memory: it restored the last scroll offset 1.6 seconds after load, and that offset often sat right in the discussion area (changing device/width or the forum iframe growing made the drift worse). The feature is now removed entirely — the detail page always opens from the top, and stale `lelele_forum_scroll_*` records are cleaned up on entry. Jumping to the discussion still works via `?to=forum` or the on-page discussion button. SW bumped to v1.64."
+  },
+  {
     "version": "4.9.4",
     "date": "2026-11-30",
     "content_zh": "三件事：① 排行榜与论坛都加了「重新加载」按钮，且**常驻**——排行榜弹窗右上角、游戏讨论区和全站论坛的标题右侧各一个，加载成功之后也不消失，随时可以手动重拉；② 卡顿优化：首页雪花从 100 片 60fps 降到 56 片约 30fps（手机 24 片），切到后台标签页自动停帧；游戏卡片去掉了 `backdrop-filter: blur(8px)`（几十张卡同时模糊是滚动发涩的主因），白底不透明度补到 .84；公告、讨论区、活动条等屏幕外大块改用 `content-visibility: auto` 跳过离屏渲染。SW 升至 v1.63。",
