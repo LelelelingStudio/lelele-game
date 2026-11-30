@@ -1,0 +1,49 @@
+name: Generate share previews (og + s)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'main_game_data.json'
+      - 'authors/index.json'
+      - 'scripts/gen-og.mjs'
+      - '.github/workflows/og.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: og-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+        id: setup-chrome
+
+      - name: Generate s/<id>.html and og/<id>.jpg
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: node scripts/gen-og.mjs
+
+      - name: Commit generated files
+        run: |
+          git config user.name "lelele-bot"
+          git config user.email "bot@leleleling.site"
+          git add s og
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore(share): regenerate og/<id>.jpg + s/<id>.html"
+            git push
+          fi

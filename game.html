@@ -709,6 +709,7 @@
     </dialog>
 
     <script src="/loader.js" defer></script>
+    <script src="/beta.js" defer></script>
     <script src="/common.js" defer></script>
     <script src="/forum.js" defer></script>
     <script src="supabase-client.js" defer></script>
@@ -981,8 +982,9 @@
         function shareContext() {
             const g = currentGameData || {};
             const name = isEn() ? (g.name_en || g.name_zh || '') : (g.name_zh || g.name_en || '');
-            // 分享链接指向当前游戏详情页（去掉其它 query，只留 id + lang），避免把临时参数带出去
-            const url = window.location.origin + '/game.html?id=' + encodeURIComponent(currentGameId || '') + '&lang=' + (isEn() ? 'en' : 'zh');
+            // 分享链接指向静态落地页 s/<id>.html：聊天软件能抓到 OG 大图，人点进来会 0 秒跳详情页
+            const url = window.location.origin + '/s/' + encodeURIComponent(currentGameId || '') + '.html';
+            try { localStorage.setItem('lg_share_own_' + currentGameId, String(Date.now())); } catch (e) {}
             const text = (isEn() ? 'Check out this game on Lelele Game: ' : '我在了了了游发现一款游戏：') + name;
             return { name, url, text };
         }
@@ -1274,8 +1276,218 @@
             updateFavBtn();
             // 详情数据已就绪，此时才算推荐（修复此前 IIFE 在 onReady 空跑的问题）
             if (typeof loadSimilarGames === 'function') loadSimilarGames();
+            // 公测抽签：未中签则进入遮挡状态（异步，不阻塞渲染）
+            if (typeof applyBetaGate === 'function') applyBetaGate(game);
         }
 
+
+        // ==================== 公测抽签闸门（2026-11-30） ====================
+        // 未中签：只有游戏名清晰，其余文字模糊、图片模糊+马赛克；收藏/评分不可用；分享可用。
+        // 中签：与普通游戏一致。
+        let betaGateState = null;
+
+        function betaResetDecor() {
+            const card = document.getElementById('gameCard');
+            if (card) card.classList.remove('beta-locked');
+            document.querySelectorAll('.beta-veiled, .beta-media-veiled').forEach(el => {
+                el.classList.remove('beta-veiled', 'beta-media-veiled');
+                el.removeAttribute('aria-hidden');
+                el.removeAttribute('inert');
+            });
+            const panel = document.getElementById('betaLockPanel');
+            if (panel) panel.remove();
+            const playBtn = document.getElementById('playBtn');
+            if (playBtn) {
+                playBtn.disabled = false;
+                playBtn.style.opacity = '';
+                playBtn.style.cursor = '';
+                playBtn.innerHTML = '<span class="zh-inline">🎮 开始游戏</span><span class="en-inline">🎮 Play Game</span>';
+                playBtn.onclick = function () { window.playGame(); };
+            }
+            const favBtn = document.getElementById('favBtn');
+            if (favBtn) {
+                favBtn.style.display = '';
+                favBtn.disabled = false;
+                favBtn.title = '';
+            }
+            const metaTags = document.getElementById('metaTags');
+            if (metaTags) metaTags.style.display = '';
+        }
+
+        function betaVeil(el) {
+            if (!el) return;
+            el.classList.add('beta-veiled');
+            el.setAttribute('aria-hidden', 'true');
+        }
+        function betaVeilMedia(el) {
+            if (!el) return;
+            el.classList.add('beta-media-veiled');
+            el.setAttribute('aria-hidden', 'true');
+        }
+
+        function betaDaysLeftText(trial, en) {
+            const d = trial && typeof trial.daysLeft === 'number' && isFinite(trial.daysLeft) ? Math.max(0, Math.round(trial.daysLeft)) : null;
+            if (d === null) return '';
+            return en ? (d + ' days left') : ('还剩 ' + d + ' 天');
+        }
+
+        function betaBuildRecs(host, game, en) {
+            const list = (typeof gameCatalogCache !== 'undefined' ? gameCatalogCache : []) || [];
+            const me = game;
+            const myTags = new Set([].concat((me.tags && me.tags.zh) || [], (me.tags && me.tags.en) || []));
+            const pick = list
+                .filter(g => String(g.id) !== String(me.id))
+                // 公测游戏一律不进推荐：点进去又是一堵墙
+                .filter(g => !(g.trial && g.trial.status === 'trial'))
+                .map(g => {
+                    const gt = [].concat((g.tags && g.tags.zh) || [], (g.tags && g.tags.en) || []);
+                    const inter = gt.filter(t => myTags.has(t)).length;
+                    const union = new Set([...myTags, ...gt]).size || 1;
+                    const sameCat = ((g.category_zh && g.category_zh === me.category_zh) || (g.category_en && g.category_en === me.category_en)) ? 1 : 0;
+                    return { g, score: inter / union * 0.8 + sameCat * 0.2 };
+                })
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 6)
+                .map(x => x.g);
+            if (!pick.length) return;
+            const wrap = document.createElement('div');
+            wrap.className = 'beta-recs';
+            wrap.innerHTML = '<div class="beta-recs-title">' +
+                (en ? '🎯 Similar games you can play right now' : '🎯 这些相似游戏现在就能玩') + '</div>' +
+                '<div class="beta-recs-grid">' + pick.map(g => {
+                    const nm = escapeHtml((en ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en)) || g.name || '');
+                    const inner = (typeof coverHtml === 'function')
+                        ? coverHtml(g)
+                        : '<span class="beta-rec-icon">' + escapeHtml(g.icon || '🎮') + '</span>';
+                    return '<a class="beta-rec-card" href="game.html?id=' + encodeURIComponent(g.id) + (en ? '&lang=en' : '') + '">' +
+                        '<span class="beta-rec-ok">' + (en ? 'Playable' : '可玩') + '</span>' +
+                        inner + '<span class="beta-rec-name">' + nm + '</span></a>';
+                }).join('') + '</div>';
+            host.appendChild(wrap);
+            const grid = wrap.querySelector('.beta-recs-grid');
+            if (typeof hydrateCovers === 'function') hydrateCovers(grid);
+        }
+
+        // 详情 json 常常不带 trial（数据中心只写主表一处）；主表可能比详情晚到，这里兜一次
+        async function betaResolveTrial(game) {
+            if (!game) return null;
+            if (game.trial) return game.trial;
+            var list = (typeof gameCatalogCache !== 'undefined' ? gameCatalogCache : []) || [];
+            var hit = list.find(function (x) { return String(x.id) === String(game.id); });
+            if (hit && hit.trial) { game.trial = hit.trial; return hit.trial; }
+            try {
+                var r = await window.leleleFetch('/main_game_data.json', {}, 3000);
+                var l = r.ok ? await r.json() : [];
+                if (Array.isArray(l)) gameCatalogCache = l;
+                var h2 = (typeof gameCatalogCache !== 'undefined' ? gameCatalogCache : []).find(function (x) { return String(x.id) === String(game.id); });
+                if (h2 && h2.trial) { game.trial = h2.trial; return h2.trial; }
+            } catch (e) {}
+            return null;
+        }
+
+        async function applyBetaGate(game) {
+            betaResetDecor();
+            betaGateState = null;
+            if (!game) return;
+            var trial = await betaResolveTrial(game);
+            if (!trial || trial.status !== 'trial') return;
+            if (typeof lgTrialRender === 'function') lgTrialRender(trial);
+            // 展示层闸门：beta.js 缺失/加载失败时按"正常可玩"放行（不是访问控制，资源地址本就可直开）
+            if (!window.LgBeta || typeof window.LgBeta.evaluate !== 'function') return;
+
+            let res;
+            try { res = await window.LgBeta.evaluate(game); } catch (e) { return; }
+            if (!res) return;
+            betaGateState = res;
+            // 中签 / 公开公测：与普通游戏一致
+            if (res.state !== 'out') return;
+
+            const en = isEn();
+            const card = document.getElementById('gameCard');
+            if (card) card.classList.add('beta-locked');
+
+            // 1) 只有标题清晰，其余文字/图片全部上模糊
+            betaVeil(document.getElementById('metaTags'));
+            betaVeil(document.getElementById('authorBar'));
+            betaVeil(document.getElementById('gameDesc'));
+            betaVeil(document.getElementById('updateLogContainer'));
+            const simWrap = document.getElementById('similarGames');
+            if (simWrap) simWrap.style.display = 'none';
+            // 锁定面板里已有「还剩 N 天」，顶部试用横幅会重复，直接收起
+            const trialBanner = document.getElementById('trialBanner');
+            if (trialBanner) trialBanner.hidden = true;
+            betaVeilMedia(document.getElementById('bannerArea'));
+            betaVeilMedia(document.getElementById('screenshotsContainer'));
+
+            // 2) 收藏不可用（评分入口在播放页，同样会拦）
+            const favBtn = document.getElementById('favBtn');
+            if (favBtn) {
+                favBtn.disabled = true;
+                favBtn.style.display = 'none';
+                favBtn.title = en ? 'Only selected players can favorite during beta' : '公测期间只有中签玩家可以收藏';
+            }
+
+            // 3) 主按钮改成「公测中」，点了滚到锁定面板
+            const playBtn = document.getElementById('playBtn');
+            if (playBtn) {
+                playBtn.innerHTML = '<span class="zh-inline">🔒 公测中</span><span class="en-inline">🔒 In beta</span>';
+                playBtn.onclick = function () {
+                    const p = document.getElementById('betaLockPanel');
+                    if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+            }
+
+            // 4) 锁定面板
+            const daysText = betaDaysLeftText(game.trial, en);
+            const degradedText = res.degraded
+                ? (en
+                    ? 'Your browser is in private mode, so the beta draw cannot run. Everyone gets access once the beta ends.'
+                    : '你的浏览器处于隐私模式，无法进行公测抽签。公测结束后将向所有人开放。')
+                : (en
+                    ? 'You are not among the players selected for this beta, so it is temporarily unavailable. Everyone gets access once the beta ends.'
+                    : '你不是本次被抽中的玩家，暂时无法访问。公测结束后将向所有人开放。');
+
+            const panel = document.createElement('div');
+            panel.id = 'betaLockPanel';
+            panel.className = 'beta-lock';
+            panel.setAttribute('role', 'status');
+            panel.innerHTML = [
+                '<div class="beta-lock-head">🧪 ',
+                en ? 'This game is in closed beta' : '这款游戏正在公测中',
+                '</div>',
+                '<div class="beta-lock-desc">', degradedText, '</div>',
+                '<div class="beta-lock-meta">',
+                '<span class="beta-chip">🎲 ' + (en ? 'Selected players only' : '仅限中签玩家') + '</span>',
+                daysText ? '<span class="beta-chip">⏳ ' + escapeHtml(daysText) + '</span>' : '',
+                '</div>',
+                '<div class="beta-lock-actions">',
+                '<button type="button" class="beta-lock-btn beta-lock-btn--primary" id="betaBackHome">🏠 ',
+                en ? 'Back home' : '回首页看看',
+                '</button>',
+                '<button type="button" class="beta-lock-btn" id="betaSeeRecs">🎯 ',
+                en ? 'Playable alternatives' : '看看能玩的',
+                '</button>',
+                '</div>'
+            ].join('');
+
+            const titleFrame = document.getElementById('titleFrame');
+            if (titleFrame && titleFrame.parentNode) titleFrame.parentNode.insertBefore(panel, titleFrame.nextSibling);
+            panel.querySelector('#betaBackHome').addEventListener('click', function () { window.location.href = '/index.html'; });
+            panel.querySelector('#betaSeeRecs').addEventListener('click', function () {
+                const recs = document.querySelector('.beta-recs');
+                if (recs) recs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            betaBuildRecs(panel, game, en);
+
+            // 5) 埋点
+            try {
+                if (typeof window.leleleTrack === 'function') {
+                    window.leleleTrack('beta_blocked_view_' + game.id);
+                } else if (typeof edgemetry !== 'undefined') {
+                    edgemetry('beta_blocked_view_' + game.id);
+                }
+            } catch (e) {}
+        }
 
         // ---------- 4.1.0 / 规则 5.0.0：法律协议入口与逐字段降级 ----------
         var LEGAL_KINDS = ['eula', 'privacy', 'terms'];

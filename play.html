@@ -9,6 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/supabase-client.js" defer></script>
 <link rel="stylesheet" href="/loader.css">
+<script src="/beta.js" defer></script>
 <script src="/loader.js" defer></script>
 <style>
   :root { --bar:#1e293b; --bar2:#0f172a; --fg:#e2e8f0; --muted:#94a3b8; --btn:#334155; --btn-h:#475569; --accent:#4f46e5; }
@@ -153,6 +154,25 @@
     .dots i { width:9px; height:9px; }
     .url { font-size:11px; }
   }
+</style>
+<style>
+  /* 公测锁定页（未中签） */
+  .beta-lock { max-width: 460px; text-align: left; background: #fff; color: #0f172a; border-radius: 18px;
+    padding: 20px; border: 1px solid rgba(245,158,11,.38); box-shadow: 0 14px 34px rgba(15,23,42,.18); }
+  html.dark .beta-lock { background: #111827; color: #e2e8f0; border-color: rgba(245,158,11,.45); }
+  .beta-lock-head { font-weight: 800; font-size: 1rem; margin-bottom: 8px; }
+  .beta-lock-desc { font-size: .9rem; line-height: 1.65; color: #64748b; margin: 0 0 10px; }
+  html.dark .beta-lock-desc { color: #94a3b8; }
+  .beta-lock-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .beta-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+    font-size: .76rem; font-weight: 700; background: rgba(245,158,11,.16); color: #92400e; border: 1px solid rgba(245,158,11,.3); }
+  html.dark .beta-chip { background: rgba(245,158,11,.22); color: #fcd34d; }
+  .beta-lock-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .beta-lock-btn { font-size: .85rem; font-weight: 700; border-radius: 10px; padding: 9px 14px; text-decoration: none;
+    border: 1px solid #e2e8f0; color: #0f172a; background: #fff; }
+  html.dark .beta-lock-btn { background: #1f2937; color: #e2e8f0; border-color: #374151; }
+  .beta-lock-btn--primary { background: #4f46e5; color: #fff; border-color: transparent; }
+  .beta-lock-note { font-size: .78rem; color: #94a3b8; margin: 10px 0 0; }
 </style>
 </head>
 <body>
@@ -482,15 +502,7 @@
     } catch (e) { return url; }
   }
 
-  function loadGame() {
-    if (!gameId) { showMsg(isEn() ? 'Missing ?id= parameter.' : '缺少 ?id= 参数。'); return; }
-    fetchJSON('/main_game_data.json?t=' + Date.now())
-      .then(function (list) {
-        _catalogCache = Array.isArray(list) ? list : [];
-        game = _catalogCache.find(function (g) { return String(g.id) === String(gameId); });
-        if (!game) throw new Error('Game id ' + gameId + ' not found');
-        if (!game.url) throw new Error('No playable URL');
-        targetUrl = game.url;
+  function startPlay() {
         recordPlay(gameId); // 本地记录最近游玩 + 游玩次数
         if (window.LelelePlaytime) window.LelelePlaytime.start(gameId); // 开始累计游玩时长
         $('urlBar').textContent = targetUrl;
@@ -531,8 +543,62 @@
         fetchJSON('/game/data/' + encodeURIComponent(gameId) + '.json?t=' + Date.now())
           .then(function (d) { legalUrls = (d && d.legal_urls && typeof d.legal_urls === 'object') ? d.legal_urls : {}; })
           .catch(function () { legalUrls = {}; });
+  }
+
+  function showBetaLock(game, res) {
+    var en = isEn();
+    var d = (game.trial && typeof game.trial.daysLeft === 'number' && isFinite(game.trial.daysLeft))
+      ? Math.max(0, Math.round(game.trial.daysLeft)) : null;
+    var b = $('msgBox');
+    b.style.display = 'flex';
+    b.innerHTML =
+      '<div class="beta-lock">' +
+      '<div class="beta-lock-head">🧪 ' + (en ? 'This game is in closed beta' : '这款游戏正在公测中') + '</div>' +
+      '<p class="beta-lock-desc">' + (res.degraded
+        ? (en ? 'Your browser is in private mode, so the beta draw cannot run. Everyone gets access once the beta ends.'
+              : '你的浏览器处于隐私模式，无法进行公测抽签。公测结束后将向所有人开放。')
+        : (en ? 'You are not among the players selected for this beta, so it is temporarily unavailable.'
+              : '你不是本次被抽中的玩家，暂时无法访问。')) + '</p>' +
+      '<div class="beta-lock-meta">' +
+      '<span class="beta-chip">🎲 ' + (en ? 'Selected players only' : '仅限中签玩家') + '</span>' +
+      (d !== null ? '<span class="beta-chip">⏳ ' + (en ? d + ' days left' : '还剩 ' + d + ' 天') + '</span>' : '') +
+      '</div>' +
+      '<div class="beta-lock-actions">' +
+      '<a class="beta-lock-btn beta-lock-btn--primary" href="/index.html">🏠 ' + (en ? 'Back home' : '回首页') + '</a>' +
+      '<a class="beta-lock-btn" href="/game.html?id=' + encodeURIComponent(gameId) + '&lang=' + (en ? 'en' : 'zh') + '">👀 ' +
+        (en ? 'View details' : '查看详情') + '</a>' +
+      '</div>' +
+      (en ? '<p class="beta-lock-note">Everyone gets access once the beta ends.</p>'
+           : '<p class="beta-lock-note">公测结束后将向所有人开放。</p>') +
+      '</div>';
+    if ($('favBtn')) $('favBtn').style.display = 'none';
+    if ($('extBar')) $('extBar').style.display = 'none';
+    if (window.LeleleLoader) window.LeleleLoader.finish();
+    if ($('gameFrame')) $('gameFrame').src = 'about:blank';
+    try { if (window.edgemetry) window.edgemetry('beta_blocked_play_' + gameId); } catch (e) {}
+  }
+
+  function loadGame() {
+    if (!gameId) { showMsg(isEn() ? 'Missing ?id= parameter.' : '缺少 ?id= 参数。'); return; }
+    fetchJSON('/main_game_data.json?t=' + Date.now())
+      .then(function (list) {
+        _catalogCache = Array.isArray(list) ? list : [];
+        game = _catalogCache.find(function (g) { return String(g.id) === String(gameId); });
+        if (!game) throw new Error('Game id ' + gameId + ' not found');
+        if (!game.url) throw new Error('No playable URL');
+        targetUrl = game.url;
+        // 公测抽签：未中签直接拦在播放页（否则把播放链接发出去就能绕过详情页）
+        // 展示层闸门：beta.js 缺失/加载失败时按"正常可玩"放行（已知降级）
+        if (game.trial && game.trial.status === 'trial' && window.LgBeta && window.LgBeta.evaluate) {
+          window.LgBeta.evaluate(game).then(function (res) {
+            if (res && res.state === 'out') { showBetaLock(game, res); return; }
+            startPlay();
+          }).catch(function () { startPlay(); });
+          return;
+        }
+        startPlay();
       })
-      .catch(function (e) { showMsg((isEn() ? 'Failed to load game: ' : '游戏加载失败：') + e.message); });
+      .catch
   }
 
   // ===== 播放器工具：倍速 / 截图（仅同源游戏；跨域 iframe 不可控，直接隐藏）=====

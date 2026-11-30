@@ -1,6 +1,14 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.59 —— 守则 5.3.0 公测抽签条款（中英 1.10）+ 开发者/SDK 文档补 beta.percent；
+ *   5.2.0 守则原样归档为 game_rules5-2-0.html；改了预缓存内
+ *   game_rules/rules-history/developer_docs/sdk-docs 字节，升 CACHE_NAME。
+ *   （v1.58 已由豆包用于公测抽签+分享体系上线，此处接续升版避免打架。）
+ *
+ * ★ v1.58 —— 公测抽签（beta.js）+ 分享体系重做（sharecard.js 文案/角标/5+更多渠道、share.html 大图版、
+ *   s/<id>.html + og/<id>.jpg 静态预览）；新增 /beta.js 进预缓存，改了 game.html/play.html/common.css/
+ *   share.html/sharecard.js 字节，升 CACHE_NAME。
  * ★ v1.57 —— 浮动灵动岛（固定定位，不再顶动内容）+ 排行榜 30 天标注与刷新按钮 + 主表瘦身 21KB→13KB；
  *   改了 common.css / common.js / index.js / index.html 字节，升 CACHE_NAME。
  * ★ v1.56 —— 数据文件更名 main_game_data.json（旧名 lelegame_data.json 暂留兼容副本，待 SW 全面接管后删除）；
@@ -226,7 +234,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.57';
+const CACHE_NAME = 'lelele-pwa-v1.59';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
@@ -256,6 +264,7 @@ const ASSETS_TO_CACHE = [
     '/game_rules4-0-1.html',
     '/game_rules4-0-2.html',
     '/game_rules5-1-0.html',
+    '/game_rules5-2-0.html',
     '/user_agreement.html',
     '/legal_templates.html',
     '/generic_eula.html',
@@ -274,6 +283,7 @@ const ASSETS_TO_CACHE = [
     '/forum.js',
     '/lgstore.js',
     '/sharecard.js',
+    '/beta.js',
     '/apple-touch-icon.png',
     '/winter-tree.webp',
     '/rules-history.html',

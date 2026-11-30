@@ -2,9 +2,21 @@
 <html lang="zh-CN" data-lang="zh">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>成绩分享 · Score Share · 了了了游</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>成绩分享 · Score Share · LeleleGame</title>
     <meta name="robots" content="noindex,nofollow">
+    <!-- 预览卡：构建时按游戏生成 og/<id>.png；这里只是站点级兜底 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LeleleGame">
+    <meta property="og:title" content="我在了了了游拿了分，来挑战我">
+    <meta property="og:description" content="点开就能玩，不用注册。">
+    <meta property="og:image" content="https://game.leleleling.site/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="我在了了了游拿了分，来挑战我">
+    <meta name="twitter:description" content="点开就能玩，不用注册。">
+    <meta name="twitter:image" content="https://game.leleleling.site/og-default.png">
     <script>
         (function () {
             try {
@@ -19,151 +31,268 @@
     </script>
     <script src="/boot.js"></script>
     <script src="/theme-init.js"></script>
-
     <link rel="stylesheet" href="/common.css">
     <style>
-        .share-wrap { max-width: 640px; margin: 0 auto; padding: 30px 18px 70px; }
-        .share-back { display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); text-decoration:none; font-weight:600; font-size:.9rem; margin-bottom:20px; padding:6px 10px; border-radius:10px; }
-        .share-back:hover { background:var(--card-bg); color:var(--text-main); }
-        .share-card { position:relative; overflow:hidden; border-radius:26px; padding:36px 28px 30px; text-align:center; background:linear-gradient(150deg, rgba(79,70,229,.14), rgba(236,72,153,.08) 55%, rgba(16,185,129,.08)); border:1px solid var(--card-border); box-shadow:0 20px 50px rgba(79,70,229,.12); }
-        .share-card::before { content:''; position:absolute; width:260px; height:260px; left:-100px; top:-140px; border-radius:50%; background:radial-gradient(circle, rgba(79,70,229,.2), transparent 70%); pointer-events:none; }
-        .share-brand { font-size:.78rem; font-weight:800; letter-spacing:.08em; color:var(--primary); text-transform:uppercase; margin-bottom:18px; }
-        .share-icon { font-size:3.4rem; line-height:1; margin-bottom:12px; }
-        .share-game { font-size:1.05rem; font-weight:700; color:var(--text-muted); margin:0 0 4px; }
-        .share-you { font-size:.9rem; color:var(--text-muted); margin:0 0 18px; }
-        .share-player { font-size:1.15rem; font-weight:800; color:var(--text-main); margin:0 0 6px; word-break:break-word; }
-        .share-score-label { font-size:.8rem; color:var(--text-muted); }
-        .share-score { font-size:3.2rem; font-weight:800; line-height:1.1; margin:6px 0 4px; background:linear-gradient(135deg,#4f46e5,#0071e3); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:-.02em; }
-        .share-text { font-size:.95rem; font-weight:600; color:var(--text-main); margin:14px 0 0; }
-        .share-copy { display:inline-flex; align-items:center; gap:7px; margin-top:20px; padding:10px 18px; border-radius:12px; border:1px solid var(--card-border); background:var(--card-bg); color:var(--text-main); font-weight:700; font-size:.85rem; cursor:pointer; transition:transform .18s, box-shadow .18s; }
-        .share-copy:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(79,70,229,.12); }
-        .share-play { display:flex; align-items:center; justify-content:center; gap:8px; margin:22px 0 0; padding:14px 22px; border-radius:14px; background:linear-gradient(135deg,#4f46e5,#0071e3); color:#fff; text-decoration:none; font-weight:800; font-size:1rem; box-shadow:0 10px 24px rgba(79,70,229,.28); transition:transform .18s, box-shadow .18s; }
-        .share-play:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(79,70,229,.36); }
-        .board { margin-top:30px; padding:20px 22px; border-radius:18px; background:var(--card-bg); border:1px solid var(--card-border); }
-        .board-title { font-weight:800; font-size:1rem; color:var(--text-main); margin-bottom:14px; }
-        .board-row { display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--card-border); font-size:.88rem; }
-        .board-row:last-child { border-bottom:none; }
-        .board-rank { font-weight:800; min-width:26px; color:var(--text-muted); }
-        .board-name { flex:1; color:var(--text-main); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-        .board-score { font-weight:700; color:var(--primary); }
-        .board-empty { color:var(--text-muted); font-size:.85rem; text-align:center; padding:12px; }
-        .share-invalid { text-align:center; padding:70px 20px; color:var(--text-muted); }
-        .share-invalid-icon { font-size:3.2rem; margin-bottom:16px; }
-        .share-invalid h1 { color:var(--text-main); font-size:1.3rem; margin:0 0 8px; }
-        .share-invalid p { font-size:.9rem; margin:0 0 24px; }
-        .btn-home { display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:12px; background:var(--primary); color:#fff; text-decoration:none; font-weight:700; }
-        @media (max-width:480px) { .share-score { font-size:2.6rem; } .share-card { padding:30px 18px 26px; } }
-        @media (prefers-reduced-motion: reduce) { .share-copy, .share-play, .share-back { transition:none; } }
+        .sh-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px calc(60px + env(safe-area-inset-bottom)); }
+        .sh-back { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: 6px 10px; border-radius: 10px; }
+        .sh-back:hover { background: var(--card-bg); color: var(--text-main); }
+
+        /* 大图（主角） */
+        .sh-hero {
+            position: relative; margin-top: 14px; border-radius: 24px; overflow: hidden; color: #fff;
+            aspect-ratio: auto;
+            display: flex; flex-direction: column; justify-content: space-between;
+            gap: 14px;
+            padding: clamp(16px, 4.5vw, 34px); box-shadow: 0 22px 50px rgba(15, 23, 42, .28); isolation: isolate;
+        }
+        .sh-hero::before {
+            content: ""; position: absolute; inset: 0; z-index: -1;
+            background:
+                radial-gradient(60% 70% at 92% 10%, rgba(255,255,255,.18), transparent 60%),
+                radial-gradient(50% 60% at 6% 92%, rgba(255,255,255,.12), transparent 60%);
+        }
+        .sh-hero-top { display: flex; align-items: flex-start; gap: 12px; }
+        .sh-icon {
+            width: clamp(48px, 13vw, 84px); height: clamp(48px, 13vw, 84px);
+            border-radius: 18px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.16); font-size: clamp(28px, 7vw, 46px); line-height: 1;
+            position: relative; overflow: hidden; flex: 0 0 auto;
+        }
+        .sh-icon.is-beta .sh-icon-emoji { filter: blur(6px); }
+        .sh-icon.is-beta::after {
+            content: ""; position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.35) 0 3px, transparent 3px 9px),
+                              repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 3px, transparent 3px 9px);
+            mix-blend-mode: overlay;
+        }
+        .sh-names { min-width: 0; flex: 1; }
+        .sh-game-name { font-size: clamp(15px, 3.6vw, 22px); font-weight: 800; line-height: 1.25; margin: 0 0 4px; }
+        .sh-meta { font-size: clamp(11px, 2.6vw, 13px); opacity: .86; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .sh-chip { padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.2); font-weight: 700; }
+        .sh-chip--official { background: rgba(251,191,36,.35); color: #fff8e1; }
+        .sh-chip--beta { background: rgba(245,158,11,.34); }
+        .sh-score-block { margin-top: auto; padding-top: 6px; }
+        .sh-kicker { font-size: clamp(11px, 2.6vw, 13px); opacity: .82; margin-bottom: 2px; }
+        .sh-score { font-size: clamp(40px, 13vw, 96px); font-weight: 900; line-height: 1; letter-spacing: -.02em; text-shadow: 0 6px 24px rgba(0,0,0,.18); font-variant-numeric: tabular-nums; }
+        .sh-player { font-size: clamp(13px, 3vw, 16px); font-weight: 700; opacity: .94; margin-top: 6px; }
+        .sh-hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; flex-wrap: nowrap; }
+        @media (min-width: 720px) { .sh-hero { aspect-ratio: 1200 / 630; } }
+        .sh-url { font-size: clamp(9px, 2.3vw, 12px); opacity: .78; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sh-brand { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.2); font-weight: 800; font-size: clamp(10px, 2.5vw, 12px); }
+        .sh-brand img { height: 15px; width: 15px; }
+
+        /* 动作区 */
+        .sh-actions { display: grid; gap: 10px; margin-top: 18px; grid-template-columns: 1fr; }
+        @media (min-width: 560px) { .sh-actions { grid-template-columns: 1.4fr 1fr; } }
+        .sh-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 50px; padding: 12px 18px; border-radius: 14px;
+            font-weight: 800; font-size: .98rem; text-decoration: none; cursor: pointer;
+            border: 1px solid var(--card-border, #e2e8f0); background: var(--card-bg, #fff); color: var(--text-main, #0f172a);
+        }
+        .sh-btn--primary { background: linear-gradient(135deg, #4f46e5, #0071e3); color: #fff; border-color: transparent; box-shadow: 0 12px 26px rgba(79,70,229,.28); }
+        .sh-btn--primary:hover { transform: translateY(-2px); }
+        .sh-note { font-size: .78rem; color: var(--text-muted, #64748b); margin: 10px 2px 0; line-height: 1.6; }
+
+        /* 游戏信息条 */
+        .sh-info { margin-top: 20px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--card-border, #e2e8f0); background: var(--card-bg, #fff); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .86rem; color: var(--text-muted, #64748b); }
+        .sh-info strong { color: var(--text-main, #0f172a); }
+
+        /* 榜单 */
+        .board { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--card-border); }
+        .board-title { font-weight: 800; font-size: 1rem; color: var(--text-main); margin-bottom: 12px; }
+        .board-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--card-border); font-size: .88rem; }
+        .board-row:last-child { border-bottom: none; }
+        .board-rank { font-weight: 800; min-width: 26px; color: var(--text-muted); }
+        .board-name { flex: 1; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .board-score { font-weight: 700; color: var(--primary, #4f46e5); }
+        .board-empty { color: var(--text-muted); font-size: .85rem; text-align: center; padding: 12px; }
+
+        /* 异常态 */
+        .sh-invalid { text-align: center; padding: 64px 20px; color: var(--text-muted); }
+        .sh-invalid-icon { font-size: 3rem; margin-bottom: 14px; }
+        .sh-invalid h1 { color: var(--text-main); font-size: 1.25rem; margin: 0 0 8px; }
+        .sh-invalid p { font-size: .9rem; margin: 0 0 22px; line-height: 1.7; }
+
+        @media (prefers-reduced-motion: reduce) { .sh-btn--primary:hover { transform: none; } }
     </style>
 </head>
 <body>
-    <div class="share-wrap">
-        <a class="share-back" href="/index.html">← <span class="zh-inline">返回首页</span><span class="en-inline">Back home</span></a>
-        <div id="shareValid" hidden>
-            <div class="share-card">
-                <div class="share-brand">Lelele Game · 了了了游</div>
-                <div class="share-icon" id="shareIcon">🎮</div>
-                <div class="share-game" id="shareGame"></div>
-                <div class="share-player" id="sharePlayer"></div>
-                <div class="share-score-label"><span class="zh-inline">本局得分</span><span class="en-inline">Score</span></div>
-                <div class="share-score" id="shareScore"></div>
-                <p class="share-text" id="shareText"></p>
-                <button type="button" class="share-copy" id="copyBtn">📋 <span class="zh-inline">复制成绩文案</span><span class="en-inline">Copy result text</span></button>
+    <div class="sh-wrap">
+        <a class="sh-back" href="/index.html">← <span class="zh-inline">返回首页</span><span class="en-inline">Back home</span></a>
+
+        <div id="shBody" hidden>
+            <div class="sh-hero" id="shHero">
+                <div class="sh-hero-top">
+                    <div class="sh-icon" id="shIcon"><span class="sh-icon-emoji">🎮</span></div>
+                    <div class="sh-names">
+                        <h1 class="sh-game-name" id="shGameName"></h1>
+                        <div class="sh-meta" id="shMeta"></div>
+                    </div>
+                </div>
+                <div class="sh-score-block">
+                    <div class="sh-kicker" id="shKicker"></div>
+                    <div class="sh-score" id="shScore"></div>
+                    <div class="sh-player" id="shPlayer"></div>
+                </div>
+                <div class="sh-hero-bottom">
+                    <span class="sh-url">https://game.leleleling.site</span>
+                    <span class="sh-brand"><img src="/lelelegame.svg" alt=""> <span id="shBrandText">LeleleGame</span></span>
+                </div>
             </div>
-            <a class="share-play" id="playBtn" href="#">🎮 <span class="zh-inline">前往该游戏试玩</span><span class="en-inline">Play this game</span></a>
+
+            <div class="sh-actions">
+                <a class="sh-btn sh-btn--primary" id="shPlay">🎮 <span class="zh-inline">进入游戏详情</span><span class="en-inline">Open the game</span></a>
+                <button type="button" class="sh-btn" id="shSecondary">🔁 <span class="zh-inline">我也来挑战</span><span class="en-inline">Challenge too</span></button>
+            </div>
+            <p class="sh-note"><span class="zh-inline">成绩由玩家自报，未经官方记录校验。</span><span class="en-inline">Scores are self-reported and not verified by the platform.</span></p>
+
+            <div class="sh-info" id="shInfo"></div>
+
             <div class="board">
-                <div class="board-title">🏆 <span class="zh-inline">该游戏全服榜</span><span class="en-inline">Global Top 10</span></div>
-                <div id="boardList"></div>
+                <div class="board-title">🏆 <span class="zh-inline">该游戏全服榜</span><span class="en-inline">Global top 10</span></div>
+                <div id="boardList"><div class="board-empty"><span class="zh-inline">加载中…</span><span class="en-inline">Loading…</span></div></div>
             </div>
         </div>
-        <div class="share-invalid" id="shareInvalid" hidden>
-            <div class="share-invalid-icon">🔗</div>
+
+        <div class="sh-invalid" id="shInvalid" hidden>
+            <div class="sh-invalid-icon">🔗</div>
             <h1><span class="zh-inline">这个分享链接不完整</span><span class="en-inline">Incomplete share link</span></h1>
-            <p><span class="zh-inline">缺少游戏或成绩信息，无法展示。请向分享者索取完整链接。</span><span class="en-inline">Game or score info is missing. Please ask for the full link.</span></p>
-            <a class="btn-home" href="/index.html">🏠 <span class="zh-inline">返回首页</span><span class="en-inline">Back home</span></a>
+            <p><span class="zh-inline">缺少游戏或成绩信息，无法展示。请让分享者重新发一次。</span><span class="en-inline">Game or score info is missing. Ask the sharer to send it again.</span></p>
+            <a href="/index.html" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;background:#4f46e5;color:#fff;text-decoration:none;font-weight:700;">🏠 <span class="zh-inline">返回首页</span><span class="en-inline">Back home</span></a>
         </div>
     </div>
+
     <script>
     (function () {
         'use strict';
         function isEn() { return document.documentElement.getAttribute('data-lang') === 'en'; }
-        var p = new URLSearchParams(window.location.search);
+        function $(id) { return document.getElementById(id); }
+        function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+        var p = new URLSearchParams(location.search);
         var id = (p.get('id') || '').trim();
-        var name = (p.get('name') || '').trim().slice(0, 24);
-        var scoreRaw = (p.get('score') || '').trim();
-        var gameName = (p.get('game') || '').trim().slice(0, 60);
-        var textParam = (p.get('text') || '').trim().slice(0, 80);
-        var score = Number(scoreRaw);
-        var valid = id && name && /^\d+$/.test(id) && isFinite(score) && score >= 0;
-        var validBox = document.getElementById('shareValid'), invalidBox = document.getElementById('shareInvalid');
-        if (!valid) { invalidBox.hidden = false; return; }
-        validBox.hidden = false;
+        var player = (p.get('name') || '').trim().slice(0, 24);
+        var gameNameParam = (p.get('game') || '').trim().slice(0, 60);
+        var score = Number((p.get('score') || '').trim());
+        var valid = id && player && /^\d+$/.test(id) && isFinite(score) && score >= 0;
 
-        var catalog = [];
-        var game = null;
-        // 全部用 textContent 写入用户传入内容，杜绝 XSS
-        function setText(elId, v) { var el = document.getElementById(elId); if (el) el.textContent = v; }
-        setText('sharePlayer', name);
-        setText('shareScore', Math.floor(score).toLocaleString());
-        setText('shareGame', gameName || (isEn() ? 'A game on Lelele Game' : '了了了游的一款游戏'));
-        setText('shareText', textParam || (isEn()
-            ? 'I scored ' + Math.floor(score).toLocaleString() + ' in ' + (gameName || 'this game') + '! Can you beat me?'
-            : '我在《' + (gameName || '这款游戏') + '》拿了 ' + Math.floor(score).toLocaleString() + ' 分，来挑战我！'));
+        if (!valid) { $('shInvalid').hidden = false; return; }
+        $('shBody').hidden = false;
 
-        var playBtn = document.getElementById('playBtn');
-        playBtn.href = 'game.html?id=' + encodeURIComponent(id);
+        // 六套配色按 id 取模：同一款游戏永远同一套
+        var THEMES = [
+            ['#4f46e5', '#0b1020'], ['#0ea5e9', '#08243f'], ['#0d9488', '#042f2e'],
+            ['#22c55e', '#0b2e1a'], ['#f97316', '#5c1a05'], ['#7c3aed', '#11103a']
+        ];
+        var th = THEMES[Number(id) % THEMES.length];
+        $('shHero').style.background = 'linear-gradient(135deg,' + th[0] + ',' + th[1] + ')';
 
-        document.getElementById('copyBtn').addEventListener('click', function () {
-            var txt = document.getElementById('shareText').textContent + '\n' + window.location.href;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
-                else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
-                var b = document.getElementById('copyBtn');
-                b.textContent = isEn() ? '✓ Copied' : '✓ 已复制';
-                setTimeout(function () { b.innerHTML = '📋 <span class="zh-inline">复制成绩文案</span><span class="en-inline">Copy result text</span>'; }, 1800);
-            } catch (e) {}
-        });
+        setText('shScore', Math.floor(score).toLocaleString());
+        setText('shPlayer', player);
 
-        // 拉主目录补齐游戏图标/名称，再拉该游戏 Top10（Supabase 只读，失败优雅降级）
+        // A 接收者版 / B 分享者版：本机生成过这个链接 → B 版
+        var selfView = false;
+        try { selfView = !!localStorage.getItem('lg_share_own_' + id); } catch (e) {}
+        if (selfView) {
+            setText('shKicker', isEn() ? 'Your score card' : '这是你的成绩卡');
+            var sec = $('shSecondary');
+            sec.innerHTML = '🖼️ <span>' + (isEn() ? 'Share again' : '再分享一次') + '</span>';
+            sec.addEventListener('click', function () { location.href = '/game.html?id=' + encodeURIComponent(id); });
+        } else {
+            setText('shKicker', isEn() ? 'Their score — can you beat it?' : 'TA 的成绩，你能超过吗？');
+            $('shSecondary').addEventListener('click', function () { location.href = '/game.html?id=' + encodeURIComponent(id); });
+        }
+
+        $('shPlay').href = '/game.html?id=' + encodeURIComponent(id) + '&lang=' + (isEn() ? 'en' : 'zh');
+
+        function renderGame(g) {
+            var name = isEn() ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
+            setText('shGameName', name || gameNameParam || (isEn() ? 'A game on LeleleGame' : '了了了游的一款游戏'));
+
+            var beta = !!(g.trial && g.trial.status === 'trial');
+            var iconBox = $('shIcon');
+            if (beta) iconBox.classList.add('is-beta');
+            iconBox.innerHTML = '<span class="sh-icon-emoji">' + (g.icon || '🎮') + '</span>';
+
+            var meta = [];
+            var cat = isEn() ? g.category_en : g.category_zh;
+            if (cat) meta.push('<span>' + esc(cat) + '</span>');
+            if (beta) meta.push('<span class="sh-chip sh-chip--beta">🧪 ' + (isEn() ? 'Closed beta' : '公测中') + '</span>');
+            $('shMeta').innerHTML = meta.join('');
+
+            $('shInfo').innerHTML = (g.author ? '<span>' + (isEn() ? 'Developer: ' : '开发者：') + '<strong id="shAuthor">…</strong></span>' : '') +
+                (beta ? '<span class="sh-chip sh-chip--beta">🧪 ' + (isEn() ? 'Selected players only' : '仅限中签玩家参与') + '</span>' : '');
+
+            if (g.author) {
+                fetch('/authors/index.json', { cache: 'force-cache' })
+                    .then(function (r) { return r.ok ? r.json() : []; })
+                    .then(function (list) {
+                        var a = (list || []).find(function (x) { return String(x.id) === String(g.author); });
+                        if (!a) return;
+                        var nm = isEn() ? (a.name_en || a.name_zh) : (a.name_zh || a.name_en);
+                        var el = document.getElementById('shAuthor');
+                        if (el) el.textContent = nm;
+                        if (a.official) {
+                            var chip = document.createElement('span');
+                            chip.className = 'sh-chip sh-chip--official';
+                            chip.textContent = isEn() ? '⭐ Official' : '⭐ 官方';
+                            $('shMeta').appendChild(chip);
+                        }
+                    })
+                    .catch(function () {});
+            }
+        }
+
         fetch('/main_game_data.json', { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (list) {
-                catalog = Array.isArray(list) ? list : [];
-                game = catalog.find(function (g) { return String(g.id) === String(id); });
-                if (game) {
-                    setText('shareIcon', game.icon || '🎮');
-                    if (!gameName) setText('shareGame', isEn() ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en));
-                }
+                var g = (Array.isArray(list) ? list : []).find(function (x) { return String(x.id) === String(id); });
+                if (!g) { setText('shGameName', gameNameParam || (isEn() ? 'This game' : '这款游戏')); return; }
+                renderGame(g);
             })
-            .catch(function () {});
+            .catch(function () { setText('shGameName', gameNameParam || (isEn() ? 'This game' : '这款游戏')); });
 
+        // Top10（Supabase 只读，失败静默降级）
         function loadBoard() {
-            var box = document.getElementById('boardList');
-            if (!window.supabaseClient) { box.innerHTML = '<div class="board-empty">' + (isEn() ? 'Leaderboard unavailable' : '榜单暂不可用') + '</div>'; return; }
+            var box = $('boardList');
+            if (!window.supabaseClient) {
+                box.innerHTML = '<div class="board-empty">' + (isEn() ? 'Leaderboard unavailable' : '榜单暂不可用') + '</div>';
+                return;
+            }
             window.supabaseClient.from('game_scores').select('player_name,score')
                 .eq('game_id', String(id)).order('score', { ascending: false }).limit(10)
                 .then(function (res) {
+                    if (res.error || !res.data || !res.data.length) {
+                        box.innerHTML = '<div class="board-empty">' + (isEn() ? 'No scores yet' : '还没有成绩') + '</div>';
+                        return;
+                    }
                     box.innerHTML = '';
-                    if (res.error || !res.data || !res.data.length) { box.innerHTML = '<div class="board-empty">' + (isEn() ? 'No scores yet' : '还没有成绩') + '</div>'; return; }
                     res.data.forEach(function (r, i) {
-                        var medal = ['🥇','🥈','🥉'][i] || (i + 1);
                         var row = document.createElement('div'); row.className = 'board-row';
-                        var rk = document.createElement('span'); rk.className = 'board-rank'; rk.textContent = medal;
+                        var rk = document.createElement('span'); rk.className = 'board-rank';
+                        rk.textContent = ['🥇', '🥈', '🥉'][i] || String(i + 1);
                         var nm = document.createElement('span'); nm.className = 'board-name'; nm.textContent = String(r.player_name || '?');
                         var sc = document.createElement('span'); sc.className = 'board-score'; sc.textContent = Number(r.score || 0).toLocaleString();
                         row.appendChild(rk); row.appendChild(nm); row.appendChild(sc); box.appendChild(row);
                     });
                 })
-                .catch(function () { box.innerHTML = '<div class="board-empty">' + (isEn() ? 'Leaderboard unavailable' : '榜单暂不可用') + '</div>'; });
+                .catch(function () {
+                    box.innerHTML = '<div class="board-empty">' + (isEn() ? 'Leaderboard unavailable' : '榜单暂不可用') + '</div>';
+                });
         }
-        // supabase-client.js 由 boot.js 之后加载，等它就绪
         (function waitSb(n) {
             if (window.supabaseClient || n > 40) { loadBoard(); return; }
             setTimeout(function () { waitSb(n + 1); }, 100);
         })(0);
+
+        try { if (window.edgemetry) edgemetry('share_view_' + (selfView ? 'self' : 'viewer')); } catch (e) {}
+        $('shPlay').addEventListener('click', function () {
+            try { if (window.edgemetry) edgemetry('share_cta_play_' + id); } catch (e) {}
+        });
     })();
     </script>
-    <!-- 分享页需要 Supabase 只读高分榜 -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/supabase-client.js"></script>
 </body>
