@@ -36,6 +36,11 @@ function checkPrivacy(obj, p) {
 function writeJson(rel, obj) {
   fs.writeFileSync(path.join(ROOT, rel), JSON.stringify(obj, null, 2) + '\n');
 }
+// 主表专用：一款一行（45 款 21KB → 约 16KB），且每次改动只影响一行，diff 不整文件重排
+function writeGameList(rel, arr) {
+  const body = '[' + '\n' + arr.map(g => '  ' + JSON.stringify(g)).join(',\n') + '\n]' + '\n';
+  fs.writeFileSync(path.join(ROOT, rel), body);
+}
 function readJson(rel) { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); }
 
 /* ---------------- 游戏 ---------------- */
@@ -61,7 +66,7 @@ function gameListItem(data, existing) {
   const item = {
     id: data.id, name_zh: data.name_zh, name_en: data.name_en, icon: data.icon || '🎮',
     category_zh: data.category_zh, category_en: data.category_en, type: data.type,
-    ageRating_zh: data.ageRating_zh, ageRating_en: data.ageRating_en,
+    // ageRating 只存详情文件：卡片不显示年龄，预览弹窗按需拉详情
     author: String(data.author), url: data.url
   };
   const cover = data.cover || (existing && existing.cover);
@@ -95,7 +100,7 @@ export function genAddGame(data) {
   const arr = readJson(p);
   if (arr.some(g => g.id === data.id)) fail('主列表已存在 id ' + data.id);
   arr.push(gameListItem(data));
-  writeJson(p, arr);
+  writeGameList(p, arr);
   const dp = path.join('game', 'data', data.id + '.json');
   fs.writeFileSync(path.join(ROOT, dp), JSON.stringify(gameDetail(data, {}), null, 2) + '\n');
   return { files: [p, dp], summary: `新增游戏 id=${data.id}《${data.name_zh}》` };
@@ -112,7 +117,7 @@ export function genUpdateGame(data) {
   const idx = arr.findIndex(g => g.id === data.id);
   if (idx < 0) fail('主列表无 id ' + data.id);
   arr[idx] = gameListItem(data, arr[idx]);
-  writeJson(p, arr);
+  writeGameList(p, arr);
   writeJson(dp, gameDetail(data, existing));
   return { files: [p, dp], summary: `更新游戏 id=${data.id}《${data.name_zh}》` };
 }

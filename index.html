@@ -166,11 +166,16 @@
             <div class="rank-header">
                 <div>
                     <h3 data-i18n="rankTitle"><span class="zh-inline">🏆 游戏排名</span><span class="en-inline">🏆 Top Games</span></h3>
-                    <span class="rank-subtitle" data-i18n="rankSubtitle"><span class="zh-inline">全站热度榜</span><span class="en-inline">Global popularity ranking</span></span>
+                    <span class="rank-subtitle" data-i18n="rankSubtitle"><span class="zh-inline">近 30 天 · 月度热度榜</span><span class="en-inline">Last 30 days · monthly ranking</span></span>
                 </div>
-                <button type="button" class="rank-more-btn" id="openRankModalBtn">
-                    <span class="zh-inline">查看更多</span><span class="en-inline">View more</span>
-                </button>
+                <div class="rank-header-actions">
+                    <button type="button" class="rank-refresh-btn" id="rankRefreshBtn" aria-label="刷新排行榜 / Refresh ranking" title="刷新排行榜（近 30 天）/ Refresh (last 30 days)">
+                        <span class="rank-refresh-icon" aria-hidden="true">🔄</span>
+                    </button>
+                    <button type="button" class="rank-more-btn" id="openRankModalBtn">
+                        <span class="zh-inline">查看更多</span><span class="en-inline">View more</span>
+                    </button>
+                </div>
             </div>
             <div class="rank-grid" id="top3RankContainer"></div>
         </div>
@@ -316,7 +321,7 @@
     <div class="modal-overlay" id="rankModalOverlay">
         <div class="modal modal-wide">
             <button class="modal-close" id="rankModalCloseBtn" type="button">×</button>
-            <div class="modal-header"><span data-i18n="rankModalTitle"><span class="zh-inline">前 25 名排行</span><span class="en-inline">Top 25 Ranking</span></span></div>
+            <div class="modal-header"><span data-i18n="rankModalTitle"><span class="zh-inline">前 25 名排行 · 近 30 天</span><span class="en-inline">Top 25 · last 30 days</span></span></div>
             <div class="rank-tabs" id="rankTabs">
                 <button type="button" class="rank-tab active" data-rank-tab="total"><span class="zh-inline">总榜</span><span class="en-inline">Overall</span></button>
                 <button type="button" class="rank-tab" data-rank-tab="fav"><span class="zh-inline">收藏榜</span><span class="en-inline">Favorites</span></button>

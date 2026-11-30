@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.8.2",
+    "date": "2026-11-30",
+    "content_zh": "三处优化：① 顶部导航新增「浮动灵动岛」——滚动后从顶部浮起，独立浮层不占文档流，彻底解决旧版收缩时把内容顶上去、以及延迟遮挡的问题；支持展开为两行放次要入口、实时高斯模糊 + 液态玻璃质感，展开时原顶栏自动淡出。② 排行榜标注为「近 30 天 · 月度热度榜」，并新增刷新按钮（跳过 10 分钟缓存立即重拉）。③ 数据瘦身：`main_game_data.json` 去掉冗余年龄字段并改为「一款一行」格式，体积 20.9KB → 12.1KB（-42%），详情页与预览弹窗的年龄标签改为按需读取详情文件。SW 升至 v1.57。",
+    "content_en": "Three improvements: (1) A floating dynamic-island style nav that appears on scroll as a fixed layer outside the document flow, fixing the old version's content jump and laggy occlusion; it expands into two rows for secondary entries with live gaussian blur and liquid-glass styling, and the original header fades out. (2) The leaderboard is now labelled \"Last 30 days · monthly ranking\" and gains a refresh button that bypasses the 10-minute cache. (3) Data slimming: `main_game_data.json` drops redundant age fields and uses one-line-per-game formatting, shrinking from 20.9KB to 12.1KB (-42%); age labels on detail and preview now load from the per-game detail file on demand. SW bumped to v1.57."
+  },
+  {
     "version": "4.8.1",
     "date": "2026-11-30",
     "content_zh": "数据文件更名：`lelegame_data.json` → `main_game_data.json`，全站引用（首页、详情、播放、标签、作者、统计、收藏、分享、后台、构建脚本、llms.txt、开发者文档、SDK 文档）已同步更新。旧文件名暂时保留一份同内容副本做兼容（老用户浏览器里缓存的旧 JS 仍在请求旧路径），等 Service Worker 全量接管后即可删除。SW 升至 v1.56。",

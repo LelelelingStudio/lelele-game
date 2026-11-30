@@ -1309,8 +1309,164 @@ function leleleOnReady(fn) {
         });
     }
 
-    // ==================== 灵动岛导航（紧凑版，仅首页） ====================
+
+    // ==================== 浮动灵动岛（2026-11-30） ====================
+    // 设计要点（对齐 Apple 官网观感，同时修掉旧版的两个硬伤）：
+    //  1) position:fixed，永不参与文档流 → 无论展开/收起/出现/消失，都不会让内容跳动；
+    //  2) 迟滞阈值 + 冷却，避免来回抽；出现时上滑淡入，消失时上滑淡出；
+    //  3) 实时高斯模糊：按滚动速度动态调 --lg-blur（14→26px），静止回归 18px；
+    //  4) 液态玻璃：多层渐变 + 边缘高光 + saturate，明暗主题各自一套底色；
+    //  5) 展开按钮把岛变成两行，第二行放「第二重要」按钮（文档/工作室/设置/关于/支持/推荐/随机/语言）。
+    function initFloatingIsland() {
+        if (!(document.body && document.querySelector('.top-bar'))) return;
+        if (document.getElementById('lgIsland')) return;
+
+        var zh = (typeof getLang === 'function' ? getLang() !== 'en' : true);
+        var island = document.createElement('div');
+        island.id = 'lgIsland';
+        island.className = 'lg-island';
+        island.setAttribute('role', 'navigation');
+        island.setAttribute('aria-label', zh ? '快捷导航' : 'Quick navigation');
+        island.innerHTML = [
+            '<div class="lg-island-row">',
+            '  <a class="lg-island-logo" href="/index.html" aria-label="' + (zh ? '回到首页' : 'Home') + '"><img src="/lelelegame.svg" alt=""></a>',
+            '  <a class="lg-island-title" href="/index.html"><span class="zh-inline">了了了游</span><span class="en-inline">lelele Game</span></a>',
+            '  <button type="button" class="lg-island-btn lg-island-search" aria-label="' + (zh ? '搜索' : 'Search') + '">🔍</button>',
+            '  <button type="button" class="lg-island-btn lg-island-submit" aria-label="' + (zh ? '投稿' : 'Submit') + '">✉️</button>',
+            '  <button type="button" class="lg-island-btn lg-island-expand" aria-expanded="false" aria-controls="lgIslandMore" aria-label="' + (zh ? '展开更多' : 'More') + '"><span class="lg-island-chev">⌄</span></button>',
+            '</div>',
+            '<div class="lg-island-more" id="lgIslandMore">',
+            '  <a class="lg-chip" href="/docs.html"><span class="zh-inline">📖 文档</span><span class="en-inline">📖 Docs</span></a>',
+            '  <a class="lg-chip" href="https://leleleling.site/index.html" target="_blank" rel="noopener noreferrer"><span class="zh-inline">🏠 工作室</span><span class="en-inline">🏠 Studio</span></a>',
+            '  <button type="button" class="lg-chip lg-chip-settings"><span class="zh-inline">⚙️ 设置</span><span class="en-inline">⚙️ Settings</span></button>',
+            '  <button type="button" class="lg-chip lg-chip-recommend"><span class="zh-inline">🎯 推荐游戏</span><span class="en-inline">🎯 Recommend</span></button>',
+            '  <button type="button" class="lg-chip lg-chip-random"><span class="zh-inline">🎲 随机游玩</span><span class="en-inline">🎲 Random</span></button>',
+            '  <a class="lg-chip" href="/about.html"><span class="zh-inline">ℹ️ 关于</span><span class="en-inline">ℹ️ About</span></a>',
+            '  <a class="lg-chip" href="https://leleleling.site/support.html" target="_blank" rel="noopener noreferrer"><span class="zh-inline">❤️ 支持我们</span><span class="en-inline">❤️ Support</span></a>',
+            '  <button type="button" class="lg-chip lg-chip-lang"><span class="zh-inline">🌐 English</span><span class="en-inline">🌐 中文</span></button>',
+            '</div>'
+        ].join('');
+        document.body.appendChild(island);
+
+        var more = island.querySelector('#lgIslandMore');
+        var expandBtn = island.querySelector('.lg-island-expand');
+        var searching = false;
+        var inlineInput = null;
+
+        function setExpanded(on) {
+            island.classList.toggle('is-expanded', on);
+            expandBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+            island.querySelector('.lg-island-chev').textContent = on ? '⌃' : '⌄';
+        }
+        expandBtn.addEventListener('click', function () {
+            setExpanded(!island.classList.contains('is-expanded'));
+        });
+
+        // 搜索：岛内就地出现输入框（不跳回页面顶部，避免「岛消失 + 页面跳」）
+        island.querySelector('.lg-island-search').addEventListener('click', function () {
+            if (searching) { closeSearch(); return; }
+            searching = true;
+            setExpanded(false);
+            inlineInput = document.createElement('input');
+            inlineInput.type = 'search';
+            inlineInput.className = 'lg-island-input';
+            inlineInput.placeholder = zh ? '搜索游戏名 / 分类 / 作者' : 'Search games / category / author';
+            inlineInput.setAttribute('aria-label', zh ? '站内搜索' : 'Search the site');
+            var title = island.querySelector('.lg-island-title');
+            title.style.display = 'none';
+            island.querySelector('.lg-island-row').insertBefore(inlineInput, island.querySelector('.lg-island-search'));
+            setTimeout(function () { inlineInput.focus(); }, 260);
+            this.textContent = '×';
+            this.setAttribute('aria-label', zh ? '关闭搜索' : 'Close search');
+            var self = this;
+            inlineInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { closeSearch(); }
+                if (e.key === 'Enter') {
+                    var q = inlineInput.value.trim();
+                    if (q) { window.location.href = '/index.html?q=' + encodeURIComponent(q) + (zh ? '' : '&lang=en'); }
+                }
+            });
+            function closeSearch() {
+                searching = false;
+                if (inlineInput) { inlineInput.remove(); inlineInput = null; }
+                title.style.display = '';
+                self.textContent = '🔍';
+                self.setAttribute('aria-label', zh ? '搜索' : 'Search');
+            }
+            island._lgCloseSearch = closeSearch;
+        });
+
+        // 转发到页面原有按钮，避免重复实现业务逻辑
+        function clickOriginal(id) {
+            var el = document.getElementById(id);
+            if (el) { el.click(); return true; }
+            return false;
+        }
+        island.querySelector('.lg-island-submit').addEventListener('click', function () {
+            if (!clickOriginal('openSubmitGuide')) window.location.href = '/index.html';
+        });
+        island.querySelector('.lg-chip-settings').addEventListener('click', function () { clickOriginal('openSettingsBtn'); });
+        island.querySelector('.lg-chip-recommend').addEventListener('click', function () { clickOriginal('openRecommendGame'); });
+        island.querySelector('.lg-chip-random').addEventListener('click', function () { clickOriginal('randomPlayBtn'); });
+        island.querySelector('.lg-chip-lang').addEventListener('click', function () {
+            if (typeof setLang === 'function') setLang(zh ? 'en' : 'zh');
+        });
+
+        // 明暗主题跟随
+        function syncTheme() {
+            island.classList.toggle('is-dark', document.documentElement.classList.contains('dark-mode'));
+        }
+        syncTheme();
+        new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+        // 出现/消失：迟滞 + 冷却；滚动速度驱动实时模糊
+        var SHOW_AT = 240, HIDE_AT = 140, COOL = 420;
+        var shown = false, lastToggle = 0, lastY = window.scrollY, ticking = false;
+        function frame() {
+            ticking = false;
+            var y = window.scrollY;
+            var dy = Math.abs(y - lastY);
+            lastY = y;
+            // 实时高斯模糊：越快越糊（上限 26px），静止回到 18px
+            var blur = 18;
+            if (dy > 2) blur = Math.min(26, 16 + dy / 6);
+            island.style.setProperty('--lg-blur', blur.toFixed(1) + 'px');
+            // 轻微景深：快滚时略压暗一点，模拟玻璃厚度
+            island.style.setProperty('--lg-tint', (0.55 + Math.min(0.18, dy / 400)).toFixed(2));
+
+            var target = shown;
+            if (!shown && y > SHOW_AT) target = true;
+            else if (shown && y < HIDE_AT) target = false;
+            if (target !== shown) {
+                var now = Date.now();
+                if (now - lastToggle < COOL) return;
+                lastToggle = now;
+                shown = target;
+                island.classList.toggle('is-on', shown);
+                // 岛接管导航：出现时淡出原来的顶栏（原来那堆按钮在手机上会挤成 4 行并压住内容）
+                document.body.classList.toggle('lg-island-on', shown);
+                if (!shown) {
+                    setExpanded(false);
+                    if (island._lgCloseSearch) island._lgCloseSearch();
+                }
+            }
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+        }, { passive: true });
+
+        // 兜底：不支持 backdrop-filter 时用实色，保证可读性
+        var supports = CSS.supports && (CSS.supports('backdrop-filter', 'blur(10px)') || CSS.supports('-webkit-backdrop-filter', 'blur(10px)'));
+        island.classList.toggle('no-blur', !supports);
+        frame();
+    }
+
+    // ==================== 灵动岛导航（旧版，4.0.1，已停用） ====================
+    // 停用原因：它用「sticky + 高度收缩」做 morph，收缩时元素自己在文档流里让出空间，
+    // 内容会被顶上去（用户反馈「一下子收上去，游戏跑到最上面」）。现由 initFloatingIsland()
+    // 的固定定位浮层接管：浮层不占文档流，滚动时内容连续，不可能发生跳动。
     function initIslandNav() {
+        return; // 见 initFloatingIsland()
         const bar = document.querySelector('.top-bar');
         const actions = document.getElementById('topRightActions');
         if (!bar || !actions) return;
@@ -2169,6 +2325,7 @@ function leleleOnReady(fn) {
         initMainSiteAuth();
         initApplyCertGating();
         initIslandNav();
+        initFloatingIsland();
         initCustomBg();
         initSettings();
         initOfflineBanner();

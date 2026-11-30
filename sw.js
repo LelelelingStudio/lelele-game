@@ -1,6 +1,8 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.57 —— 浮动灵动岛（固定定位，不再顶动内容）+ 排行榜 30 天标注与刷新按钮 + 主表瘦身 21KB→12KB；
+ *   改了 common.css / common.js / index.js / index.html 字节，升 CACHE_NAME。
  * ★ v1.56 —— 数据文件更名 main_game_data.json（旧名 lelegame_data.json 暂留兼容副本，待 SW 全面接管后删除）；
  * ★ v1.55 —— 试用期收尾：规则 1.9 补 expired 出处与 daysLeft 口径；changelog 4.8.0 补 daysLeft；
  *   合并 feat/player-tools（倍速/截图/减弱动画/清理向导/lgstore 备份/试用角标）与
@@ -224,7 +226,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.56';
+const CACHE_NAME = 'lelele-pwa-v1.57';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

@@ -1717,3 +1717,201 @@ html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .trial-badge { transition: none; }
 }
+
+/* ============================================================
+   浮动灵动岛（2026-11-30）
+   固定定位浮层：不参与文档流，出现/收起/展开都不会让内容跳动。
+   视觉：液态玻璃 = 多层渐变 + 顶部高光 + saturate(180%) + 动态高斯模糊。
+   ============================================================ */
+.lg-island {
+    position: fixed;
+    left: 50%;
+    top: max(10px, env(safe-area-inset-top));
+    z-index: 900;
+    width: min(720px, calc(100% - 20px));
+    transform: translate(-50%, calc(-100% - 24px));
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    border-radius: 26px;
+    overflow: hidden;
+    color: #0f172a;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .62) 52%, rgba(255, 255, 255, .52) 100%);
+    -webkit-backdrop-filter: blur(var(--lg-blur, 18px)) saturate(180%);
+    backdrop-filter: blur(var(--lg-blur, 18px)) saturate(180%);
+    box-shadow:
+        0 12px 36px rgba(15, 23, 42, .16),
+        0 2px 8px rgba(15, 23, 42, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .75),
+        inset 0 -1px 0 rgba(255, 255, 255, .35);
+    transition:
+        transform .46s cubic-bezier(.22, 1.16, .36, 1),
+        opacity .28s ease;
+    will-change: transform;
+}
+/* 玻璃表面的高光与折射：一条顶部斜向反光 + 左下微光 */
+.lg-island::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 80% at 18% -30%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 62%),
+        radial-gradient(90% 60% at 92% 130%, rgba(120, 170, 255, .18), rgba(255, 255, 255, 0) 70%);
+    opacity: .85;
+    mix-blend-mode: screen;
+}
+.lg-island.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.lg-island.is-dark {
+    color: #e2e8f0;
+    background: linear-gradient(180deg, rgba(17, 24, 39, .82) 0%, rgba(15, 23, 42, .7) 100%);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+
+.lg-island-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 52px;
+    padding: 0 10px 0 12px;
+}
+.lg-island-logo img { height: 24px; width: auto; display: block; }
+.lg-island-title {
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+    margin-right: auto;
+    padding-left: 4px;
+}
+.lg-island-btn {
+    appearance: none;
+    border: none;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    color: inherit;
+    background: rgba(255, 255, 255, .38);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 1px 2px rgba(15, 23, 42, .08);
+    cursor: pointer;
+    transition: transform .16s ease, background .16s ease;
+}
+.lg-island.is-dark .lg-island-btn { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.lg-island-btn:active { transform: scale(.92); }
+.lg-island-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.lg-island-chev { font-size: 13px; display: block; transform: translateY(-1px); }
+
+.lg-island-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 36px;
+    border: none;
+    border-radius: 18px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 14px;
+    color: inherit;
+    background: rgba(255, 255, 255, .5);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55);
+    outline: none;
+}
+.lg-island-input::placeholder { color: rgba(15, 23, 42, .45); }
+.lg-island.is-dark .lg-island-input { background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.lg-island.is-dark .lg-island-input::placeholder { color: rgba(226, 232, 240, .5); }
+
+/* 第二行：第二重要按钮，展开时才增高；固定定位 → 增高不影响页面内容 */
+.lg-island-more {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-height: 0;
+    opacity: 0;
+    padding: 0 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    transition: max-height .3s cubic-bezier(.2, .8, .2, 1), opacity .22s ease, padding .3s ease;
+}
+.lg-island-more::-webkit-scrollbar { display: none; }
+.lg-island.is-expanded .lg-island-more {
+    max-height: 60px;
+    opacity: 1;
+    padding: 0 12px 12px;
+}
+.lg-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 17px;
+    border: none;
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(255, 255, 255, .42);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.lg-island.is-dark .lg-chip { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.lg-chip:active { transform: scale(.96); }
+
+/* 不支持 backdrop-filter：退回不透明底，保证文字可读 */
+.lg-island.no-blur {
+    background: rgba(255, 255, 255, .97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.lg-island.no-blur.is-dark { background: rgba(17, 24, 39, .97); }
+
+@media (max-width: 600px) {
+    .lg-island { width: calc(100% - 16px); border-radius: 24px; }
+    .lg-island-row { height: 50px; gap: 5px; padding: 0 8px 0 10px; }
+    .lg-island-title { font-size: 14px; }
+    .lg-island-btn { width: 36px; height: 36px; border-radius: 18px; font-size: 15px; }
+    .lg-island-logo img { height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lg-island, .lg-island-more, .lg-island-btn, .lg-chip { transition: none; }
+}
+
+/* 排行榜刷新按钮 + 动作区（2026-11-30） */
+.rank-header-actions { display: flex; align-items: center; gap: 6px; }
+.rank-refresh-btn {
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: none; border-radius: 50%;
+    background: rgba(148, 163, 184, .16);
+    color: inherit; font-size: 14px; cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+.rank-refresh-btn:hover { background: rgba(148, 163, 184, .28); }
+.rank-refresh-btn:active { transform: scale(.92); }
+.rank-refresh-btn.is-loading { pointer-events: none; opacity: .7; }
+.rank-refresh-btn.is-loading .rank-refresh-icon { display: inline-block; animation: lg-spin .8s linear infinite; }
+@keyframes lg-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rank-refresh-btn.is-loading .rank-refresh-icon { animation: none; } }
+
+/* 岛出现时隐藏原顶栏（它仍占布局高度，只是不可见/不可点，不会引起跳动） */
+body.lg-island-on .top-bar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .24s ease, visibility .24s ease;
+}
+@media (prefers-reduced-motion: reduce) { body.lg-island-on .top-bar { transition: none; } }

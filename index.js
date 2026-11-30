@@ -881,6 +881,39 @@ function showPreview(game) {
     if (gameCat) tagsHtml += `<span class="preview-tag">${escapeHtml(gameCat)}</span>`;
     if (gameAge) tagsHtml += `<span class="preview-tag age">${escapeHtml(gameAge)}</span>`;
     document.getElementById('prevTags').innerHTML = tagsHtml;
+
+    // 主表为了瘦身不再存 ageRating（只存详情文件）。预览打开后按需拉一次详情补年龄标签，
+    // 拉回来的结果按 id 记忆，重复打开预览不再请求。
+    if (!gameAge) {
+        const previewId = game.id;
+        const cacheKey = 'lgDetail-' + previewId;
+        const paintAge = (detail) => {
+            if (!detail || !currentPreviewGame || currentPreviewGame.id !== previewId) return;
+            const zh = document.documentElement.getAttribute('data-lang') !== 'en';
+            const age = zh ? (detail.ageRating_zh || detail.ageRating_en) : (detail.ageRating_en || detail.ageRating_zh);
+            if (!age) return;
+            const prevTags = document.getElementById('prevTags');
+            if (!prevTags || prevTags.querySelector('.preview-tag.age')) return;
+            const span = document.createElement('span');
+            span.className = 'preview-tag age';
+            span.textContent = age;
+            prevTags.appendChild(span);
+        };
+        try {
+            const cached = sessionStorage.getItem(cacheKey);
+            if (cached) { paintAge(JSON.parse(cached)); }
+            else {
+                fetch(`/game/data/${previewId}.json`, { cache: 'no-cache' })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(d => {
+                        if (!d) return;
+                        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ageRating_zh: d.ageRating_zh, ageRating_en: d.ageRating_en })); } catch (_) {}
+                        paintAge(d);
+                    })
+                    .catch(() => {});
+            }
+        } catch (_) {}
+    }
     
     document.getElementById('btnDetail').onclick = () => {
         const langSuffix = isEn ? '&lang=en' : '';
@@ -1042,8 +1075,8 @@ window.addEventListener("message", function(event) {
 // ==================== 排行榜逻辑 ====================
 (function() {
     const rankLang = {
-        zh: { title: '游戏排名', subtitle: '全站热度榜', more: '查看更多', modalTitle: '前 25 名排行', noData: '暂无数据', played: '次', favUnit: '收藏', points: '排行点', view: '查看详情', tabTotal: '总榜', tabFav: '收藏榜', tabPlay: '游玩榜' },
-        en: { title: 'Top Games', subtitle: 'Global popularity ranking', more: 'View More', modalTitle: 'Top 25 Ranking', noData: 'No data available', played: 'plays', favUnit: 'favorites', points: 'rank points', view: 'Details', tabTotal: 'Overall', tabFav: 'Favorites', tabPlay: 'Plays' }
+        zh: { title: '游戏排名', subtitle: '近 30 天 · 月度热度榜', more: '查看更多', modalTitle: '前 25 名排行 · 近 30 天', noData: '暂无数据', played: '次', favUnit: '收藏', points: '排行点', view: '查看详情', tabTotal: '总榜', tabFav: '收藏榜', tabPlay: '游玩榜' },
+        en: { title: 'Top Games', subtitle: 'Last 30 days · monthly ranking', more: 'View More', modalTitle: 'Top 25 · last 30 days', noData: 'No data available', played: 'plays', favUnit: 'favorites', points: 'rank points', view: 'Details', tabTotal: 'Overall', tabFav: 'Favorites', tabPlay: 'Plays' }
     };
     const ANALYTICS_API = 'https://analytics.leleleling.site/api/breakdown?site=1&cmp=1&limit=1000&dim=path,referrer,event,country,device&range=30d';
     let catalogCache = []; 
@@ -1149,6 +1182,27 @@ window.addEventListener("message", function(event) {
     }
 
     function bindModal() {
+        // 刷新按钮：清掉本地 analytics 缓存后重新拉一次（接口固定 range=30d）
+        const refreshBtn = document.getElementById('rankRefreshBtn');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', async function () {
+                if (refreshBtn.classList.contains('is-loading')) return;
+                refreshBtn.classList.add('is-loading');
+                refreshBtn.setAttribute('aria-busy', 'true');
+                _analyticsCache = null;
+                _analyticsTime = 0;
+                try {
+                    await refreshRankings();
+                    if (window.toast) window.toast(getCurrentLang() === 'en' ? 'Ranking refreshed (last 30 days)' : '排行榜已刷新（近 30 天数据）');
+                } catch (e) {
+                    if (window.toast) window.toast(getCurrentLang() === 'en' ? 'Refresh failed, try again' : '刷新失败，请稍后再试');
+                } finally {
+                    refreshBtn.classList.remove('is-loading');
+                    refreshBtn.removeAttribute('aria-busy');
+                }
+            });
+        }
+
         const openBtn = document.getElementById('openRankModalBtn');
         const modal = document.getElementById('rankModalOverlay');
         const closeBtn = document.getElementById('rankModalCloseBtn');
