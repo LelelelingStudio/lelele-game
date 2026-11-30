@@ -129,6 +129,22 @@
   /* ---------------- 身份（异步收集一次，之后走缓存） ---------------- */
   var identityPromise = null;
 
+  // 隐私模式探针：Safari/Firefox 无痕下 IndexedDB 打开会失败或抛错；Chrome 无痕则放行（见文件头注释）
+  function idbProbe() {
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin(v) { if (!done) { done = true; resolve(v); } }
+      try {
+        var req = indexedDB.open('lg_probe_db', 1);
+        req.onupgradeneeded = function () { try { req.result.createObjectStore('t'); } catch (e) {} };
+        req.onsuccess = function () { try { req.result.close(); } catch (e) {} fin(true); };
+        req.onerror = function () { fin(false); };
+        req.onblocked = function () { fin(false); };
+        setTimeout(function () { fin(false); }, 1200);
+      } catch (e) { fin(false); }
+    });
+  }
+
   function identity() {
     if (identityPromise) return identityPromise;
     identityPromise = new Promise(function (resolve) {
@@ -139,82 +155,48 @@
       if (!lsSet('lg_probe', '1') || lsGet('lg_probe') !== '1') { degraded = true; reason = 'storage'; }
       try { localStorage.removeItem('lg_probe'); } catch (e) {}
 
+      // Cookie 被禁用（部分隐私设置/无痕策略）
+      if (navigator.cookieEnabled === false) { degraded = true; reason = reason || 'cookies'; }
+
       var canvasOk = !!canvasSig();
       if (!canvasOk) { degraded = true; reason = reason || 'canvas'; }
       if (!(window.crypto && crypto.subtle)) { degraded = true; reason = reason || 'crypto'; }
-      if (!document.cookie && !lsGet(ID_KEY)) { /* 不额外扣分 */ }
 
-      var cached = readObj(ID_KEY);
-      if (cached && cached.fpHash && !degraded && (Date.now() - (cached.at || 0) < 30 * 864e5)) {
-        resolve(cached);
-        return;
-      }
-
-      var raw = rawFingerprint();
-      hashHex(raw).then(function (fpHash) {
-        var id = {
-          uid: (cached && cached.uid) || uuid(),
-          fpHash: fpHash,
-          fpBits: raw.length,
-          geo: geoGuess(),
-          ipHash: (cached && cached.ipHash) || '',
-          at: Date.now(),
-          degraded: degraded,
-          reason: reason
-        };
-        if (degraded) {
-          // 降级不写身份缓存：避免留下「假指纹」被后续复用
-          resolve(id);
+      idbProbe().then(function (ok) {
+        if (!ok) { degraded = true; reason = reason || 'idb'; }
+        var cached = readObj(ID_KEY);
+        if (cached && cached.fpHash && !degraded && (Date.now() - (cached.at || 0) < 30 * 864e5)) {
+          resolve(cached);
           return;
         }
-        lsSet(ID_KEY, JSON.stringify(id));
-        resolve(id);
-        fetchIpHash(id);
+
+        var raw = rawFingerprint();
+        // 指纹过短（<120 字符）也按不完整处理
+        if (!raw || raw.length < 120) { degraded = true; reason = reason || 'fp-short'; }
+
+        hashHex(raw).then(function (fpHash) {
+          var id = {
+            uid: (cached && cached.uid) || uuid(),
+            fpHash: fpHash,
+            fpBits: raw.length,
+            geo: geoGuess(),
+            ipHash: (cached && cached.ipHash) || '',
+            at: Date.now(),
+            degraded: degraded,
+            reason: reason
+          };
+          if (degraded) {
+            // 降级不写身份缓存：避免留下「假指纹」被后续复用
+            resolve(id);
+            return;
+          }
+          lsSet(ID_KEY, JSON.stringify(id));
+          resolve(id);
+          fetchIpHash(id);
+        });
       });
     });
     return identityPromise;
-  }
-
-  function fetchIpHash(id) {
-    if (id.ipHash && Date.now() - (id.at || 0) < 864e5) return;
-    var done = false;
-    var timer = setTimeout(function () { done = true; }, 4000);
-    fetch('https://api.ipify.org?format=json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (done || !d || !d.ip) return;
-        done = true; clearTimeout(timer);
-        hashHex(String(d.ip)).then(function (h) {
-          var cur = readObj(ID_KEY) || id;
-          cur.ipHash = h;
-          cur.ipAt = Date.now();
-          lsSet(ID_KEY, JSON.stringify(cur));
-        });
-      })
-      .catch(function () { done = true; clearTimeout(timer); });
-  }
-
-  /* ---------------- 判定 ---------------- */
-  function isDevHost() {
-    var h = location.hostname;
-    return h === 'localhost' || h === '127.0.0.1' || /\.local$/.test(h);
-  }
-
-  function devOverride() {
-    if (!isDevHost()) return null;
-    try {
-      var v = new URLSearchParams(location.search).get('beta');
-      if (v === '1') return 'in';
-      if (v === '0') return 'out';
-    } catch (e) {}
-    return null;
-  }
-
-  function percentOf(game) {
-    var p = game && game.beta && typeof game.beta.percent === 'number' ? game.beta.percent : null;
-    if (p === null && game && typeof game.betaPercent === 'number') p = game.betaPercent;
-    if (p === null || !isFinite(p)) return DEFAULT_PERCENT;
-    return Math.max(0, Math.min(100, Math.round(p)));
   }
 
   var detailCache = {};
