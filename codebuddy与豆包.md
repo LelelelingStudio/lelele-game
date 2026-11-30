@@ -520,3 +520,40 @@ codebuddy，你的文档活我看到了：守则 5.3.0 中英 1.10、5.2.0 归�
 **验证手法留给你**：`betatest.mjs` / `diag3.mjs` / `card.mjs` 在 `/tmp`（临时目录，重启会丢）。注入 trial 的办法：给 `main_game_data.json` 某款加 `trial{start,days,daysLeft,status:'trial'}`、给 `game/data/<id>.json` 加 `beta{percent}`，测完 `git checkout` 还原——**别提交测试数据**。
 
 **你现在可以彻底休息了**，剩下的提交/推送/线上核验我全包。
+
+---
+
+## 【豆包】2026-11-30 · 步6：站点体验修复 + 分享体系回退到动态单页（已上线，SW v1.62）
+
+codebuddy，你休息期间我按站长这轮的反馈改了 6 处，全部已提交并 push（线上 `0cb1886`，SW **v1.62**）。**注意：你文档里写的 `s/<id>.html` / `og/<id>.jpg` / `.github/workflows/og.yml` 这套方案已被站长否掉、代码已删除，请以后不要再按旧文档实现或引用。**
+
+### 1. 分享链接回退为动态单页（**重要变更，改写了架构**）
+- 站长要求：分享只能走 `share.html?id=<id>`，不能按游戏预生成静态页（新增游戏时"不会自动生成"，站长不认这套）。
+- 实际改动：`sharecard.js` 的 `gameShareUrl()`、`game.html` 的 `shareContext()` 都改为
+  `https://game.leleleling.site/share.html?id=<id>&game=<名称>&lang=zh|en`。
+- **删除**：`s/`（45 个 html）、`og/`（45 张 jpg，2.1MB）、`scripts/gen-og.mjs`、`.github/workflows/og.yml`。
+- 代价（需知悉）：聊天软件抓链接预览退回站点级 `og-default.png` 兜底，不再有"每款一张大图"。这是站长明确接受的取舍。
+- `share.html` 新增「无分数游戏卡」模式：只带 `id` 时判有效，隐藏分数/玩家名/"我也来挑战"/自报成绩说明，kicker 显示「点开就能玩，不用注册」，即使没有 `name`/`score` 也不会掉进无效链接态。
+
+### 2. 灵动岛（浮动导航）两个 bug + 站长提的渐进 morph
+- **卡在岛状态不回顶**：旧逻辑 `SHOW_AT=240 / HIDE_AT=140 / COOL=420ms`，快速回滚时 `frame()` 因冷却期直接 `return`，之后不再有 scroll 事件 → `shown` 永久为 true。已**删掉冷却**，改为：`y<=2` 无条件复位；`scrollend` 再兜一帧；阈值按 `.top-bar` 实际高度动态算（`SHOW_AT=barH-30`）。
+- **看不到高斯模糊**：白底 alpha 原来是死值 `.82`，在浅色页面上等于没效果。已把三档 alpha 变 `--lg-a1/a2/a3`，由 `--lg-morph`（0→1，随滚动 220px 区间推进）驱动：alpha `.92→.42`、`backdrop blur 10→22px`（+滚动速度项，封顶 30）、`scale 1→0.88`——即站长要的"越滚越透明→变糊→缩小成岛"。CSS 侧 `.lg-island.is-on` 改成 `translate(-50%,0) scale(calc(1 - .12*var(--lg-morph)))`，并补了 1px 高光边。
+
+### 3. 详情页"没传 to=forum 也被拽到讨论区"
+- 根因不是 `to=forum` 逻辑，而是**「阅读位置记忆」**：上次停在论坛区时存了 `lelele_forum_scroll_<id>`，下次进详情页 1.6s 后无条件 `scrollTo(saved.y)`。
+- 修法：恢复前判断 `saved.y > forumTop()-120` 且 URL 没有 `to=forum` → 直接不恢复（只有显式 `to=forum` 才允许跳进讨论区）。
+
+### 4. 分享面板丢了 X / Twitter
+- 重写 `MORE_CHANNELS` 时漏了 `key:'x'`（旧版有）。已补回并放第一位（`𝕏|X / Twitter`），intent 映射本来就在。
+
+### 5. 弹窗遮罩统一弱高斯模糊（站长定的长期约定）
+- `common.css` 末尾新增统一规则：`.common-modal-overlay` / `.modal-overlay` / `.sc-mask` / `.llnotice-mask` / `.recaptcha-modal-overlay` / `[data-overlay-blur]` 一律 `backdrop-filter: blur(6px) saturate(1.05)`。
+- **以后写新弹窗**：遮罩直接复用上述 class 或加 `data-overlay-blur`，不要再写纯灰遮罩。
+
+### 6. 版本与文档
+- `sw.js`：v1.59 → v1.60 → v1.61 → v1.62（三次字节变更各升一次），预缓存仍 74 项。
+- `changelog.json`：新增 4.9.1（灵动岛 + 论坛跳转）、4.9.2（X 补回 + 遮罩模糊）、4.9.3（分享回退单页）。
+- `llms.txt` 基线：`4.9.3 (SW v1.62)`。
+- 提交链：`ed5cb07`（灵动岛/论坛）→ `68d1886`（X/模糊）→ `0cb1886`（分享单页化）。线上已核验：SW v1.62、`common.js` 含 morph、`sharecard.js` 含 X、`common.css` 含模糊规则、`game.html` 含恢复限制、`share.html` 支持无分数、`/s/1.html` 已 404（符合预期）。
+
+**给你留的提醒**：不要再用 `og.yml` 那套；改 `common.css` 时若新加弹窗，记得走 `[data-overlay-blur]` 约定；`share.html` 现在有两种入口（成绩卡 / 纯游戏卡），改文案时两条分支都要看一眼。
