@@ -293,7 +293,7 @@ function leleleOnReady(fn) {
         if (sessionStorage.getItem(sessionKey)) return;
 
         // 异步去匹配游戏名并统计
-        window.leleleFetch(`${MAIN_SITE_URL}/lelegame_data.json`)
+        window.leleleFetch(`${MAIN_SITE_URL}/main_game_data.json`)
             .then(res => res.json())
             .then(games => {
                 const currentPath = window.location.pathname;
@@ -1776,7 +1776,7 @@ function leleleOnReady(fn) {
 
     function loadGamesForPalette() {
         if (paletteGames) return Promise.resolve(paletteGames);
-        return window.leleleFetch('/lelegame_data.json', {}, 6000)
+        return window.leleleFetch('/main_game_data.json', {}, 6000)
             .then((r) => (r.ok ? r.json() : []))
             .then((d) => {
                 paletteGames = Array.isArray(d) ? d : (d.games || []);

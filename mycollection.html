@@ -319,7 +319,7 @@
         // 分组下拉和卡片要跟着语言切，监听一下
         window.addEventListener('langChanged', refresh);
 
-        fetch('/lelegame_data.json', { cache: 'no-cache' })
+        fetch('/main_game_data.json', { cache: 'no-cache' })
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (list) { catalog = Array.isArray(list) ? list : []; })
             .catch(function () { catalog = []; })
@@ -338,7 +338,7 @@
         var strip = document.getElementById('mcRecentStrip');
         if (!box || !strip || !ids.length) return;
         function isEn() { return document.documentElement.getAttribute('data-lang') === 'en'; }
-        fetch('/lelegame_data.json', { cache: 'force-cache' })
+        fetch('/main_game_data.json', { cache: 'force-cache' })
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (games) {
                 var matched = ids.map(function (id) { return games.find(function (g) { return String(g.id) === id; }); }).filter(Boolean);

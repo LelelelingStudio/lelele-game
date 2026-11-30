@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """生成 sitemap.xml 与 sitemap.html。
 
-单一数据来源：lelegame_data.json、authors/index.json、仓库根目录的 HTML。
+单一数据来源：main_game_data.json、authors/index.json、仓库根目录的 HTML。
 以后再新增游戏/作者/页面，直接跑：
 
     python3 scripts/gen-sitemap.py            # lastmod 用今天
@@ -79,7 +79,7 @@ def abs_url(path):
 
 
 def collect():
-    games = load('lelegame_data.json')
+    games = load('main_game_data.json')
     authors = load('authors/index.json')
 
     # 本地/站内游戏本体页：url 为站内绝对路径的那些

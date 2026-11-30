@@ -484,7 +484,7 @@
 
   function loadGame() {
     if (!gameId) { showMsg(isEn() ? 'Missing ?id= parameter.' : '缺少 ?id= 参数。'); return; }
-    fetchJSON('/lelegame_data.json?t=' + Date.now())
+    fetchJSON('/main_game_data.json?t=' + Date.now())
       .then(function (list) {
         _catalogCache = Array.isArray(list) ? list : [];
         game = _catalogCache.find(function (g) { return String(g.id) === String(gameId); });

@@ -13,7 +13,7 @@
 
 ---
 
-## 文件一：`lelegame_data.json` 里追加的一条记录
+## 文件一：`main_game_data.json` 里追加的一条记录
 
 这是首页列表用的精简记录，是**一个 JSON 对象**（追加到现有数组末尾）。
 
@@ -39,7 +39,7 @@
 
 | 字段 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `id` | ✅ | number | 数字。下一个 id = 当前 `lelegame_data.json` 最大 id + 1（当前最大 **32**，下一个用 **33**）；确认 `game/data/<id>.json` 不存在 |
+| `id` | ✅ | number | 数字。下一个 id = 当前 `main_game_data.json` 最大 id + 1（当前最大 **32**，下一个用 **33**）；确认 `game/data/<id>.json` 不存在 |
 | `name_zh` | ✅ | string | 中文名 |
 | `name_en` | ✅ | string | 英文名 |
 | `icon` | ✅ | string | 单个 emoji |

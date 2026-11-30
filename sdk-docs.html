@@ -163,7 +163,7 @@
                 <p class="api-desc"><span class="zh-inline">逐一探测主站与专属部署来源是否被后端正确放行，返回每个来源的通过情况。审核前须通过。</span><span class="en-inline">Probe whether the main-site and dedicated-deployment origins are correctly allowed by your backend, reporting each origin's result. Must pass before approval.</span></p>
             </div>
 
-            <h3><span class="zh-inline">数据字段（lelegame_data.json，向后兼容）</span><span class="en-inline">Data fields (lelegame_data.json, backward compatible)</span></h3>
+            <h3><span class="zh-inline">数据字段（main_game_data.json，向后兼容）</span><span class="en-inline">Data fields (main_game_data.json, backward compatible)</span></h3>
             <div class="code">"kind": "external" | "bundle" | "backend",<br>"backend": { "origin": "https://api.example.com", "corsVerifiedAt": "2026-11-29" },<br>"deploy":  { "origin": "https://slug-game.leleleling.site" },<br>"trial":   { "start": "2026-11-29", "days": 7, "daysLeft": 4, "status": "trial" | "active" | "expired" }</div>
             <ul>
                 <li><span class="zh-inline">缺省字段一律按老游戏处理（无角标）；<code>status === 'trial'</code> 才有角标/横幅，<code>active</code> 无痕，<code>expired</code> 显示「已结束测试」。</span><span class="en-inline">Missing fields mean a legacy game (no label); only <code>status === 'trial'</code> gets a label/banner, <code>active</code> is silent, <code>expired</code> shows "trial ended".</span></li>

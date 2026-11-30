@@ -333,7 +333,7 @@
 
             let games = [];
             try {
-                const r = await fetch('/lelegame_data.json', { cache: 'force-cache' });
+                const r = await fetch('/main_game_data.json', { cache: 'force-cache' });
                 if (r.ok) games = await r.json();
             } catch (e) { games = []; }
 
@@ -454,7 +454,7 @@
             if (!ids.length) { card.hidden = true; return; }
             let games = [];
             try {
-                const r = await fetch('/lelegame_data.json', { cache: 'force-cache' });
+                const r = await fetch('/main_game_data.json', { cache: 'force-cache' });
                 if (r.ok) games = await r.json();
             } catch (e) { games = []; }
             const matched = ids.map(id => games.find(g => String(g.id) === String(id))).filter(Boolean);

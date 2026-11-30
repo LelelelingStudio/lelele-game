@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.56 —— 数据文件更名 main_game_data.json（旧名 lelegame_data.json 暂留兼容副本，待 SW 全面接管后删除）；
  * ★ v1.55 —— 试用期收尾：规则 1.9 补 expired 出处与 daysLeft 口径；changelog 4.8.0 补 daysLeft；
  *   合并 feat/player-tools（倍速/截图/减弱动画/清理向导/lgstore 备份/试用角标）与
  *   feat/trial-rules-docs。无新增预缓存文件（仍 71 项），改了预缓存内 html/js 字节，升 CACHE_NAME。
@@ -77,13 +78,13 @@
  *
  * ★ v1.28 (排行榜事件改 id + 兼容旧名) —— 游玩埋点从 play-game_<名称> 改为
  *   play-game_<id>（common.js/index.js/game.html 三处），改名不再切断历史统计。
- *   index.js 归集查找表注册 lelegame_data.json 的 previousNames 旧名别名，旧名事件
+ *   index.js 归集查找表注册 main_game_data.json 的 previousNames 旧名别名，旧名事件
  *   与新 id 事件合并到同一游戏 id，展示名从 json 读当前名；id32 加 previousNames
  *   ["打僵尸"]，其历史 52 次旧名游玩重新归位。本地 gamecheck.html + analytics 仓库
  *   gamecheck.html 同步改为按 id 聚合、兼容旧名事件、展示读 json。字节变升版本清缓存。
  *
  * ★ v1.27 (改名) —— id=32 中文名「打僵尸」→「集装箱特区」（英文 3D Warehouse District
- *   不变）：lelegame_data.json / game/data/32.json 的 name_zh、noticetodeveloper.json 一条
+ *   不变）：main_game_data.json / game/data/32.json 的 name_zh、noticetodeveloper.json 一条
  *   历史告示标题与正文的《打僵尸》、站点地图（脚本重建）同步；详情 updateLog 里「让僵尸
  *   死的更快」是玩法描述非游戏名，保留。数据 json 走 network-first 运行时缓存，升版本号
  *   清旧缓存确保改名即时生效。
@@ -218,12 +219,12 @@
  * v1.3 策略（目标是国内外都快）：
  *   1) 页面 / 自有 JS、CSS / 图标 / 自托管 vendor：stale-while-revalidate
  *      —— 命中缓存立即返回（秒开），后台再拉新版本更新缓存，下次访问即最新。
- *   2) 数据 JSON（lelegame_data.json / authors/* / 公告等）：network-first
+ *   2) 数据 JSON（main_game_data.json / authors/* / 公告等）：network-first
  *      但带 1.5s 超时；网络慢/挂起时立刻回退缓存，绝不把页面拖住。
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.55';
+const CACHE_NAME = 'lelele-pwa-v1.56';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
@@ -303,7 +304,7 @@ const ASSETS_TO_CACHE = [
 ];
 
 // 易变数据：必须尽快拿到新版本，但网络慢时要快速回退缓存
-const DATA_PATH_RE = /(?:\/|^)(lelegame_data\.json|authors\/index\.json|authors\/data\/\d+\.json|game\/data\/\d+\.json|announcements\.json|noticetodeveloper\.json|activity_whole\.json|special_common\.json|changelog\.json|manifest-(?:zh|en)\.json)$/;
+const DATA_PATH_RE = /(?:\/|^)((?:main_game_data|lelegame_data)\.json|authors\/index\.json|authors\/data\/\d+\.json|game\/data\/\d+\.json|announcements\.json|noticetodeveloper\.json|activity_whole\.json|special_common\.json|changelog\.json|manifest-(?:zh|en)\.json)$/;
 
 self.addEventListener('install', (e) => {
     e.waitUntil(

@@ -267,13 +267,13 @@ function computeForYou(list, limit) {
     return scored.slice(0, limit || 8).map(x => x.g);
 }
 
-// 共享目录数据缓存：首页 loadGames 与排行榜共用同一份 lelegame_data.json，避免重复请求
+// 共享目录数据缓存：首页 loadGames 与排行榜共用同一份 main_game_data.json，避免重复请求
 let _catalogPromise = null;
 function getCatalog() {
     if (!_catalogPromise) {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 8000);
-        _catalogPromise = fetch('lelegame_data.json', { signal: ctrl.signal })
+        _catalogPromise = fetch('main_game_data.json', { signal: ctrl.signal })
             .then(r => { clearTimeout(timer); return r.ok ? r.json() : []; })
             .catch(() => { clearTimeout(timer); return []; });
     }

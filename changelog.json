@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.8.1",
+    "date": "2026-11-30",
+    "content_zh": "数据文件更名：`lelegame_data.json` → `main_game_data.json`，全站引用（首页、详情、播放、标签、作者、统计、收藏、分享、后台、构建脚本、llms.txt、开发者文档、SDK 文档）已同步更新。旧文件名暂时保留一份同内容副本做兼容（老用户浏览器里缓存的旧 JS 仍在请求旧路径），等 Service Worker 全量接管后即可删除。SW 升至 v1.56。",
+    "content_en": "Data file renamed: `lelegame_data.json` → `main_game_data.json`; every reference (home, detail, player, tag, author, stats, collection, share, admin, build scripts, llms.txt, developer and SDK docs) was updated. A temporary copy remains at the old name for compatibility, because browsers holding cached old JS still request the old path; it can be deleted once the Service Worker has fully taken over. SW bumped to v1.56."
+  },
+  {
     "version": "4.8.0",
     "date": "2026-11-29",
     "content_zh": "中版本 4.8.0：《游戏守则》升级至 5.2.0，明确三种提交与运行形态（外链 / 前端包 / 带后端），引入测试期制度（普通 3 天、带后端 7 天，到期自动转正式、期间不得收费与超范围收集数据），并规定带后端的 CORS 两来源与专属域名要求。开发者文档第三章重写（三形态流程图 + 后端握手示例 + 测试期时间线 + FAQ 三条），SDK 文档新增「带后端的游戏」一节。5.1.0 守则已原样归档为独立页面。本版同时上线开发者工具侧：播放器倍速（0.5/1/1.5/2×，仅同源游戏）、一键截图、本地最近打开、讨论区直达链接复制、三档减弱动画、清理向导（浏览历史/收藏与统计/离线游戏分组）、离线包导入校验与全量备份/恢复、以及试用期角标（首页卡片胶囊+详情页窄横幅+播放页浮层，只按 trial.status 显示，不置灰不降权）。数据字段 kind/backend/deploy/trial 向后兼容，缺省按老游戏处理；给游戏加 trial 字段即自动显示角标，无需改代码。剩余天数由服务端下发 trial.daysLeft（前端不得用本地日期推算，取不到就只显示「测试中」），status 为 expired 时显示灰色「测试已结束」；trial 只需写入 lelegame_data.json 一处，详情页会自动从主列表兜底，game/data/*.json 无需填写。",

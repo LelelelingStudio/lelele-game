@@ -99,7 +99,7 @@ const n = v => Number(v || 0).toLocaleString();
 
 async function loadGameList() {
     try {
-        const res = await fetch('/lelegame_data.json', { cache: 'no-store' });
+        const res = await fetch('/main_game_data.json', { cache: 'no-store' });
         const list = res.ok ? await res.json() : [];
         $('gameList').innerHTML = list.map(g => `<option value="${g.id}">${g.name_zh || g.name_en}</option>`).join('');
     } catch (e) {}

@@ -91,7 +91,7 @@ function gameDetail(data, existing) {
 
 export function genAddGame(data) {
   validateGameCommon(data);
-  const p = 'lelegame_data.json';
+  const p = 'main_game_data.json';
   const arr = readJson(p);
   if (arr.some(g => g.id === data.id)) fail('主列表已存在 id ' + data.id);
   arr.push(gameListItem(data));
@@ -107,7 +107,7 @@ export function genUpdateGame(data) {
   const dp = path.join('game', 'data', data.id + '.json');
   let existing = {};
   try { existing = readJson(dp); } catch { fail('详情文件不存在 id ' + data.id); }
-  const p = 'lelegame_data.json';
+  const p = 'main_game_data.json';
   const arr = readJson(p);
   const idx = arr.findIndex(g => g.id === data.id);
   if (idx < 0) fail('主列表无 id ' + data.id);
@@ -180,7 +180,7 @@ export function genAddNotice(data) {
 // 原 sync-authors.yml 负责的 games_count 统计，改由本脚本在每次 Action 末尾重算。
 export function recomputeAuthorCounts() {
   let games = [];
-  try { games = readJson('lelegame_data.json'); } catch { games = []; }
+  try { games = readJson('main_game_data.json'); } catch { games = []; }
   const counts = new Map();
   for (const g of games) {
     if (g && g.author !== undefined && g.author !== null) {

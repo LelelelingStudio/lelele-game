@@ -348,7 +348,7 @@
         actions.appendChild(btn);
 
         // 异步拿游戏信息：只对本站自托管的游戏显示按钮
-        window.leleleFetch('/lelegame_data.json', {}, 6000)
+        window.leleleFetch('/main_game_data.json', {}, 6000)
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (list) {
                 var id = '';

@@ -376,7 +376,7 @@
             try {
                 const ctrl = new AbortController();
                 const timer = setTimeout(() => ctrl.abort(), 8000);
-                const res = await fetch('lelegame_data.json', { signal: ctrl.signal });
+                const res = await fetch('main_game_data.json', { signal: ctrl.signal });
                 clearTimeout(timer);
                 if (res.ok) {
                     allGamesData = await res.json();
@@ -665,7 +665,7 @@
                 if (!_contribCache) {
                     const [authors, games, followers] = await Promise.all([
                         typeof window.fetchAuthors === 'function' ? window.fetchAuthors().catch(() => []) : Promise.resolve([]),
-                        fetch('lelegame_data.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []),
+                        fetch('main_game_data.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []),
                         (window.FollowUI && typeof window.FollowUI.getFollowerCounts === 'function')
                             ? window.FollowUI.getFollowerCounts().catch(() => ({})) : Promise.resolve({})
                     ]);

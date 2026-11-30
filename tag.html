@@ -125,7 +125,7 @@
 
         if (!tag) { showEmpty([]); return; }
 
-        fetch('/lelegame_data.json', { cache: 'no-store' })
+        fetch('/main_game_data.json', { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (list) {
                 list = Array.isArray(list) ? list : [];

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const RESOLVED = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'admin-apply.mjs');
 
 function makeFixtures(dir) {
-  fs.writeFileSync(path.join(dir, 'lelegame_data.json'), JSON.stringify([
+  fs.writeFileSync(path.join(dir, 'main_game_data.json'), JSON.stringify([
     { id: 1, name_zh: '测试', name_en: 'Test', icon: '🎮', category_zh: '休闲', category_en: 'Casual', type: 'local', ageRating_zh: '全年龄', ageRating_en: 'All Ages', author: '1', url: 'https://x.com' }
   ], null, 2));
   fs.mkdirSync(path.join(dir, 'authors'), { recursive: true });
@@ -48,8 +48,8 @@ const gameData = (over) => Object.assign({
 
 test('add-game：正常生成主列表 + 详情', () => {
   const r = mod.genAddGame(gameData());
-  assert.deepEqual(r.files, ['lelegame_data.json', path.join('game', 'data', '2.json')]);
-  const games = JSON.parse(fs.readFileSync('lelegame_data.json', 'utf8'));
+  assert.deepEqual(r.files, ['main_game_data.json', path.join('game', 'data', '2.json')]);
+  const games = JSON.parse(fs.readFileSync('main_game_data.json', 'utf8'));
   assert.equal(games.length, 2);
   assert.equal(games[1].id, 2);
   assert.equal(games[1].author, '1'); // 字符串
@@ -78,7 +78,7 @@ test('update-game：两处同步更新', () => {
   fs.writeFileSync('game/data/1.json', JSON.stringify({ id: 1, name_zh: '旧', author: '1', url: 'https://old.com', version: 'v0.9' }, null, 2));
   const r = mod.genUpdateGame(gameData({ id: 1, url: 'https://updated.com', name_zh: '改后' }));
   assert.equal(r.files.length, 2);
-  const games = JSON.parse(fs.readFileSync('lelegame_data.json', 'utf8'));
+  const games = JSON.parse(fs.readFileSync('main_game_data.json', 'utf8'));
   assert.equal(games[0].url, 'https://updated.com');
   const detail = JSON.parse(fs.readFileSync('game/data/1.json', 'utf8'));
   assert.equal(detail.url, 'https://updated.com');
@@ -164,7 +164,7 @@ test('edit-author：id 不存在失败', () => {
 });
 
 test('recomputeAuthorCounts：按主列表统计作品数并删孤儿文件', () => {
-  fs.writeFileSync('lelegame_data.json', JSON.stringify([
+  fs.writeFileSync('main_game_data.json', JSON.stringify([
     { id: 1, author: '1' }, { id: 2, author: '1' }, { id: 3, author: '3' }
   ], null, 2));
   fs.mkdirSync('authors/data', { recursive: true });

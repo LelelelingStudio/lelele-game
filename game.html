@@ -1497,7 +1497,7 @@
             }
 
             // 与详情请求并行发出，不串行等待；SW 已缓存主列表，开销近乎为零
-            window.leleleFetch('lelegame_data.json')
+            window.leleleFetch('main_game_data.json')
                 .then(r => r.ok ? r.json() : [])
                 .then(list => {
                     if (Array.isArray(list)) {
@@ -1527,7 +1527,7 @@
                 }
                 
                 console.warn(`未找到详细数据，尝试从主列表加载 ID: ${currentGameId}`);
-                const baseRes = await window.leleleFetch('lelegame_data.json');
+                const baseRes = await window.leleleFetch('main_game_data.json');
                 if (baseRes.ok) {
                     const baseData = await baseRes.json();
                     const baseGame = baseData.find(g => String(g.id) === String(currentGameId));

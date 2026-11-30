@@ -67,7 +67,7 @@ Developers add one script to their game to access platform capabilities:
 - Leaderboards and ratings are honor-system (client-reported, no anti-cheat); the platform stores and serves all data.
 - Full API reference and examples: https://game.leleleling.site/sdk-docs.html
 
-Games newly submitted from 2026-11-28 must integrate the SDK (at minimum submitScore); see the Game Rules. From Rules 5.2.0, three submission forms (external / bundle / backend) and a trial period (3 or 7 days) apply; backend games must allow two CORS origins. Trial data uses `trial: { start, days, daysLeft, status }` with status `trial` / `active` / `expired`; `daysLeft` is computed and supplied by the server (never from local dates), with a gray "Testing ended" label for `expired`. Write the trial field only in `lelegame_data.json` — the detail page falls back to the main list automatically, so `game/data/*.json` need not be edited.
+Games newly submitted from 2026-11-28 must integrate the SDK (at minimum submitScore); see the Game Rules. From Rules 5.2.0, three submission forms (external / bundle / backend) and a trial period (3 or 7 days) apply; backend games must allow two CORS origins. Trial data uses `trial: { start, days, daysLeft, status }` with status `trial` / `active` / `expired`; `daysLeft` is computed and supplied by the server (never from local dates), with a gray "Testing ended" label for `expired`. Write the trial field only in `main_game_data.json` — the detail page falls back to the main list automatically, so `game/data/*.json` need not be edited.
 
 Ranking score ("rank points") = net favorites × 5 + plays.
 

@@ -590,7 +590,7 @@
     <script src="/notice.js" defer></script>
     <script>
         // HTML 转义：本页不引 common.js，所有注入 innerHTML 的外部数据（OAuth 昵称、
-        // authors/index.json、lelegame_data.json）必须先过这里，防止 stored XSS 窃取 Supabase 会话。
+        // authors/index.json、main_game_data.json）必须先过这里，防止 stored XSS 窃取 Supabase 会话。
         function escHtml(s) {
             return String(s == null ? '' : s)
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -922,7 +922,7 @@
 
             let allGames = [];
             try {
-                const res = await dashFetch('lelegame_data.json');
+                const res = await dashFetch('main_game_data.json');
                 if (res.ok) allGames = await res.json();
             } catch (e) {
                 console.warn('游戏数据拉取失败/超时', e);

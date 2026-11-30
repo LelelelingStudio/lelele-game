@@ -215,7 +215,7 @@
     async function loadGameNames() {
         if (gameNameMap) return gameNameMap;
         try {
-            const res = await fetch('/lelegame_data.json', { cache: 'no-store' });
+            const res = await fetch('/main_game_data.json', { cache: 'no-store' });
             const list = res.ok ? await res.json() : [];
             gameNameMap = { byId: {}, byName: {} };
             list.forEach(g => {
