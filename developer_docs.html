@@ -537,6 +537,17 @@ export default {
         </div>
         <p>开发者可用 <code>LG.trial.isActive()</code> / <code>LG.trial.daysLeft()</code> 读取测试状态（随 SDK 升级提供），用 <code>LG.env.siteOrigin</code> / <code>LG.env.deployOrigin</code> / <code>LG.env.isTrial</code> 判断运行环境。数据字段约定见 <a href="sdk-docs.html">SDK 文档</a>。</p>
 
+        <h3>3.7 公测抽签（beta.percent）</h3>
+        <p>测试期游戏可以只向一部分玩家开放，用于小范围收集反馈。在游戏详情数据 <code>game/data/&lt;id&gt;.json</code> 中加一个字段即可：</p>
+        <pre><code>"beta": { "percent": 25 }   // 整数 0–100，缺省 25</code></pre>
+        <ul>
+            <li><code>0</code> 关闭抽签（全员可玩）；<code>100</code> 公开公测；介于其间则按比例抽签。只有 <code>trial.status === 'trial'</code> 的游戏参与抽签，<code>active</code> / <code>expired</code> 全员可玩。</li>
+            <li>抽签是<strong>确定性</strong>的：按玩家本地标识、游戏 id 与测试开始日期分桶，清缓存不会重抽。隐私模式或指纹/本地存储不可用时一律按未中签处理。</li>
+            <li>未中签玩家只看到游戏名与图标，其余内容模糊，不能评分/收藏，但可以分享；公测游戏不进入相似推荐池；分享卡一律模糊并带「🧪」角标。</li>
+            <li>比例只写这一处，前端自动读取并缓存 24 小时——改比例后老用户最多 24 小时后生效，无需清缓存。</li>
+        </ul>
+        <p>抽签只是体验层展示、不是访问控制；游戏地址本身仍可直接打开。完整规则见 <a href="game_rules.html">游戏守则 1.10</a>，字段说明见 <a href="sdk-docs.html">SDK 文档</a>。</p>
+
         <h2>第四章 常见问题 (FAQ)</h2>
         <p><strong>Q: 为什么我在后台看不到我的游戏？</strong></p>
         <p>A: 请检查您填写的“显示名称”是否与投稿时登记的开发者名称完全一致（区分大小写与空格）。</p>
@@ -749,6 +760,17 @@ export default {
             <div class="tt-step"><b>Exceptions</b>Violations may end the trial and delist early; submitters may also request early promotion.</div>
         </div>
         <p>Developers can read trial state with <code>LG.trial.isActive()</code> / <code>LG.trial.daysLeft()</code> (shipped with the SDK upgrade), and detect the environment with <code>LG.env.siteOrigin</code> / <code>LG.env.deployOrigin</code> / <code>LG.env.isTrial</code>. See the <a href="sdk-docs.html">SDK docs</a> for field conventions.</p>
+
+        <h3>3.7 Closed-Beta Lottery (beta.percent)</h3>
+        <p>Trial-period games can be opened to a subset of players to gather feedback from a small group. Add one field to the game detail data <code>game/data/&lt;id&gt;.json</code>:</p>
+        <pre><code>"beta": { "percent": 25 }   // integer 0–100, default 25</code></pre>
+        <ul>
+            <li><code>0</code> disables the lottery (everyone can play); <code>100</code> makes the beta fully public; values in between select by percentage. Only games with <code>trial.status === 'trial'</code> participate; <code>active</code> / <code>expired</code> are open to everyone.</li>
+            <li>The lottery is <strong>deterministic</strong>: players are bucketed by local identifier, game id and trial start date, so clearing the cache does not re-roll. In private mode or when fingerprinting / local storage is unavailable, players are always treated as not selected.</li>
+            <li>Non-selected players see only the name and icon with all other content blurred; they cannot rate or favorite, but can still share. Beta games are excluded from similar-game recommendations, and share cards are always blurred with a "🧪" label.</li>
+            <li>Set the rate in this one place; the front end reads and caches it for 24 hours, so existing players pick up a rate change within 24 hours without clearing their cache.</li>
+        </ul>
+        <p>The lottery is presentation-layer only, not access control — the game address can still be opened directly. See <a href="game_rules.html">Game Rules 1.10</a> for the full rules and <a href="sdk-docs.html">SDK docs</a> for field details.</p>
 
         <h2>Chapter 4 FAQ</h2>
         <p><strong>Q: Why can't I see my game in the Dashboard?</strong></p>

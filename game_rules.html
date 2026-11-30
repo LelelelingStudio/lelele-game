@@ -370,14 +370,14 @@
     <div class="zh-text">
         <h1>📜 了了了游游戏守则</h1>
         <div class="subhead">
-            <span><span class="highlight">版本 5.2.0</span> · 最后更新：2026 年 11 月 29 日</span>
+            <span><span class="highlight">版本 5.3.0</span> · 最后更新：2026 年 11 月 30 日</span>
             <span class="version">📌 适用于所有投稿及展示游戏</span>
         </div>
 
         <div class="notice-box">
             <div class="notice-icon">📢</div>
             <div class="notice-body">
-                <strong>生效提示：</strong>本守则（版本 5.2.0）将于 <strong>2026 年 12 月 6 日</strong> 正式生效，核心变化为「明确投稿的三种提交与运行形态（外链 / 前端包 / 带后端），并引入测试期制度（普通 3 天、带后端 7 天）」。此前 5.1.0 版要求的「新投稿须接入开发者 SDK」及 5.0.0 版要求的「所有游戏必须具备用户协议、隐私政策与服务条款」继续有效。历史版本可在页尾「历史版本」索引查阅。具体更新信息请查看 <a href="https://game.leleleling.site" class="notice-link">了了了游官网</a> 发布的公告通知。
+                <strong>生效提示：</strong>本守则（版本 5.3.0）将于 <strong>2026 年 12 月 7 日</strong> 正式生效，核心变化为「新增公测抽签制度：测试期游戏可按比例抽签开放，未中签玩家只看到游戏名与图标、其余内容模糊，且不可评分收藏、公测游戏不进入相似推荐池」。此前 5.2.0 版的三形态与测试期制度、5.1.0 版「新投稿须接入开发者 SDK」及 5.0.0 版「三项法律协议」要求继续有效。历史版本可在页尾「历史版本」索引查阅。具体更新信息请查看 <a href="https://game.leleleling.site" class="notice-link">了了了游官网</a> 发布的公告通知。
             </div>
         </div>
 
@@ -417,6 +417,19 @@
             <li><strong>测试期限制：</strong>测试期内不得收费、不得进行任何形式的交易或诱导付费；不得超出投稿声明的范围收集、使用用户数据。违反者按第七章处理，平台可立即终止测试期并下架。</li>
             <li><strong>存档风险提示：</strong>测试期内玩家的存档、进度与本地数据<strong>可能被清空或重置</strong>（包括测试提前结束、转正式或游戏调整时）；投稿者须在测试期游戏的显著位置提示玩家这一点，避免争议。</li>
             <li><strong>提前结束：</strong>因违规或投稿者主动申请，平台可提前结束测试期；提前结束不免除违规责任。</li>
+        </ul>
+
+        <h3>1.10 公测抽签</h3>
+        <p>处于测试期（<code>trial.status === 'trial'</code>）的游戏可采用抽签公测；<code>active</code> / <code>expired</code> 游戏全员可玩。抽签规则如下：</p>
+        <ul>
+            <li><strong>中签比例：</strong>由游戏详情数据中的 <code>beta.percent</code>（0–100 的整数，缺省 25）决定：<code>0</code> 表示关闭抽签、<code>100</code> 表示公开公测。该比例只需在游戏详情数据一处填写。</li>
+            <li><strong>确定性分桶：</strong>抽签结果由玩家本地标识、游戏 id 与测试开始日期计算得出；清除浏览器缓存不会重新抽签，同一玩家对同一游戏的中签状态保持稳定。</li>
+            <li><strong>本地标识：</strong>平台会在本地保存由设备与浏览器特征生成的标识及 IP 的哈希值，用于地区统计与抽签稳定性；这些数据仅存于玩家本地、不上报平台服务器，且不参与抽签分桶。平台不借此识别个人身份。</li>
+            <li><strong>降级处理：</strong>当浏览器处于隐私模式、或指纹/本地存储不可用时，一律按<strong>未中签</strong>处理，且不写入任何抽签缓存。</li>
+            <li><strong>体验层性质：</strong>抽签判定仅用于站内体验层展示，<strong>不构成访问控制或安全机制</strong>；游戏资源地址本身仍可能被直接打开。</li>
+            <li><strong>未中签体验：</strong>详情页保留游戏名与图标清晰可见，其余文字、图片、更新日志作<strong>模糊/马赛克处理</strong>，并给出「🔒 公测中」锁定说明与相似游戏推荐；<strong>不可评分、不可收藏，但可以分享</strong>。播放器同样显示锁定页。</li>
+            <li><strong>推荐池：</strong>处于公测抽签的游戏<strong>不进入相似推荐池</strong>，避免未中签玩家从推荐位看到其内容。</li>
+            <li><strong>分享卡：</strong>只要是公测期游戏，<strong>无论玩家是否中签，生成的分享图片一律模糊处理并带「🧪」角标</strong>，避免向未中签玩家泄露游戏画面。</li>
         </ul>
 
         <h2>第二章 游戏内容规范</h2>
@@ -613,14 +626,14 @@
     <div class="en-text">
         <h1>📜 lelele Game Rules</h1>
         <div class="subhead">
-            <span><span class="highlight">Version 5.2.0</span> · Last updated: November 29, 2026</span>
+            <span><span class="highlight">Version 5.3.0</span> · Last updated: November 30, 2026</span>
             <span class="version">📌 Applies to all submitted and displayed games</span>
         </div>
 
         <div class="notice-box">
             <div class="notice-icon">📢</div>
             <div class="notice-body">
-                <strong>Effective Notice:</strong> These Rules (Version 5.2.0) will officially take effect on <strong>December 6, 2026</strong>. The core change is the formal definition of three submission and runtime forms (external link / front-end bundle / with backend) together with a trial-period system (3 days for ordinary games, 7 days for games with a backend). The 5.1.0 requirement to integrate the Developer SDK and the 5.0.0 requirement for an EULA, Privacy Policy and Terms of Service remain in effect. Previous versions are available via the version-history index at the foot of this page. For detailed update information, please refer to the announcement published on the <a href="https://game.leleleling.site" class="notice-link">lelele Game official website</a>.
+                <strong>Effective Notice:</strong> These Rules (Version 5.3.0) will officially take effect on <strong>December 7, 2026</strong>. The core change is a closed-beta lottery system: games in their trial period may be opened to a percentage of players; players who are not selected see only the game name and icon with the rest blurred, cannot rate or favorite the game, and beta games are excluded from the similar-games recommendation pool. The 5.2.0 three-forms and trial-period rules, the 5.1.0 SDK requirement and the 5.0.0 three-legal-agreement requirement remain in effect. Previous versions are available via the version-history index at the foot of this page. For detailed update information, please refer to the announcement published on the <a href="https://game.leleleling.site" class="notice-link">lelele Game official website</a>.
             </div>
         </div>
 
@@ -660,6 +673,19 @@
             <li><strong>Trial restrictions:</strong> during the trial, no charges, transactions or payment inducement are allowed, and user data must not be collected or used beyond the declared scope. Violations are handled under Chapter 7; the Platform may terminate the trial and delist the game immediately.</li>
             <li><strong>Save-data risk:</strong> during the trial, players' saves, progress and local data <strong>may be cleared or reset</strong> (including on early termination, promotion to full listing or game adjustments). Submitters must disclose this prominently in the game during the trial to avoid disputes.</li>
             <li><strong>Early termination:</strong> the Platform may end the trial early due to violations or on the submitter's request; early termination does not absolve violation responsibility.</li>
+        </ul>
+
+        <h3>1.10 Closed-Beta Lottery</h3>
+        <p>Games in their trial period (<code>trial.status === 'trial'</code>) may use a closed-beta lottery; <code>active</code> / <code>expired</code> games are open to everyone. The rules are:</p>
+        <ul>
+            <li><strong>Selection rate:</strong> determined by <code>beta.percent</code> in the game's detail data (an integer 0–100, default 25): <code>0</code> disables the lottery and <code>100</code> makes the beta fully public. The rate only needs to be set in one place in the game detail data.</li>
+            <li><strong>Deterministic bucketing:</strong> the result is computed from a local player identifier, the game id and the trial start date; clearing the browser cache does not re-roll, and a player's selection status for a given game stays stable.</li>
+            <li><strong>Local identifier:</strong> the Platform stores locally an identifier generated from device and browser signals together with a hash of the IP address, for region statistics and lottery stability; this data stays on the player's device, is not uploaded to Platform servers, and is not used in the lottery bucketing. The Platform does not use it to identify individuals.</li>
+            <li><strong>Degraded handling:</strong> when the browser is in private mode, or fingerprinting / local storage is unavailable, the player is always treated as <strong>not selected</strong> and no lottery cache is written.</li>
+            <li><strong>Experience-layer only:</strong> the lottery is used only for on-site presentation and is <strong>not an access-control or security mechanism</strong>; the game's resource address may still be opened directly.</li>
+            <li><strong>Not-selected experience:</strong> the detail page keeps the game name and icon clearly visible while all other text, images and the update log are <strong>blurred / pixelated</strong>, with a "🔒 In beta" lock notice and similar-game suggestions; the player <strong>cannot rate or favorite the game, but can still share it</strong>. The player shows a lock screen as well.</li>
+            <li><strong>Recommendation pool:</strong> games in the closed-beta lottery are <strong>excluded from the similar-games recommendation pool</strong>, so non-selected players cannot discover their content via recommendations.</li>
+            <li><strong>Share card:</strong> for any game in its trial period, <strong>regardless of whether the player was selected, generated share images are always blurred and carry a "🧪" label</strong>, so game visuals are not leaked to non-selected players.</li>
         </ul>
 
         <h2>Chapter 2 Content Standards</h2>
@@ -832,8 +858,8 @@
 
     <!-- 4.0.16：版本历史索引，便于随时查看历史版本规则 -->
     <div class="version-history" role="contentinfo" style="margin:28px 0 8px;text-align:center;font-size:.88rem;color:var(--text-muted,#64748b)">
-        <span class="zh-text">📚 历史版本：<a href="rules-history.html">全部版本索引</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a>（当前 5.2.0）</span>
-        <span class="en-text">📚 Previous versions: <a href="rules-history.html">all versions</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a> (current 5.2.0)</span>
+        <span class="zh-text">📚 历史版本：<a href="rules-history.html">全部版本索引</a> · <a href="game_rules5-2-0.html">5.2.0</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a>（当前 5.3.0）</span>
+        <span class="en-text">📚 Previous versions: <a href="rules-history.html">all versions</a> · <a href="game_rules5-2-0.html">5.2.0</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a> (current 5.3.0)</span>
     </div>
 
 </body>
