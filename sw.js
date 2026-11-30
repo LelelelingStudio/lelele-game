@@ -1,7 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
- * ★ v1.57 —— 浮动灵动岛（固定定位，不再顶动内容）+ 排行榜 30 天标注与刷新按钮 + 主表瘦身 21KB→12KB；
+ * ★ v1.57 —— 浮动灵动岛（固定定位，不再顶动内容）+ 排行榜 30 天标注与刷新按钮 + 主表瘦身 21KB→13KB；
  *   改了 common.css / common.js / index.js / index.html 字节，升 CACHE_NAME。
  * ★ v1.56 —— 数据文件更名 main_game_data.json（旧名 lelegame_data.json 暂留兼容副本，待 SW 全面接管后删除）；
  * ★ v1.55 —— 试用期收尾：规则 1.9 补 expired 出处与 daysLeft 口径；changelog 4.8.0 补 daysLeft；
