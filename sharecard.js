@@ -479,6 +479,7 @@
     }
 
     var MORE_CHANNELS = [
+        { key: 'x', icon: '𝕏|X / Twitter' },
         { key: 'weibo', icon: '🟠|' + '微博' },
         { key: 'qzone', icon: '💠|' + 'QQ空间' },
         { key: 'telegram', icon: '✈️|Telegram' },

@@ -6,6 +6,7 @@
  *   game_rules/rules-history/developer_docs/sdk-docs 字节，升 CACHE_NAME。
  *   （v1.58 已由豆包用于公测抽签+分享体系上线，此处接续升版避免打架。）
  *
+ * ★ v1.61 —— 分享面板补回 X/Twitter；弹窗遮罩统一弱高斯模糊（blur 6px 约定）。
  * ★ v1.60 —— 灵动岛渐进 morph（越滚越透明/越糊/越小，回顶无条件复位）+ 修复详情页无 to=forum 却自动跳到论坛；
  *   改了 common.js/common.css/game.html 字节，升 CACHE_NAME。
  * ★ v1.58 —— 公测抽签（beta.js）+ 分享体系重做（sharecard.js 文案/角标/5+更多渠道、share.html 大图版、
@@ -236,7 +237,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.60';
+const CACHE_NAME = 'lelele-pwa-v1.61';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

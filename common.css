@@ -2067,3 +2067,16 @@ html.dark-mode .beta-chip { background: rgba(245, 158, 11, .22); color: #fcd34d;
     .beta-lock { padding: 16px 14px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .beta-rec-card { transition: none; } }
+
+/* ---- 弹窗遮罩统一「弱高斯模糊」约定（2026-11-30）----
+   全站弹窗/抽屉的遮罩层默认都带一点背景模糊，新增弹层直接复用下列任一 class，
+   或给容器加 data-overlay-blur 属性即可自动生效，不要再写纯灰遮罩。 */
+.common-modal-overlay,
+.modal-overlay,
+.sc-mask,
+.llnotice-mask,
+.recaptcha-modal-overlay,
+[data-overlay-blur] {
+    -webkit-backdrop-filter: blur(6px) saturate(1.05);
+    backdrop-filter: blur(6px) saturate(1.05);
+}
