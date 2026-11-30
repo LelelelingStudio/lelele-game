@@ -215,3 +215,29 @@ html.dark-mode .forum-link-btn.copied { color: #86efac; background: rgba(34, 197
     box-shadow: 0 0 0 2px rgba(79, 70, 229, .35);
     transition: box-shadow .4s ease;
 }
+
+/* ===== 讨论区「重新加载」按钮：常驻，标题右侧 ===== */
+.forum-head { position: relative; }
+.forum-head-actions { margin-left: auto; flex: 0 0 auto; }
+.forum-reload {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 999px;
+    border: 1px solid rgba(79, 70, 229, .22);
+    background: rgba(79, 70, 229, .08);
+    color: #4f46e5; font-size: .78rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    transition: background .18s ease, color .18s ease, opacity .18s ease;
+}
+.forum-reload:hover { background: #4f46e5; color: #fff; }
+.forum-reload.is-loading { opacity: .6; cursor: progress; }
+.forum-reload.is-loading .forum-reload-icon { display: inline-block; animation: forumSpin 1s linear infinite; }
+@keyframes forumSpin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) {
+    /* 手机上标题+简介会占满整行，按钮改为贴住标题右上角，避免被挤到简介下面 */
+    .forum-reload { padding: 6px 10px; font-size: .74rem; }
+    .forum-head-actions {
+        position: absolute; top: 0; right: 0; margin: 0;
+    }
+    .forum-head-text { padding-right: 104px; }
+    .forum-title { line-height: 1.35; }
+}

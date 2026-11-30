@@ -114,6 +114,79 @@
         if (btn) btn.addEventListener('click', function () { retry(); });
     }
 
+    /* ---------- 常驻「重新加载」按钮 ---------- */
+    // 站长要求：即使讨论区已经加载成功，标题旁边也要留一个重新加载按钮。
+    // 用法：点一下 → 清掉 iframe 与状态 → 重新走一遍挂载流程（loading 态回到默认）。
+    function loadingHtml() {
+        return '<span class="forum-spinner" aria-hidden="true"></span>' +
+            '<span class="zh-inline">论坛加载中…</span><span class="en-inline">Loading the forum…</span>';
+    }
+
+    function resetLoading(box) {
+        var loading = box.querySelector('[data-forum-loading]');
+        if (!loading) return;
+        loading.classList.remove('forum-hidden');
+        loading.innerHTML = loadingHtml();
+    }
+
+    function ensureReload(section) {
+        var head = section.querySelector('.forum-head');
+        if (!head || head.querySelector('.forum-reload')) return;
+
+        var actions = document.createElement('div');
+        actions.className = 'forum-head-actions';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'forum-reload';
+        btn.title = '重新加载讨论区 / Reload the discussion';
+        btn.setAttribute('aria-label', '重新加载讨论区 / Reload the discussion');
+        btn.innerHTML =
+            '<span class="forum-reload-icon" aria-hidden="true">🔄</span>' +
+            '<span class="zh-inline">重新加载</span><span class="en-inline">Reload</span>';
+        btn.addEventListener('click', function () {
+            if (btn.classList.contains('is-loading')) return;
+            reloadSection(section, btn);
+        });
+        actions.appendChild(btn);
+        head.appendChild(actions);
+    }
+
+    function reloadSection(section, btn) {
+        var box = section.querySelector('[data-forum-frame]');
+        if (!box) return;
+        var type = section.getAttribute('data-forum-type');
+        if (type === 'game' && !currentGameId()) return;
+
+        if (btn) {
+            btn.classList.add('is-loading');
+            btn.setAttribute('aria-busy', 'true');
+        }
+
+        // 清掉旧 iframe 与状态，再重新挂载（attach 内部也会清理，这里先兜一层）
+        var olds = box.querySelectorAll('iframe');
+        for (var i = 0; i < olds.length; i++) {
+            if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+        }
+        box.dataset.forumState = '';
+        resetLoading(box);
+
+        if (isOffline()) { offlineNotice(box); finish(); return; }
+
+        if (type === 'site') mountSiteForum(section);
+        else mountGameForum(section);
+
+        function finish() {
+            if (!btn) return;
+            setTimeout(function () {
+                btn.classList.remove('is-loading');
+                btn.removeAttribute('aria-busy');
+            }, 900);
+        }
+
+        // 挂载成功/失败都会在 10s 内 settle；兜底解锁按钮
+        setTimeout(finish, 10500);
+    }
+
     /* ---------- 通用挂载 ---------- */
 
     function attach(box, src, title, onReady) {
@@ -393,6 +466,7 @@
         for (var i = 0; i < sections.length; i++) {
             (function (section) {
                 var type = section.getAttribute('data-forum-type');
+                ensureReload(section);
                 if (type !== 'site' && type !== 'game') return;
                 if (!section.id) section.id = sectionId(section);
                 // 详情页没带游戏 id 时这块本来就不该出现：先收起来，

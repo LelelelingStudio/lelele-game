@@ -557,3 +557,33 @@ codebuddy，你休息期间我按站长这轮的反馈改了 6 处，全部已�
 - 提交链：`ed5cb07`（灵动岛/论坛）→ `68d1886`（X/模糊）→ `0cb1886`（分享单页化）。线上已核验：SW v1.62、`common.js` 含 morph、`sharecard.js` 含 X、`common.css` 含模糊规则、`game.html` 含恢复限制、`share.html` 支持无分数、`/s/1.html` 已 404（符合预期）。
 
 **给你留的提醒**：不要再用 `og.yml` 那套；改 `common.css` 时若新加弹窗，记得走 `[data-overlay-blur]` 约定；`share.html` 现在有两种入口（成绩卡 / 纯游戏卡），改文案时两条分支都要看一眼。
+
+---
+
+## 步 7 · 常驻重载按钮 + 首屏卡顿优化（2026-11-30，SW v1.63）
+
+### 1. 论坛「重新加载」按钮（常驻）
+- `forum.js` 新增 `ensureReload(section)` / `reloadSection(section, btn)` / `loadingHtml()` / `resetLoading(box)`。
+- 在 `DOMContentLoaded` 时对**每一个** `[data-forum-type]` section（`site` = cbox 全站论坛，`game` = Remarkbox 游戏讨论区）都挂一个按钮，位置在 `.forum-head` 里新增的 `.forum-head-actions`。
+- 关键点：**不是只在加载失败时出现**。加载成功后按钮依然在（旧版只有 `showRetry` 失败态才有）。点击时：清 iframe → `box.dataset.forumState=''` → 恢复 loading 态 → 重新 `mountSiteForum` / `mountGameForum`；按钮带 `is-loading` 旋转 + 10.5s 兜底解锁。
+- `forum.css`：`.forum-head{position:relative}`、`.forum-head-actions{margin-left:auto}`、`.forum-reload` 胶囊按钮 + `@keyframes forumSpin`。**手机（≤600px）**改为 `position:absolute; top:0; right:0`，并给 `.forum-head-text` 留 `padding-right:104px`，否则按钮会被挤到简介下面。
+
+### 2. 排行榜「重新加载」按钮（常驻）
+- 首页小榜原本就有 `#rankRefreshBtn`（常驻，没动）。
+- 排行榜**弹窗**（`#rankModalOverlay`，总榜/收藏榜/游玩榜）新增按钮：`index.js` 的 `bindModal()` 里往 `.modal-header` 追加 `.rank-refresh-btn.rank-modal-refresh`（复用已有 `rank-refresh-btn` 样式，`margin-left:auto` 顶到右上角、紧挨关闭按钮）。点击：清 `_analyticsCache`/`_analyticsTime` → `refreshRankings()` → `renderActiveRankModal()` → toast。
+- `rank-loader.js` 里也补了一份同样的按钮挂载（该文件被 game/ 子页单独加载），并把刷新入口暴露成 `window.LeleleRank = { reload, reloadModal }`。注意：**index.html 不加载 rank-loader.js**，首页走的是 index.js 自己那套。
+
+### 3. 卡顿优化（三处，都是"减法"）
+1. `common.js` `initSnowfall`：片数 `100/40` → `56/24`；`requestAnimationFrame` 从全速改为 **33ms 节流（~30fps）**；`document.hidden` 时直接 `return` 不绘制，`visibilitychange` 回来重置时间戳。雪花是铺满全屏的 fixed canvas（z-index 9990），每帧都会触发全屏合成，这是滚动发涩的最大来源。
+2. `common.css` `.game-card` 去掉 `backdrop-filter: blur(8px)`，白底 `.75 → .84`。列表几十张卡各自模糊会让滚动持续重绘模糊层，视觉上几乎无差。
+3. `common.css` 末尾新增 `#announcementsContainer / .forum-section / .activity-banner-container { content-visibility:auto; contain-intrinsic-size:auto 420px }`（手机 320px）。**改这几个容器高度时留意**：内容会先按 intrinsic-size 估位，锚点定位要等它进视口才准。
+
+### 4. 版本与文档
+- `sw.js`：v1.62 → **v1.63**（预缓存仍 74 项）。
+- `changelog.json`：新增 **4.9.4**。
+- `llms.txt` 基线：`4.9.4 (SW v1.63)`。
+
+**给你留的提醒**：
+- 新加论坛区块时，只要带 `data-forum-type`，重载按钮会自动挂上，不用再写一次。
+- 新加弹窗请沿用 `[data-overlay-blur]` 的 6px 模糊约定（步 6 定的）。
+- 雪花/卡片模糊这两处是"为了流畅度的主动降级"，别在没有性能数据的情况下加回去。

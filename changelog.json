@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.9.4",
+    "date": "2026-11-30",
+    "content_zh": "三件事：① 排行榜与论坛都加了「重新加载」按钮，且**常驻**——排行榜弹窗右上角、游戏讨论区和全站论坛的标题右侧各一个，加载成功之后也不消失，随时可以手动重拉；② 卡顿优化：首页雪花从 100 片 60fps 降到 56 片约 30fps（手机 24 片），切到后台标签页自动停帧；游戏卡片去掉了 `backdrop-filter: blur(8px)`（几十张卡同时模糊是滚动发涩的主因），白底不透明度补到 .84；公告、讨论区、活动条等屏幕外大块改用 `content-visibility: auto` 跳过离屏渲染。SW 升至 v1.63。",
+    "content_en": "Three things: (1) Both the leaderboard and the forums now have a persistent Reload button — top-right of the ranking dialog, right of the title on the in-game discussion and the site-wide forum; it stays after a successful load so you can re-pull at any time. (2) Scroll performance: the homepage snowfall drops from 100 flakes at 60fps to 56 at ~30fps (24 on phones) and pauses when the tab is hidden; the game cards lose their `backdrop-filter: blur(8px)` (dozens of blurred cards were the main cause of stutter) with the white fill raised to .84; off-screen blocks such as announcements, forums and the activity strip use `content-visibility: auto`. SW bumped to v1.63."
+  },
+  {
     "version": "4.9.3",
     "date": "2026-11-30",
     "content_zh": "分享链接回归单页方案：所有分享入口统一指向 `/share.html?id=<游戏 id>&game=<名称>`，不再按游戏预生成 `s/<id>.html` 与 `og/<id>.jpg`（共 45 份静态文件 + 一套 CI 生成流程全部删除）——新增游戏不需要任何构建，链接天然可用；聊天软件里的预览改用站点级 `og-default.png` 兜底。`share.html` 同时支持「纯游戏分享」：没有 `name`/`score` 参数时不再报无效链接，改显示「点开就能玩，不用注册」的游戏卡。SW 升至 v1.62。",

@@ -1208,6 +1208,41 @@ window.addEventListener("message", function(event) {
         const closeBtn = document.getElementById('rankModalCloseBtn');
         if (!openBtn || !modal || !closeBtn) return;
 
+        // 弹窗右上角：常驻「重新加载」按钮（加载成功后也不消失）
+        const header = modal.querySelector('.modal-header');
+        if (header && !header.querySelector('.rank-modal-refresh')) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rank-refresh-btn rank-modal-refresh';
+            btn.title = '重新加载排行榜 / Reload ranking';
+            btn.setAttribute('aria-label', '重新加载排行榜 / Reload ranking');
+            btn.innerHTML = '<span class="rank-refresh-icon" aria-hidden="true">🔄</span>';
+            btn.style.marginLeft = 'auto';
+            btn.addEventListener('click', async function () {
+                if (btn.classList.contains('is-loading')) return;
+                btn.classList.add('is-loading');
+                btn.setAttribute('aria-busy', 'true');
+                _analyticsCache = null;
+                _analyticsTime = 0;
+                try {
+                    await refreshRankings();
+                    renderActiveRankModal();
+                    if (window.toast) window.toast(getCurrentLang() === 'en' ? 'Ranking reloaded' : '排行榜已重新加载');
+                } catch (e) {
+                    if (window.toast) window.toast(getCurrentLang() === 'en' ? 'Reload failed, try again' : '重新加载失败，请稍后再试');
+                } finally {
+                    setTimeout(function () {
+                        btn.classList.remove('is-loading');
+                        btn.removeAttribute('aria-busy');
+                    }, 400);
+                }
+            });
+            header.style.display = 'flex';
+            header.style.alignItems = 'center';
+            header.style.gap = '8px';
+            header.appendChild(btn);
+        }
+
         openBtn.addEventListener('click', () => modal.classList.add('active'));
         closeBtn.addEventListener('click', () => modal.classList.remove('active'));
         modal.addEventListener('click', (event) => { if (event.target === modal) modal.classList.remove('active'); });

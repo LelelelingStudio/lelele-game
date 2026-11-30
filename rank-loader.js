@@ -305,6 +305,43 @@ if (typeof window.leleleFetch !== 'function') {
     }
   }
 
+  /* ---------- 弹窗里的「重新加载」按钮（常驻，加载成功后也保留） ---------- */
+  function mountModalReload() {
+    const header = modal && modal.querySelector('.modal-header');
+    if (!header || header.querySelector('.rank-modal-refresh')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rank-refresh-btn rank-modal-refresh';
+    btn.setAttribute('aria-label', '重新加载排行榜 / Reload ranking');
+    btn.title = '重新加载排行榜 / Reload ranking';
+    btn.innerHTML = '<span class="rank-refresh-icon" aria-hidden="true">🔄</span>';
+    btn.style.marginLeft = 'auto';
+    btn.addEventListener('click', async function () {
+      if (btn.classList.contains('is-loading')) return;
+      btn.classList.add('is-loading');
+      btn.setAttribute('aria-busy', 'true');
+      try { await fetchRankings(); } finally {
+        setTimeout(function () {
+          btn.classList.remove('is-loading');
+          btn.removeAttribute('aria-busy');
+        }, 600);
+      }
+    });
+    header.style.display = header.style.display || 'flex';
+    header.style.alignItems = 'center';
+    header.style.gap = '8px';
+    header.appendChild(btn);
+  }
+
+  mountModalReload();
+
+  // 顶部小榜的刷新按钮由 index.js 自己接；这里把统一的刷新入口暴露出去，
+  // 其它页面（如有榜单）可以直接调 LeleleRank.reload()
+  window.LeleleRank = Object.freeze({
+    reload: fetchRankings,
+    reloadModal: mountModalReload
+  });
+
   bindEvents();
   fetchRankings();
   window.setInterval(fetchRankings, 5 * 60 * 1000);

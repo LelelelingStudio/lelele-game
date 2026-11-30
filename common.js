@@ -878,10 +878,13 @@ function leleleOnReady(fn) {
         document.body.appendChild(canvas);
         
         const ctx = canvas.getContext('2d');
+        // 性能：雪花是「整屏 fixed 覆盖层」，每帧都会触发全屏合成。原来 100 片 60fps
+        // 在低端机/集成显卡上持续吃绘制带宽（表现为滚动发涩）。
+        // 现改为：片数减半、限制到 ~30fps、页面不可见时直接停帧。
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
         const snowflakes = [];
-        const maxSnowflakes = window.innerWidth < 768 ? 40 : 100; 
+        const maxSnowflakes = window.innerWidth < 768 ? 24 : 56; 
         
         for (let i = 0; i < maxSnowflakes; i++) {
             snowflakes.push({
@@ -917,12 +920,23 @@ function leleleOnReady(fn) {
             }
         }
         
-        function loop() { draw(); requestAnimationFrame(loop); }
-        loop();
-        
+        // ~30fps（33ms 节流）：观感几乎不变，整屏重绘次数砍一半
+        let lastPaint = 0;
+        function loop(ts) {
+            requestAnimationFrame(loop);
+            if (document.hidden) return;              // 切到后台标签页就停
+            if (ts - lastPaint < 33) return;
+            lastPaint = ts;
+            draw();
+        }
+        requestAnimationFrame(loop);
+
         window.addEventListener('resize', () => {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) lastPaint = 0;
         });
     }
 
