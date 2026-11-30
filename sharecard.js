@@ -3,7 +3,8 @@
  *
  * 为什么不是「动态 og:image」：
  *   爬虫抓的是静态 HTML，不会执行页面 JS，所以动态预览图必须由服务端/构建时生成。
- *   这里给玩家一张可以保存 / 发群里的 1200x630 卡图；页面 og:image 由 og/<id>.png 兜底。
+ *   这里给玩家一张可以保存 / 发群里的 1200x630 卡图（纯前端 canvas 实时绘制，不依赖任何预生成文件）；
+ *   分享落地页统一为 /share.html?id=<id>，链接预览用站点级 og-default.png 兜底。
  *
  * 2026-11-30 改版：
  *   1) 左下品牌名统一 `LeleleGame`，域名补 `https://`；
@@ -273,9 +274,11 @@
     }
 
     /* ---------- 渠道 ---------- */
-    // 指向静态落地页 s/<id>.html：有 OG 大图，点进去自动跳详情页
+    // 统一走 share.html?id=：一款游戏一个动态页，新增游戏不需要额外生成任何文件
     function gameShareUrl(game) {
-        return window.location.origin + '/s/' + encodeURIComponent(game.id || '') + '.html';
+        var nm = isEn() ? (game.name_en || game.name_zh || '') : (game.name_zh || game.name_en || '');
+        return window.location.origin + '/share.html?id=' + encodeURIComponent(game.id || '') +
+            '&game=' + encodeURIComponent(nm) + '&lang=' + (isEn() ? 'en' : 'zh');
     }
     function markOwnShare(game) {
         try { localStorage.setItem('lg_share_own_' + game.id, String(Date.now())); } catch (e) {}

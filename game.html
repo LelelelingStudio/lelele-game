@@ -982,8 +982,9 @@
         function shareContext() {
             const g = currentGameData || {};
             const name = isEn() ? (g.name_en || g.name_zh || '') : (g.name_zh || g.name_en || '');
-            // 分享链接指向静态落地页 s/<id>.html：聊天软件能抓到 OG 大图，人点进来会 0 秒跳详情页
-            const url = window.location.origin + '/s/' + encodeURIComponent(currentGameId || '') + '.html';
+            // 分享链接统一指 share.html?id=（动态渲染，新增游戏无需额外文件/构建）
+            const url = window.location.origin + '/share.html?id=' + encodeURIComponent(currentGameId || '') +
+                '&game=' + encodeURIComponent(name) + '&lang=' + (isEn() ? 'en' : 'zh');
             try { localStorage.setItem('lg_share_own_' + currentGameId, String(Date.now())); } catch (e) {}
             const text = (isEn() ? 'Check out this game on Lelele Game: ' : '我在了了了游发现一款游戏：') + name;
             return { name, url, text };

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>成绩分享 · Score Share · LeleleGame</title>
     <meta name="robots" content="noindex,nofollow">
-    <!-- 预览卡：构建时按游戏生成 og/<id>.png；这里只是站点级兜底 -->
+    <!-- 预览卡：全站统一用站点级 og-default.png（不再按游戏预生成静态图/静态页） -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LeleleGame">
     <meta property="og:title" content="我在了了了游拿了分，来挑战我">
@@ -176,7 +176,9 @@
         var player = (p.get('name') || '').trim().slice(0, 24);
         var gameNameParam = (p.get('game') || '').trim().slice(0, 60);
         var score = Number((p.get('score') || '').trim());
-        var valid = id && player && /^\d+$/.test(id) && isFinite(score) && score >= 0;
+        // 两种链接：① 成绩卡带上 name+score；② 纯游戏链接只带 id（分享面板默认发这种）
+        var hasScore = !!player && isFinite(score) && score >= 0;
+        var valid = !!id && /^\d+$/.test(id);
 
         if (!valid) { $('shInvalid').hidden = false; return; }
         $('shBody').hidden = false;
@@ -189,13 +191,25 @@
         var th = THEMES[Number(id) % THEMES.length];
         $('shHero').style.background = 'linear-gradient(135deg,' + th[0] + ',' + th[1] + ')';
 
-        setText('shScore', Math.floor(score).toLocaleString());
-        setText('shPlayer', player);
+        if (hasScore) {
+            setText('shScore', Math.floor(score).toLocaleString());
+            setText('shPlayer', player);
+        } else {
+            $('shScore').hidden = true;
+            $('shPlayer').hidden = true;
+            var note = document.querySelector('.sh-note');
+            if (note) note.hidden = true;
+            var sec0 = $('shSecondary');
+            if (sec0) sec0.hidden = true;
+        }
 
         // A 接收者版 / B 分享者版：本机生成过这个链接 → B 版
         var selfView = false;
         try { selfView = !!localStorage.getItem('lg_share_own_' + id); } catch (e) {}
-        if (selfView) {
+        if (!hasScore) {
+            setText('shKicker', isEn() ? 'Click to play — no signup' : '点开就能玩，不用注册');
+            $('shSecondary').addEventListener('click', function () { location.href = '/game.html?id=' + encodeURIComponent(id); });
+        } else if (selfView) {
             setText('shKicker', isEn() ? 'Your score card' : '这是你的成绩卡');
             var sec = $('shSecondary');
             sec.innerHTML = '🖼️ <span>' + (isEn() ? 'Share again' : '再分享一次') + '</span>';

@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.9.3",
+    "date": "2026-11-30",
+    "content_zh": "分享链接回归单页方案：所有分享入口统一指向 `/share.html?id=<游戏 id>&game=<名称>`，不再按游戏预生成 `s/<id>.html` 与 `og/<id>.jpg`（共 45 份静态文件 + 一套 CI 生成流程全部删除）——新增游戏不需要任何构建，链接天然可用；聊天软件里的预览改用站点级 `og-default.png` 兜底。`share.html` 同时支持「纯游戏分享」：没有 `name`/`score` 参数时不再报无效链接，改显示「点开就能玩，不用注册」的游戏卡。SW 升至 v1.62。",
+    "content_en": "Share links go back to a single dynamic page: every share entry now points at `/share.html?id=<game id>&game=<name>`. Per-game `s/<id>.html` and `og/<id>.jpg` are gone (45 static files plus the whole generation workflow removed), so adding a game needs no build step and its link works immediately; chat-app previews fall back to the site-level `og-default.png`. `share.html` now also handles game-only shares: without `name`/`score` it shows a 'Click to play — no signup' card instead of the invalid-link state. SW bumped to v1.62."
+  },
+  {
     "version": "4.9.2",
     "date": "2026-11-30",
     "content_zh": "分享面板「更多分享方式」补回 X / Twitter（重写时被漏掉），现排第一；同时给全站弹窗遮罩立下统一约定：`.common-modal-overlay`/`.modal-overlay`/`.sc-mask`/`.llnotice-mask`/`.recaptcha-modal-overlay` 以及带 `data-overlay-blur` 的容器一律带 6px 弱高斯模糊，以后新弹窗直接复用即可，不要再写纯灰遮罩。SW 升至 v1.61。",

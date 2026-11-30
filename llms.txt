@@ -3,7 +3,7 @@
 > Read this file first. It explains the platform from a **game developer / integrator** point of view.
 > You do NOT need to read the repository source code to build or integrate a game here.
 > Site: https://game.leleleling.site · Analytics: https://analytics.leleleling.site
-> Version baseline: 4.9.2 (SW v1.61) · Game rules 5.3.0 · Data: 45 games / 10 authors.
+> Version baseline: 4.9.3 (SW v1.62) · Game rules 5.3.0 · Data: 45 games / 10 authors.
 
 ## What this site is
 
