@@ -8,6 +8,8 @@
  *
  * ★ v1.61 —— 分享面板补回 X/Twitter；弹窗遮罩统一弱高斯模糊（blur 6px 约定）。
  * ★ v1.62 —— 分享链接统一 /share.html?id=，删除 s/<id>.html 与 og/<id>.jpg 静态产物及 CI；share.html 支持无分数「纯游戏卡」。
+ * ★ v1.65 —— 修复 beta.js 缺失 percentOf 定义导致 window.LgBeta 未挂载、详情页卡「加载中」并只剩论坛区（看起来像自动跳到论坛）的致命错误；
+ *   改了 beta.js 字节，升 CACHE_NAME。
  * ★ v1.64 —— 详情页彻底取消「阅读位置记忆」自动恢复（不带 to=forum 也跳论坛的根因）；
  * ★ v1.60 —— 灵动岛渐进 morph（越滚越透明/越糊/越小，回顶无条件复位）+ 修复详情页无 to=forum 却自动跳到论坛；
  *   改了 common.js/common.css/game.html 字节，升 CACHE_NAME。
@@ -239,7 +241,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.64';
+const CACHE_NAME = 'lelele-pwa-v1.65';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

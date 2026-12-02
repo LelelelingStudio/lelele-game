@@ -2,6 +2,10 @@
 <html lang="zh-CN" data-lang="zh">
 <head>
     <script>
+        // 详情页永远从顶部打开：禁用浏览器自带的滚动位置恢复。
+        // 否则「上次滚到讨论区 → 退出 → 再打开同一 URL」时浏览器会把页面对齐回论坛，
+        // 看起来就像详情页自动跳到了论坛板块。（2026-12-02）
+        try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
         (function() {
             try {
                 var urlParams = new URLSearchParams(window.location.search);
@@ -1925,6 +1929,22 @@
         // 于是「没传 to=forum 也会被拽到论坛」。这个功能的收益远小于它带来的困惑，
         // 直接去掉：详情页永远从顶部打开；想去讨论区请用 to=forum 或点讨论区按钮。
         try { localStorage.removeItem(KEY); } catch (e) {}
+
+        // ---- 4. 兜底：浏览器仍恢复了滚动位置（刷新/重进同一 URL）时回到顶部 ----
+        // 只做一次、且用户尚未交互；带 to=forum / #game-forum 的深链不干预。
+        if (!/(^|&)to=forum(&|$)/.test(location.search) && !/(^|#)(game-)?forum$/.test(location.hash)) {
+            var userTouched = false;
+            ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (evt) {
+                window.addEventListener(evt, function () { userTouched = true; }, { passive: true, once: true });
+            });
+            var backToTop = function () { if (!userTouched && window.pageYOffset > 0) window.scrollTo(0, 0); };
+            window.addEventListener('load', function () {
+                backToTop();
+                setTimeout(backToTop, 150);
+                setTimeout(backToTop, 600);
+            });
+            backToTop();
+        }
     })();
     </script>
 </body>

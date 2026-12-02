@@ -201,6 +201,14 @@
 
   var detailCache = {};
 
+  // 同步读取游戏自身的 beta.percent（缺失或非法时回落到 DEFAULT_PERCENT）
+  function percentOf(game) {
+    var raw = game && game.beta ? game.beta.percent : undefined;
+    var v = typeof raw === 'number' ? raw : parseInt(raw, 10);
+    if (!isFinite(v)) return DEFAULT_PERCENT;
+    return Math.max(0, Math.min(100, Math.round(v)));
+  }
+
   function percentFromDetail(game) {
     if (game && game.beta && typeof game.beta.percent === 'number') return Promise.resolve(percentOf(game));
     var id = game && game.id;
