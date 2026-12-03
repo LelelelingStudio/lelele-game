@@ -7,10 +7,9 @@
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/common.css">
-    <link rel="stylesheet" href="/dev/detail.css">
     <link rel="stylesheet" href="/dev/studio.css">
 </head>
-<body>
+<body class="dev-page">
     <!-- 带 ?id= 时进编辑器；不带时显示本人的游戏列表 -->
     <div id="devRoot"></div>
     <div id="devListRoot" style="display:none;"></div>
@@ -91,14 +90,20 @@
                                 t('新建游戏请用左侧的新建编辑器；审核通过后就会出现在这里。', 'Use the new-game editor first; games appear here once approved.'),
                                 '<a class="dev-btn primary" href="/dev/new.html">' + t('去新建', 'New game') + '</a>');
                         }
+                        var TP = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+                        var LSFP_RE = /\.lsfp(?=[?#]|$)/i;
                         var cards = mine.sort(function (a, b) { return Number(a.id) - Number(b.id); }).map(function (g) {
                             var icon = g.icon || '🎮';
-                            var cover = g.cover
-                                ? '<img src="' + esc(g.cover) + '" alt="">'
-                                : esc(icon);
+                            var coverUrl = g.cover || '';
+                            // .lsfp 不是原生图片，直接给 src 会破图：交给适配层解码，失败自动回退同名普通图
+                            var cover = coverUrl
+                                ? (LSFP_RE.test(coverUrl)
+                                    ? '<img src="' + TP + '" data-lsfp-src="' + esc(coverUrl) + '" alt="" data-lsfp-loading="1">'
+                                    : '<img src="' + esc(coverUrl) + '" alt="">')
+                                : '';
                             return '<a class="dev-game-card" href="/dev/update.html?id=' + encodeURIComponent(g.id) + '">' +
-                                '<span class="ic">' + cover + '</span>' +
-                                '<span><span class="nm">' + esc(g.name_zh || g.name_en) + '</span>' +
+                                '<span class="ic">' + esc(icon) + cover + '</span>' +
+                                '<span class="tx"><span class="nm">' + esc(g.name_zh || g.name_en) + '</span>' +
                                 '<span class="mt">ID ' + esc(g.id) + ' · ' + esc(g.category_zh || '') +
                                 (g.version ? ' · ' + esc(g.version) : '') + '</span></span></a>';
                         }).join('');
@@ -114,6 +119,10 @@
                             '<a class="dev-btn ghost" href="/game_rules.html#developers" target="_blank" rel="noopener">📜 ' +
                             t('开发者指南', 'Developer guide') + '</a>' +
                             '</div></div>';
+
+                        if (window.LeleleLsfp && typeof window.LeleleLsfp.hydrate === 'function') {
+                            window.LeleleLsfp.hydrate(root);
+                        }
                     });
             }).catch(function (e) {
                 statusHtml(root, '⚠️', t('加载失败', 'Failed to load'), esc(e.message || e));
