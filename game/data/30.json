@@ -8,7 +8,7 @@
   "type": "local",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.0.0",
+  "version": "v2.0.0",
   "author": "3",
   "url": "https://gunfire3d-games.leleleling.site/",
   "banner": "https://gamepic.surge.sh/QQ_1794450303347.lsfp",
@@ -20,12 +20,22 @@
   "description_en": "Survive to earn coins.\n\nDefeat enemies for coins and outlast the gunfire.",
   "updateLog_zh": [
     {
+      "version": "v2.0.0",
+      "date": "2026-12-03",
+      "content": "更新了枪械种类，换了地图。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-11-12",
       "content": "游戏首发上线！"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v2.0.0",
+      "date": "2026-12-03",
+      "content": "Added new weapon types and a new map."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-11-12",

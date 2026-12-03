@@ -1,6 +1,6 @@
 {
-  "version": 18,
-  "updatedAt": "2026-12-03T19:45:00.000+08:00",
+  "version": 19,
+  "updatedAt": "2026-12-03T20:40:00+08:00",
   "_readme": {
     "说明": "本文件是「开发者定向告示」数据源，由 notice.js 读取。JSON 标准不支持 // 注释，所以字段说明都写在 _readme 里，程序会忽略它。",
     "文件结构": "{ version, updatedAt, _readme, notices: [告示对象, ...] }。真正生效的只有 notices 数组。",
@@ -694,6 +694,18 @@
       ],
       "dismissible": true,
       "oncePerUser": true
+    },
+    {
+      "id": "notice-2026-12-03-gunfire3d-v200",
+      "enabled": true,
+      "author": "3",
+      "priority": 100,
+      "startAt": "2026-12-03T00:00:00+08:00",
+      "endAt": "2026-12-10T23:59:59+08:00",
+      "title_zh": "你的游戏《枪火突围3D》v2.0.0 已上线！",
+      "title_en": "Your game \"Gunfire Breakout 3D\" v2.0.0 is now live!",
+      "body_zh": "感谢更新！《枪火突围3D Gunfire Breakout 3D》v2.0.0 已经上线，玩家现在可以直接在平台上玩到了。\n\n本次更新：更新了枪械种类，并更换了地图。\n\n你可以随时在开发者面板查看数据和更新游戏信息。\n\n本告示有效至 2026 年 12 月 10 日。",
+      "body_en": "Thanks for the update! \"Gunfire Breakout 3D\" v2.0.0 is now live on lelele Game, and players can jump in right away.\n\nThis update adds new weapon types and a brand-new map.\n\nYou can check your data and submit game updates from the developer dashboard anytime.\n\nThis notice is valid until Dec 10, 2026."
     }
   ]
 }
