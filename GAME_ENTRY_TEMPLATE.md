@@ -130,6 +130,7 @@
 | `tags` | 推荐 | object | 同文件一，`{ "zh": [], "en": [] }`，两处保持一致 |
 | `authorName` | ✅ | string | 作者展示名（如 `廖宸翰(Kevil Liao)`），由 `authors/index.json` 的 id 推导 |
 | `legal_urls` | ✅ | object | 三项 `{eula, privacy, terms}`：**全空串 `""` 表示自动挂载「了了了游官方版」协议**；填则用你给的三条 https 直链 |
+| `containsAds` | 可选 | boolean | 线上存在第三方广告或统计脚本（AdSense、Google Analytics 等）时填 `true`，详情页会显示「含第三方广告」徽标；未申报而检出按隐瞒处理（守则 1.12） |
 | `recommender` | ❌ | — | **当前数据契约不含此字段，请勿生成**（历史模板残留） |
 
 ---

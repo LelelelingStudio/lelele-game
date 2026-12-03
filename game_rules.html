@@ -493,6 +493,10 @@
             <li><strong>存储形态：</strong>分<strong>本站托管 / 站内子站 / 外链</strong>三档，与第 1.7 条的运行形态相互独立。调整<strong>只允许自上而下</strong>（本站托管 → 站内子站 → 外链）；<strong>自下而上</strong>的调整（例如外链改回本站托管）会显著降低审核通过率，通常按重新投稿处理。</li>
             <li><strong>更新日志：</strong>新增条目自动置于时间线最上方，并按第 1.11 条触发「🆕 更新测试中」提示。</li>
             <li><strong>图片格式：</strong>封面、横幅与截图支持普通图片（PNG / JPG / WebP）与站内 <code>.lsfp</code> 格式。需要转换时可使用 <a href="https://lsfp.leleleling.site" class="notice-link" target="_blank" rel="noopener">LSFP 转换中心</a>（由工作室独立站点提供）。该格式为 256 色调色板压缩，<strong>适合像素风与扁平配色</strong>；照片、渐变与半透明内容可能出现明显失真，请以工具内的预览结果为准，拿不准时保持普通图片格式即可。</li>
+            <li><strong>投稿包结构（<code>.lgpkg</code>）：</strong>投稿包是单文件容器，文件头魔数为 <code>LGPK</code>，内含清单（游戏名称、版本、分类、作者等元信息）与文件索引，数据体经 deflate 压缩并带 CRC32 校验，可被编辑器重新导入继续编辑。包内结构为：<code>code/</code> 存放游戏代码（入口为其中的 HTML 主文件）、根目录存放封面与截图、<code>README.txt</code> 记录本次提交说明。<strong><code>.lgpkg</code> 不是改了后缀的压缩包</strong>——把 <code>.zip</code> 或 <code>.rar</code> 改名不会被受理，请用编辑器导出。</li>
+            <li><strong>素材规格：</strong>图标/封面为 1:1 方形，建议 <strong>512×512</strong>（最大 1024×1024），不超过 <strong>2 MB</strong>，支持 PNG / JPG / WebP / LSFP；横幅建议 16:9；截图为 <strong>1–8 张实机画面</strong>，不接受带标题排版的宣传图、带页眉页脚的拼接图；图标须能独立辨识，<strong>不得使用被裁断的横幅局部</strong>作为图标。</li>
+            <li><strong>版本号：</strong>使用 <code>v主版本.次版本.修订号</code>（如 <code>v1.2.0</code>）。新建游戏从 <code>v1.0.0</code> 起：修复问题递增修订号，新增玩法或内容递增次版本号，不兼容的大改递增主版本号。每次更新须在更新日志中新增一条并与版本号对应。</li>
+            <li><strong>第三方广告与追踪：</strong>游戏页面若含第三方广告、统计或追踪脚本（如 Google AdSense、Google Analytics），须在投稿时如实说明，平台会在详情页标注「含第三方广告」。未披露而实际含有的，按第 2.3 条处理。</li>
             <li><strong>申诉：</strong>对与本流程相关的处理有异议的，可依据第 4.7 条申诉，或发送邮件至上述邮箱。</li>
         </ul>
 
@@ -781,6 +785,10 @@
             <li><strong>Storage tier:</strong> <strong>hosted here / platform sub-site / external link</strong>, independent of the runtime forms in clause 1.7. Tier changes are <strong>allowed only downward</strong> (hosted here → platform sub-site → external link); <strong>upward</strong> changes (e.g. from external link back to hosted here) significantly reduce the chance of approval and are normally treated as a fresh submission.</li>
             <li><strong>Update log:</strong> a new entry is placed at the top of the timeline automatically and triggers the "🆕 Update in testing" notice under clause 1.11.</li>
             <li><strong>Image formats:</strong> covers, banners and screenshots may be ordinary images (PNG / JPG / WebP) or the site's <code>.lsfp</code> format. To convert, use the <a href="https://lsfp.leleleling.site" class="notice-link" target="_blank" rel="noopener">LSFP converter</a>, provided on the studio's separate site. The format is a 256-colour palette compression, <strong>suited to pixel art and flat colour</strong>; photos, gradients and semi-transparent content may degrade noticeably, so judge by the preview the tool shows and keep an ordinary image format when in doubt.</li>
+            <li><strong>Package structure (<code>.lgpkg</code>):</strong> the package is a single-file container whose magic bytes are <code>LGPK</code>, holding a manifest (name, version, category, author and other metadata), a file index, and a deflate-compressed body with a CRC32 checksum; the editor can re-import it for further editing. Inside, <code>code/</code> holds the game code (its main HTML file is the entry point), the root holds cover and screenshots, and <code>README.txt</code> records notes for this submission. <strong>A <code>.lgpkg</code> is not a renamed archive</strong> — renaming a <code>.zip</code> or <code>.rar</code> will not be accepted; export it from the editor.</li>
+            <li><strong>Asset specifications:</strong> the icon/cover is square (1:1), recommended <strong>512×512</strong> (max 1024×1024), no more than <strong>2 MB</strong>, in PNG / JPG / WebP / LSFP; banners are recommended at 16:9; screenshots are <strong>1–8 real in-game captures</strong> — no key art with title typography, and no collages with page headers or footers. The icon must stand on its own, and <strong>a cropped fragment of a banner must not be used as an icon</strong>.</li>
+            <li><strong>Version numbers:</strong> use <code>vMAJOR.MINOR.PATCH</code> (e.g. <code>v1.2.0</code>). New games start at <code>v1.0.0</code>: bump PATCH for fixes, MINOR for new gameplay or content, MAJOR for incompatible overhauls. Every update must add one entry to the update log matching the version number.</li>
+            <li><strong>Third-party ads and tracking:</strong> if a game page carries third-party ads, analytics or tracking scripts (e.g. Google AdSense, Google Analytics), this must be disclosed at submission; the Platform marks such games "contains third-party ads" on the detail page. Undisclosed presence is handled under clause 2.3.</li>
             <li><strong>Appeals:</strong> objections to decisions under this process may be raised under clause 4.7, or by email to the address above.</li>
         </ul>
 
@@ -967,8 +975,8 @@
 
     <!-- 4.0.16：版本历史索引，便于随时查看历史版本规则 -->
     <div class="version-history" role="contentinfo" style="margin:28px 0 8px;text-align:center;font-size:.88rem;color:var(--text-muted,#64748b)">
-        <span class="zh-text">📚 历史版本：<a href="rules-history.html">全部版本索引</a> · <a href="game_rules5-2-0.html">5.2.0</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a>（当前 5.3.0）</span>
-        <span class="en-text">📚 Previous versions: <a href="rules-history.html">all versions</a> · <a href="game_rules5-2-0.html">5.2.0</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a> (current 5.3.0)</span>
+        <span class="zh-text">📚 历史版本：<a href="rules-history.html">全部版本索引</a> · <a href="game_rules5-2-0.html">5.2.0</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a>（当前 5.3.1）</span>
+        <span class="en-text">📚 Previous versions: <a href="rules-history.html">all versions</a> · <a href="game_rules5-2-0.html">5.2.0</a> · <a href="game_rules5-1-0.html">5.1.0</a> · <a href="game_rules4-0-0.html">4.0.0</a> · <a href="game_rules4-0-1.html">4.0.1</a> · <a href="game_rules4-0-2.html">4.0.2</a> (current 5.3.1)</span>
     </div>
 
 </body>

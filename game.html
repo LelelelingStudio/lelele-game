@@ -206,6 +206,8 @@
         }
         .tag.age { background: rgba(16, 185, 129, 0.1); color: #059669; }
         .tag.version { background: rgba(79, 70, 229, 0.1); color: var(--primary); }
+        /* 守则 1.12 要求：含第三方广告的游戏须在详情页标注，见 game.containsAds */
+        .tag.ads { background: rgba(245, 158, 11, 0.14); color: #b45309; cursor: help; }
 
         .action-buttons { display: flex; gap: 12px; align-items: center; }
         .btn {
@@ -1199,6 +1201,8 @@
             if (gameCat) tagsHtml += `<span class="tag">${escapeHtml(gameCat)}</span>`;
             if (gameAge) tagsHtml += `<span class="tag age">${escapeHtml(gameAge)}</span>`;
             if (game.version) tagsHtml += `<span class="tag version">${escapeHtml(game.version)}</span>`;
+            // 守则 1.12：含第三方广告须申报并在详情页标注
+            if (game.containsAds) tagsHtml += `<span class="tag ads" title="${en ? 'This game loads third-party ads or analytics.' : '该游戏加载了第三方广告或统计脚本。'}">${en ? 'Contains ads' : '含第三方广告'}</span>`;
             document.getElementById('metaTags').innerHTML = tagsHtml;
 
             const authorBar = document.getElementById('authorBar');

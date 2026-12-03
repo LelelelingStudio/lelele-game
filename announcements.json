@@ -1,5 +1,14 @@
 [
     {
+        "id": "20261203-review-7days-and-materials",
+        "title_zh": "⏱️ 审核时限统一为 7 个工作日：投稿前请先看这份素材与协议清单",
+        "title_en": "⏱️ Review Timeline Now 7 Business Days — Check Materials & Agreements First",
+        "content_zh": "为了让审核标准说得清楚，我们把审核时限和投稿要求统一了一次，写在这里方便一次看完。\n\n【时限统一】投稿与推荐，一律 7 个工作日内给出结果，以邮件通知（依据《游戏守则》第 4.4 条）。此前首页和表单里出现的「5 个工作日」已全部改为 7 个工作日。\n\n【投稿两条路，产物一样】\n· 在线编辑器：game.leleleling.site/dev/new.html —— 填表、传图、导出 .lgpkg，适合认真做一份完整投稿\n· Tally 表单：tally.so/r/7XlY69（中文）/ tally.so/r/xVx8XG（English）—— 适合先占个位、材料后补\n两条路提交的内容进同一个审核队列，用哪个都行，不用两边都交。\n\n【素材要求（最常见的驳回原因）】\n· 封面：正方形，建议 512×512 及以上，别把横版宣传图裁成方形塞进来，标题会被切掉\n· 截图：1–8 张，要实机画面；带大标题排版的宣传图不算截图\n· 格式：PNG / JPG / WebP；单张建议不超过 2 MB\n\n【协议要求】用户协议、隐私政策、服务条款三项，各自对应各自的页面，不能三项填同一个链接；必须是 https 直链，无需登录即可查阅（第 4.6 条）。纯前端代码投稿可以留空，平台挂通用协议。\n\n【含第三方广告要申报】游戏里若有广告或统计脚本（如 AdSense、Google Analytics），请在投稿时注明，详情页会标注「含第三方广告」。未申报而线上检出，会按隐瞒处理。\n\n以上要求在《游戏守则》1.12 与第 4 章中有完整表述，本公告只是摘要。",
+        "content_en": "To make the bar easier to check against, we've unified the review timeline and the submission requirements in one place.\n\n[One timeline] Submissions and recommendations get a result within 7 business days, sent by email (per Section 4.4 of the Game Rules). Every earlier mention of \"5 business days\" on the homepage and in the forms has been updated to 7.\n\n[Two paths, same result]\n· Online editor: game.leleleling.site/dev/new.html — fill in, upload art, export a .lgpkg; best for a complete, careful submission\n· Tally forms: tally.so/r/7XlY69 (Chinese) / tally.so/r/xVx8XG (English) — best for reserving a slot and adding material later\nBoth feed the same review queue. Use one, not both.\n\n[Materials — the most common reason for rejection]\n· Cover: square, 512×512 or larger. Don't crop a wide key art into a square: the title gets cut off\n· Screenshots: 1–8 real in-game shots. A promo image with a big title layout is not a screenshot\n· Format: PNG / JPG / WebP; keep each under 2 MB\n\n[Agreements] EULA, Privacy Policy and Terms of Service each need their own page — three fields pointing at the same URL is not acceptable. They must be https links readable without logging in (Section 4.6). Pure front-end code submissions may leave them blank and inherit the platform's standard agreements.\n\n[Declare third-party ads] If your game loads ads or analytics (e.g. AdSense, Google Analytics), declare it at submission; the detail page will be labelled \"Contains third-party ads\". Undeclared ads found live are treated as concealment.\n\nThe full wording lives in Section 1.12 and Chapter 4 of the Game Rules; this post is a summary.",
+        "publishDate": "2026-12-03",
+        "expireDate": "2027-01-03"
+    },
+    {
         "id": "20261128-forum-launch",
         "title_zh": "💬 全站论坛与游戏讨论区上线：欢迎来发言",
         "title_en": "💬 Site Forum & Game Discussions Are Live — Come Talk",

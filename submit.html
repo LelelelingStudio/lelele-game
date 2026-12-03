@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投稿 · 了了了游</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/dev/studio.css">
+    <link rel="canonical" href="https://game.leleleling.site/dev/new.html">
+    <meta http-equiv="refresh" content="1;url=/dev/new.html">
+    <script>
+        // 邮件里的「重新提交」按钮指向本页，这里统一转到新建游戏编辑器。
+        // 保留本页是为了让历史邮件里的链接不会 404。
+        (function () {
+            var q = location.search || '';
+            var target = '/dev/new.html' + q;
+            try { location.replace(target); } catch (e) {}
+            setTimeout(function () { location.href = target; }, 900);
+        })();
+    </script>
+    <style>
+        .submit-redirect {
+            max-width: 520px;
+            margin: 18vh auto 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .submit-redirect h1 { font-size: 20px; margin: 0 0 10px; color: var(--text-main, #222); }
+        .submit-redirect p { color: var(--text-muted, #777); font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
+    </style>
+</head>
+<body class="dev-page">
+    <div class="submit-redirect">
+        <h1>正在前往投稿编辑器…</h1>
+        <p>
+            <span class="zh-inline">如果页面没有自动跳转，请点击下面的按钮。</span>
+            <span class="en-inline">If you are not redirected automatically, use the button below.</span>
+        </p>
+        <p>
+            <a class="dev-btn primary" href="/dev/new.html">
+                <span class="zh-inline">✏️ 打开投稿编辑器</span>
+                <span class="en-inline">✏️ Open the submission editor</span>
+            </a>
+        </p>
+        <p style="margin-top:18px;font-size:13px;">
+            <span class="zh-inline">想看投稿要求？<a href="/game_rules.html#developers" style="color:#4f46e5;">开发者指南</a> · <a href="https://tally.so/r/7XlY69" style="color:#4f46e5;" target="_blank" rel="noopener">直接用表单投稿</a></span>
+            <span class="en-inline">Need the requirements? <a href="/game_rules.html?lang=en#developers-en" style="color:#4f46e5;">Developer guide</a> · <a href="https://tally.so/r/xVx8XG" style="color:#4f46e5;" target="_blank" rel="noopener">Submit via form</a></span>
+        </p>
+    </div>
+</body>
+</html>

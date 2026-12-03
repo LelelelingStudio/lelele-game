@@ -836,6 +836,12 @@
             window.addEventListener('langChanged', () => updateLangBtn());
             setupAuthListener();
             initSessionCheck();
+
+            // 支持外链直达注册：login.html?mode=register（邮件、开发者入口页使用）
+            try {
+                var wantMode = new URLSearchParams(window.location.search).get('mode');
+                if (wantMode === 'register') applyMode('register');
+            } catch (e) {}
         });
 
         // bfcache：从 dashboard 后退回来时重新判定

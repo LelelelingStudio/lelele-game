@@ -1417,6 +1417,13 @@ leleleOnReady( () => {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('submitted') === '1') {
         window.history.replaceState({}, document.title, window.location.pathname);
+        // Tally 提交后跳回首页，此前只清了参数、没有反馈，投稿者无法确认是否成功。
+        // 这里补一条明确结果提示（7 个工作日 + 邮件通知，与守则 4.4 一致）。
+        const isEnSubmitted = document.documentElement.getAttribute('data-lang') === 'en';
+        const submittedMsg = isEnSubmitted
+            ? '✅ Submission received. We will email you the result within 7 business days.'
+            : '✅ 已收到你的投稿。我们会在 7 个工作日内通过邮件告知审核结果，请留意查收邮件。';
+        setTimeout(() => { if (window.toast) window.toast(submittedMsg, 7000); }, 400);
     }
     
     loadGames();

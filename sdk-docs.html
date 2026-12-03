@@ -136,8 +136,8 @@
         <section class="doc-section" id="backend">
             <h2>🧩 <span class="zh-inline">带后端的游戏（C 形态）</span><span class="en-inline">Games with a backend (form C)</span></h2>
             <div class="doc-note">
-                <span class="zh-inline">本节 API 随「带后端」形态与 SDK 升级同步提供；未升级的 SDK 调用这些函数不会报错，但返回 <code>null</code> / <code>false</code>。测试状态只以平台记录的 <code>trial.status</code> 为准，前端不得用本地日期自行推断。</span>
-                <span class="en-inline">The APIs below ship together with the backend form and the SDK upgrade; calling them on an older SDK is safe and returns <code>null</code> / <code>false</code>. Trial state is determined solely by the Platform's recorded <code>trial.status</code>; never infer it from local dates.</span>
+                <span class="zh-inline">本节 API 随「带后端」形态与 SDK 升级同步提供，<strong>当前尚未随正式 SDK 发布</strong>，请以本页更新为准。命名上请注意：<strong>正式接口是 <code>window.LeleleSDK.*</code></strong>；文中出现的 <code>LG.*</code> 只是规划中的简写别名，<strong>现阶段并不存在</strong>，请勿在线上游戏中调用。在升级发布前，测试状态只以平台记录的 <code>trial.status</code> 为准，前端不得用本地日期自行推断。</span>
+                <span class="en-inline">The APIs below ship together with the backend form and the SDK upgrade and <strong>are not yet part of the released SDK</strong>; watch this page for updates. On naming: <strong>the official surface is <code>window.LeleleSDK.*</code></strong>. The <code>LG.*</code> prefix used here is a planned shorthand alias that <strong>does not exist yet</strong> — do not call it in a live game. Until the upgrade ships, trial state is determined solely by the Platform's recorded <code>trial.status</code>; never infer it from local dates.</span>
             </div>
 
             <h3><span class="zh-inline">测试期与环境 API</span><span class="en-inline">Trial and environment API</span></h3>

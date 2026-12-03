@@ -1,6 +1,11 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.73 —— 投稿路径收口：新增 /devs.html（开发者入驻页：注册→投稿→认证三步）与
+ *   /submit.html（历史邮件里的「重新提交」按钮兜底跳转 /dev/new.html）；
+ *   index.html 投稿须知补编辑器入口、login.html 支持 ?mode=register 直达注册、
+ *   index.js 补 ?submitted=1 成功提示、game.html 支持 containsAds 徽标、
+ *   dev/core.js 导出后直连投稿表单；改了上述 html/js 字节，升 CACHE_NAME。
  * ★ v1.72 —— 开发者编辑器收口：/dev/lgpkg.html 加登录 + 作者 ID 1 权限门（仅工作室自用），
  *   /dev/lsfp.html 改为跳转工作室独立站点 lsfp.leleleling.site；sw 补上 /dev/ network-first 分支。
  *
@@ -250,7 +255,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.72';
+const CACHE_NAME = 'lelele-pwa-v1.73';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
@@ -268,6 +273,8 @@ const ASSETS_TO_CACHE = [
     '/profile.html',
     '/404.html',
     '/apply-certification.html',
+    '/devs.html',
+    '/submit.html',
     '/authorlevel.html',
     '/gamecheck.html',
     '/stats.html',

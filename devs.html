@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh">
+<head>
+    <script>
+        (function() {
+            try {
+                var urlParams = new URLSearchParams(window.location.search);
+                var urlLang = urlParams.get('lang');
+                var storedLang = localStorage.getItem('lelele_lang');
+                var lang;
+                if (urlLang === 'en' || urlLang === 'zh') lang = urlLang;
+                else if (storedLang === 'en' || storedLang === 'zh') lang = storedLang;
+                else {
+                    var navLang = (navigator.language || navigator.userLanguage || 'zh').toLowerCase();
+                    if (navLang.indexOf('zh') === 0) lang = 'zh';
+                    else if (navLang.indexOf('en') === 0) lang = 'en';
+                    else lang = 'zh';
+                }
+                document.documentElement.setAttribute('data-lang', lang);
+                document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+            } catch (e) {}
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开发者入驻 · 了了了游</title>
+    <meta name="description" content="了了了游开发者入驻：注册开发者账号、提交游戏、了解认证等级与素材要求。">
+    <link rel="stylesheet" href="/common.css">
+    <script src="/boot.js"></script>
+    <style>
+        body { background: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+        .devs-wrap { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+        .devs-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+        .devs-home { color: var(--primary); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .devs-title { font-size: 1.55rem; font-weight: 800; margin: 8px 0 8px; line-height: 1.35; }
+        .devs-lead { color: var(--text-muted); font-size: 0.94rem; line-height: 1.75; margin: 0 0 22px; }
+        .devs-lead a { color: var(--primary); }
+        .devs-h2 { font-size: 1.05rem; font-weight: 800; margin: 30px 0 12px; }
+        .devs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .devs-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px 16px 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+        .devs-step { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: .04em; color: var(--primary); background: rgba(79,70,229,0.1); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+        .devs-card h3 { font-size: 0.98rem; margin: 0 0 8px; }
+        .devs-card p { color: var(--text-muted); font-size: 0.86rem; line-height: 1.7; margin: 0 0 12px; }
+        .devs-card a.dev-btn, .devs-btn { display: inline-block; font-size: 0.85rem; font-weight: 700; color: #fff; background: var(--primary, #4f46e5); text-decoration: none; border-radius: 10px; padding: 9px 14px; }
+        .devs-card a.dev-btn.ghost { background: transparent; color: var(--primary); border: 1px solid rgba(79,70,229,0.35); }
+        .devs-list { margin: 0; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.88rem; line-height: 1.85; }
+        .devs-list strong { color: var(--text-main); }
+        .devs-note { margin-top: 14px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; border-left: 3px solid rgba(79,70,229,0.3); padding-left: 12px; }
+        .devs-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .devs-footer { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: center; font-size: 0.82rem; }
+        .devs-footer a { color: var(--text-muted); text-decoration: none; }
+        .devs-footer a:hover { color: var(--primary); }
+        .devs-copy { text-align: center; color: var(--text-muted); font-size: 0.76rem; margin-top: 14px; }
+        .zh-inline, .en-inline { display: none; }
+        html[data-lang="en"] .en-inline { display: inline; }
+        html:not([data-lang="en"]) .zh-inline { display: inline; }
+        html[data-lang="en"] .en-block { display: block; }
+        html:not([data-lang="en"]) .en-block { display: none; }
+        html[data-lang="en"] .zh-block { display: none; }
+        html:not([data-lang="en"]) .zh-block { display: block; }
+    </style>
+</head>
+<body>
+    <div class="devs-wrap">
+        <div class="devs-top">
+            <a class="devs-home" id="devsHomeLink" href="/index.html">← <span class="zh-inline">返回首页</span><span class="en-inline">Home</span></a>
+            <div class="lang-switch" role="group">
+                <button class="lang-btn active" data-lang-btn="zh" onclick="setLang('zh')">中文</button>
+                <button class="lang-btn" data-lang-btn="en" onclick="setLang('en')">English</button>
+            </div>
+        </div>
+
+        <h1 class="devs-title">
+            <span class="zh-inline">开发者入驻</span>
+            <span class="en-inline">For Developers</span>
+        </h1>
+        <p class="devs-lead">
+            <span class="zh-inline">了了了游是一个浏览器小游戏的聚合站。你可以把自己的游戏放上来，玩家点开就能玩，不需要下载。外链、纯前端包、自己部署后端的游戏都可以提交，审核周期为 7 个工作日，结果通过邮件告知。下面是完整的三步和几个常见注意点。</span>
+            <span class="en-inline">lelele Game is a hub for small browser games. Put your game here and players can jump straight in — no download. External links, pure front-end bundles, and games with your own backend are all accepted. Review takes 7 business days and the result comes by email. Here are the three steps and the details people most often trip over.</span>
+        </p>
+
+        <h2 class="devs-h2"><span class="zh-inline">三步搞定</span><span class="en-inline">Three steps</span></h2>
+        <div class="devs-grid">
+            <div class="devs-card">
+                <span class="devs-step">01</span>
+                <h3><span class="zh-inline">注册开发者账号</span><span class="en-inline">Create a developer account</span></h3>
+                <p>
+                    <span class="zh-inline">用邮箱注册，或用 Google / GitHub / Discord 等账号一键登录。账号只用于管理你的作品和作者页。</span>
+                    <span class="en-inline">Sign up with email, or sign in with Google / GitHub / Discord. The account is only used to manage your games and author page.</span>
+                </p>
+                <a class="dev-btn" href="/login.html?mode=register"><span class="zh-inline">去注册 →</span><span class="en-inline">Sign up →</span></a>
+            </div>
+            <div class="devs-card">
+                <span class="devs-step">02</span>
+                <h3><span class="zh-inline">提交游戏</span><span class="en-inline">Submit your game</span></h3>
+                <p>
+                    <span class="zh-inline">用投稿表单把游戏信息、封面、截图交上来；想一次交齐也可以用在线的投稿编辑器，导出 <code>.lgpkg</code> 再上传。</span>
+                    <span class="en-inline">Use the submission form with your game info, cover and screenshots; or use the online editor, export a <code>.lgpkg</code> and upload that.</span>
+                </p>
+                <a class="dev-btn" href="/index.html?submit=1"><span class="zh-inline">打开投稿 →</span><span class="en-inline">Submit →</span></a>
+                <a class="dev-btn ghost" href="/dev/new.html"><span class="zh-inline">用编辑器</span><span class="en-inline">Editor</span></a>
+            </div>
+            <div class="devs-card">
+                <span class="devs-step">03</span>
+                <h3><span class="zh-inline">等审核结果</span><span class="en-inline">Wait for review</span></h3>
+                <p>
+                    <span class="zh-inline">7 个工作日内完成审核，结果发到你填的邮箱。通过后游戏上线，作者页与作品页会自动生成。</span>
+                    <span class="en-inline">Review finishes within 7 business days and the result goes to the email you provide. Once approved, the game goes live with an author page and a game page.</span>
+                </p>
+                <a class="dev-btn ghost" href="/game_rules.html#submission-forms"><span class="zh-inline">投稿要求</span><span class="en-inline">Requirements</span></a>
+            </div>
+        </div>
+
+        <h2 class="devs-h2"><span class="zh-inline">素材与协议：最常被退回的几处</span><span class="en-inline">Materials &amp; agreements: what gets sent back</span></h2>
+        <ul class="devs-list">
+            <li>
+                <span class="zh-inline"><strong>封面</strong>：正方形，512×512 及以上。不要把横版宣传图裁成方形，标题会被切掉。</span>
+                <span class="en-inline"><strong>Cover</strong>: square, 512×512 or larger. Don't crop wide key art into a square — the title gets cut off.</span>
+            </li>
+            <li>
+                <span class="zh-inline"><strong>截图</strong>：1–8 张实机画面。带大标题排版的宣传图不算截图。</span>
+                <span class="en-inline"><strong>Screenshots</strong>: 1–8 real in-game shots. A promo image with a big title layout is not a screenshot.</span>
+            </li>
+            <li>
+                <span class="zh-inline"><strong>三项协议</strong>：用户协议、隐私政策、服务条款各自对应各自的页面，不能三项填同一个链接；须为 https 直链，无需登录即可查阅。纯前端代码投稿可以留空，由平台挂通用协议。</span>
+                <span class="en-inline"><strong>Three agreements</strong>: EULA, Privacy Policy and Terms of Service each need their own page — three fields pointing at one URL is not acceptable. They must be https links readable without logging in. Pure front-end submissions may leave them blank and inherit the platform's standard agreements.</span>
+            </li>
+            <li>
+                <span class="zh-inline"><strong>第三方广告</strong>：游戏里有 AdSense、Google Analytics 之类的广告或统计脚本，请在投稿时申报，详情页会标注「含第三方广告」。</span>
+                <span class="en-inline"><strong>Third-party ads</strong>: if your game loads ads or analytics (AdSense, Google Analytics), declare it at submission; the page will be labelled "Contains third-party ads".</span>
+            </li>
+            <li>
+                <span class="zh-inline"><strong>版本号</strong>：使用 <code>v主.次.修订</code>，例如 v1.2.0。更新游戏时版本号要往上走。</span>
+                <span class="en-inline"><strong>Version</strong>: use <code>vMajor.Minor.Patch</code>, e.g. v1.2.0. Bump it when you ship an update.</span>
+            </li>
+        </ul>
+
+        <h2 class="devs-h2"><span class="zh-inline">认证与徽章</span><span class="en-inline">Certification &amp; badges</span></h2>
+        <p class="devs-lead" style="margin-bottom:12px;">
+            <span class="zh-inline">站内作者认证共 6 级，从「普通创作者」到「开发团队」。认证不是上线的前提——游戏通过审核就能上线，认证是额外的身份标识，用于作品页和作者页展示。</span>
+            <span class="en-inline">There are 6 levels of author certification, from Creator up to Development Team. Certification is not a requirement to go live — an approved game is listed either way. Certification is an extra identity badge shown on your games and author page.</span>
+        </p>
+        <ul class="devs-list">
+            <li>
+                <span class="zh-inline"><strong>开发团队</strong>（最高一级）的条件：以团队名义注册并绑定组织、累计 ≥5 款游戏、经官方认证的组织实体、支持多人协作，最后经官方评定。</span>
+                <span class="en-inline"><strong>Development Team</strong> (the top level) requires: registering as a team bound to an organization, ≥5 published games, an officially recognized organization entity, multi-member collaboration, and an official verdict.</span>
+            </li>
+            <li>
+                <span class="zh-inline">其余 5 级主要看作品数量、更新与口碑、有无违规记录。</span>
+                <span class="en-inline">The other five levels look at the number of games, update cadence and reception, and whether there is any violation record.</span>
+            </li>
+        </ul>
+        <div class="devs-actions">
+            <a class="devs-btn" href="/authorlevel.html?level=6"><span class="zh-inline">看等级说明</span><span class="en-inline">Level details</span></a>
+            <a class="devs-btn" style="background:#059669;" href="/apply-certification.html"><span class="zh-inline">申请认证</span><span class="en-inline">Apply</span></a>
+        </div>
+        <p class="devs-note">
+            <span class="zh-inline">如果你更想推荐别人的游戏而不是自己投稿，可以用「推荐」通道：不需要注册账号，填完表单等邮件即可。</span>
+            <span class="en-inline">If you'd rather recommend someone else's game than submit your own, use the recommendation channel: no account needed, just fill in the form and wait for the email.</span>
+        </p>
+
+        <div class="devs-footer">
+            <a href="/game_rules.html"><span class="zh-inline">游戏守则</span><span class="en-inline">Game Rules</span></a>
+            <a href="/developer_docs.html"><span class="zh-inline">开发者文档</span><span class="en-inline">Developer Docs</span></a>
+            <a href="/sdk-docs.html"><span class="zh-inline">SDK 文档</span><span class="en-inline">SDK Docs</span></a>
+            <a href="/index.html?recommend=1"><span class="zh-inline">推荐游戏</span><span class="en-inline">Recommend a game</span></a>
+            <a href="/terms.html"><span class="zh-inline">服务条款</span><span class="en-inline">Terms</span></a>
+            <a href="/privacy.html"><span class="zh-inline">隐私政策</span><span class="en-inline">Privacy</span></a>
+        </div>
+        <p class="devs-copy">© leleleling Studio · Lelelegame</p>
+    </div>
+
+    <script src="/common.js"></script>
+    <script>
+        function syncLangBtns() {
+            var cur = document.documentElement.getAttribute('data-lang') || 'zh';
+            document.querySelectorAll('.lang-btn').forEach(function (b) {
+                b.classList.toggle('active', b.dataset.langBtn === cur);
+            });
+            var home = document.getElementById('devsHomeLink');
+            if (home) home.href = cur === 'en' ? '/index.html?lang=en' : '/index.html';
+            // 页内链接补语言参数，保证英文用户不被打回中文
+            document.querySelectorAll('.devs-footer a, .devs-actions a, .devs-card a').forEach(function (a) {
+                try {
+                    var u = new URL(a.getAttribute('href'), window.location.href);
+                    if (u.origin !== window.location.origin) return;
+                    if (cur === 'en') u.searchParams.set('lang', 'en');
+                    else u.searchParams.delete('lang');
+                    a.href = u.toString();
+                } catch (e) {}
+            });
+        }
+        window.addEventListener('langChanged', syncLangBtns);
+        syncLangBtns();
+    </script>
+</body>
+</html>

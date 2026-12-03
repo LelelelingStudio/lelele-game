@@ -702,14 +702,19 @@
                 '_' + today().replace(/-/g, '') + '.lgpkg';
             window.LgPkg.download(pkg, name);
 
+            var isEnExport = document.documentElement.getAttribute('data-lang') === 'en';
+            var submitFormUrl = isEnExport ? 'https://tally.so/r/xVx8XG' : 'https://tally.so/r/7XlY69';
             modal(T('导出完成', 'Export complete'),
                 '<p>' + esc(name) + '</p>' +
                 '<p>' + T('体积 ', 'Size ') + (pkg.size / 1024 / 1024).toFixed(2) + ' MB' +
                 (pkg.compressed ? T('（已压缩）', ' (compressed)') : '') + '</p>' +
-                '<p>' + T('下一步：把这个文件上传到对应的表单。', 'Next: upload this file to the matching form.') + '</p>' +
+                '<p>' + T('下一步：打开投稿表单，在第 1 页「新建游戏包上传（.lgpkg）」把刚导出的文件传上去，其余字段按提示填写即可。',
+                          'Next: open the submission form and upload this file in the "Upload New Game Package (.lgpkg)" field on page 1; fill in the rest as prompted.') + '</p>' +
                 '<div class="dev-modal-foot">' +
-                '<a class="dev-btn" href="' + (state.mode === 'new' ? '/index.html#submission-forms' : '/dashboard.html') + '">' +
-                T('去提交', 'Go submit') + '</a>' +
+                '<a class="dev-btn" href="' + submitFormUrl + '" target="_blank" rel="noopener noreferrer">' +
+                T('去投稿表单', 'Open submission form') + '</a>' +
+                '<a class="dev-btn" href="/game_rules.html#submission-forms">' +
+                T('看投稿要求', 'See requirements') + '</a>' +
                 '<button type="button" class="dev-btn primary" data-close="1">' + T('好', 'OK') + '</button>' +
                 '</div>');
         }).catch(function (e) {
