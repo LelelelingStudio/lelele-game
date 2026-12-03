@@ -1030,6 +1030,7 @@
     function render(mode) {
         els.root.innerHTML = '<div class="dev-shell">' +
             '<div class="dev-top">' +
+            '<a class="dev-btn ghost" href="/dev/update.html" title="' + T('回到我的游戏列表', 'Back to my games') + '">← ' + T('我的游戏', 'My games') + '</a>' +
             '<h1>' + (mode === 'new' ? '🆕 ' + T('新建游戏', 'New game') : '✏️ ' + T('更新游戏', 'Update game')) + '</h1>' +
             '<span class="dev-badge">' + T('本地预览 · 不改线上', 'Local preview · live data untouched') + '</span>' +
             (state.id ? '<span class="dev-badge">ID ' + esc(state.id) + '</span>' : '') +

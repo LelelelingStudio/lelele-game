@@ -18,7 +18,7 @@
         (function () {
             var m = /[?&]lang=(en|zh)\b/.exec(location.search);
             var saved = null;
-            try { saved = localStorage.getItem('lelele-lang'); } catch (e) {}
+            try { saved = localStorage.getItem('lelele_lang'); } catch (e) {}
             var lang = (m && m[1]) || saved || 'zh';
             document.documentElement.setAttribute('data-lang', lang);
             document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
@@ -85,9 +85,10 @@
                 if (!auth.devId) {
                     // 登录了但 authors/index.json 里没有这个 uuid：不是「没登录」，别让作者以为自己没登
                     return statusHtml(root, '🚧', t('还没有开发者身份', 'No developer profile yet'),
-                        t('当前账号已登录，但还没绑定作者信息。完成创作者认证后再回来。', 'You are signed in, but this account has no author profile yet. Complete creator certification and come back.'),
+                        t('当前账号已登录，但还没绑定作者信息。完成创作者认证后再回来（刚认证完的话，刷新一下本页）。', 'You are signed in, but this account has no author profile yet. Complete creator certification and come back (if you just got certified, refresh this page).'),
                         '<a class="dev-btn primary" href="/apply-certification.html">' + t('去认证', 'Get certified') + '</a>' +
-                        '<a class="dev-btn ghost" href="/dev/new.html">' + t('先去新建', 'New game') + '</a>');
+                        '<a class="dev-btn ghost" href="/dev/new.html">' + t('先去新建', 'New game') + '</a>' +
+                        '<a class="dev-btn ghost" href="javascript:location.reload()">' + t('刷新重试', 'Refresh') + '</a>');
                 }
                 var devId = auth.devId;
                 return fetch('/main_game_data.json', { cache: 'no-store' })
@@ -101,24 +102,29 @@
                         }
                         var TP = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
                         var LSFP_RE = /\.lsfp(?=[?#]|$)/i;
+                        var isEn = document.documentElement.getAttribute('data-lang') === 'en';
                         var cards = mine.sort(function (a, b) { return Number(a.id) - Number(b.id); }).map(function (g) {
                             var icon = g.icon || '🎮';
                             var coverUrl = g.cover || '';
                             // .lsfp 不是原生图片，直接给 src 会破图：交给适配层解码，失败自动回退同名普通图
                             var cover = coverUrl
                                 ? (LSFP_RE.test(coverUrl)
-                                    ? '<img src="' + TP + '" data-lsfp-src="' + esc(coverUrl) + '" alt="" data-lsfp-loading="1">'
-                                    : '<img src="' + esc(coverUrl) + '" alt="">')
+                                    ? '<img src="' + TP + '" data-lsfp-src="' + esc(coverUrl) + '" alt="" loading="lazy" data-lsfp-loading="1">'
+                                    : '<img src="' + esc(coverUrl) + '" alt="" loading="lazy">')
                                 : '';
+                            // 英文界面优先英文名 / 英文分类，别让英文用户看到中文分类
+                            var nm = isEn ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
+                            var cat = isEn ? (g.category_en || g.category_zh || '') : (g.category_zh || '');
                             return '<a class="dev-game-card" href="/dev/update.html?id=' + encodeURIComponent(g.id) + '">' +
                                 '<span class="ic">' + esc(icon) + cover + '</span>' +
-                                '<span class="tx"><span class="nm">' + esc(g.name_zh || g.name_en) + '</span>' +
-                                '<span class="mt">ID ' + esc(g.id) + ' · ' + esc(g.category_zh || '') +
+                                '<span class="tx"><span class="nm">' + esc(nm) + '</span>' +
+                                '<span class="mt">ID ' + esc(g.id) + (cat ? ' · ' + esc(cat) : '') +
                                 // 主表是瘦身数据，没有 version，只有 upd（最近更新日期）
                                 (g.upd ? ' · ' + esc(g.upd) : '') + '</span></span></a>';
                         }).join('');
 
                         root.innerHTML = '<div class="dev-game-list">' +
+                            '<a class="dev-btn ghost" style="margin-bottom:14px;display:inline-block;" href="/">← ' + t('返回首页', 'Back to site') + '</a>' +
                             '<h1>' + t('我的游戏', 'My games') + '</h1>' +
                             '<p class="sub">' + t('选一个进入更新编辑器。编辑器只在本地预览，不会直接改动线上数据。',
                                 'Pick one to open the update editor. It previews locally and never changes live data.') + '</p>' +
@@ -129,7 +135,7 @@
                             '<a class="dev-btn ghost" href="/game_rules.html#developers" target="_blank" rel="noopener">📜 ' +
                             t('开发者指南', 'Developer guide') + '</a>' +
                             '<a class="dev-btn ghost" href="?lang=' + (document.documentElement.getAttribute('data-lang') === 'en' ? 'zh' : 'en') +
-                            '" onclick="try{localStorage.setItem(\'lelele-lang\',this.getAttribute(\'data-next\'))}catch(e){}" data-next="' +
+                            '" onclick="try{localStorage.setItem(\'lelele_lang\',this.getAttribute(\'data-next\'))}catch(e){}" data-next="' +
                             (document.documentElement.getAttribute('data-lang') === 'en' ? 'zh' : 'en') + '">🌐 ' +
                             (document.documentElement.getAttribute('data-lang') === 'en' ? '中文' : 'English') + '</a>' +
                             '</div></div>';

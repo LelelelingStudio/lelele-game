@@ -460,9 +460,12 @@ self.addEventListener('fetch', (e) => {
         pathname = u.pathname;
     } catch (err) { return; }
 
-    if (DATA_PATH_RE.test(pathname) || pathname.startsWith('/dev/')) {
-        // 开发者编辑器改完刷新必须立刻拿到新版本，绝不能被旧缓存顶住
-        e.respondWith(networkFirstWithTimeout(e.request, 1500));
+    if (pathname.startsWith('/dev/')) {
+        // 开发者编辑器改完刷新必须立刻拿到新版本：给更长的网络等待，别被旧缓存顶住
+        e.respondWith(networkFirstWithTimeout(e.request, 6000));
+    } else if (DATA_PATH_RE.test(pathname)) {
+        // 数据 JSON：3 秒内没回来才回退缓存（1.5s 太紧，慢网会拿到上一版 authors 列表）
+        e.respondWith(networkFirstWithTimeout(e.request, 3000));
     } else {
         e.respondWith(staleWhileRevalidate(e));
     }

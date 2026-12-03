@@ -17,7 +17,7 @@
         (function () {
             var m = /[?&]lang=(en|zh)\b/.exec(location.search);
             var saved = null;
-            try { saved = localStorage.getItem('lelele-lang'); } catch (e) {}
+            try { saved = localStorage.getItem('lelele_lang'); } catch (e) {}
             var lang = (m && m[1]) || saved || 'zh';
             document.documentElement.setAttribute('data-lang', lang);
             document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
