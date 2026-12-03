@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.78 —— common.css 补 .trial-banner[hidden]{display:none}：作者样式里的 display:flex
+ *   盖掉了 [hidden] 的默认隐藏，结果所有游戏详情页都挂着「🧪 这款游戏处于试用阶段」横幅，
+ *   连非试用游戏也挂。改了 common.css 字节，升 CACHE_NAME。
  * ★ v1.77 —— 详情页「3 天内刚更新，正在更新测试中」只给本站游戏：外部收录游戏（type=external）
  *   不是我们发布的版本，那条提示会误导，和下面的试用横幅也重复堆叠。改了 game.html 字节，升 CACHE_NAME。
  * ★ v1.76 —— 播放页外链体验：去掉压住画面的橙色「可能无法正常显示」横幅，改为地址栏
@@ -267,7 +270,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.77';
+const CACHE_NAME = 'lelele-pwa-v1.78';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

@@ -1712,6 +1712,9 @@ html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
   border: 1px solid rgba(255, 176, 32, .38);
   color: inherit;
 }
+/* 作者样式里的 display:flex 会盖掉浏览器默认的 [hidden]{display:none}，
+   导致 hidden=true 的横幅照样显示（所有游戏都挂「试用阶段」）。这里显式兜住。 */
+.trial-banner[hidden] { display: none !important; }
 [data-theme="dark"] .trial-banner {
   background: rgba(255, 176, 32, .1);
   border-color: rgba(255, 176, 32, .3);
