@@ -1,7 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
- * ★ v1.71 —— 开发者编辑器（/dev/）：新建、更新、.lgpkg 解包、LSFP 转换中心四页。
+ * ★ v1.72 —— 开发者编辑器收口：/dev/lgpkg.html 加登录 + 作者 ID 1 权限门（仅工作室自用），
+ *   /dev/lsfp.html 改为跳转工作室独立站点 lsfp.leleleling.site；sw 补上 /dev/ network-first 分支。
+ *
+ * ★ v1.71 —— 开发者编辑器（/dev/）：新建、更新两页编辑器。
  *   /dev/ 全部走 network-first（编辑器改完刷新必须立刻看到新版本，不能被旧缓存顶住）；
  *   改了 dashboard.html 字节、新增 /dev/ 路径，升 CACHE_NAME。
  *
@@ -247,7 +250,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.70';
+const CACHE_NAME = 'lelele-pwa-v1.72';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
@@ -440,7 +443,8 @@ self.addEventListener('fetch', (e) => {
         pathname = u.pathname;
     } catch (err) { return; }
 
-    if (DATA_PATH_RE.test(pathname)) {
+    if (DATA_PATH_RE.test(pathname) || pathname.startsWith('/dev/')) {
+        // 开发者编辑器改完刷新必须立刻拿到新版本，绝不能被旧缓存顶住
         e.respondWith(networkFirstWithTimeout(e.request, 1500));
     } else {
         e.respondWith(staleWhileRevalidate(e));

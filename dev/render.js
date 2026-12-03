@@ -93,9 +93,8 @@
 
         // 顶部信息
         html += '<div class="dev-meta">';
-        html += '<div class="dev-meta-icon">' + (cover
-            ? imgTag(cover, '', '')
-            : '<span>' + esc(icon) + '</span>') + '</div>';
+        html += '<div class="dev-meta-icon"><span>' + esc(icon) + '</span>' +
+            (cover ? imgTag(cover, '', '') : '') + '</div>';
         html += '<div class="dev-meta-main">';
         html += '<div class="meta-tags">';
         if (v.cat) html += '<span class="tag tag-cat">' + esc(v.cat) + '</span>';

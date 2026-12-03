@@ -60,7 +60,11 @@
     </style>
 </head>
 <body>
-    <div class="pk-wrap">
+    <div class="pk-wrap" id="gateWrap">
+        <div class="dev-status"><div class="icon">🔒</div><h2>正在核对访问权限…</h2></div>
+    </div>
+
+    <div class="pk-wrap" id="toolWrap" hidden>
         <div class="pk-head">
             <h1>📦 投稿包工具</h1>
             <p>把开发者编辑器导出的 <code>.lgpkg</code> 拖进来，就能看到里面装了什么。<b>不需要登录</b>，全部在你自己的浏览器里解析，文件不会上传到任何服务器。</p>
@@ -82,9 +86,12 @@
         </p>
     </div>
 
+    <script src="/vendor/supabase-js.js"></script>
+    <script src="/supabase-client.js"></script>
     <script src="/dev/pack.js"></script>
     <script>
-        (function () {
+        // 工具逻辑：只有通过访问校验后才启动（见页面末尾的权限门）
+        window.__initLgpkgTool = function () {
             var drop = document.getElementById('drop');
             var input = document.getElementById('file');
             var out = document.getElementById('result');
@@ -213,6 +220,76 @@
             drop.addEventListener('drop', function (e) {
                 var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
                 if (f) handle(f);
+            });
+        };
+    </script>
+
+    <script>
+        // —— 权限门 ——
+        // 这个页面是工作室自用的 .lgpkg（LT 包）解包工具，不对外提供。
+        // 只允许指定作者账号进入；其他任何人（含已登录的普通开发者）一律拦下。
+        (function () {
+            var ALLOWED_AUTHORS = ['1']; // 了了了岭工作室
+            var gate = document.getElementById('gateWrap');
+            var tool = document.getElementById('toolWrap');
+
+            function deny(title, detail, linkHref, linkText) {
+                var html = '<div class="dev-status"><div class="icon">🔒</div>' +
+                    '<h2>' + title + '</h2><p>' + detail + '</p>';
+                if (linkHref) {
+                    html += '<a class="dev-btn" href="' + linkHref + '">' + linkText + '</a>';
+                }
+                html += '</div>';
+                gate.innerHTML = html;
+                gate.hidden = false;
+                tool.hidden = true;
+            }
+
+            function allow() {
+                gate.hidden = true;
+                gate.innerHTML = '';
+                tool.hidden = false;
+                if (typeof window.__initLgpkgTool === 'function') {
+                    try { window.__initLgpkgTool(); } catch (e) {
+                        console.error('工具初始化失败', e);
+                    }
+                }
+            }
+
+            if (!window.supabaseClient || !window.supabaseClient.auth) {
+                deny('无法校验权限', '登录组件没加载成功，请刷新页面重试。', '/login.html?next=' + encodeURIComponent('/dev/lgpkg.html'), '去登录');
+                return;
+            }
+
+            window.supabaseClient.auth.getSession().then(function (res) {
+                var session = res && res.data && res.data.session;
+                if (!session || !session.user) {
+                    deny('需要登录工作室账号', '这个工具仅工作室内部使用，不对外开放。', '/login.html?next=' + encodeURIComponent('/dev/lgpkg.html'), '去登录');
+                    return;
+                }
+                var uuid = session.user.id;
+                return fetch('/authors/index.json?t=' + Date.now(), { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (json) {
+                        var list = (json && (json.authors || json.list || json)) || [];
+                        if (!Array.isArray(list)) list = [];
+                        var me = null;
+                        for (var i = 0; i < list.length; i++) {
+                            if (list[i] && list[i].uuid === uuid) { me = list[i]; break; }
+                        }
+                        if (!me) {
+                            deny('没有开发者档案', '当前账号还没建开发者档案，不是工作室成员。', '/developer_docs.html', '看开发者说明');
+                            return;
+                        }
+                        if (ALLOWED_AUTHORS.indexOf(String(me.id)) === -1) {
+                            deny('此页面不对开发者开放', '这是工作室内部解包工具，投稿和更新请用编辑器页面。', '/dev/update.html', '去打开发编辑器');
+                            return;
+                        }
+                        allow();
+                    });
+            }).catch(function (e) {
+                console.error(e);
+                deny('权限校验出错', '网络或登录服务异常，请稍后重试。', null, null);
             });
         })();
     </script>
