@@ -193,7 +193,8 @@
 
     function apply(frame, el) {
         var card = frame.parentElement;
-        var w = (el && el.clientWidth) || 600;
+        // 用卡片自身宽度算缩放：面板带 18px 内边距，用面板宽度会把预览放大 36px 撑出裁切
+        var w = (card && card.clientWidth) || (el && el.clientWidth) || 600;
         var z = Math.min(1, Math.max(0.3, w / BASE_W));
         var h = frame.__docH || 600;
         frame.style.width = BASE_W + 'px';
