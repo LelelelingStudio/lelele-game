@@ -6,6 +6,7 @@ Disallow: /profile.html
 Disallow: /user-login.html
 Disallow: /login.html
 Disallow: /gamecheck.html
+Disallow: /dev/
 Disallow: /github/admin.html
 
 Sitemap: https://game.leleleling.site/sitemap.xml

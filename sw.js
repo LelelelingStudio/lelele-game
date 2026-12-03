@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.71 —— 开发者编辑器（/dev/）：新建、更新、.lgpkg 解包、LSFP 转换中心四页。
+ *   /dev/ 全部走 network-first（编辑器改完刷新必须立刻看到新版本，不能被旧缓存顶住）；
+ *   改了 dashboard.html 字节、新增 /dev/ 路径，升 CACHE_NAME。
+ *
  * ★ v1.59 —— 守则 5.3.0 公测抽签条款（中英 1.10）+ 开发者/SDK 文档补 beta.percent；
  *   5.2.0 守则原样归档为 game_rules5-2-0.html；改了预缓存内
  *   game_rules/rules-history/developer_docs/sdk-docs 字节，升 CACHE_NAME。

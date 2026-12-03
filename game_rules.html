@@ -175,6 +175,41 @@
             color: var(--primary);
         }
 
+        /* ===== 开发者指南跳转按钮 ===== */
+        .dev-jump {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: -1.6rem 0 2.4rem;
+        }
+        .dev-jump a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), #7c6cf0);
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.22);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .dev-jump a:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+        }
+        .dev-jump a.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid rgba(79, 70, 229, 0.35);
+            box-shadow: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .dev-jump a { transition: none; }
+        }
+
         /* ===== 生效提示横幅 ===== */
         .notice-box {
             display: flex;
@@ -370,14 +405,19 @@
     <div class="zh-text">
         <h1>📜 了了了游游戏守则</h1>
         <div class="subhead">
-            <span><span class="highlight">版本 5.3.0</span> · 最后更新：2026 年 11 月 30 日</span>
+            <span><span class="highlight">版本 5.3.1</span> · 最后更新：2026 年 12 月 3 日</span>
             <span class="version">📌 适用于所有投稿及展示游戏</span>
+        </div>
+
+        <div class="dev-jump">
+            <a href="#developers">👨‍💻 开发者指南：投稿 / 更新</a>
+            <a href="/dev/lgpkg.html" class="secondary">📦 投稿包工具</a>
         </div>
 
         <div class="notice-box">
             <div class="notice-icon">📢</div>
             <div class="notice-body">
-                <strong>生效提示：</strong>本守则（版本 5.3.0，中版本修订，适用第 1.5 条规定的 7 天缓冲期）将于 <strong>2026 年 12 月 7 日</strong> 正式生效，缓冲期内 5.2.0 版继续有效。核心变化为「新增公测抽签制度：测试期游戏可按比例抽签开放，未中签玩家只看到游戏名与图标、其余内容模糊，且不可评分收藏、公测游戏不进入相似推荐池」，以及「新增更新公测：游戏本体更新后 3 天内挂『🆕 更新测试中』角标，全员可玩、不设抽签，且发布公测期不因更新顺延」。此前 5.2.0 版的三形态与测试期制度、5.1.0 版「新投稿须接入开发者 SDK」及 5.0.0 版「三项法律协议」要求继续有效。历史版本可在页尾「历史版本」索引查阅。具体更新信息请查看 <a href="https://game.leleleling.site" class="notice-link">了了了游官网</a> 发布的公告通知。
+                <strong>生效提示：</strong>本守则现为 <strong>5.3.1</strong>（小版本增补，公告日 2026 年 12 月 3 日，适用第 1.5 条的 3 天缓冲期），将与 5.3.0 版<strong>同日于 2026 年 12 月 7 日</strong>生效——增补内容不早于母版本生效。本次<strong>主要增加新功能与流程说明</strong>，未加重既有义务：新增第 1.12 条「开发者指南：投稿与更新游戏」，说明新建与更新两条提交路径、<code>.lgpkg</code> 投稿包、10 MB 上限与超限邮箱兜底、分类提议机制、存储形态只允许向下调整；第 4.5 条同步补充分类提议规则。<strong>如你不希望适用本次增补内容，可发送邮件至 <a href="mailto:leleleling@2980.com" class="notice-link">leleleling@2980.com</a> 提出申诉</strong>，平台将逐案答复。5.3.0 版的公测抽签与更新公测、5.2.0 版的三形态与测试期制度、5.1.0 版的 SDK 要求及 5.0.0 版的三项法律协议要求均继续有效。
             </div>
         </div>
 
@@ -440,6 +480,20 @@
             <li><strong>与发布公测的关系：</strong>若提交更新时游戏<strong>仍处于发布公测期</strong>，本次更新并入发布公测，按第 1.10 条抽签规则处理，<strong>不另行计算 3 天更新公测</strong>；发布公测的结束时间<strong>不因更新而顺延</strong>。</li>
             <li><strong>不叠加：</strong>更新公测期内再次更新的，更新公测期自最后一次更新重新起算，不累加。</li>
             <li><strong>外链形态：</strong>外链游戏（A 形态）由投稿者声明本次是否属于本体更新；声明为展示信息变更的，不适用本条。</li>
+        </ul>
+
+        <h3 id="developers">1.12 开发者指南：投稿与更新游戏</h3>
+        <p>本节说明开发者提交新游戏与更新已上架游戏的流程，<strong>不改变</strong>第 1.7 条至第 1.11 条及第四章的既有权利义务。配套工具：<a href="/dev/new.html" class="notice-link">新建游戏编辑器</a>、<a href="/dev/update.html" class="notice-link">更新游戏编辑器</a>、<a href="/dev/lgpkg.html" class="notice-link">投稿包解包工具</a>、<a href="/dev/lsfp.html" class="notice-link">LSFP 转换中心</a>。</p>
+        <ul>
+            <li><strong>两条提交路径：</strong>① 用编辑器填写并导出投稿包（<code>.lgpkg</code>）后上传；② 直接在表单中逐项填写。二者等效，<strong>同时提交时以投稿包内容为准</strong>。</li>
+            <li><strong>新建游戏：</strong>在新建编辑器中填写名称、图标、分类、标签、适龄分级、简介、截图与代码或链接，左侧可实时预览；导出 <code>.lgpkg</code> 后通过投稿表单上传，或直接在表单中逐项填写。审核时限见第 4.4 条。</li>
+            <li><strong>更新游戏：</strong>在更新编辑器中载入当前线上信息后修改，导出 <code>.lgpkg</code> 并提交。编辑器<strong>仅在本地预览，不会直接修改线上数据</strong>，所有改动须经审核后生效。</li>
+            <li><strong>大小上限：</strong>单个投稿包不超过 <strong>10 MB</strong>；超过时请将代码包与说明发送至 <a href="mailto:leleleling@2980.com" class="notice-link">leleleling@2980.com</a>，并注明游戏名称与版本号。</li>
+            <li><strong>分类：</strong>以平台现行分类为准。作者可选择「其他」并填写拟用分类名，平台评估后决定是否单列；<strong>未单列前按最接近的现行分类收录</strong>，自拟名称仅作展示，不进入首页分类导航（见 4.5）。</li>
+            <li><strong>存储形态：</strong>分<strong>本站托管 / 站内子站 / 外链</strong>三档，与第 1.7 条的运行形态相互独立。调整<strong>只允许自上而下</strong>（本站托管 → 站内子站 → 外链）；<strong>自下而上</strong>的调整（例如外链改回本站托管）会显著降低审核通过率，通常按重新投稿处理。</li>
+            <li><strong>更新日志：</strong>新增条目自动置于时间线最上方，并按第 1.11 条触发「🆕 更新测试中」提示。</li>
+            <li><strong>图片格式：</strong>封面、横幅与截图支持普通图片（PNG / JPG / WebP）与站内 <code>.lsfp</code> 格式。需要转换时可使用 <a href="/dev/lsfp.html" class="notice-link">LSFP 转换中心</a>，转换全在浏览器本地完成。该格式为 256 色调色板压缩，<strong>适合像素风与扁平配色</strong>；照片、渐变与半透明内容可能出现明显失真，请以工具内的预览结果为准，拿不准时保持普通图片格式即可。</li>
+            <li><strong>申诉：</strong>对与本流程相关的处理有异议的，可依据第 4.7 条申诉，或发送邮件至上述邮箱。</li>
         </ul>
 
         <h2>第二章 游戏内容规范</h2>
@@ -518,7 +572,7 @@
                 <li><strong>署名权：</strong>平台展示时如实标注投稿者提供的作者名称；</li>
                 <li><strong>撤回权：</strong>可随时书面通知平台撤回授权，无需说明理由；</li>
                 <li><strong>知情权：</strong>审核结果及不通过理由以邮件告知；</li>
-                <li><strong>申诉权：</strong>对审核结果或违规处理有异议的，可依据 4.5 条申诉；</li>
+                <li><strong>申诉权：</strong>对审核结果或违规处理有异议的，可依据 4.7 条申诉；</li>
                 <li><strong>多平台发布权：</strong>同一作品可同时在其他平台发布，本平台不设排他限制。</li>
             </ul>
         </div>
@@ -546,6 +600,7 @@
             <li>凡以<strong>代码形式</strong>提交并审核通过的游戏，<strong>在作者无特别说明时默认收录为「本站游戏」</strong>（Local）。理由是代码已经过平台检验与初步安全扫描（见 3.2、6.3），可在平台环境下运行与展示；</li>
             <li>作者可在投稿或「更新游戏」时<strong>特别说明</strong>申请与上述默认不同的归类，平台将结合提交形式、运行环境与安全检验结果审核确认；</li>
             <li>游戏最终所属分类<strong>以平台审核结果为准</strong>。平台有权在后续复核中调整归类并告知作者；分类仅影响展示位置与筛选，不改变投稿者的著作权与撤回权。</li>
+            <li><strong>分类提议：</strong>作者可在投稿或更新时选择「其他」并填写拟用分类名。平台将评估该分类是否具有独立性、是否已有足够数量的游戏，决定是否单列；<strong>未单列前按最接近的现行分类收录</strong>，拟用名称仅作展示，不进入首页分类导航，也不计入分类统计。</li>
         </ul>
 
         <h3>4.6 法律协议必备</h3>
@@ -603,7 +658,7 @@
             <li><span class="badge-outline">通报</span> <strong>社会影响恶劣：</strong>在官方渠道通报违规情况。</li>
             <li><span class="badge-outline">终止测试</span> <strong>形态与测试期违规：</strong>未如实申报提交形态、C 形态未通过 CORS 自查即上线、测试期内收费或超范围收集用户数据、伪造测试状态的，平台可立即终止测试期并下架，视情节暂停或永久取消投稿资格。</li>
         </ul>
-        <p>处理时说明所依据的条款。被处理方有权依据 4.5 条申诉。</p>
+        <p>处理时说明所依据的条款。被处理方有权依据 4.7 条申诉。</p>
 
         <h2>第八章 附则</h2>
         <p><span class="badge">8.1</span> 本守则由了了了岭工作室制定并负责解释。咨询邮箱：<a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a>。</p>
@@ -636,14 +691,21 @@
     <div class="en-text">
         <h1>📜 lelele Game Rules</h1>
         <div class="subhead">
-            <span><span class="highlight">Version 5.3.0</span> · Last updated: November 30, 2026</span>
+            <span><span class="highlight">Version 5.3.1</span> · Last updated: December 3, 2026</span>
             <span class="version">📌 Applies to all submitted and displayed games</span>
+        </div>
+
+        <div class="dev-jump">
+            <a href="#developers-en">👨‍💻 Developer Guide: Submit / Update</a>
+            <a href="/dev/lgpkg.html" class="secondary">📦 Package tool</a>
         </div>
 
         <div class="notice-box">
             <div class="notice-icon">📢</div>
             <div class="notice-body">
-                <strong>Effective Notice:</strong> These Rules (Version 5.3.0) will officially take effect on <strong>December 7, 2026</strong>. The core changes are a closed-beta lottery system — games in their trial period may be opened to a percentage of players; players who are not selected see only the game name and icon with the rest blurred, cannot rate or favorite the game, and beta games are excluded from the similar-games recommendation pool — and an update beta: after an update to the game itself, a "🆕 Update in testing" badge is shown for 3 days, every player can play, no lottery applies, and the launch beta period is not extended by updates. The 5.2.0 three-forms and trial-period rules, the 5.1.0 SDK requirement and the 5.0.0 three-legal-agreement requirement remain in effect. Previous versions are available via the version-history index at the foot of this page. For detailed update information, please refer to the announcement published on the <a href="https://game.leleleling.site" class="notice-link">lelele Game official website</a>.
+                <strong>Effective Notice:</strong> These Rules are now <strong>5.3.1</strong> (a patch-level addition, announced December 3, 2026, subject to the 3-day grace period in clause 1.5) and will take effect <strong>on December 7, 2026, together with 5.3.0</strong> — the addition never takes effect earlier than the parent version. This change <strong>mainly adds features and procedural guidance</strong> and does not add new obligations: clause 1.12 "Developer Guide: Submitting and Updating Games" explains the two submission paths, the <code>.lgpkg</code> submission package, the 10 MB limit with an email fallback, category proposals, and the downward-only rule for storage tiers; clause 4.5 is amended with the category-proposal rule. <strong>If you do not wish to be bound by this addition, email <a href="mailto:leleleling@2980.com" class="notice-link">leleleling@2980.com</a> to appeal</strong> and the Platform will answer case by case. The 5.3.0 closed-beta lottery and update beta, the 5.2.0 three-forms and trial-period rules, the 5.1.0 SDK requirement and the 5.0.0 three-legal-agreement requirement all remain in effect.
+            </div>
+        </div>
             </div>
         </div>
 
@@ -708,6 +770,20 @@
             <li><strong>Link-based games:</strong> for link-based games (Form A), the submitter declares whether the update changes the game itself; declared presentation-only updates are not subject to this clause.</li>
         </ul>
 
+        <h3 id="developers-en">1.12 Developer Guide: Submitting and Updating Games</h3>
+        <p>This section describes how developers submit new games and update games already listed. It <strong>does not change</strong> the existing rights and obligations in clauses 1.7 to 1.11 or in Chapter 4. Companion tools: <a href="/dev/new.html" class="notice-link">new game editor</a>, <a href="/dev/update.html" class="notice-link">update editor</a>, the <a href="/dev/lgpkg.html" class="notice-link">submission package tool</a>, and the <a href="/dev/lsfp.html" class="notice-link">LSFP converter</a>.</p>
+        <ul>
+            <li><strong>Two submission paths:</strong> ① fill in the editor and upload the exported package (<code>.lgpkg</code>); ② fill in the form field by field. The two are equivalent, and <strong>where both are submitted the package prevails</strong>.</li>
+            <li><strong>New games:</strong> enter name, icon, category, tags, age rating, description, screenshots and code or link in the new-game editor and preview it live on the left; export the <code>.lgpkg</code> and upload it through the submission form, or fill in the form field by field. Review time is set out in clause 4.4.</li>
+            <li><strong>Updates:</strong> load the current live information in the update editor, make changes, export the <code>.lgpkg</code> and submit it. The editor <strong>only previews locally and never modifies live data</strong>; every change takes effect only after review.</li>
+            <li><strong>Size limit:</strong> a single submission package must not exceed <strong>10 MB</strong>; if it does, email the code archive and a description to <a href="mailto:leleleling@2980.com" class="notice-link">leleleling@2980.com</a>, stating the game name and version.</li>
+            <li><strong>Category:</strong> the Platform's current categories apply. An author may choose "Other" and give a proposed category name; the Platform decides whether to add it as a category. <strong>Until it is added, the game is listed under the closest existing category</strong>, and the proposed name is shown for display only, not in the home-page category navigation (see 4.5).</li>
+            <li><strong>Storage tier:</strong> <strong>hosted here / platform sub-site / external link</strong>, independent of the runtime forms in clause 1.7. Tier changes are <strong>allowed only downward</strong> (hosted here → platform sub-site → external link); <strong>upward</strong> changes (e.g. from external link back to hosted here) significantly reduce the chance of approval and are normally treated as a fresh submission.</li>
+            <li><strong>Update log:</strong> a new entry is placed at the top of the timeline automatically and triggers the "🆕 Update in testing" notice under clause 1.11.</li>
+            <li><strong>Image formats:</strong> covers, banners and screenshots may be ordinary images (PNG / JPG / WebP) or the site's <code>.lsfp</code> format. To convert, use the <a href="/dev/lsfp.html" class="notice-link">LSFP converter</a>; conversion runs entirely in your browser. The format is a 256-colour palette compression, <strong>suited to pixel art and flat colour</strong>; photos, gradients and semi-transparent content may degrade noticeably, so judge by the preview the tool shows and keep an ordinary image format when in doubt.</li>
+            <li><strong>Appeals:</strong> objections to decisions under this process may be raised under clause 4.7, or by email to the address above.</li>
+        </ul>
+
         <h2>Chapter 2 Content Standards</h2>
         <p>All games submitted to the Platform must comply with the following content standards.</p>
         <h3>2.1 Prohibited Content</h3>
@@ -768,7 +844,7 @@
                 <li><strong>Attribution:</strong> the Platform credits the author name provided;</li>
                 <li><strong>Withdrawal:</strong> the submitter may withdraw the license in writing at any time, without giving reasons;</li>
                 <li><strong>Information:</strong> review results and reasons for rejection are communicated by email;</li>
-                <li><strong>Appeal:</strong> review results and enforcement decisions may be appealed under 4.5;</li>
+                <li><strong>Appeal:</strong> review results and enforcement decisions may be appealed under 4.7;</li>
                 <li><strong>Multi-platform publishing:</strong> the same work may be published on other platforms without exclusivity restrictions.</li>
             </ul>
         </div>
@@ -796,6 +872,7 @@
             <li>Games submitted <strong>as code</strong> and approved are listed as <strong>"Local" games by default, unless the author states otherwise</strong>. This is because the code has been reviewed and passed the Platform's initial security scanning (see 3.2 and 6.3), and can run and be displayed within the Platform environment;</li>
             <li>Authors may <strong>explicitly request</strong> a different category when submitting or via "Update a Game"; the Platform will decide based on the submission format, runtime environment and security review;</li>
             <li>The <strong>final category is determined by the Platform's review outcome</strong>. The Platform may adjust a category during later reviews and notify the author. Category affects only display and filtering, not the author's copyright or right of withdrawal.</li>
+            <li><strong>Category proposals:</strong> an author may choose "Other" when submitting or updating and give a proposed category name. The Platform assesses whether the category is distinct enough and whether there are enough games to support it, and decides whether to list it. <strong>Until it is listed, the game is filed under the closest existing category</strong>; the proposed name is shown for display only, does not appear in the home-page category navigation, and is not counted in category statistics.</li>
         </ul>
 
         <h3>4.6 Mandatory Legal Agreements</h3>
@@ -835,7 +912,7 @@
             <li><span class="badge-outline">Public notice</span> <strong>Severe social impact:</strong> public notice on official channels.</li>
             <li><span class="badge-outline">End trial</span> <strong>Form and trial violations:</strong> misrepresenting the submission form, launching a form C game without passing the CORS self-check, charging fees or collecting user data beyond scope during the trial, or falsifying trial status—the Platform may end the trial immediately and delist the game, and may suspend or permanently revoke submission privileges depending on severity.</li>
         </ul>
-        <p>Enforcement decisions state the provision relied upon. Affected parties may appeal under 4.5.</p>
+        <p>Enforcement decisions state the provision relied upon. Affected parties may appeal under 4.7.</p>
 
         <h2>Chapter 8 Supplementary Provisions</h2>
         <p><span class="badge">8.1</span> These Rules are formulated and interpreted by leleleling Studio. Inquiries: <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a>.</p>

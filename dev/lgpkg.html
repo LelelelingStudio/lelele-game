@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投稿包工具 · .lgpkg 解包</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/dev/studio.css">
+    <style>
+        .pk-wrap { max-width: 880px; margin: 0 auto; padding: 26px 18px 70px; }
+        .pk-head h1 { font-size: 21px; margin: 0 0 6px; }
+        .pk-head p { color: var(--text-muted, #888); font-size: 13.5px; line-height: 1.7; margin: 0 0 18px; }
+        .pk-drop {
+            border: 2px dashed rgba(120, 120, 140, .38);
+            border-radius: 16px;
+            padding: 42px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color .18s ease, background .18s ease;
+            background: var(--card-bg, #fff);
+        }
+        .pk-drop:hover, .pk-drop.over { border-color: var(--primary, #4f46e5); background: rgba(79, 70, 229, .04); }
+        .pk-drop .big { font-size: 40px; margin-bottom: 8px; }
+        .pk-drop .t1 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .pk-drop .t2 { font-size: 12.5px; color: var(--text-muted, #888); }
+        .pk-card {
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--card-border, #e6e6ef);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-top: 16px;
+        }
+        .pk-card h2 { font-size: 14px; margin: 0 0 12px; }
+        .pk-kv { display: grid; grid-template-columns: 130px 1fr; gap: 7px 12px; font-size: 13px; }
+        .pk-kv dt { color: var(--text-muted, #888); }
+        .pk-kv dd { margin: 0; word-break: break-all; }
+        .pk-files { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .pk-files th, .pk-files td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--card-border, #eee); }
+        .pk-files th { font-size: 11.5px; color: var(--text-muted, #888); font-weight: 600; }
+        .pk-files td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+        .pk-files .acts { white-space: nowrap; }
+        .pk-diag { font-size: 12.5px; line-height: 2; }
+        .pk-diag .ok { color: #16a34a; }
+        .pk-diag .bad { color: #dc2626; }
+        .pk-err {
+            background: rgba(220, 38, 38, .08);
+            border: 1px solid rgba(220, 38, 38, .3);
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 14px;
+            word-break: break-word;
+        }
+        .pk-note { font-size: 12px; color: var(--text-muted, #888); margin-top: 14px; line-height: 1.7; }
+        .pk-note code { background: rgba(120, 120, 140, .12); padding: 1px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="pk-wrap">
+        <div class="pk-head">
+            <h1>📦 投稿包工具</h1>
+            <p>把开发者编辑器导出的 <code>.lgpkg</code> 拖进来，就能看到里面装了什么。<b>不需要登录</b>，全部在你自己的浏览器里解析，文件不会上传到任何服务器。</p>
+        </div>
+
+        <div class="pk-drop" id="drop">
+            <div class="big">📥</div>
+            <div class="t1">把 .lgpkg 拖到这里，或点击选择文件</div>
+            <div class="t2">lelelegamepackage · 单个文件建议不超过 10 MB</div>
+            <input type="file" id="file" accept=".lgpkg" hidden>
+        </div>
+
+        <div id="result"></div>
+
+        <p class="pk-note">
+            <b>两种包不是一回事：</b><code>.lgpkg</code> 是开发者交给平台的投稿包（内含游戏信息、图片与代码，当前上限 10 MB）；
+            <code>.lgstore</code> 是玩家侧的离线游戏包（JSON + base64，上限 80 MB，用于离线游玩）。两者的用途和结构都不同，不要混用。<br>
+            格式细节：魔数 <code>LGPK</code>、格式版本 1、数据体默认 deflate-raw 压缩、整体 CRC32 校验。解包失败会明确指出是哪一步出错。
+        </p>
+    </div>
+
+    <script src="/dev/pack.js"></script>
+    <script>
+        (function () {
+            var drop = document.getElementById('drop');
+            var input = document.getElementById('file');
+            var out = document.getElementById('result');
+            var current = null;
+
+            function esc(s) {
+                return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+            function fmtSize(n) {
+                if (n < 1024) return n + ' B';
+                if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+                return (n / 1024 / 1024).toFixed(2) + ' MB';
+            }
+            function downloadFile(f) {
+                var blob = new Blob([f.data], { type: f.mime || 'application/octet-stream' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = f.path.split('/').pop();
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            }
+
+            function render(pkg, fileName, rawSize) {
+                var m = pkg.manifest || {};
+                var meta = m.meta || {};
+                var typeLabel = m.type === 'create' ? '新建游戏' : (m.type === 'update' ? '更新游戏' : m.type || '—');
+
+                var h = '';
+
+                h += '<div class="pk-card"><h2>概要</h2><dl class="pk-kv">';
+                h += '<dt>文件名</dt><dd>' + esc(fileName) + '</dd>';
+                h += '<dt>类型</dt><dd>' + esc(typeLabel) + (m.gameId ? '（游戏 ID ' + esc(m.gameId) + '）' : '') + '</dd>';
+                h += '<dt>游戏</dt><dd>' + esc(meta.name_zh || '') + ' / ' + esc(meta.name_en || '') + '</dd>';
+                h += '<dt>版本</dt><dd>' + esc(m.version || '—') + '</dd>';
+                h += '<dt>开发者</dt><dd>ID ' + esc((m.author && m.author.devId) || '—') +
+                    ((m.author && m.author.name) ? ' · ' + esc(m.author.name) : '') + '</dd>';
+                h += '<dt>导出时间</dt><dd>' + esc(m.exportedAt || '—') + '</dd>';
+                h += '<dt>分类</dt><dd>' + esc(meta.category_zh || '') + ' / ' + esc(meta.category_en || '') +
+                    (meta.categoryCustom_zh ? '（拟用：' + esc(meta.categoryCustom_zh) + '）' : '') + '</dd>';
+                h += '<dt>适龄</dt><dd>' + esc(meta.ageRating_zh || '') + ' / ' + esc(meta.ageRating_en || '') + '</dd>';
+                h += '<dt>存储形态</dt><dd>' + esc(meta.type || '—') + '</dd>';
+                h += '<dt>标签</dt><dd>' + esc((meta.tags || []).join('、') || '—') + '</dd>';
+                h += '<dt>体积</dt><dd>' + fmtSize(rawSize) + ' → 包内 ' + fmtSize(pkg.files.reduce(function (s, f) { return s + f.data.length; }, 0)) + '</dd>';
+                h += '</dl></div>';
+
+                if (m.updateLog && m.updateLog.length) {
+                    h += '<div class="pk-card"><h2>更新日志（' + m.updateLog.length + ' 条）</h2>';
+                    m.updateLog.forEach(function (l) {
+                        h += '<div style="font-size:13px;line-height:1.7;padding:6px 0;border-bottom:1px solid var(--card-border,#eee);">' +
+                            '<b>' + esc(l.version || '—') + '</b> <span style="color:var(--text-muted,#888);">' + esc(l.date || '') + '</span><br>' +
+                            esc(l.content_zh || '') + (l.content_en ? '<br><span style="color:var(--text-muted,#777);">' + esc(l.content_en) + '</span>' : '') +
+                            '</div>';
+                    });
+                    h += '</div>';
+                }
+
+                h += '<div class="pk-card"><h2>文件（' + pkg.files.length + ' 个）</h2>' +
+                    '<table class="pk-files"><thead><tr><th>路径</th><th>类型</th><th>大小</th><th></th></tr></thead><tbody>';
+                pkg.files.forEach(function (f, i) {
+                    h += '<tr><td class="mono">' + esc(f.path) + '</td><td>' + esc(f.mime || '') + '</td><td>' +
+                        fmtSize(f.data.length) + '</td><td class="acts">' +
+                        '<button type="button" class="dev-btn ghost" data-dl="' + i + '">下载</button></td></tr>';
+                });
+                h += '</tbody></table>' +
+                    '<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">' +
+                    '<button type="button" class="dev-btn" id="dl-all">全部解出</button>' +
+                    (m.type === 'create'
+                        ? '<a class="dev-btn ghost" href="/dev/new.html">在新建编辑器打开</a>'
+                        : '<a class="dev-btn ghost" href="/dev/update.html' + (m.gameId ? '?id=' + encodeURIComponent(m.gameId) : '') + '">在更新编辑器打开</a>') +
+                    '</div></div>';
+
+                h += '<div class="pk-card"><h2>诊断</h2><div class="pk-diag">' +
+                    '<div><span class="ok">✓</span> 魔数 LGPK 正确</div>' +
+                    '<div><span class="ok">✓</span> 格式版本 ' + esc(pkg.header.formatVersion || 1) + '</div>' +
+                    '<div><span class="ok">✓</span> ' + (pkg.compressed ? '数据体已压缩（deflate-raw），解压正常' : '数据体未压缩，直接读取') + '</div>' +
+                    '<div><span class="ok">✓</span> 整体 CRC32 校验通过</div>' +
+                    '<div><span class="ok">✓</span> ' + pkg.files.length + ' 个文件的独立校验全部通过</div>' +
+                    '<div>' + (pkg.imageOptimized ? '<span class="ok">✓</span> 图片已优化为 WebP' : '图片未做优化（原图打包）') + '</div>' +
+                    '</div></div>';
+
+                out.innerHTML = h;
+
+                out.querySelectorAll('[data-dl]').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        downloadFile(pkg.files[parseInt(this.getAttribute('data-dl'), 10)]);
+                    });
+                });
+                var all = document.getElementById('dl-all');
+                if (all) all.addEventListener('click', function () {
+                    // 逐个触发下载；浏览器可能要求逐个确认，这是浏览器策略
+                    pkg.files.forEach(function (f, i) {
+                        setTimeout(function () { downloadFile(f); }, i * 320);
+                    });
+                });
+            }
+
+            function handle(file) {
+                if (!file) return;
+                out.innerHTML = '<div class="pk-card"><h2>解析中…</h2></div>';
+                file.arrayBuffer().then(function (buf) {
+                    return window.LgPkg.decode(buf).then(function (pkg) {
+                        current = pkg;
+                        render(pkg, file.name, file.size);
+                    });
+                }).catch(function (e) {
+                    out.innerHTML = '<div class="pk-err"><b>解析失败：</b>' + esc(e.message || e) +
+                        '<br><br>常见原因：文件被压缩工具改过、下载不完整、扩展名被改但内容不是 .lgpkg，或者不是本项目导出的包。</div>';
+                });
+            }
+
+            drop.addEventListener('click', function () { input.click(); });
+            input.addEventListener('change', function () {
+                handle(this.files && this.files[0]);
+                this.value = '';
+            });
+            ['dragenter', 'dragover'].forEach(function (ev) {
+                drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+            });
+            ['dragleave', 'drop'].forEach(function (ev) {
+                drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+            });
+            drop.addEventListener('drop', function (e) {
+                var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (f) handle(f);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -134,8 +134,16 @@
         }
         .game-select-card {
             background: var(--card-bg); border-radius: 20px; padding: 20px; border: 1px solid var(--card-border);
-            cursor: pointer; transition: all 0.2s; text-align: center;
+            cursor: pointer; transition: all 0.2s; text-align: center; position: relative;
         }
+        /* 4.10.0：卡片右上角直达 dev 编辑器（带游戏 id，只预览不改线上） */
+        .game-edit-btn {
+            position: absolute; top: 10px; right: 10px; width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 9px; font-size: 0.9rem; text-decoration: none;
+            background: rgba(79, 70, 229, 0.08); opacity: 0.55; transition: opacity 0.18s, background 0.18s;
+        }
+        .game-select-card:hover .game-edit-btn { opacity: 1; background: rgba(79, 70, 229, 0.16); }
         .game-select-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-color: var(--primary); }
         .game-select-icon { font-size: 3rem; margin-bottom: 12px; }
         .game-select-name { font-weight: 700; font-size: 1rem; }
@@ -336,9 +344,9 @@
                 <button class="nav-item nav-jump" onclick="goHomeWith('submit')">
                     ✉️ <span class="zh-inline">投稿新游戏</span><span class="en-inline">Submit a Game</span>
                 </button>
-                <!-- 4.0.16：仅名下至少有 1 款游戏的登录开发者可见，默认隐藏 -->
-                <button class="nav-item nav-jump" id="navUpdateGame" style="display:none;" onclick="openUpdateGameModal()">
-                    🔄 <span class="zh-inline">更新游戏</span><span class="en-inline">Update a Game</span>
+                <!-- 4.10.0：更新/新建统一走 dev 编辑器（本地预览，不改线上数据） -->
+                <button class="nav-item nav-jump" id="navUpdateGame" style="display:none;" onclick="location.href='/dev/update.html'">
+                    ✏️ <span class="zh-inline">游戏编辑器</span><span class="en-inline">Game Studio</span>
                 </button>
                 <button class="nav-item nav-jump" onclick="goHomeWith('recommend')">
                     🎯 <span class="zh-inline">推荐游戏</span><span class="en-inline">Recommend a Game</span>
@@ -1262,6 +1270,9 @@
                     const name = isEn ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
                     return `
                         <div class="game-select-card" onclick="selectGame(${g.id})">
+                            <a class="game-edit-btn" href="/dev/update.html?id=${g.id}"
+                               title="${isEn ? 'Preview & update in the editor' : '在编辑器里预览并更新'}"
+                               onclick="event.stopPropagation()">✏️</a>
                             <div class="game-select-icon">${escHtml(g.icon || '🎮')}</div>
                             <div class="game-select-name">${escHtml(name)}</div>
                         </div>

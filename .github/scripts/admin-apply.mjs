@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const CATEGORIES = new Set(['Casual', 'Adventure', 'Shooter', 'Action', 'Puzzle', 'Simulation', 'Casual / Parkour']);
-const AGES = new Set(['All Ages', '12+', '6+']);
+const CATEGORIES = new Set(['Casual', 'Adventure', 'Shooter', 'Action', 'Puzzle', 'Simulation', 'Casual / Parkour', 'Other']);
+const AGES = new Set(['All Ages', '12+', '6+', '16+', '18+']);
 const TYPES = new Set(['local', 'external', 'internal']);
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const DANGER_RE = /<script|onerror\s*=|javascript:/i;
@@ -69,6 +69,14 @@ function gameListItem(data, existing) {
     // ageRating 只存详情文件：卡片不显示年龄，预览弹窗按需拉详情
     author: String(data.author), url: data.url
   };
+  // 标签是卡片筛选依赖的数据：data 没带时必须沿用旧值，否则整行重写会把 tags 抹掉
+  const tags = data.tags || (existing && existing.tags);
+  if (tags) item.tags = tags;
+  // 分类选「其他」时，自由填写的名称单独存，避免污染 category_zh/en 的动态筛选项
+  const ccZh = data.categoryCustom_zh || (existing && existing.categoryCustom_zh);
+  const ccEn = data.categoryCustom_en || (existing && existing.categoryCustom_en);
+  if (ccZh) item.categoryCustom_zh = ccZh;
+  if (ccEn) item.categoryCustom_en = ccEn;
   const cover = data.cover || (existing && existing.cover);
   if (cover) item.cover = cover;
   // 内部特例：id 1/2 的封面允许 lsfp 失败回退旧图（不暴露到投稿表单，更新时保留）
@@ -90,6 +98,9 @@ function gameDetail(data, existing) {
     description_en: data.description_en || '', updateLog_zh: data.updateLog_zh || [],
     updateLog_en: data.updateLog_en || [], summary: data.summary || '', summary_en: data.summary_en || '',
     authorName: a ? (a.name_zh || a.name_en) : (existing && existing.authorName) || String(data.author),
+    tags: data.tags || (existing && existing.tags),
+    categoryCustom_zh: data.categoryCustom_zh || (existing && existing.categoryCustom_zh),
+    categoryCustom_en: data.categoryCustom_en || (existing && existing.categoryCustom_en),
     legal_urls: data.legal_urls || { eula: '', privacy: '', terms: '' }
   });
 }

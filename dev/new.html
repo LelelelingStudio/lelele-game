@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新建游戏 · 了了了游开发者编辑器</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/dev/detail.css">
+    <link rel="stylesheet" href="/dev/studio.css">
+</head>
+<body>
+    <div id="devRoot"></div>
+
+    <script>
+        // 语言：?lang=en 或本地记忆，默认中文
+        (function () {
+            var m = /[?&]lang=(en|zh)\b/.exec(location.search);
+            var saved = null;
+            try { saved = localStorage.getItem('lelele-lang'); } catch (e) {}
+            var lang = (m && m[1]) || saved || 'zh';
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        })();
+    </script>
+    <script defer src="/vendor/supabase-js.js"></script>
+    <script defer src="/supabase-client.js"></script>
+    <script defer src="/lsfp.js"></script>
+    <script defer src="/lsfp-adapter.js"></script>
+    <script defer src="/dev/pack.js"></script>
+    <script defer src="/dev/store.js"></script>
+    <script defer src="/dev/render.js"></script>
+    <script defer src="/dev/core.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            if (window.LgDev) window.LgDev.start('new', {});
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新游戏 · 了了了游开发者编辑器</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/dev/detail.css">
+    <link rel="stylesheet" href="/dev/studio.css">
+</head>
+<body>
+    <!-- 带 ?id= 时进编辑器；不带时显示本人的游戏列表 -->
+    <div id="devRoot"></div>
+    <div id="devListRoot" style="display:none;"></div>
+
+    <script>
+        (function () {
+            var m = /[?&]lang=(en|zh)\b/.exec(location.search);
+            var saved = null;
+            try { saved = localStorage.getItem('lelele-lang'); } catch (e) {}
+            var lang = (m && m[1]) || saved || 'zh';
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        })();
+    </script>
+    <script defer src="/vendor/supabase-js.js"></script>
+    <script defer src="/supabase-client.js"></script>
+    <script defer src="/lsfp.js"></script>
+    <script defer src="/lsfp-adapter.js"></script>
+    <script defer src="/dev/pack.js"></script>
+    <script defer src="/dev/store.js"></script>
+    <script defer src="/dev/render.js"></script>
+    <script defer src="/dev/core.js"></script>
+    <script>
+        function t(zh, en) {
+            return document.documentElement.getAttribute('data-lang') === 'en' ? en : zh;
+        }
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function statusHtml(root, icon, title, text, extra) {
+            root.innerHTML = '<div class="dev-status"><div class="icon">' + icon + '</div>' +
+                '<h2>' + esc(title) + '</h2><p>' + (text || '') + '</p>' + (extra || '') + '</div>';
+        }
+
+        function resolveMe() {
+            if (!window.supabaseClient) return Promise.reject(new Error('Supabase 未加载'));
+            return window.supabaseClient.auth.getSession().then(function (res) {
+                var s = res && res.data && res.data.session;
+                if (!s || !s.user) return null;
+                return fetch('/authors/index.json', { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : []; })
+                    .then(function (list) {
+                        var me = (list || []).find(function (a) { return String(a.uuid) === String(s.user.id); });
+                        return me ? String(me.id) : null;
+                    });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            var id = new URLSearchParams(location.search).get('id');
+            if (id) {
+                if (window.LgDev) window.LgDev.start('update', { id: id });
+                return;
+            }
+
+            var root = document.getElementById('devListRoot');
+            var editor = document.getElementById('devRoot');
+            editor.style.display = 'none';
+            root.style.display = '';
+            root.innerHTML = '<div class="dev-status"><div class="icon">⏳</div><h2>' +
+                t('正在载入你的游戏…', 'Loading your games…') + '</h2></div>';
+
+            resolveMe().then(function (devId) {
+                if (!devId) {
+                    return statusHtml(root, '🔐', t('需要登录开发者账号', 'Developer sign-in required'),
+                        t('这个页面只对已登录的开发者开放。', 'This page is for signed-in developers only.'),
+                        '<a class="dev-btn primary" href="/login.html?next=' +
+                        encodeURIComponent('/dev/update.html') + '">' + t('去登录', 'Sign in') + '</a>');
+                }
+                return fetch('/main_game_data.json', { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : []; })
+                    .then(function (list) {
+                        var mine = (list || []).filter(function (g) { return String(g.author) === String(devId); });
+                        if (!mine.length) {
+                            return statusHtml(root, '🎮', t('你还没有已上架的游戏', 'You have no listed games yet'),
+                                t('新建游戏请用左侧的新建编辑器；审核通过后就会出现在这里。', 'Use the new-game editor first; games appear here once approved.'),
+                                '<a class="dev-btn primary" href="/dev/new.html">' + t('去新建', 'New game') + '</a>');
+                        }
+                        var cards = mine.sort(function (a, b) { return Number(a.id) - Number(b.id); }).map(function (g) {
+                            var icon = g.icon || '🎮';
+                            var cover = g.cover
+                                ? '<img src="' + esc(g.cover) + '" alt="">'
+                                : esc(icon);
+                            return '<a class="dev-game-card" href="/dev/update.html?id=' + encodeURIComponent(g.id) + '">' +
+                                '<span class="ic">' + cover + '</span>' +
+                                '<span><span class="nm">' + esc(g.name_zh || g.name_en) + '</span>' +
+                                '<span class="mt">ID ' + esc(g.id) + ' · ' + esc(g.category_zh || '') +
+                                (g.version ? ' · ' + esc(g.version) : '') + '</span></span></a>';
+                        }).join('');
+
+                        root.innerHTML = '<div class="dev-game-list">' +
+                            '<h1>' + t('我的游戏', 'My games') + '</h1>' +
+                            '<p class="sub">' + t('选一个进入更新编辑器。编辑器只在本地预览，不会直接改动线上数据。',
+                                'Pick one to open the update editor. It previews locally and never changes live data.') + '</p>' +
+                            '<div class="dev-game-grid">' + cards + '</div>' +
+                            '<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">' +
+                            '<a class="dev-btn" href="/dev/new.html">🆕 ' + t('新建游戏', 'New game') + '</a>' +
+                            '<a class="dev-btn ghost" href="/dev/lgpkg.html">📦 ' + t('投稿包工具', 'Package tool') + '</a>' +
+                            '<a class="dev-btn ghost" href="/game_rules.html#developers" target="_blank" rel="noopener">📜 ' +
+                            t('开发者指南', 'Developer guide') + '</a>' +
+                            '</div></div>';
+                    });
+            }).catch(function (e) {
+                statusHtml(root, '⚠️', t('加载失败', 'Failed to load'), esc(e.message || e));
+            });
+        });
+    </script>
+</body>
+</html>

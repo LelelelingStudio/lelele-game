@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSFP 转换中心 · 了了了游</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/dev/studio.css">
+    <style>
+        .cv-wrap { max-width: 900px; margin: 0 auto; padding: 26px 18px 70px; }
+        .cv-head h1 { font-size: 21px; margin: 0 0 6px; }
+        .cv-head p { color: var(--text-muted, #888); font-size: 13.5px; line-height: 1.75; margin: 0 0 16px; }
+        .cv-warn {
+            border-left: 3px solid #e0a500;
+            background: rgba(224, 165, 0, .08);
+            padding: 11px 14px;
+            border-radius: 0 8px 8px 0;
+            font-size: 12.5px;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+        .cv-drop {
+            border: 2px dashed rgba(120, 120, 140, .38);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--card-bg, #fff);
+            transition: border-color .18s, background .18s;
+        }
+        .cv-drop:hover, .cv-drop.over { border-color: var(--primary, #4f46e5); background: rgba(79, 70, 229, .04); }
+        .cv-drop .big { font-size: 38px; margin-bottom: 8px; }
+        .cv-drop .t1 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .cv-drop .t2 { font-size: 12.5px; color: var(--text-muted, #888); }
+        .cv-list { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+        .cv-item {
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--card-border, #e6e6ef);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .cv-item img, .cv-item canvas {
+            width: 96px; height: 96px; object-fit: cover;
+            border-radius: 8px; flex: 0 0 auto;
+            background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 12px 12px;
+        }
+        .cv-info { flex: 1; min-width: 0; }
+        .cv-name { font-size: 13.5px; font-weight: 600; word-break: break-all; margin-bottom: 4px; }
+        .cv-stats { font-size: 12.5px; color: var(--text-muted, #888); line-height: 1.9; }
+        .cv-stats b { color: var(--text, #222); }
+        .cv-acts { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .cv-bad { color: #dc2626; }
+        .cv-tag {
+            display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px;
+            background: rgba(79, 70, 229, .1); color: #4f46e5; margin-left: 6px;
+        }
+        .cv-tag.warn { background: rgba(220, 38, 38, .1); color: #dc2626; }
+        .cv-note { font-size: 12px; color: var(--text-muted, #888); margin-top: 20px; line-height: 1.8; }
+        .cv-note code { background: rgba(120, 120, 140, .12); padding: 1px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="cv-wrap">
+        <div class="cv-head">
+            <h1>🖼️ LSFP 转换中心</h1>
+            <p>把普通图片转成站内统一的 <code>.lsfp</code> 格式。全部在你自己的浏览器里完成，图片不会上传到任何服务器。</p>
+        </div>
+
+        <div class="cv-warn">
+            <b>先看这条再转：</b> LSFP 是 256 色调色板 + RLE 压缩的格式，<b>适合像素风、扁平配色、文字截图</b>；
+            <b>照片、渐变、半透明会明显失真</b>（透明区域会混成白底）。转换后左侧小图就是真实的解码结果，
+            看着能接受再下载。拿不准就保持 png/webp —— 站点对普通图片同样支持。
+        </div>
+
+        <div class="cv-drop" id="drop">
+            <div class="big">📥</div>
+            <div class="t1">把图片拖到这里，或点击选择（可多选）</div>
+            <div class="t2">支持 PNG / JPG / WebP / GIF（GIF 只取第一帧）</div>
+            <input type="file" id="file" accept="image/*" multiple hidden>
+        </div>
+
+        <div class="cv-list" id="list"></div>
+
+        <p class="cv-note">
+            <b>命名建议：</b>保留原后缀再追加，例如 <code>banner.png</code> → <code>banner.png.lsfp</code>。
+            站点按这个约定在解码失败时回退到 <code>banner.png</code>；如果只用 <code>banner.lsfp</code>，
+            回退时会依次去试 <code>.png / .PNG / .jpg / .jpeg</code>。<br>
+            <b>技术细节：</b>文件是 gzip 外壳 + <code>LSFP</code> 魔数，解码后是调色板像素数据，由站内 <code>lsfp-adapter.js</code> 统一渲染。
+        </p>
+    </div>
+
+    <script src="/lsfp.js"></script>
+    <script>
+        (function () {
+            var drop = document.getElementById('drop');
+            var input = document.getElementById('file');
+            var list = document.getElementById('list');
+
+            function fmtSize(n) {
+                if (n < 1024) return n + ' B';
+                if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+                return (n / 1024 / 1024).toFixed(2) + ' MB';
+            }
+            function esc(s) {
+                return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+            function download(blob, name) {
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url; a.download = name;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            }
+
+            // 统计与编码器一致的「有效颜色数」（跳过全透明像素）
+            function countColors(imgData) {
+                var d = imgData.data, set = new Set();
+                for (var i = 0; i < d.length; i += 4) {
+                    if (d[i + 3] === 0) continue;
+                    set.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+                    if (set.size > 4096) break;
+                }
+                return set.size;
+            }
+
+            function row(file) {
+                var el = document.createElement('div');
+                el.className = 'cv-item';
+                el.innerHTML =
+                    '<div class="ph" style="width:96px;height:96px;border-radius:8px;background:rgba(120,120,140,.12);"></div>' +
+                    '<div class="cv-info">' +
+                    '<div class="cv-name">' + esc(file.name) + '</div>' +
+                    '<div class="cv-stats">转换中…</div>' +
+                    '</div>';
+                list.appendChild(el);
+                return el;
+            }
+
+            function convert(file) {
+                var el = row(file);
+                var info = el.querySelector('.cv-info');
+                var ph = el.querySelector('.ph');
+
+                var bmpPromise = (typeof createImageBitmap === 'function')
+                    ? createImageBitmap(file)
+                    : new Promise(function (res, rej) {
+                        var img = new Image();
+                        var u = URL.createObjectURL(file);
+                        img.onload = function () { res(img); URL.revokeObjectURL(u); };
+                        img.onerror = function () { rej(new Error('无法读取这张图片')); };
+                        img.src = u;
+                    });
+
+                bmpPromise.then(function (bmp) {
+                    var w = bmp.width, h = bmp.height;
+                    if (w * h > 4000 * 4000) throw new Error('图片太大（超过 1600 万像素）');
+
+                    var cv = document.createElement('canvas');
+                    cv.width = w; cv.height = h;
+                    var ctx = cv.getContext('2d');
+                    // LSFP 不支持透明：先铺白底，结果与编码器内部的混色一致
+                    ctx.fillStyle = '#fff';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(bmp, 0, 0);
+
+                    var imgData = ctx.getImageData(0, 0, w, h);
+                    var colors = countColors(imgData);
+
+                    return LSFP.encode(imgData).then(function (blob) {
+                        return blob.arrayBuffer().then(function (buf) {
+                            return LSFP.decode(buf).then(function (back) {
+                                // 用真实解码结果做预览
+                                var pv = document.createElement('canvas');
+                                pv.width = back.width; pv.height = back.height;
+                                pv.getContext('2d').putImageData(back, 0, 0);
+                                ph.replaceWith(pv);
+
+                                var saved = 1 - blob.size / file.size;
+                                var pct = (saved * 100).toFixed(1);
+                                var big = colors > 256;
+                                var ratio = blob.size / file.size;
+
+                                info.innerHTML =
+                                    '<div class="cv-name">' + esc(file.name) +
+                                    (big ? '<span class="cv-tag warn">颜色超 256，已量化</span>' : '') +
+                                    (ratio > 1.05 ? '<span class="cv-tag warn">比原图更大</span>' : '') +
+                                    '</div>' +
+                                    '<div class="cv-stats">' +
+                                    '尺寸 <b>' + w + '×' + h + '</b> · 有效颜色 <b>' + colors + '</b><br>' +
+                                    '原图 <b>' + fmtSize(file.size) + '</b> → LSFP <b>' + fmtSize(blob.size) + '</b> ' +
+                                    (saved > 0
+                                        ? '<b style="color:#16a34a">省 ' + pct + '%</b>'
+                                        : '<b class="cv-bad">大了 ' + Math.abs(pct) + '%</b>') +
+                                    '</div>' +
+                                    '<div class="cv-acts">' +
+                                    '<button type="button" class="dev-btn primary" data-act="dl">下载 .lsfp</button>' +
+                                    '</div>';
+
+                                var name = file.name.replace(/\.[^.]+$/, '') + '.' +
+                                    (file.name.split('.').pop().toLowerCase()) + '.lsfp';
+                                info.querySelector('[data-act="dl"]').addEventListener('click', function () {
+                                    download(blob, name);
+                                });
+                            });
+                        });
+                    });
+                }).catch(function (e) {
+                    info.innerHTML = '<div class="cv-name">' + esc(file.name) + '</div>' +
+                        '<div class="cv-stats cv-bad">转换失败：' + esc(e.message || e) + '</div>';
+                });
+            }
+
+            function handle(files) {
+                Array.prototype.slice.call(files || []).forEach(function (f) {
+                    if (!/^image\//i.test(f.type) && !/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)) return;
+                    convert(f);
+                });
+            }
+
+            drop.addEventListener('click', function () { input.click(); });
+            input.addEventListener('change', function () { handle(this.files); this.value = ''; });
+            ['dragenter', 'dragover'].forEach(function (ev) {
+                drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+            });
+            ['dragleave', 'drop'].forEach(function (ev) {
+                drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+            });
+            drop.addEventListener('drop', function (e) {
+                if (e.dataTransfer) handle(e.dataTransfer.files);
+            });
+        })();
+    </script>
+</body>
+</html>

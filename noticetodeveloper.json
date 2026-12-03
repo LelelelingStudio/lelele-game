@@ -1,6 +1,6 @@
 {
-  "version": 16,
-  "updatedAt": "2026-11-24T01:54:40.879935Z",
+  "version": 17,
+  "updatedAt": "2026-12-03T13:51:34.154+08:00",
   "_readme": {
     "说明": "本文件是「开发者定向告示」数据源，由 notice.js 读取。JSON 标准不支持 // 注释，所以字段说明都写在 _readme 里，程序会忽略它。",
     "文件结构": "{ version, updatedAt, _readme, notices: [告示对象, ...] }。真正生效的只有 notices 数组。",
@@ -31,6 +31,18 @@
     "新增告示": "在 notices 数组末尾追加对象，复制现有示例改字段即可，注意 id 不要重复。"
   },
   "notices": [
+    {
+      "id": "notice-2026-12-03-dev-editor",
+      "enabled": true,
+      "author": "all",
+      "priority": 520,
+      "startAt": "2026-12-03T00:00:00+08:00",
+      "endAt": "2027-01-15T23:59:59+08:00",
+      "title_zh": "🎨 开发者编辑器上线了：填一遍，左边就能看到效果",
+      "title_en": "🎨 The developer editor is live — fill it in and see it on the left",
+      "body_zh": "投稿和更新都有了自己的页面，不用再对着表单猜效果：\n\n① 新建游戏 /dev/new.html\n② 更新游戏 /dev/update.html（可先选你自己的游戏）\n③ 投稿包工具 /dev/lgpkg.html\n④ LSFP 图片转换 /dev/lsfp.html\n\n左边是游戏详情页的实时预览，右边改名字、图标、封面、截图、简介、更新日志。编辑器只在你自己的浏览器里跑，不会直接改线上，改完导出 .lgpkg 投稿包，在投稿/更新表单里上传即可，单包 10 MB 以内，超了发邮件到 leleleling@2980.com。想把图片转成站内 .lsfp 格式可以用转换中心，像素风效果好，照片类会失真，转之前能先看到真实效果。\n\n顺带三件事：\n• 守则升到 5.3.1，新增 1.12 开发者指南，12 月 7 日与 5.3.0 同步生效\n• 更新表单补上了分类、标签、适龄分级、新的游戏截图、存储类型（只能向下调整）\n• 修掉一个旧 bug：以前更新游戏会把标签整行抹掉\n\n导出包可以再导入回来继续编辑，换台电脑也能接着改。",
+      "body_en": "Submissions and updates now have their own pages, so you no longer have to guess at the result:\n\n(1) New game: /dev/new.html\n(2) Update game: /dev/update.html (pick one of your own first)\n(3) Package tool: /dev/lgpkg.html\n(4) LSFP image converter: /dev/lsfp.html\n\nThe game detail page previews live on the left while you edit name, icon, cover, screenshots, description and update log on the right. The editor runs only in your own browser and never changes live data. Export a .lgpkg package and upload it through the submission or update form — up to 10 MB per package, and packages over the limit can be emailed to leleleling@2980.com. Images can be turned into the site's .lsfp format in the converter — good for pixel art, lossy on photos, and you see the real result before saving.\n\nThree more things:\n- Rules moved to 5.3.1 with a new clause 1.12 developer guide, effective 7 December 2026 alongside 5.3.0\n- The update form gained category, tags, age rating, new screenshots and storage tier (downward-only)\n- A long-standing bug is fixed: updating a game used to wipe the tags column\n\nExported packages can be imported back for further editing, so you can continue on another machine."
+    },
     {
       "id": "notice-2026-11-24-rules-510-sdk",
       "enabled": true,
