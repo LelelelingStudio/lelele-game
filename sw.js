@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.75 —— 修开发者编辑器登录回跳：login.html 支持 ?next=（仅站内相对路径，
+ *   挡开放重定向），此前 new/update 两页「去登录」点完会落到 dashboard；
+ *   dev/update.html 区分「未登录」与「已登录但无作者身份」，列表卡片改用 upd
+ *   而不是主表里不存在的 version；改了 login.html 字节，升 CACHE_NAME。
  * ★ v1.74 —— 收录 Ant Games 四款外部游戏（46–49）：新增 /game/antgames/ 封面、
  *   首页「猜你喜欢」固定位（FORYOU_PINNED，一周后自动失效）、详情页原开发方回链
  *   （origin_url）与 trial.until 到期自动收起横幅；改了 index.js / game.html 字节，升 CACHE_NAME。
@@ -258,7 +262,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.74';
+const CACHE_NAME = 'lelele-pwa-v1.75';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

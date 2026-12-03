@@ -629,7 +629,18 @@
             } catch (e) { return false; }
         }
 
-        // 登录成功：作者进开发者后台，普通玩家进个人中心
+        // 只接受站内相对路径的 next，拒绝 //evil.com、绝对 URL、带换行的注入
+        function safeNext() {
+            try {
+                const raw = new URLSearchParams(location.search).get('next');
+                if (!raw) return '';
+                if (raw.charAt(0) !== '/' || raw.charAt(1) === '/') return '';
+                if (/[\r\n]/.test(raw)) return '';
+                return raw;
+            } catch (e) { return ''; }
+        }
+
+        // 登录成功：作者进开发者后台，普通玩家进个人中心；带 next 时回到来源页
         async function redirectAfterLogin() {
             let target = buildDashboardUrl();
             try {
@@ -638,6 +649,8 @@
                 const uid = data && data.session && data.session.user && data.session.user.id;
                 if (uid && !(await checkIsAuthor(uid))) target = 'profile.html';
             } catch (e) {}
+            const next = safeNext();
+            if (next) target = next;
             setTimeout(() => {
                 window.location.replace(target);
             }, 800);
