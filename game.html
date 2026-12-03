@@ -1842,8 +1842,9 @@
                 if (!list.length) { box.style.display = 'none'; return; }
                 const me = currentGameData;
                 const myTags = new Set([].concat((me.tags && me.tags.zh) || [], (me.tags && me.tags.en) || []));
-                // 守则 5.3.0：公测抽签中的游戏不进入相似推荐池（未中签玩家不得经推荐发现其内容）
-                const scored = list.filter(g => String(g.id) !== String(me.id) && !(g.trial && g.trial.status === 'trial')).map(g => {
+                // 守则 5.3.0：公测抽签中的游戏不进入相似推荐池（未试中签玩家不得经推荐发现其内容）
+                // 主表只有 beta:1 开关位，完整 trial 在 game/data/<id>.json，两处都判
+                const scored = list.filter(g => String(g.id) !== String(me.id) && !g.beta && !(g.trial && g.trial.status === 'trial')).map(g => {
                     const gt = [].concat((g.tags && g.tags.zh) || [], (g.tags && g.tags.en) || []);
                     const inter = gt.filter(t => myTags.has(t)).length;
                     const union = new Set([...myTags, ...gt]).size || 1;

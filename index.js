@@ -633,7 +633,15 @@ window.renderGames = function() {
 // 试用期角标：只信 trial.status（后端给），绝不按日期自己算，避免改系统时间骗过
 function trialBadgeHtml(g) {
     var t = g && g.trial;
-    if (!t || (t.status !== 'trial' && t.status !== 'expired')) return '';
+    if (!t || (t.status !== 'trial' && t.status !== 'expired')) {
+        // 主表为瘦身只带 beta:1 开关（完整 trial 在 game/data/<id>.json）
+        // 开关在就显示基础角标；天数等细节留给详情页用 id.json 的 trial 展示
+        if (g && g.beta) {
+            var en0 = document.documentElement.getAttribute('data-lang') === 'en';
+            return `<span class="trial-badge" title="${en0 ? 'In trial period' : '试用阶段，规则与功能可能调整'}">🧪 ${en0 ? 'Closed beta' : '公测中'}</span>`;
+        }
+        return '';
+    }
     var isEn = document.documentElement.getAttribute('data-lang') === 'en';
     if (t.status === 'expired') {
         return `<span class="trial-badge ended" title="${isEn ? 'Trial has ended' : '测试期已结束'}">🧪 ${isEn ? 'Trial ended' : '测试已结束'}</span>`;
