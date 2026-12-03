@@ -22,14 +22,25 @@ const dataDir = path.join(root, 'game', 'data');
 const list = JSON.parse(fs.readFileSync(listPath, 'utf8'));
 let changed = 0;
 const betaIds = [];
+const updIds = [];
+
+// 只有最近 30 天内的更新才写进主表，更早的没意义，避免主表变胖
+const KEEP_DAYS = 30;
 
 for (const item of list) {
     const p = path.join(dataDir, `${item.id}.json`);
     let isBeta = false;
+    let upd = null;
     if (fs.existsSync(p)) {
         try {
             const g = JSON.parse(fs.readFileSync(p, 'utf8'));
             isBeta = !!(g.trial && g.trial.status === 'trial');
+            // 取更新日志里最新的日期作为“本体最近更新时间”
+            const logs = [].concat(g.updateLog_zh || [], g.updateLog_en || []);
+            for (const lg of logs) {
+                const d = lg && lg.date;
+                if (d && (!upd || d > upd)) upd = d;
+            }
         } catch (e) {
             console.warn(`[sync-beta] 跳过无法解析的 ${p}: ${e.message}`);
         }
@@ -43,11 +54,31 @@ for (const item of list) {
         delete item.beta;
         changed++;
     }
+
+    // upd：最近 30 天内更新过的才写
+    let keepUpd = null;
+    if (upd) {
+        const t = new Date(`${upd}T00:00:00Z`);
+        if (!isNaN(t.getTime()) && (Date.now() - t.getTime()) / 86400000 <= KEEP_DAYS) keepUpd = upd;
+    }
+    const hasUpd = Object.prototype.hasOwnProperty.call(item, 'upd');
+    if (keepUpd) updIds.push(`${item.id}:${keepUpd}`);
+    if (keepUpd && item.upd !== keepUpd) {
+        item.upd = keepUpd;
+        changed++;
+    } else if (!keepUpd && hasUpd) {
+        delete item.upd;
+        changed++;
+    }
 }
 
 if (changed) {
-    fs.writeFileSync(listPath, JSON.stringify(list, null, 2) + '\n', 'utf8');
-    console.log(`[sync-beta] 已更新 ${changed} 条，当前公测游戏：${betaIds.join(', ') || '无'}`);
+    // 保持仓库既有格式：每行一个紧凑对象，外层 2 空格缩进
+    const out = '[\n' + list.map(o => '  ' + JSON.stringify(o)).join(',\n') + '\n]\n';
+    fs.writeFileSync(listPath, out, 'utf8');
+    console.log(`[sync-beta] 已更新 ${changed} 条`);
 } else {
-    console.log(`[sync-beta] 无需变更，当前公测游戏：${betaIds.join(', ') || '无'}`);
+    console.log('[sync-beta] 无需变更');
 }
+console.log(`[sync-beta] 公测中：${betaIds.join(', ') || '无'}`);
+console.log(`[sync-beta] 近 30 天有更新：${updIds.join(', ') || '无'}`);

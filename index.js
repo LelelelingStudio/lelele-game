@@ -375,7 +375,7 @@ function stripCardHtml(g, isEn, badge) {
     const tagHtml = tags.map(t => `<span class="for-you-tag">${escapeHtml(t)}</span>`).join('');
     return `<a class="for-you-card" href="game.html?id=${encodeURIComponent(g.id)}">
         ${badge ? `<span class="strip-badge">${escapeHtml(badge)}</span>` : ''}
-        ${trialBadgeHtml(g)}
+        ${trialBadgeHtml(g)}${updateBetaBadgeHtml(g)}
         ${coverMediaHtml(g, 'cover-media')}
         <span class="for-you-name">${name}</span>
         <span class="for-you-author">${author}</span>
@@ -654,6 +654,21 @@ function trialBadgeHtml(g) {
     return `<span class="trial-badge" title="${isEn ? 'In trial period' : '试用阶段，规则与功能可能调整'}">🧪 ${label}</span>`;
 }
 
+// 更新公测角标：本体更新后 3 天内显示（守则 1.11）。只是提示，不禁任何功能
+function updateBetaBadgeHtml(g) {
+    if (!g || !g.upd) return '';
+    var p = String(g.upd).split('-');
+    if (p.length !== 3) return '';
+    var d0 = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d0.getTime())) return '';
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((today - d0) / 86400000);
+    if (!(diff >= 0 && diff < 3)) return '';
+    var en = document.documentElement.getAttribute('data-lang') === 'en';
+    return `<span class="trial-badge update-beta" title="${en ? 'Updated within the last 3 days; old saves may not carry over' : '3 天内刚更新，旧存档可能不兼容'}">🆕 ${en ? 'Update in testing' : '更新测试中'}</span>`;
+}
+
 function renderGameCard(item, isEn, showAuthor) {
     const grid = document.getElementById('gamesGrid');
     const g = item.game || item;
@@ -675,7 +690,7 @@ function renderGameCard(item, isEn, showAuthor) {
         <button type="button" class="card-watch${marked ? ' marked' : ''}" data-watch-id="${escapeHtml(g.id)}" aria-label="${marked ? '移出想玩清单' : '加入想玩清单'}" title="${marked ? '移出想玩清单' : '加入想玩清单'}">${marked ? '🔖' : '📌'}</button>
         <a class="card-discuss" href="game.html?id=${encodeURIComponent(g.id)}&to=forum" aria-label="去讨论这款游戏" title="去讨论这款游戏">💬</a>
         ${coverMediaHtml(iconG, 'game-icon game-icon-cover')}
-        ${trialBadgeHtml(g)}
+        ${trialBadgeHtml(g)}${updateBetaBadgeHtml(g)}
         <div class="game-name">${finalHtmlName}</div>
         ${authorHtml}
     `;

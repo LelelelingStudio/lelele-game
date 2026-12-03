@@ -1694,6 +1694,11 @@ html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
   background: rgba(148, 163, 184, .92);
   color: #1f2937;
 }
+/* 更新公测角标（守则 1.11）：与抽签公测区分，用蓝色系 */
+.trial-badge.update-beta {
+  background: rgba(56, 152, 255, .94);
+  color: #fff;
+}
 .trial-banner {
   display: flex;
   align-items: center;
@@ -1711,9 +1716,22 @@ html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
   background: rgba(255, 176, 32, .1);
   border-color: rgba(255, 176, 32, .3);
 }
+/* 更新公测提示条：蓝色系，与抽签公测的琥珀色区分 */
+.trial-banner.update-beta {
+  background: rgba(56, 152, 255, .12);
+  border-color: rgba(56, 152, 255, .34);
+}
+[data-theme="dark"] .trial-banner.update-beta {
+  background: rgba(56, 152, 255, .12);
+  border-color: rgba(56, 152, 255, .28);
+}
 [data-theme="dark"] .trial-badge {
   background: rgba(255, 186, 60, .9);
   color: #2a1e00;
+}
+[data-theme="dark"] .trial-badge.update-beta {
+  background: rgba(72, 164, 255, .92);
+  color: #06192e;
 }
 @media (prefers-reduced-motion: reduce) {
   .trial-badge { transition: none; }

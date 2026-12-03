@@ -587,6 +587,11 @@
                     <h1 class="game-title" id="gameTitle"></h1>
                 </div>
 
+                <div class="trial-banner update-beta" id="updateBanner" hidden>
+                    <span class="zh-inline">🆕 这款游戏 <b>3 天内刚更新</b>过，正在更新测试中：全员可正常游玩，这只是提示。</span>
+                    <span class="en-inline">🆕 This game was <b>updated within the last 3 days</b> and is in update testing: everyone can play normally — this is only a notice.</span>
+                </div>
+
                 <div class="trial-banner" id="trialBanner" hidden>
                     <span class="zh-inline">🧪 这款游戏处于<b>试用阶段</b>：功能与规则可能调整，存档有被清空的可能。</span>
                     <span class="en-inline">🧪 This game is in its <b>trial period</b>: features and rules may change, and saves may be cleared.</span>
@@ -1278,8 +1283,28 @@
                 `).join('');
             }
 
+            // 更新公测提示（守则 1.11）：本体更新后 3 天内显示，只是提示，不禁任何功能
+            (function renderUpdateBeta(g) {
+                var el = document.getElementById('updateBanner');
+                if (!el) return;
+                var arr = [].concat(g.updateLog_zh || [], g.updateLog_en || []);
+                var latest = '';
+                arr.forEach(function (lg) { if (lg && lg.date && lg.date > latest) latest = lg.date; });
+                var show = false;
+                if (latest) {
+                    var p = String(latest).split('-');
+                    var d0 = new Date(+p[0], +p[1] - 1, +p[2]);
+                    if (!isNaN(d0.getTime())) {
+                        var now = new Date();
+                        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                        var diff = Math.round((today - d0) / 86400000);
+                        show = diff >= 0 && diff < 3;
+                    }
+                }
+                el.hidden = !show;
+            })(game);
+
             updateFavBtn();
-            // 详情数据已就绪，此时才算推荐（修复此前 IIFE 在 onReady 空跑的问题）
             if (typeof loadSimilarGames === 'function') loadSimilarGames();
             // 公测抽签：未中签则进入遮挡状态（异步，不阻塞渲染）
             if (typeof applyBetaGate === 'function') applyBetaGate(game);
@@ -1421,6 +1446,8 @@
             // 锁定面板里已有「还剩 N 天」，顶部试用横幅会重复，直接收起
             const trialBanner = document.getElementById('trialBanner');
             if (trialBanner) trialBanner.hidden = true;
+            const updateBanner = document.getElementById('updateBanner');
+            if (updateBanner) updateBanner.hidden = true;
             betaVeilMedia(document.getElementById('bannerArea'));
             betaVeilMedia(document.getElementById('screenshotsContainer'));
 
