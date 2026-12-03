@@ -1472,6 +1472,10 @@
                 '<button type="button" class="beta-lock-btn" id="betaSeeRecs">🎯 ',
                 en ? 'Playable alternatives' : '看看能玩的',
                 '</button>',
+                // 守则 5.3.0：未中签玩家不可评分收藏，但仍可分享（分享卡由 share.html 统一做模糊 + 🧪 处理）
+                '<button type="button" class="beta-lock-btn" id="betaShare">🔗 ',
+                en ? 'Share' : '分享',
+                '</button>',
                 '</div>'
             ].join('');
 
@@ -1481,6 +1485,10 @@
             panel.querySelector('#betaSeeRecs').addEventListener('click', function () {
                 const recs = document.querySelector('.beta-recs');
                 if (recs) recs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            const betaShareBtn = panel.querySelector('#betaShare');
+            if (betaShareBtn) betaShareBtn.addEventListener('click', function () {
+                if (typeof window.openShare === 'function') window.openShare();
             });
             betaBuildRecs(panel, game, en);
 
@@ -1834,7 +1842,8 @@
                 if (!list.length) { box.style.display = 'none'; return; }
                 const me = currentGameData;
                 const myTags = new Set([].concat((me.tags && me.tags.zh) || [], (me.tags && me.tags.en) || []));
-                const scored = list.filter(g => String(g.id) !== String(me.id)).map(g => {
+                // 守则 5.3.0：公测抽签中的游戏不进入相似推荐池（未中签玩家不得经推荐发现其内容）
+                const scored = list.filter(g => String(g.id) !== String(me.id) && !(g.trial && g.trial.status === 'trial')).map(g => {
                     const gt = [].concat((g.tags && g.tags.zh) || [], (g.tags && g.tags.en) || []);
                     const inter = gt.filter(t => myTags.has(t)).length;
                     const union = new Set([...myTags, ...gt]).size || 1;
