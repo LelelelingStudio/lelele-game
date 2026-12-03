@@ -1,6 +1,6 @@
 {
-  "version": 17,
-  "updatedAt": "2026-12-03T13:51:34.154+08:00",
+  "version": 18,
+  "updatedAt": "2026-12-03T19:45:00.000+08:00",
   "_readme": {
     "说明": "本文件是「开发者定向告示」数据源，由 notice.js 读取。JSON 标准不支持 // 注释，所以字段说明都写在 _readme 里，程序会忽略它。",
     "文件结构": "{ version, updatedAt, _readme, notices: [告示对象, ...] }。真正生效的只有 notices 数组。",
@@ -31,6 +31,43 @@
     "新增告示": "在 notices 数组末尾追加对象，复制现有示例改字段即可，注意 id 不要重复。"
   },
   "notices": [
+    {
+      "id": "notice-2026-12-03-wilds-survival-v203",
+      "enabled": true,
+      "author": "4",
+      "priority": 100,
+      "startAt": "2026-12-03T20:00:00+08:00",
+      "endAt": "2026-12-10T12:00:00+08:00",
+      "title_zh": "你的游戏《荒野生存》v2.0.3 已上线！",
+      "title_en": "Your game \"Wilds Survival\" v2.0.3 is now live!",
+      "body_zh": "感谢更新！《荒野生存》v2.0.3 已经上线：封面、截图与游戏名都已同步更新（原名《荒野生存3D》），站内重复的旧条目也已合并，现在只保留这一个。\n\n玩家依然可以走 https://wilds-survival.pages.dev/ 直接游玩最新版本。\n\n本告示有效至 2026 年 12 月 10 日 12:00。",
+      "body_en": "Thanks for the update! \"Wilds Survival\" v2.0.3 is now live: cover, screenshots and the game title have been refreshed (formerly \"Wilds Survival 3D\"), and the duplicate listing has been merged — only one entry remains.\n\nPlayers can still play the latest build at https://wilds-survival.pages.dev/.\n\nThis notice is valid until Dec 10, 2026, 12:00 (UTC+8).",
+      "media": [
+        {
+          "type": "image",
+          "src": "https://game.leleleling.site/game/wilds/cover.webp",
+          "alt": "Wilds Survival"
+        }
+      ],
+      "buttons": [
+        {
+          "text_zh": "立即试玩",
+          "text_en": "Play now",
+          "url": "https://game.leleleling.site/game.html?id=27",
+          "style": "primary",
+          "target": "_blank"
+        },
+        {
+          "text_zh": "开发者面板",
+          "text_en": "Dashboard",
+          "url": "https://game.leleleling.site/dashboard.html",
+          "style": "ghost",
+          "target": "_self"
+        }
+      ],
+      "dismissible": true,
+      "oncePerUser": true
+    },
     {
       "id": "notice-2026-12-03-dev-editor",
       "enabled": true,
