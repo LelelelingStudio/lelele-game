@@ -168,7 +168,7 @@
   const PAT_KEY = "lelele_admin_pat_v1";
 
   const $ = (id) => document.getElementById(id);
-  const state = { action:null, authors:[], maxId:30, fetched:false, mode:"form", payloadError:null };
+  const state = { action:null, authors:[], games:[], maxId:30, fetched:false, mode:"form", payloadError:null };
 
   /* ---------- 工具 ---------- */
   function escapeHtml(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
@@ -222,6 +222,7 @@
         // 优先 raw 主干（最新）；失败则退回同源清单（本地 / Pages 都可用），再失败用内置回退
         rawJSON("/authors/index.json").catch(()=>fetch("/authors/index.json",{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })).catch(()=>[])
       ]);
+      state.games = games.slice().sort((a,b)=>(a.id||0)-(b.id||0));
       state.maxId = Math.max(0, ...games.map(g=>g.id||0));
       state.authors = authors.map(a=>Object.assign({}, a, {zh:a.name_zh||"", en:a.name_en||"", official:!!a.official}));
       state.fetched = true;
@@ -376,7 +377,10 @@
     }
     else if (action==="update-game"){
       $("formTitle").textContent="✏️ 更新游戏";
-      const opts = Array.from({length:state.maxId},(_,i)=>i+1).map(id=>`<option value="${id}">id ${id}</option>`).join("");
+      // 只列真实存在的游戏 id（删掉的条目不再出现在下拉里，避免选到空 id）
+      const opts = (state.games && state.games.length)
+        ? state.games.map(g=>`<option value="${g.id}">id ${g.id} · ${g.name_zh || g.name_en || ""}</option>`).join("")
+        : Array.from({length:state.maxId},(_,i)=>i+1).map(id=>`<option value="${id}">id ${id}</option>`).join("");
       body.innerHTML =
         select("u-id","选择要更新的游戏", opts, "1", "选 id 后自动拉取并预填现有内容") +
         `<div id="u-form" hidden></div>`;
