@@ -141,8 +141,9 @@
         h += '<div class="dev-row">';
         h += '<div class="dev-field" data-f="name_zh"><label>' + T('中文名称', 'Chinese name') + ' <span class="req">*</span></label>' +
             '<input type="text" id="f-name-zh" maxlength="40" placeholder="' + T('例如：爱种地的农民', 'e.g. Happy Farmer') + '"></div>';
-        h += '<div class="dev-field" data-f="name_en"><label>' + T('英文名称', 'English name') + ' <span class="req">*</span></label>' +
-            '<input type="text" id="f-name-en" maxlength="60" placeholder="Happy Farmer"></div>';
+        h += '<div class="dev-field" data-f="name_en"><label>' + T('英文名称', 'English name') + '</label>' +
+            '<input type="text" id="f-name-en" maxlength="60" placeholder="Happy Farmer">' +
+            '<div class="hint">' + T('可留空，留空时英文站显示中文名。', 'Optional — the English site falls back to the Chinese name.') + '</div></div>';
         h += '</div>';
 
         h += '<div class="dev-row">';
@@ -203,11 +204,11 @@
             '<label class="dev-upload">' + T('点击选择图片，建议 16:9 横图', 'Click to choose an image, 16:9 recommended') +
             '<input type="file" id="f-banner" accept="image/*"></label>' +
             '<div class="dev-thumbs" id="thumb-banner"></div></div>';
-        h += '<div class="dev-field" data-f="shots"><label>' + T('游戏截图', 'Screenshots') + ' <span class="req">*</span></label>' +
+        h += '<div class="dev-field" data-f="shots"><label>' + T('游戏截图', 'Screenshots') + '</label>' +
             '<label class="dev-upload">' + T('点击选择（可多选，最多 8 张）', 'Click to choose (multiple, up to 8)') +
             '<input type="file" id="f-shots" accept="image/*" multiple></label>' +
             '<div class="dev-thumbs" id="thumb-shots"></div>' +
-            '<div class="hint">' + T('更新游戏时，上传的截图会整体替换现有截图；想保留旧图请一并重新选择。', 'When updating, uploaded screenshots replace the existing set; re-select old ones you want to keep.') + '</div></div>';
+            '<div class="hint">' + T('可留空，留空时详情页用封面兜底。更新游戏时，上传的截图会整体替换现有截图；想保留旧图请一并重新选择。', 'Optional — the detail page falls back to the cover. When updating, uploaded screenshots replace the existing set; re-select old ones you want to keep.') + '</div></div>';
         h += '</section>';
 
         // 简介
@@ -215,8 +216,8 @@
         h += '<h2><span class="dot"></span>' + T('简介', 'Description') + '</h2>';
         h += '<div class="dev-field" data-f="description_zh"><label>' + T('中文简介', 'Chinese description') + ' <span class="req">*</span></label>' +
             '<textarea id="f-desc-zh" maxlength="600" rows="4"></textarea><div class="hint"><span id="cnt-zh">0</span> / 600</div></div>';
-        h += '<div class="dev-field" data-f="description_en"><label>' + T('英文简介', 'English description') + ' <span class="req">*</span></label>' +
-            '<textarea id="f-desc-en" maxlength="1200" rows="4"></textarea><div class="hint"><span id="cnt-en">0</span> / 1200</div></div>';
+        h += '<div class="dev-field" data-f="description_en"><label>' + T('英文简介', 'English description') + '</label>' +
+            '<textarea id="f-desc-en" maxlength="1200" rows="4"></textarea><div class="hint"><span id="cnt-en">0</span> / 1200 · ' + T('可留空，留空时英文站显示中文简介。', 'Optional — the English site falls back to the Chinese description.') + '</div></div>';
         h += '</section>';
 
         // 代码包
@@ -574,13 +575,12 @@
         function need(cond, msg, field) {
             if (!cond) errs.push({ msg: msg, field: field });
         }
+        // 只拦「没有它页面就没法看」的字段；英文名/英文简介/截图/外链在更新场景常常拿不到，
+// 一律非必填，缺了由详情页回退中文或封面兜底，别把作者卡死在导出那一步。
         need(state.name_zh.trim(), T('中文名称必填', 'Chinese name is required'), 'name_zh');
-        need(state.name_en.trim(), T('英文名称必填', 'English name is required'), 'name_en');
         need(state.icon.trim(), T('图标必填（一个 emoji）', 'Icon is required (one emoji)'), 'icon');
         need(/^v?\d+\.\d+\.\d+$/i.test(state.version.trim()), T('版本号格式应为 v1.0.0', 'Version should look like v1.0.0'), 'version');
         need(state.description_zh.trim(), T('中文简介必填', 'Chinese description is required'), 'description_zh');
-        need(state.description_en.trim(), T('英文简介必填', 'English description is required'), 'description_en');
-        need(state.images.screenshots.length > 0, T('至少需要 1 张截图', 'At least one screenshot is required'), 'shots');
         if (state.category_en === 'Other') {
             need((state.categoryCustom || '').trim(), T('选了「其他」就要填写拟用的分类名', 'A proposed category name is required when choosing "Other"'), 'categoryCustom');
         }

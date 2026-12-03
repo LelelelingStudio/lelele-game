@@ -8,11 +8,39 @@
     <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/common.css">
     <link rel="stylesheet" href="/dev/studio.css">
+    <style>
+        /* 选择台：点游戏卡片后弹出，选「可视化编辑」还是「直接投稿」 */
+        .choice-overlay {
+            position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+            background: rgba(15, 23, 42, .55); backdrop-filter: blur(6px); padding: 20px;
+        }
+        .choice-overlay[hidden] { display: none !important; }
+        .choice-box {
+            width: min(420px, 100%); background: #fff; border-radius: 18px; padding: 22px 22px 18px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, .3); text-align: left;
+        }
+        [data-theme="dark"] .choice-box { background: #1e293b; color: #e2e8f0; }
+        .choice-box h3 { margin: 0 0 6px; font-size: 18px; }
+        .choice-box .choice-sub { margin: 0 0 16px; font-size: 13px; line-height: 1.6; opacity: .78; }
+        .choice-box .dev-btn { display: block; width: 100%; text-align: center; margin: 0 0 10px; text-decoration: none; }
+        .choice-box .dev-btn.ghost { opacity: .75; }
+    </style>
 </head>
 <body class="dev-page">
     <!-- 带 ?id= 时进编辑器；不带时显示本人的游戏列表 -->
     <div id="devRoot"></div>
     <div id="devListRoot" style="display:none;"></div>
+
+    <!-- 选择台：可视化编辑 / 直接投稿 -->
+    <div class="choice-overlay" id="choiceModal" hidden onclick="if(event.target===this)closeChoice()">
+        <div class="choice-box" onclick="event.stopPropagation()">
+            <h3 id="choiceTitle"></h3>
+            <p class="choice-sub" id="choiceSub"></p>
+            <a id="choiceEdit" class="dev-btn primary" href="#">✏️ <span id="choiceEditLabel"></span></a>
+            <a id="choiceForm" class="dev-btn" href="#" target="_blank" rel="noopener">📮 <span id="choiceFormLabel"></span></a>
+            <button type="button" class="dev-btn ghost" onclick="closeChoice()">← <span id="choiceBackLabel"></span></button>
+        </div>
+    </div>
 
     <script>
         (function () {
@@ -46,6 +74,54 @@
                 '<h2>' + esc(title) + '</h2><p>' + (text || '') + '</p>' + (extra || '') + '</div>';
         }
 
+        // 选择台：点卡片先问一句——可视化编辑，还是直接去表单手填
+        var __devId = '', __devName = '';
+        var TALLY_FORM = { zh: 'https://tally.so/r/7XlY69', en: 'https://tally.so/r/xVx8XG' };
+
+        function openChoice(e, el) {
+            // 中键 / Ctrl 点击照旧走 href，新标签直接进编辑器
+            if (e && (e.metaKey || e.ctrlKey || e.button === 1)) return true;
+            if (e && e.preventDefault) e.preventDefault();
+            var isEn = document.documentElement.getAttribute('data-lang') === 'en';
+            var id = el.getAttribute('data-gid') || '';
+            var nm = el.getAttribute('data-gname') || '';
+            var ver = el.getAttribute('data-gver') || '';
+            document.getElementById('choiceTitle').textContent =
+                nm + (id ? ' · ID ' + id : '');
+            document.getElementById('choiceSub').textContent = t(
+                '选一条路：想在可视化编辑器里改详情、再导出投稿包；或者不改详情，直接去投稿表单手填。',
+                'Pick a path: edit the details in the visual editor and export a package, or skip straight to the submission form.');
+            document.getElementById('choiceEditLabel').textContent = t('可视化编辑详情（导出投稿包）', 'Edit details (export package)');
+            document.getElementById('choiceFormLabel').textContent = t('直接投稿（不改详情，手填表单）', 'Go straight to the form (no edits)');
+            document.getElementById('choiceBackLabel').textContent = t('返回列表', 'Back to list');
+            document.getElementById('choiceEdit').href = '/dev/update.html?id=' + encodeURIComponent(id);
+            document.getElementById('choiceForm').href = buildFormUrl({
+                mode: 'update', game_id: id, author_id: __devId, author_name: __devName, version: ver, lang: isEn ? 'en' : ''
+            });
+            document.getElementById('choiceModal').hidden = false;
+        }
+
+        function closeChoice() {
+            document.getElementById('choiceModal').hidden = true;
+        }
+
+        // Tally 表单用 query 预填同名字段：审核点开链接就知道是谁、哪款、哪个版本
+        function buildFormUrl(p) {
+            var isEn = p.lang === 'en';
+            var qs = [];
+            Object.keys(p).forEach(function (k) {
+                if (k === 'lang') return;
+                if (p[k] === null || p[k] === undefined || String(p[k]) === '') return;
+                qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(p[k])));
+            });
+            if (isEn) qs.push('lang=en');
+            return TALLY_FORM[isEn ? 'en' : 'zh'] + (qs.length ? '?' + qs.join('&') : '');
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeChoice();
+        });
+
         // 返回 { session, devId }：区分「没登录」和「登录了但还没绑作者身份」，两者提示不同
         function resolveMe() {
             if (!window.supabaseClient) return Promise.reject(new Error('Supabase 未加载'));
@@ -56,7 +132,7 @@
                     .then(function (r) { return r.ok ? r.json() : []; })
                     .then(function (list) {
                         var me = (list || []).find(function (a) { return String(a.uuid) === String(s.user.id); });
-                        return { session: s, devId: me ? String(me.id) : null };
+                        return { session: s, devId: me ? String(me.id) : null, name: me ? (me.name_zh || me.name_en || '') : '' };
                     });
             });
         }
@@ -91,6 +167,8 @@
                         '<a class="dev-btn ghost" href="javascript:location.reload()">' + t('刷新重试', 'Refresh') + '</a>');
                 }
                 var devId = auth.devId;
+                __devId = auth.devId;
+                __devName = auth.name || '';
                 return fetch('/main_game_data.json', { cache: 'no-store' })
                     .then(function (r) { return r.ok ? r.json() : []; })
                     .then(function (list) {
@@ -115,7 +193,9 @@
                             // 英文界面优先英文名 / 英文分类，别让英文用户看到中文分类
                             var nm = isEn ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
                             var cat = isEn ? (g.category_en || g.category_zh || '') : (g.category_zh || '');
-                            return '<a class="dev-game-card" href="/dev/update.html?id=' + encodeURIComponent(g.id) + '">' +
+                            return '<a class="dev-game-card" href="/dev/update.html?id=' + encodeURIComponent(g.id) + '"' +
+                                ' data-gid="' + esc(g.id) + '" data-gname="' + esc(nm) + '" data-gver="' + esc(g.version || '') + '"' +
+                                ' onclick="return openChoice(event, this)">' +
                                 '<span class="ic">' + esc(icon) + cover + '</span>' +
                                 '<span class="tx"><span class="nm">' + esc(nm) + '</span>' +
                                 '<span class="mt">ID ' + esc(g.id) + (cat ? ' · ' + esc(cat) : '') +
@@ -126,8 +206,8 @@
                         root.innerHTML = '<div class="dev-game-list">' +
                             '<a class="dev-btn ghost" style="margin-bottom:14px;display:inline-block;" href="/">← ' + t('返回首页', 'Back to site') + '</a>' +
                             '<h1>' + t('我的游戏', 'My games') + '</h1>' +
-                            '<p class="sub">' + t('选一个进入更新编辑器。编辑器只在本地预览，不会直接改动线上数据。',
-                                'Pick one to open the update editor. It previews locally and never changes live data.') + '</p>' +
+                            '<p class="sub">' + t('选一款游戏，再决定是可视化改详情并导出投稿包，还是直接去表单手填。编辑器只在本地预览，不会直接改动线上数据。',
+                                'Pick a game, then either edit its details visually and export a package, or go straight to the submission form. Nothing touches live data.') + '</p>' +
                             '<div class="dev-game-grid">' + cards + '</div>' +
                             '<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">' +
                             '<a class="dev-btn" href="/dev/new.html">🆕 ' + t('新建游戏', 'New game') + '</a>' +
