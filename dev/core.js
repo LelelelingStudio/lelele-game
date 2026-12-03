@@ -703,7 +703,15 @@
             window.LgPkg.download(pkg, name);
 
             var isEnExport = document.documentElement.getAttribute('data-lang') === 'en';
+            // 去表单时带上身份与游戏参数：审核拿到链接就能对上号（Tally 用 query 预填同名字段）
             var submitFormUrl = isEnExport ? 'https://tally.so/r/xVx8XG' : 'https://tally.so/r/7XlY69';
+            var qs = ['mode=' + (state.mode === 'update' ? 'update' : 'create')];
+            if (state.id) qs.push('game_id=' + encodeURIComponent(state.id));
+            if (state.devId) qs.push('author_id=' + encodeURIComponent(state.devId));
+            if (state.authorName) qs.push('author_name=' + encodeURIComponent(state.authorName));
+            if (state.version && String(state.version).trim()) qs.push('version=' + encodeURIComponent(String(state.version).trim()));
+            if (isEnExport) qs.push('lang=en');
+            submitFormUrl += '?' + qs.join('&');
             modal(T('导出完成', 'Export complete'),
                 '<p>' + esc(name) + '</p>' +
                 '<p>' + T('体积 ', 'Size ') + (pkg.size / 1024 / 1024).toFixed(2) + ' MB' +
