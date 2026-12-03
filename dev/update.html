@@ -24,6 +24,25 @@
         .choice-box .choice-sub { margin: 0 0 16px; font-size: 13px; line-height: 1.6; opacity: .78; }
         .choice-box .dev-btn { display: block; width: 100%; text-align: center; margin: 0 0 10px; text-decoration: none; }
         .choice-box .dev-btn.ghost { opacity: .75; }
+        /* 表单弹窗：不占满屏，90vh 以内可滚动 */
+        .form-box {
+            width: min(720px, 100%); max-height: 88vh; background: #fff; border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, .3); display: flex; flex-direction: column; overflow: hidden;
+        }
+        [data-theme="dark"] .form-box { background: #1e293b; color: #e2e8f0; }
+        .form-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 12px 16px; border-bottom: 1px solid rgba(148, 163, 184, .3); font-size: 14px;
+        }
+        .form-head-links { display: flex; align-items: center; gap: 12px; }
+        .form-head-links a { font-size: 12px; color: inherit; opacity: .8; }
+        .form-body { flex: 1; min-height: 0; overflow: auto; }
+        .form-hint {
+            padding: 9px 16px; font-size: 12.5px; line-height: 1.55;
+            background: rgba(59, 130, 246, .1); color: #1d4ed8; border-bottom: 1px solid rgba(59, 130, 246, .18);
+        }
+        [data-theme="dark"] .form-hint { background: rgba(59,130,246,.16); color: #93c5fd; }
+        .form-body iframe { width: 100%; height: 76vh; border: 0; display: block; }
     </style>
 </head>
 <body class="dev-page">
@@ -31,13 +50,28 @@
     <div id="devRoot"></div>
     <div id="devListRoot" style="display:none;"></div>
 
+    <!-- 投稿表单：内嵌弹窗，不跳全屏页 -->
+    <div class="choice-overlay" id="formModal" hidden onclick="if(event.target===this)closeFormModal()">
+        <div class="form-box" onclick="event.stopPropagation()">
+            <div class="form-head">
+                <strong id="formHeadTitle"></strong>
+                <span class="form-head-links">
+                    <a id="formOpenTab" href="#" target="_blank" rel="noopener">↗ <span id="formOpenTabLabel"></span></a>
+                    <button type="button" class="dev-btn ghost" onclick="closeFormModal()">✕</button>
+                </span>
+            </div>
+            <div class="form-hint" id="formHint"></div>
+            <div class="form-body" id="formBody"></div>
+        </div>
+    </div>
+
     <!-- 选择台：可视化编辑 / 直接投稿 -->
     <div class="choice-overlay" id="choiceModal" hidden onclick="if(event.target===this)closeChoice()">
         <div class="choice-box" onclick="event.stopPropagation()">
             <h3 id="choiceTitle"></h3>
             <p class="choice-sub" id="choiceSub"></p>
             <a id="choiceEdit" class="dev-btn primary" href="#">✏️ <span id="choiceEditLabel"></span></a>
-            <a id="choiceForm" class="dev-btn" href="#" target="_blank" rel="noopener">📮 <span id="choiceFormLabel"></span></a>
+            <a id="choiceForm" class="dev-btn" href="#" onclick="return openFormModal(event)">📮 <span id="choiceFormLabel"></span></a>
             <button type="button" class="dev-btn ghost" onclick="closeChoice()">← <span id="choiceBackLabel"></span></button>
         </div>
     </div>
@@ -95,10 +129,37 @@
             document.getElementById('choiceFormLabel').textContent = t('直接投稿（不改详情，手填表单）', 'Go straight to the form (no edits)');
             document.getElementById('choiceBackLabel').textContent = t('返回列表', 'Back to list');
             document.getElementById('choiceEdit').href = '/dev/update.html?id=' + encodeURIComponent(id);
-            document.getElementById('choiceForm').href = buildFormUrl({
+            var _f = document.getElementById('choiceForm');
+            var _u = buildFormUrl({
                 mode: 'update', game_id: id, author_id: __devId, author_name: __devName, version: ver, lang: isEn ? 'en' : ''
             });
+            _f.href = _u; _f.setAttribute('data-url', _u);
             document.getElementById('choiceModal').hidden = false;
+        }
+
+        // 表单收进弹窗：内嵌 iframe，不跳全屏页；想全屏也有「↗ 新标签」兜底
+        function openFormModal(e) {
+            if (e) e.preventDefault();
+            var f = document.getElementById('choiceForm');
+            var url = f.getAttribute('data-url') || f.href;
+            if (!url || url === '#' || url.indexOf('tally.so') === -1) return false;
+            var isEn = (window.lelele_lang === 'en');
+            document.getElementById('formHeadTitle').textContent = t('投稿 / 更新游戏', 'Submit / Update game');
+            document.getElementById('formOpenTab').href = url;
+            document.getElementById('formOpenTabLabel').textContent = t('新标签打开', 'Open in new tab');
+            document.getElementById('formHint').textContent = isEn
+                ? 'Tip: upload the .lgpkg exported above if you have it — it already carries all metadata, so the fields below can be left blank. A .zip is still accepted.'
+                : '提示：优先上传刚才导出的 .lgpkg 包，包内已包含全部信息，表单里其余字段可以留空；.zip 上传选项仍然保留。';
+            document.getElementById('formBody').innerHTML =
+                '<iframe src="' + url + '" title="Tally form" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>';
+            document.getElementById('formModal').hidden = false;
+            closeChoice();
+            return false;
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').hidden = true;
+            document.getElementById('formBody').innerHTML = '';
         }
 
         function closeChoice() {
@@ -119,7 +180,7 @@
         }
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closeChoice();
+            if (e.key === 'Escape') { closeFormModal(); closeChoice(); }
         });
 
         // 返回 { session, devId }：区分「没登录」和「登录了但还没绑作者身份」，两者提示不同
