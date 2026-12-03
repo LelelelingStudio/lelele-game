@@ -1329,6 +1329,8 @@
             (function renderUpdateBeta(g) {
                 var el = document.getElementById('updateBanner');
                 if (!el) return;
+                // 外部收录游戏不是我们发布的版本，说「正在更新测试中」会误导；这类只留试用横幅
+                if (g.type === 'external') { el.hidden = true; return; }
                 var arr = [].concat(g.updateLog_zh || [], g.updateLog_en || []);
                 var latest = '';
                 arr.forEach(function (lg) { if (lg && lg.date && lg.date > latest) latest = lg.date; });
