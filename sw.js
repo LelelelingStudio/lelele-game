@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.79 —— 更新游戏改走「选择台」：dashboard 侧栏「游戏编辑器」更名「更新游戏」；
+ *   /dev/update.html 点卡片先弹选择台（可视化编辑 / 直接投稿），直接投稿的 Tally 链接
+ *   带上 mode / game_id / author_id / author_name / version；编辑器必填项收窄（英文名、
+ *   英文简介、截图改为可留空，详情页回退中文或封面）。改了 dashboard.html 字节，升 CACHE_NAME。
  * ★ v1.78 —— common.css 补 .trial-banner[hidden]{display:none}：作者样式里的 display:flex
  *   盖掉了 [hidden] 的默认隐藏，结果所有游戏详情页都挂着「🧪 这款游戏处于试用阶段」横幅，
  *   连非试用游戏也挂。改了 common.css 字节，升 CACHE_NAME。
@@ -270,7 +274,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.78';
+const CACHE_NAME = 'lelele-pwa-v1.79';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
