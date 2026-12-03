@@ -1394,11 +1394,23 @@ function leleleOnReady(fn) {
             this.setAttribute('aria-label', zh ? '关闭搜索' : 'Close search');
             var self = this;
             inlineInput.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') { closeSearch(); }
-                if (e.key === 'Enter') {
-                    var q = inlineInput.value.trim();
-                    if (q) { window.location.href = '/index.html?q=' + encodeURIComponent(q) + (zh ? '' : '&lang=en'); }
+                if (e.key === 'Escape') { e.preventDefault(); closeSearch(); return; }
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                var q = inlineInput.value.trim();
+                if (!q) return;
+                // 已经在首页：交回页面内的搜索逻辑，绝不整页刷新
+                if (typeof window.__leleleSetSearch === 'function') {
+                    window.__leleleSetSearch(q);
+                    try {
+                        var u = new URL(location.href);
+                        u.searchParams.set('q', q);
+                        history.replaceState(null, '', u.pathname + u.search + u.hash);
+                    } catch (err) {}
+                    closeSearch();
+                    return;
                 }
+                window.location.href = '/index.html?q=' + encodeURIComponent(q) + (zh ? '' : '&lang=en');
             });
             function closeSearch() {
                 searching = false;

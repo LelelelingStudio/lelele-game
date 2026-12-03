@@ -791,6 +791,33 @@ searchInput.addEventListener('input', (e) => {
     }, 200);
 });
 
+// 外部入口（灵动岛搜索等）可调用：把关键词灌进搜索框并立即筛选，不刷新页面
+window.__leleleSetSearch = function (q) {
+    const val = String(q == null ? '' : q);
+    searchInput.value = val;
+    searchKeyword = val;
+    searchPage = 1;
+    if (val.trim()) { searchClearBtn.classList.add('show'); pushSearchHistory(val.trim()); }
+    else { searchClearBtn.classList.remove('show'); }
+    renderGames();
+    // 让地址栏跟关键词保持一致：刷新/复制链接都能复现同一次搜索
+    try {
+        const u = new URL(location.href);
+        if (val.trim()) u.searchParams.set('q', val); else u.searchParams.delete('q');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+};
+
+// /index.html?q=关键词 —— 从别的页面搜索跳过来时回填关键词并直接出结果
+(function applyUrlQuery() {
+    let q = '';
+    try { q = new URLSearchParams(location.search).get('q') || ''; } catch (e) { return; }
+    if (!q.trim()) return;
+    window.__leleleSetSearch(q);
+    // 游戏数据可能稍后才就绪，下一帧再补一次
+    requestAnimationFrame(function () { window.__leleleSetSearch(q); });
+})();
+
 // 拼音库按需下载完成后：用户还在同一个关键词上就重跑一次，这次带上拼音匹配
 window.leleleOnPinyinReady = function () {
     if (searchKeyword.trim()) { searchPage = 1; renderGames(); }
