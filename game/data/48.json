@@ -1,0 +1,67 @@
+{
+  "id": 48,
+  "name_zh": "桥梁压力测试",
+  "name_en": "Bridge Stress Test",
+  "icon": "🌉",
+  "cover": "https://game.leleleling.site/game/antgames/bridge-stress-test.webp",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "external",
+  "ageRating_zh": "全年龄",
+  "ageRating_en": "All Ages",
+  "version": "v1.0.0",
+  "author": "11",
+  "url": "https://antgames.ai/play/bridge-stress-test/",
+  "banner": "https://game.leleleling.site/game/antgames/bridge-stress-test.webp",
+  "screenshots": [
+    "https://game.leleleling.site/game/antgames/bridge-stress-test.webp"
+  ],
+  "videos": [],
+  "description_zh": "用木材、铁和钢架桥，让火车开过去——桥不能塌。\n\n受力会实时变色，哪根梁快撑不住一眼就看得出来；塌了还能看慢动作回放，看清是哪一节先断的。60 个关卡之外还有一个沙盒模式，可以随便造。",
+  "description_en": "Build a bridge out of wood, iron and steel, then drive a train across it — without it collapsing.\n\nLoad shows up as colour in real time, so you can see which beam is about to give. When it does fail, a slow-motion replay shows exactly which joint went first. 60 levels plus a sandbox to build whatever you like.",
+  "updateLog_zh": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-03",
+      "content": "收录上线（公测期 2 天，之后全员开放）。"
+    }
+  ],
+  "updateLog_en": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-03",
+      "content": "Listed (2-day trial, then open to everyone)."
+    }
+  ],
+  "summary": "免费物理造桥：木材铁钢架桥通火车，60 关加沙盒。",
+  "summary_en": "Free bridge physics: build with wood, iron and steel, then run a train over it.",
+  "authorName": "Ant Games",
+  "tags": {
+    "zh": [
+      "益智",
+      "物理",
+      "外链"
+    ],
+    "en": [
+      "Puzzle",
+      "Physics",
+      "External"
+    ]
+  },
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "containsAds": true,
+  "origin_url": "https://antgames.ai/",
+  "origin_name": "Ant Games",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-03",
+    "until": "2026-12-05"
+  },
+  "beta": {
+    "percent": 100
+  }
+}

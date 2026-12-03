@@ -240,6 +240,14 @@
         .author-follow { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; }
         .author-follow .follow-btn { font-size: 0.76rem; padding: 4px 11px; }
         .author-follow .follow-count { font-size: 0.75rem; }
+        /* 原开发方（外部原作者）回链 */
+        .origin-bar {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+            margin-top: 10px; font-size: 0.88rem; color: var(--text-muted);
+        }
+        .origin-bar[hidden] { display: none; }
+        .origin-bar .origin-link { color: var(--primary); font-weight: 700; text-decoration: none; }
+        .origin-bar .origin-link:hover { text-decoration: underline; }
 
         /* 统一分享弹窗 */
         .share-modal { border: none; border-radius: 18px; padding: 0; width: min(440px, 92vw); max-height: 90vh; background: var(--card-bg); color: var(--text-main); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
@@ -572,6 +580,7 @@
                     <div class="title-group">
                         <div class="meta-tags" id="metaTags"></div>
                         <div class="author-bar" id="authorBar"></div>
+                        <div class="origin-bar" id="originBar" hidden></div>
                     </div>
                     <div class="action-buttons">
                         <button class="btn btn-fav" id="favBtn" onclick="toggleFav()"></button>
@@ -1042,9 +1051,24 @@
             if (m) m.addEventListener('click', (e) => { if (e.target === m) closeShare(); });
         });
 
+        // 原开发方回链（仅在详情数据提供 origin_url 时显示，例如 antgames.ai）
+        function renderOriginBar(game) {
+            const bar = document.getElementById('originBar');
+            if (!bar) return;
+            const url = game && typeof game.origin_url === 'string' ? game.origin_url.trim() : '';
+            if (!/^https?:\/\//i.test(url)) { bar.hidden = true; bar.innerHTML = ''; return; }
+            const en = isEn();
+            const name = game.origin_name || (en ? 'Original developer' : '原开发方');
+            bar.innerHTML = '<span>' + (en ? 'Original developer' : '原开发方') + ':</span>'
+                + '<a class="origin-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">'
+                + escapeHtml(name) + ' ↗</a>';
+            bar.hidden = false;
+        }
+
         // 异步查询作者信息并渲染链接
-        async function updateAuthorBar(authorData) {
+        async function updateAuthorBar(authorData, game) {
             const authorBar = document.getElementById('authorBar');
+            renderOriginBar(game);
             const en = isEn();
             const authorLabel = en ? 'Developer' : '开发者';
             let finalName = authorData;
@@ -1097,7 +1121,21 @@
             var banner = document.getElementById('trialBanner');
             if (!banner) return;
             var st = tv && tv.status;
+            // trial.until（日期或完整时间戳）：到期后按正式收录展示，不再挂试用横幅
+            var untilMs = null;
+            if (tv && tv.until) {
+                var raw = String(tv.until);
+                var tEnd = Date.parse(raw.length === 10 ? raw + 'T23:59:59+08:00' : raw);
+                if (isFinite(tEnd)) untilMs = tEnd;
+            }
+            if (st === 'trial' && untilMs !== null && Date.now() > untilMs) { banner.hidden = true; return; }
             var days = (tv && typeof tv.daysLeft === 'number' && isFinite(tv.daysLeft)) ? Math.max(0, Math.round(tv.daysLeft)) : null;
+            if (days === null && st === 'trial' && untilMs !== null) {
+                // 按自然日算剩余天数：12-03 到 12-05 显示「还剩 2 天」
+                var dEnd = new Date(untilMs); dEnd.setHours(0, 0, 0, 0);
+                var dNow = new Date(); dNow.setHours(0, 0, 0, 0);
+                days = Math.max(0, Math.round((dEnd.getTime() - dNow.getTime()) / 86400000));
+            }
             banner.hidden = !(st === 'trial' || st === 'expired');
             if (banner.hidden) return;
             var zhTxt, enTxt;
@@ -1209,7 +1247,7 @@
             if (game.author) {
                 // 先给个占位，异步去查
                 authorBar.innerHTML = `${en ? 'Developer' : '开发者'}: <strong>...</strong>`;
-                updateAuthorBar(game.author);
+                updateAuthorBar(game.author, game);
             } else {
                 authorBar.style.display = 'none';
             }

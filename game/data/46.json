@@ -1,0 +1,67 @@
+{
+  "id": 46,
+  "name_zh": "孤星破暗",
+  "name_en": "Star Against the Dark",
+  "icon": "⭐",
+  "cover": "https://game.leleleling.site/game/antgames/star-against-the-dark.webp",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "external",
+  "ageRating_zh": "全年龄",
+  "ageRating_en": "All Ages",
+  "version": "v1.2.0",
+  "author": "11",
+  "url": "https://antgames.ai/play/star-against-the-dark/",
+  "banner": "https://game.leleleling.site/game/antgames/star-against-the-dark.webp",
+  "screenshots": [
+    "https://game.leleleling.site/game/antgames/star-against-the-dark.webp"
+  ],
+  "videos": [],
+  "description_zh": "你是一颗新生的恒星，环绕轨道的 13 颗可升华行星就是你的武器。急转、折返与冲刺能甩动加速行星，飞得越快伤害越高。\n\n两颗行星与恒星连成一线触发合相电弧，三颗及以上触发连珠光束并清除敌方弹幕；击杀充能新星可以清屏。\n\n横跨 5 个纪元、22 种敌人与 5 个多阶段首领，含 6 颗可选恒星、7 种恒星演化、8 种恒星武器、25 种被动、29 件遗物、61 项成就，以及熵等级 0–10、每日挑战与无尽模式。支持键鼠、触屏与手柄。",
+  "description_en": "You are a newborn star, and your 13 orbiting worlds are your weapons. Sharp turns, reversals and dashes swing your planets faster — the faster they fly, the harder they hit.\n\nLine two planets up with the star to fire a conjunction arc; three or more chain into a beam that clears enemy bullets. Kills charge a nova that wipes the screen.\n\nFive epochs, 22 enemy types and five multi-phase bosses, plus 6 stars, 7 evolutions, 8 star weapons, 25 passives, 29 relics, 61 achievements, entropy 0–10, daily challenges and endless mode. Keyboard, touch and gamepad.",
+  "updateLog_zh": [
+    {
+      "version": "v1.2.0",
+      "date": "2026-12-03",
+      "content": "收录上线（公测期 2 天，之后全员开放）。"
+    }
+  ],
+  "updateLog_en": [
+    {
+      "version": "v1.2.0",
+      "date": "2026-12-03",
+      "content": "Listed (2-day trial, then open to everyone)."
+    }
+  ],
+  "summary": "免费太空肉鸽割草：你是一颗恒星，13 颗环绕行星就是武器。",
+  "summary_en": "Free space survivor roguelite: you are a star, and 13 orbiting worlds are your weapons.",
+  "authorName": "Ant Games",
+  "tags": {
+    "zh": [
+      "射击",
+      "肉鸽",
+      "外链"
+    ],
+    "en": [
+      "Shooter",
+      "Roguelite",
+      "External"
+    ]
+  },
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "containsAds": true,
+  "origin_url": "https://antgames.ai/",
+  "origin_name": "Ant Games",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-03",
+    "until": "2026-12-05"
+  },
+  "beta": {
+    "percent": 100
+  }
+}

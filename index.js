@@ -391,6 +391,24 @@ function renderStrip(rowId, trackId, items, limit) {
     hydrateCovers(track);
     row.hidden = false;
 }
+// 猜你喜欢固定位：人工约定的展示承诺，到 until 自动失效（不写死、不需要改代码下线）
+// 当前：Ant Games 四款，2026-12-03 起固定一周
+const FORYOU_PINNED = { ids: ['46', '47', '48', '49'], until: '2026-12-10T23:59:59+08:00' };
+
+function pinnedForYou(list) {
+    const pin = FORYOU_PINNED;
+    if (!pin || !Array.isArray(pin.ids) || !pin.ids.length) return [];
+    if (pin.until && Date.now() > new Date(pin.until).getTime()) return [];
+    const byId = new Map(list.map(g => [String(g.id), g]));
+    const seen = new Set();
+    const out = [];
+    pin.ids.forEach(id => {
+        const g = byId.get(String(id));
+        if (g && !seen.has(String(g.id))) { seen.add(String(g.id)); out.push(g); }
+    });
+    return out;
+}
+
 window.renderForYou = function renderForYou() {
     const list = rankedGames.length ? rankedGames : gameData;
     if (!list.length) { const r = document.getElementById('forYouRow'); if (r) r.hidden = true; return; }
@@ -399,6 +417,12 @@ window.renderForYou = function renderForYou() {
     if (!items.length && Array.isArray(window.__leleleTopIds) && window.__leleleTopIds.length) {
         const byId = new Map(list.map(g => [String(g.id), g]));
         items = window.__leleleTopIds.map(id => byId.get(String(id))).filter(Boolean).slice(0, 8);
+    }
+    // 固定位置顶（含冷启动之后），其余由算法补齐，总数仍为 8
+    const pinned = pinnedForYou(list);
+    if (pinned.length) {
+        const pinIds = new Set(pinned.map(g => String(g.id)));
+        items = pinned.concat(items.filter(g => !pinIds.has(String(g.id)))).slice(0, 8);
     }
     renderStrip('forYouRow', 'forYouTrack', items, 8);
 };
