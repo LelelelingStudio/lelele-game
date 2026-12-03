@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.76 —— 播放页外链体验：去掉压住画面的橙色「可能无法正常显示」横幅，改为地址栏
+ *   右侧常驻「↗ 新标签」入口；作者名查不到时不再把内部数字 id（如「作者：11」）显示给
+ *   玩家，改用 game/data 详情里的 authorName 兜底，仍无则显示「—」。改了 play.html 字节，升 CACHE_NAME。
  * ★ v1.75 —— 修开发者编辑器登录回跳：login.html 支持 ?next=（仅站内相对路径，
  *   挡开放重定向），此前 new/update 两页「去登录」点完会落到 dashboard；
  *   dev/update.html 区分「未登录」与「已登录但无作者身份」，列表卡片改用 upd
@@ -262,7 +265,7 @@
  *   3) 外部域名一律直通（supabase / analytics / tally / fonts 等）。
  *   4) 不再自动 location.reload()（见 common.js），避免升版时反复刷新。
  * ========================================================================== */
-const CACHE_NAME = 'lelele-pwa-v1.75';
+const CACHE_NAME = 'lelele-pwa-v1.76';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

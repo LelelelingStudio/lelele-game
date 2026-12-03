@@ -41,18 +41,12 @@
   }
   button:hover { background:var(--btn-h); }
   button.langbtn { background:var(--accent); }
-  /* 外链兜底条：高对比大字号，避免“看不出来能新标签打开” */
-  .extbar {
-    display:none; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; flex-shrink:0;
-    padding:12px 16px; background:#b45309; color:#fff; font-size:15px; font-weight:700;
-    box-shadow:0 2px 10px rgba(0,0,0,.25);
+  /* 外链入口常驻在地址栏右侧：不再用整条橙色横幅压住游戏画面 */
+  a.newtablink {
+    display:none; align-items:center; gap:4px; flex-shrink:0; text-decoration:none; white-space:nowrap;
+    background:var(--btn); color:var(--fg); border-radius:10px; padding:7px 11px; font:600 12px/1 inherit;
   }
-  .extbar a {
-    color:#fff; font-weight:800; font-size:15px; text-decoration:underline;
-    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5);
-    border-radius:8px; padding:4px 12px;
-  }
-  .extbar a:hover { background:rgba(255,255,255,.32); }
+  a.newtablink:hover { background:var(--btn-h); }
   /* 游戏信息条：简略版详情（名称 / 作者 / 收藏 / 跳详情页） */
   .gameinfo {
     display:none; align-items:center; gap:10px; flex-shrink:0; padding:8px 14px;
@@ -180,14 +174,11 @@
   <div class="pbar">
     <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
     <div class="url" id="urlBar">about:blank</div>
+    <a class="newtablink" id="extLink" href="#" target="_blank" rel="noopener noreferrer" title="Open in new tab / 在新标签页打开"><span class="zh-inline">↗ 新标签</span><span class="en-inline">↗ New tab</span></a>
     <button type="button" class="langbtn" id="langBtn" title="Switch language / 切换语言"><span class="zh-inline">🌐 EN</span><span class="en-inline">🌐 中文</span></button>
     <button type="button" id="reloadBtn">↻ <span class="zh-inline">重载</span><span class="en-inline">Reload</span></button>
     <button type="button" id="fullBtn">⛶ <span class="zh-inline">全屏</span><span class="en-inline">Fullscreen</span></button>
     <button type="button" id="closeBtn">✕ <span class="zh-inline">关闭</span><span class="en-inline">Close</span></button>
-  </div>
-  <div class="extbar" id="extBar">
-    <span>⚠️ <span class="zh-inline">该游戏来自外部站点，可能无法在本页正常显示。请点这里</span><span class="en-inline">This game is hosted externally and may not display here. Please</span></span>
-    <a id="extLink" href="#" target="_blank" rel="noopener noreferrer"><span class="zh-inline">在新标签页打开 ↗</span><span class="en-inline">open in a new tab ↗</span></a>
   </div>
   <div class="gameinfo" id="gameInfo">
     <span class="gi-name" id="giName"></span>
@@ -418,11 +409,18 @@
     try { if (typeof edgemetry === 'function') edgemetry((action === 'unfav' ? 'unfav-game_' : 'fav-game_') + id); } catch (e) {}
   }
   var authorName = '';
+  // 作者名解析前的兜底：不要把内部数字 id 直接甩给玩家看
+  function authorLabel() {
+    if (authorName) return authorName;
+    if (game && typeof game.authorName === 'string' && game.authorName) return game.authorName;
+    var a = String(game && game.author != null ? game.author : '');
+    return /^\d+$/.test(a) ? '—' : (a || '—');
+  }
   function refreshInfo() {
     if (!game) return;
     if ($('gameInfo')) $('gameInfo').style.display = 'flex';
     if ($('giName')) $('giName').textContent = (isEn() ? (game.name_en || game.name_zh || game.name) : (game.name_zh || game.name_en || game.name)) || ('#' + game.id);
-    if ($('giAuthor')) { $('giAuthor').textContent = (isEn() ? 'Author: ' : '作者：') + (authorName || String(game.author || '—')); $('giAuthor').title = authorName || String(game.author || ''); }
+    if ($('giAuthor')) { var lbl = authorLabel(); $('giAuthor').textContent = (isEn() ? 'Author: ' : '作者：') + lbl; $('giAuthor').title = lbl; }
     updateFavBtn();
   }
   function updateFavBtn() {
@@ -509,8 +507,8 @@
         $('extLink').href = targetUrl;
         try { sameOrigin = new URL(targetUrl, window.location.href).origin === window.location.origin; }
         catch (e) { sameOrigin = false; }
-        // 外链（跨源）站点可能禁止内嵌，明确给出链接兜底
-        $('extBar').style.display = sameOrigin ? 'none' : 'flex';
+        // 跨源游戏常驻「新标签」入口（地址栏右侧）；同源不需要
+        $('extLink').style.display = sameOrigin ? 'none' : 'inline-flex';
         if (window.LeleleLoader) window.LeleleLoader.finish();
         $('msgBox').style.display = 'none';
         $('gameFrame').src = frameSrc(targetUrl);
@@ -535,13 +533,18 @@
         if (game.author) {
           fetchJSON('/authors/index.json?t=' + Date.now()).then(function (authors) {
             var a = (authors || []).find(function (x) { return String(x.id) === String(game.author); });
-            authorName = a ? (isEn() ? (a.name_en || a.name_zh) : (a.name_zh || a.name_en)) : String(game.author);
+            // 只接受真实姓名；查不到就留着数字 id 不显示（等详情兜底或显示 —）
+            if (a) authorName = isEn() ? (a.name_en || a.name_zh) : (a.name_zh || a.name_en);
             refreshInfo();
-          }).catch(function () { authorName = String(game.author); refreshInfo(); });
+          }).catch(function () { refreshInfo(); });
         }
         // 协议直链（与 game.html 同契约）：读 game/data/<id>.json 的 legal_urls
         fetchJSON('/game/data/' + encodeURIComponent(gameId) + '.json?t=' + Date.now())
-          .then(function (d) { legalUrls = (d && d.legal_urls && typeof d.legal_urls === 'object') ? d.legal_urls : {}; })
+          .then(function (d) {
+            legalUrls = (d && d.legal_urls && typeof d.legal_urls === 'object') ? d.legal_urls : {};
+            // 详情里的 authorName 兜底：authors/index.json 被 sw 快速回退拿旧版时也能显示真名
+            if (!authorName && d && typeof d.authorName === 'string' && d.authorName) { authorName = d.authorName; refreshInfo(); }
+          })
           .catch(function () { legalUrls = {}; });
   }
 
@@ -572,7 +575,7 @@
            : '<p class="beta-lock-note">公测结束后将向所有人开放。</p>') +
       '</div>';
     if ($('favBtn')) $('favBtn').style.display = 'none';
-    if ($('extBar')) $('extBar').style.display = 'none';
+    if ($('extLink')) $('extLink').style.display = 'none';
     if (window.LeleleLoader) window.LeleleLoader.finish();
     if ($('gameFrame')) $('gameFrame').src = 'about:blank';
     try { if (window.edgemetry) window.edgemetry('beta_blocked_play_' + gameId); } catch (e) {}
