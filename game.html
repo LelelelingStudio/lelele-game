@@ -1154,6 +1154,12 @@
 
         function renderGamePage(game) {
             const en = isEn();
+            // 部分历史详情 json 没写 type：从主表兜一次，避免外部收录游戏被当成自研版本显示「正在更新测试中」
+            if (!game.type) {
+                var _typeList = (typeof gameCatalogCache !== 'undefined' ? gameCatalogCache : []) || [];
+                var _typeHit = _typeList.find(function (x) { return String(x.id) === String(game.id); });
+                if (_typeHit && _typeHit.type) game.type = _typeHit.type;
+            }
             const gameName = en ? (game.name_en || game.name_zh || game.name) : (game.name_zh || game.name_en || game.name);
             document.title = `${gameName || (en ? 'Unknown' : '未知游戏')} · ${en ? 'Lelele Game' : '了了了游'}`;
 
@@ -1871,6 +1877,8 @@
             setLegalRailVisible(false);
             const box = document.getElementById('errorState');
             box.style.display = 'block';
+            // 标题别一直停在「加载中…」：错误态也给出可读的标签页标题
+            document.title = (isEn() ? 'Not found' : '游戏不存在') + ' · ' + (isEn() ? 'Lelele Game' : '了了了游');
             // 统一失败动画：🎮 转圈摔下去 + 文案 + 重新加载按钮（重试重新走 init）
             if (window.LeleleLoader && typeof window.LeleleLoader.fail === 'function') {
                 window.LeleleLoader.fail(box, { text: msg, reload: false, onRetry: () => {
