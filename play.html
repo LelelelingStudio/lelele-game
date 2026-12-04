@@ -373,6 +373,9 @@
   // 唯一能察觉的信号是「iframe 又加载了一次」。因此这里给一条随时能回去的出口，
   // 默认不硬拉回，避免误伤「首页 → 点开始 → 游戏页」这类多页游戏。
   var navGuard = { loads: 0, armed: false, timer: 0, hits: 0, autoBacks: 0, autoBackAt: 0 };
+  // 跨域翻页「自动拉回」白名单（2026-12-04）：只放确定会把人带去平台页的游戏。
+  // 46-49 = Ant Games 四款，游戏内「查看更多」会跳到 antgames.ai 平台首页。
+  var BLOCK_INNER_IDS = [46, 47, 48, 49];
 
   function hideNavHint() { var n = $('navHint'); if (n) n.classList.remove('show'); }
 
@@ -420,7 +423,7 @@
     clearTimeout(navGuard.timer);
     navGuard.timer = setTimeout(function () { navGuard.armed = true; }, 1800);
 
-    if (game.blockInner === true) {
+    if (game.blockInner === true || BLOCK_INNER_IDS.indexOf(Number(gameId)) !== -1) {
       // 自动拉回只做一次：如果弹回后 8 秒内又跳，说明是游戏自身流程（首页→游戏页），放行不再干预
       var now = Date.now();
       if (navGuard.autoBacks < 1 && (!navGuard.autoBackAt || now - navGuard.autoBackAt > 8000)) {
