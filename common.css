@@ -265,11 +265,16 @@ html.dark-mode body {
     font-weight: 700; 
     font-size: 1rem; 
     color: var(--text-main); 
+    /* 长标题必须能收缩换行，否则会压到右侧日期上（2026-12-04 修） */
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 .announce-date { 
     font-size: 0.8rem; 
     color: var(--text-muted); 
     white-space: nowrap; 
+    flex: 0 0 auto;
 }
 .announce-content { 
     font-size: 0.92rem; 
