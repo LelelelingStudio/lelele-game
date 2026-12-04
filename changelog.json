@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.1",
+    "date": "2026-12-04",
+    "content_zh": "公告提示改版。以前每次进站都可能被「有新公告」弹一次，现在不会了：右上角会出现一条小提示，直接把最新公告的标题和开头几行显示出来（越往下越淡），下面两个按钮「查看完整公告」和「关闭」。点关闭后这条公告 3 天内不再出现；如果公告本身剩不到 4 天就结束，只安静 1 天，不会赖着不走。点「查看完整公告」会打开完整的公告页：左边是公告目录、右边是正文，顶部可以在「当前公告」和「历史公告」之间切换，过期很久的旧公告也能翻出来看。同时修掉了首页公告卡片标题压到日期上的老问题。",
+    "content_en": "Announcements got a redesign. The old \"new announcement\" pop-up could greet you on every visit; now a small card appears in the top-right corner showing the newest announcement's title and first few lines, fading out towards the bottom, with two buttons: read the full announcement, or close it. After you close one, that announcement stays quiet for 3 days — or just 1 day if it expires in under 4 days, so nothing nags you. Opening it gives you the full page: a list on the left, the text on the right, and a switch at the top between current and past announcements, so expired ones remain readable. The homepage announcement card also no longer lets long titles run into the date."
+  },
+  {
     "version": "4.11.0",
     "date": "2026-12-04",
     "content_zh": "站内 AI 助手「小了」全站上线。她常驻页面左下角，知道你正停在哪一页：在游戏详情页问「这个游戏怎么玩」，她会先读这款游戏的资料再答；问「哪几款最热门」，她去看近 30 天的真实游玩统计，而不是凭印象编。需要细节时她自己翻站内资料，翻不到就说没查到。界面中文答中文，英文答英文。游戏播放页里没有她，免得挡着玩。已知限制：她只能读站内公开数据，看不到账号、收藏与订单；账号异常、充值、封号请走意见反馈或邮件。",

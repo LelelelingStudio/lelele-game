@@ -1,5 +1,14 @@
 [
     {
+        "id": "20261204-notice-redesign",
+        "title_zh": "🔔 公告提示改版：不再反复弹窗，右上角一眼看最新",
+        "title_en": "🔔 Announcements redesigned: one quiet card instead of repeated pop-ups",
+        "content_zh": "以前进站会遇到「有新公告」的弹窗，点了才消失，不点就一直弹。这次把它换掉了。\n\n现在是这样：如果你有没看过的公告，右上角会出现一条小提示卡，直接写着最新公告的标题和开头几行，往下越来越淡，看不全就点它。\n\n两个按钮：「查看完整公告」打开完整的公告页；「关闭」表示这条你现在不想看，3 天内不会再提（公告快结束的话只安静 1 天）。\n\n公告页也改了：左边一列是公告目录，右边是正文，顶部可以切换「当前公告」和「历史公告」——过期的旧公告也能翻出来，不会消失。\n\n另外首页的公告卡片，标题太长会压到日期上，这个也顺手修好了。",
+        "content_en": "Visiting the site used to mean a \"new announcement\" pop-up that stayed until you clicked it. That's gone.\n\nNow, if there's an announcement you haven't seen, a small card appears in the top-right corner with its title and first few lines, fading towards the bottom.\n\nTwo buttons: \"Read full announcement\" opens the full page; \"Close\" means you don't want it now and it stays quiet for 3 days (just 1 day if it's about to expire).\n\nThe announcement page itself is new too: a list on the left, the text on the right, and a switch between current and past announcements — expired ones remain readable instead of vanishing.\n\nWe also fixed long titles on the homepage announcement cards running into the date.",
+        "publishDate": "2026-12-04",
+        "expireDate": "2026-12-25"
+    },
+    {
         "id": "20261204-xiaole-ai-launch",
         "title_zh": "🤖 站内 AI 助手「小了」上线：直接问她这游戏怎么玩",
         "title_en": "🤖 XiaoLe is here — ask her how a game plays",
