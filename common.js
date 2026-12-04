@@ -693,8 +693,7 @@ function leleleOnReady(fn) {
         updateFloatingTooltips();
         
         if (typeof allValidAnnouncements !== 'undefined') {
-            const closedObj = getStorage('lelele_closed_announcements', {});
-            renderIndexAnnouncements(allValidAnnouncements.slice(0, 3), closedObj);
+            renderIndexAnnouncements();
         }
 
         window.dispatchEvent(new Event('langChanged'));
@@ -1048,106 +1047,139 @@ function leleleOnReady(fn) {
         }, 60000);
     });
 
-    // ==================== 公告核心逻辑 ====================
+// ==================== 公告核心逻辑 ====================
+    // 2026-12-04 重构（旧版反复提示的根因：只有点「前往首页查看」才写已读、
+    // 已读状态还被两套 key 分裂成 lelele_read_announcements / leleleAnnounceRead，
+    // 加上关闭只保 24 小时，等于每天都会重新判定「有未读」）：
+    //   1) 状态统一收敛到一个 localStorage key（lelele_ann_state_v2）；
+    //   2) 「关闭」按剩余有效期给冷却：剩余 ≥4 天关 3 天，≤3 天关 1 天，过期不再提；
+    //   3) 右上角小提示条只挂最新一条未读公告，正文 3 行渐隐 + 模糊；
+    //   4) 大弹窗改成「当前公告 / 历史公告」双标签 + 左列表右正文，打开即清空未读。
     let allValidAnnouncements = [];
+    let allExpiredAnnouncements = [];
 
-    // 公告弹窗 3 天缓存：3 天内除非出现真正的新公告，否则不再弹出
-    const ANN_MODAL_KEY = 'lelele_ann_modal_cache';
-    function getAnnModalCache() { return getStorage(ANN_MODAL_KEY, { lastShown: 0, ids: [] }); }
-    function shouldShowAnnModal(ids) {
-        const c = getAnnModalCache();
-        const within = (Date.now() - (c.lastShown || 0)) < 3 * 24 * 60 * 60 * 1000;
-        const hasNew = (ids || []).some(id => !(c.ids || []).includes(id));
-        return !within || hasNew;
+    const ANN_STATE_KEY = 'lelele_ann_state_v2';
+    const ANN_COOL_LONG = 3 * 24 * 60 * 60 * 1000;   // 剩余 ≥4 天：关掉 3 天后再提
+    const ANN_COOL_SHORT = 1 * 24 * 60 * 60 * 1000;  // 剩余 ≤3 天：关掉 1 天后再提
+    const ANN_NEW_WINDOW = 14 * 24 * 60 * 60 * 1000; // 发布 14 天内才算「新公告」
+    const ANN_SESSION_KEY = 'lelele_ann_toast_session';
+
+    function getAnnState() {
+        let st = null;
+        try { st = JSON.parse(localStorage.getItem(ANN_STATE_KEY) || 'null'); } catch (e) { st = null; }
+        if (!st || typeof st !== 'object') st = {};
+        if (!Array.isArray(st.read)) st.read = [];
+        if (!st.dismissed || typeof st.dismissed !== 'object') st.dismissed = {};
+        return st;
     }
-    function setAnnModalCache(ids) { setStorage(ANN_MODAL_KEY, { lastShown: Date.now(), ids: ids }); }
+    function setAnnState(st) {
+        try { localStorage.setItem(ANN_STATE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    function annMarkRead(ids) {
+        const st = getAnnState();
+        let changed = false;
+        (ids || []).forEach(id => {
+            if (id && st.read.indexOf(id) < 0) { st.read.push(id); changed = true; }
+        });
+        if (changed) setAnnState(st);
+        return st;
+    }
+    function annDismiss(id) {
+        if (!id) return;
+        const st = getAnnState();
+        st.dismissed[id] = Date.now();
+        setAnnState(st);
+    }
+    function annCooling(item, st) {
+        const t = (st || getAnnState()).dismissed[item.id];
+        if (!t) return false;
+        const exp = parseLocalDate(item.expireDate);
+        const left = exp ? exp.getTime() - Date.now() : 0;
+        return (Date.now() - t) < (left >= 4 * 86400000 ? ANN_COOL_LONG : ANN_COOL_SHORT);
+    }
+    function pickAnnTitle(item) {
+        const isEn = getLang() === 'en';
+        return (isEn ? (item.title_en || item.title_zh) : (item.title_zh || item.title_en)) || item.title || '';
+    }
+    function pickAnnContent(item) {
+        const isEn = getLang() === 'en';
+        return (isEn ? (item.content_en || item.content_zh) : (item.content_zh || item.content_en)) || item.content || '';
+    }
+    function annByPublishDesc(a, b) {
+        const pa = parseLocalDate(a.publishDate), pb = parseLocalDate(b.publishDate);
+        return (pb ? pb.getTime() : 0) - (pa ? pa.getTime() : 0);
+    }
 
     async function initAnnouncements() {
-        if (isEmbedMode) return; // play.html 内嵌：不要公告弹窗盖住游戏
+        if (isEmbedMode) return; // play.html 内嵌：公告不要盖住游戏
         try {
             const res = await window.leleleFetch(`${MAIN_SITE_URL}/announcements.json`);
             if (!res.ok) return;
-            let allData = await res.json();
-            const now = new Date().setHours(0, 0, 0, 0);
-            
-            allValidAnnouncements = allData.filter(item => {
+            const allData = await res.json();
+            const today = new Date().setHours(0, 0, 0, 0);
+
+            const valid = [], expired = [];
+            allData.forEach(item => {
                 const pub = parseLocalDate(item.publishDate);
                 const exp = parseLocalDate(item.expireDate);
-                if (!pub || !exp) return false;
-                return pub.getTime() <= now && exp.getTime() >= now;
-            }).sort((a, b) => {
-                const pa = parseLocalDate(a.publishDate);
-                const pb = parseLocalDate(b.publishDate);
-                return (pb ? pb.getTime() : 0) - (pa ? pa.getTime() : 0);
+                if (!pub || !exp) return;
+                if (pub.getTime() > today) return; // 还没到发布日
+                (exp.getTime() >= today ? valid : expired).push(item);
             });
+            allValidAnnouncements = valid.sort(annByPublishDesc);
+            allExpiredAnnouncements = expired.sort(annByPublishDesc);
 
-            const top3Data = allValidAnnouncements.slice(0, 3);
-            const readList = getStorage('lelele_read_announcements', []);
-            const closedObj = getStorage('lelele_closed_announcements', {});
-            const top3Ids = top3Data.map(a => a.id);
-
-            const newReadList = readList.filter(id => top3Ids.includes(id));
-            if (newReadList.length !== readList.length) setStorage('lelele_read_announcements', newReadList);
-
-            let closedChanged = false;
-            for (let id in closedObj) {
-                if (!top3Ids.includes(id)) { delete closedObj[id]; closedChanged = true; }
+            // 冷启动 / 老版本迁移：只把「最新一条」留作未读，其余静默标已读。
+            // 避免升级后一次性把 15 条长期有效的制度公告全当成新消息轰炸用户。
+            let st = getAnnState();
+            if (!st.seeded) {
+                const legacy = getStorage('lelele_read_announcements', []);
+                const base = Array.isArray(legacy) ? legacy.slice() : [];
+                allValidAnnouncements.forEach((a, i) => {
+                    if (i > 0 && base.indexOf(a.id) < 0) base.push(a.id);
+                });
+                st.read = base;
+                st.seeded = true;
+                setAnnState(st);
+                // 清理旧版散落的 key，避免以后又被它们影响判断
+                try {
+                    localStorage.removeItem('lelele_read_announcements');
+                    localStorage.removeItem('lelele_ann_modal_cache');
+                    localStorage.removeItem('leleleAnnounceRead');
+                } catch (e) {}
             }
-            if (closedChanged) setStorage('lelele_closed_announcements', closedObj);
 
-            renderIndexAnnouncements(top3Data, closedObj);
-            const hasUnread = top3Data.some(item => !newReadList.includes(item.id));
-            if (hasUnread && shouldShowAnnModal(top3Ids)) {
-                showUnreadModal(top3Ids);
-                setAnnModalCache(top3Ids);
-            }
+            renderIndexAnnouncements();
+            maybeShowAnnToast();
 
-            // 之前是每 5 分钟无条件轮询，页面在后台挂着也一直请求；
-            // 改成只在「页面重新可见」时校验一次，后台不消耗网络
+            // 只在页面重新可见时重绘首页卡片，不在后台轮询
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState !== 'visible') return;
-                const currentClosed = getStorage('lelele_closed_announcements', {});
-                let changed = false;
-                const nowTime = Date.now();
-                for (let id in currentClosed) {
-                    if (nowTime - currentClosed[id] > 24 * 60 * 60 * 1000) { delete currentClosed[id]; changed = true; }
-                }
-                if (changed) {
-                    setStorage('lelele_closed_announcements', currentClosed);
-                    renderIndexAnnouncements(allValidAnnouncements.slice(0, 3), currentClosed);
-                }
+                renderIndexAnnouncements();
             });
         } catch (e) {}
     }
 
-    function renderIndexAnnouncements(top3Data, closedObj) {
+    // ---------- 首页公告卡片 ----------
+    function renderIndexAnnouncements() {
         const listEl = document.getElementById('announcementsList');
         if (!listEl) return;
-        
         const container = document.getElementById('announcementsContainer');
         if (container) container.style.display = 'block';
 
-        const renderList = top3Data.filter(item => {
-            const closeTime = closedObj[item.id];
-            if (closeTime && (Date.now() - closeTime < 24 * 60 * 60 * 1000)) return false;
-            return true;
-        });
-
+        const st = getAnnState();
+        const shown = allValidAnnouncements.filter(item => !annCooling(item, st)).slice(0, 3);
         const lang = getLang();
 
-        if (renderList.length > 0) {
-            listEl.innerHTML = renderList.map(item => {
-                const titleZh = item.title_zh || item.title || '';
-                const titleEn = item.title_en || item.title || titleZh;
-                const title = lang === 'en' ? titleEn : titleZh;
-                // id 会进入内联 onclick 的 JS 字符串字面量，HTML 转义挡不住引号闭合，
-                // 这里只保留 [A-Za-z0-9_-]（真实 id 本就只有这些字符）。
+        if (shown.length) {
+            listEl.innerHTML = shown.map(item => {
+                // id 会进内联 onclick 的字符串字面量，只保留安全字符
                 const safeId = String(item.id || '').replace(/[^A-Za-z0-9_-]/g, '');
                 return `
                     <div class="announce-card" data-id="${escapeHtml(String(item.id))}">
-                        <button class="announce-close" onclick="window.closeGlobalAnnounce('${safeId}', this)">×</button>
+                        <button class="announce-close" aria-label="${lang === 'en' ? 'Close' : '关闭'}" onclick="window.closeGlobalAnnounce('${safeId}', this)">×</button>
                         <div class="announce-top">
-                            <div class="announce-name">${escapeHtml(title)}</div>
+                            <div class="announce-name">${escapeHtml(pickAnnTitle(item))}</div>
                             <div class="announce-date">${escapeHtml(item.publishDate)}</div>
                         </div>
                         <button class="announce-detail-btn" onclick="window.openAnnounceDetail('${safeId}')">${lang === 'en' ? 'View Details ➔' : '查看详情 ➔'}</button>
@@ -1157,119 +1189,131 @@ function leleleOnReady(fn) {
         } else {
             listEl.innerHTML = `<div class="empty-announce-box"><span class="zh-inline">暂时没有新公告，或者公告已经被您全部关上啦。</span><span class="en-inline">No new announcements, or you have closed all of them.</span></div>`;
         }
-        
+
         let viewAllBtn = document.getElementById('commonViewAllBtn');
-        if (allValidAnnouncements.length > 0) {
+        if (allValidAnnouncements.length || allExpiredAnnouncements.length) {
             if (!viewAllBtn) {
                 viewAllBtn = document.createElement('button');
                 viewAllBtn.id = 'commonViewAllBtn';
                 viewAllBtn.className = 'common-btn-view-all';
-                viewAllBtn.onclick = () => openAllAnnounceModal(allValidAnnouncements);
+                viewAllBtn.onclick = () => openAllAnnounceModal();
                 listEl.parentNode.appendChild(viewAllBtn);
             }
             viewAllBtn.innerHTML = lang === 'en' ? 'View All Announcements ➔' : '查看全部公告 ➔';
-            viewAllBtn.style.display = 'inline-flex'; 
-        } else {
-            if (viewAllBtn) viewAllBtn.style.display = 'none'; 
+            viewAllBtn.style.display = 'inline-flex';
+        } else if (viewAllBtn) {
+            viewAllBtn.style.display = 'none';
         }
     }
 
-    window.closeGlobalAnnounce = function(id, btnEl) {
-        const card = btnEl.closest('.announce-card');
+    window.closeGlobalAnnounce = function (id, btnEl) {
+        const card = btnEl && btnEl.closest ? btnEl.closest('.announce-card') : null;
         if (card) card.style.display = 'none';
-        const closedObj = getStorage('lelele_closed_announcements', {});
-        closedObj[id] = Date.now();
-        setStorage('lelele_closed_announcements', closedObj);
+        annDismiss(id);
     };
 
-    // 公告详情弹窗：侧栏仅显示标题，点此查看完整内容
-    window.openAnnounceDetail = function(id) {
-        const item = (allValidAnnouncements || []).find(a => a.id === id);
-        if (!item) return;
-        const isEn = getLang() === 'en';
-        const title = isEn ? (item.title_en || item.title) : (item.title_zh || item.title);
-        const rawContent = isEn ? (item.content_en || item.content) : (item.content_zh || item.content);
-        const formattedContent = sanitizeAnnouncementHtml((rawContent || '').replace(/\n/g, '<br>'));
-
-        let overlay = document.getElementById('commonAnnounceDetailModal');
-        if (overlay) overlay.remove();
-        overlay = document.createElement('div');
-        overlay.className = 'common-modal-overlay active';
-        overlay.id = 'commonAnnounceDetailModal';
-        overlay.innerHTML = `
-            <div class="common-modal" style="max-width: 640px;">
-                <button class="common-modal-close" onclick="document.getElementById('commonAnnounceDetailModal').remove()">×</button>
-                <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem;">${escapeHtml(title)}</h3>
-                <div style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 1rem;">${escapeHtml(item.publishDate || '')}</div>
-                <div class="common-announce-detail-content">${formattedContent}</div>
-            </div>
-        `;
-        overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
-        document.body.appendChild(overlay);
-        promoteLsfpImages(overlay);
-        if (window.LeleleLsfp) window.LeleleLsfp.hydrate(overlay);
-
-        const readList = getStorage('lelele_read_announcements', []);
-        if (!readList.includes(id)) {
-            readList.push(id);
-            setStorage('lelele_read_announcements', readList);
-        }
+    // 首页卡片「查看详情」：统一进大弹窗并定位到这一条
+    window.openAnnounceDetail = function (id) {
+        openAllAnnounceModal(id);
     };
 
-    function showUnreadModal(unreadIds) {
-        if (document.getElementById('commonUnreadModal')) return;
-        const overlay = document.createElement('div');
-        overlay.className = 'common-modal-overlay active';
-        overlay.id = 'commonUnreadModal';
+    // ---------- 右上角小提示条 ----------
+    function hideAnnToast() {
+        const el = document.getElementById('llAnnToast');
+        if (!el) return;
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 220);
+    }
+
+    function maybeShowAnnToast() {
+        if (isEmbedMode) return;
+        if (document.getElementById('llAnnToast')) return;
+        try { if (sessionStorage.getItem(ANN_SESSION_KEY) === '1') return; } catch (e) {}
+
+        const st = getAnnState();
+        const now = Date.now();
+        const cand = allValidAnnouncements.find(item => {
+            if (st.read.indexOf(item.id) >= 0) return false;
+            if (annCooling(item, st)) return false;
+            const pub = parseLocalDate(item.publishDate);
+            if (!pub || now - pub.getTime() > ANN_NEW_WINDOW) return false;
+            return true;
+        });
+        if (!cand) return;
+        try { sessionStorage.setItem(ANN_SESSION_KEY, '1'); } catch (e) {}
+        setTimeout(() => showAnnToast(cand), 1200);
+    }
+
+    function showAnnToast(item) {
+        if (document.getElementById('llAnnToast')) return;
+        if (document.getElementById('commonAllAnnounceModal')) return;
         const isEn = getLang() === 'en';
-        overlay.innerHTML = `
-            <div class="common-modal common-unread-modal">
-                <div class="icon">📢</div>
-                <h2>${isEn ? 'New Announcements' : '有新的平台公告'}</h2>
-                <p>${isEn ? 'We have updated important information. Click below to view the latest announcements.' : '我们发布了新的重要信息，请点击下方按钮前往查看最新公告。'}</p>
-                <button class="common-btn" id="btnGoAnnounce">${isEn ? 'View on Homepage' : '前往首页查看'}</button>
+        const el = document.createElement('div');
+        el.className = 'll-ann-toast';
+        el.id = 'llAnnToast';
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-live', 'polite');
+        el.innerHTML = `
+            <div class="ll-ann-toast-head">
+                <span class="ll-ann-toast-badge">📢 ${isEn ? 'New announcement' : '有新公告'}</span>
+                <button type="button" class="ll-ann-toast-x" aria-label="${isEn ? 'Close' : '关闭'}">×</button>
+            </div>
+            <div class="ll-ann-toast-title">${escapeHtml(pickAnnTitle(item))}</div>
+            <div class="ll-ann-toast-preview">${escapeHtml(pickAnnContent(item))}</div>
+            <div class="ll-ann-toast-actions">
+                <button type="button" class="ll-ann-btn primary">${isEn ? 'Read full announcement' : '查看完整公告'}</button>
+                <button type="button" class="ll-ann-btn ghost">${isEn ? 'Close' : '关闭'}</button>
             </div>
         `;
-        document.body.appendChild(overlay);
+        document.body.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
 
-        let autoCloseTimer;
-        if (isGamePage) {
-            autoCloseTimer = setTimeout(() => { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 15000);
-        }
-
-        document.getElementById('btnGoAnnounce').onclick = () => {
-            const readList = getStorage('lelele_read_announcements', []);
-            unreadIds.forEach(id => { if (!readList.includes(id)) readList.push(id); });
-            setStorage('lelele_read_announcements', readList);
-            if (!window.location.pathname.endsWith('index.html') && window.location.hostname === 'game.leleleling.site' && window.location.pathname !== '/') {
-                window.open(MAIN_SITE_URL + '/index.html' + (isEn ? '?lang=en' : ''), '_blank');
-            } else if (window.location.hostname !== 'game.leleleling.site') {
-                window.open(MAIN_SITE_URL + '/index.html' + (isEn ? '?lang=en' : ''), '_blank');
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-            overlay.parentNode.removeChild(overlay);
-            clearTimeout(autoCloseTimer);
+        const closeIt = (dismiss) => {
+            el.classList.remove('show');
+            setTimeout(() => el.remove(), 220);
+            if (dismiss) annDismiss(item.id);
+        };
+        el.querySelector('.ll-ann-toast-x').onclick = () => closeIt(true);
+        el.querySelector('.ll-ann-btn.ghost').onclick = () => closeIt(true);
+        el.querySelector('.ll-ann-btn.primary').onclick = () => {
+            annMarkRead([item.id]);
+            closeIt(false);
+            setTimeout(() => openAllAnnounceModal(item.id), 140);
         };
     }
 
-    function openAllAnnounceModal(allData) {
-        if (document.getElementById('commonAllAnnounceModal')) {
-            document.getElementById('commonAllAnnounceModal').classList.add('active');
-            return;
-        }
+    // ---------- 大弹窗：当前公告 / 历史公告 + 左列表右正文 ----------
+    function openAllAnnounceModal(focusId) {
+        hideAnnToast();
+        const old = document.getElementById('commonAllAnnounceModal');
+        if (old) old.remove();
+
+        // 打开即清空未读；本次实例内用打开瞬间的快照支撑「未读」筛选，
+        // 这样用户还能回头看看刚才是哪几条是新的。
+        const stBefore = getAnnState();
+        const unreadSnapshot = allValidAnnouncements.filter(a => stBefore.read.indexOf(a.id) < 0).map(a => a.id);
+        annMarkRead(allValidAnnouncements.map(a => a.id));
+
+        const isEn = getLang() === 'en';
+        let tab = 'current';
+        let filter = 'all';
+
         const overlay = document.createElement('div');
         overlay.className = 'common-modal-overlay active';
         overlay.id = 'commonAllAnnounceModal';
-        const isEn = getLang() === 'en';
         overlay.innerHTML = `
-            <div class="common-modal" style="max-width: 800px;">
-                <button class="common-modal-close" onclick="document.getElementById('commonAllAnnounceModal').classList.remove('active')">×</button>
-                <div class="modal-header" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.6rem;">${isEn ? '📢 All Announcements' : '📢 全部公告'}</div>
-                <div class="announce-filter-bar" id="announceFilterBar" style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-                    <button type="button" class="announce-filter-btn active" data-af="all">${isEn ? 'All' : '全部'}</button>
-                    <button type="button" class="announce-filter-btn" data-af="unread">${isEn ? 'Unread' : '未读'}</button>
-                    <button type="button" class="announce-filter-btn" data-af="read">${isEn ? 'Read' : '已读'}</button>
+            <div class="common-modal ll-ann-modal">
+                <button class="common-modal-close" aria-label="${isEn ? 'Close' : '关闭'}">×</button>
+                <div class="ll-ann-modal-head">
+                    <div class="ll-ann-modal-title">📢 ${isEn ? 'Announcements' : '公告'}</div>
+                    <div class="ll-ann-tabs">
+                        <button type="button" class="ll-ann-tab active" data-tab="current">${isEn ? 'Current' : '当前公告'}<span class="ll-ann-count">${allValidAnnouncements.length}</span></button>
+                        <button type="button" class="ll-ann-tab" data-tab="history">${isEn ? 'Archive' : '历史公告'}<span class="ll-ann-count">${allExpiredAnnouncements.length}</span></button>
+                    </div>
+                    <div class="ll-ann-filters">
+                        <button type="button" class="announce-filter-btn active" data-af="all">${isEn ? 'All' : '全部'}</button>
+                        <button type="button" class="announce-filter-btn" data-af="unread">${isEn ? 'Unread' : '未读'}</button>
+                    </div>
                 </div>
                 <div class="common-announce-all-box">
                     <div class="common-announce-sidebar" id="commonAnnounceSidebar"></div>
@@ -1278,51 +1322,101 @@ function leleleOnReady(fn) {
             </div>
         `;
         document.body.appendChild(overlay);
-        const sidebar = document.getElementById('commonAnnounceSidebar');
-        const detail = document.getElementById('commonAnnounceDetail');
 
-        let announceFilter = 'all';
-        let filteredData = allData;
-        const renderSidebar = () => {
-            const rl = (() => { try { return JSON.parse(localStorage.getItem('leleleAnnounceRead') || '[]'); } catch (e) { return []; } })();
-            filteredData = allData.filter(item => announceFilter === 'all' ? true
-                : announceFilter === 'read' ? rl.includes(item.id) : !rl.includes(item.id));
-            sidebar.innerHTML = filteredData.length ? filteredData.map((item, index) => {
-                const title = isEn ? (item.title_en || item.title) : (item.title_zh || item.title);
-                return `<div class="common-announce-menu-item ${index === 0 ? 'active' : ''}" data-index="${index}"><div class="common-announce-menu-title">${escapeHtml(title)}</div><div class="common-announce-menu-date">${escapeHtml(item.publishDate)}</div></div>`;
-            }).join('') : `<div style="padding:16px;color:#64748b;font-size:.85rem;">${isEn ? 'No announcements here.' : '这里暂无公告。'}</div>`;
+        const sidebar = overlay.querySelector('#commonAnnounceSidebar');
+        const detail = overlay.querySelector('#commonAnnounceDetail');
+        const filters = overlay.querySelector('.ll-ann-filters');
+        let listData = [];
+        let activeIndex = -1;
+
+        const currentSource = () => {
+            let arr = allValidAnnouncements.slice();
+            if (filter === 'unread') arr = arr.filter(a => unreadSnapshot.indexOf(a.id) >= 0);
+            return arr;
         };
-        renderSidebar();
-        const fbar = document.getElementById('announceFilterBar');
-        if (fbar) fbar.addEventListener('click', e => {
-            const b = e.target.closest('[data-af]');
-            if (!b) return;
-            announceFilter = b.getAttribute('data-af');
-            fbar.querySelectorAll('[data-af]').forEach(x => x.classList.toggle('active', x === b));
-            renderSidebar();
-            if (filteredData.length) { renderDetail(0); sidebar.querySelector('[data-index="0"]')?.classList.add('active'); }
-        });
 
         const renderDetail = (index) => {
-            const item = filteredData[index];
+            activeIndex = index;
+            const item = listData[index];
             if (!item) { detail.innerHTML = ''; return; }
-            const title = isEn ? (item.title_en || item.title) : (item.title_zh || item.title);
-            const rawContent = isEn ? (item.content_en || item.content) : (item.content_zh || item.content);
-            const formattedContent = sanitizeAnnouncementHtml((rawContent || '').replace(/\n/g, '<br>'));
-            detail.innerHTML = `<h3>${escapeHtml(title)}</h3><div class="common-announce-detail-content">${formattedContent}</div>`;
+            // 正文允许少量 HTML（a/b/p 等，由 sanitize 白名单把关），所以这里不能先整体转义
+            const content = String(pickAnnContent(item) || '').replace(/\n/g, '<br>');
+            const meta = isEn
+                ? `${escapeHtml(item.publishDate || '')}${item.expireDate ? ' · until ' + escapeHtml(item.expireDate) : ''}`
+                : `${escapeHtml(item.publishDate || '')}${item.expireDate ? ' · 有效至 ' + escapeHtml(item.expireDate) : ''}`;
+            const ended = tab === 'history' ? `<span class="ll-ann-ended">${isEn ? 'Ended' : '已结束'}</span>` : '';
+            detail.innerHTML = `
+                <h3 class="ll-ann-detail-title">${escapeHtml(pickAnnTitle(item))}</h3>
+                <div class="ll-ann-detail-meta">${meta}${ended}</div>
+                <div class="common-announce-detail-content">${sanitizeAnnouncementHtml(content)}</div>
+            `;
             promoteLsfpImages(detail);
             if (window.LeleleLsfp) window.LeleleLsfp.hydrate(detail);
+            detail.scrollTop = 0;
         };
-        renderDetail(0);
-        sidebar.addEventListener('click', (e) => {
-            const menuItem = e.target.closest('.common-announce-menu-item');
-            if (!menuItem) return;
-            sidebar.querySelectorAll('.common-announce-menu-item').forEach(el => el.classList.remove('active'));
-            menuItem.classList.add('active');
-            renderDetail(parseInt(menuItem.dataset.index));
-        });
-    }
 
+        const renderList = (preferId) => {
+            listData = tab === 'current' ? currentSource() : allExpiredAnnouncements.slice();
+            const showDot = tab === 'current';
+            if (!listData.length) {
+                sidebar.innerHTML = `<div class="ll-ann-empty">${isEn ? 'Nothing here.' : '这里暂无公告。'}</div>`;
+                detail.innerHTML = `<div class="ll-ann-empty">${isEn ? 'Nothing here.' : '这里暂无公告。'}</div>`;
+                activeIndex = -1;
+                return;
+            }
+            const target = preferId ? listData.findIndex(a => a.id === preferId) : 0;
+            const sel = target >= 0 ? target : 0;
+            sidebar.innerHTML = listData.map((item, i) => `
+                <div class="common-announce-menu-item${i === sel ? ' active' : ''}" data-index="${i}">
+                    <div class="common-announce-menu-title">${showDot && unreadSnapshot.indexOf(item.id) >= 0 ? '<span class="ll-ann-dot" aria-hidden="true"></span>' : ''}${escapeHtml(pickAnnTitle(item))}</div>
+                    <div class="common-announce-menu-date">${escapeHtml(item.publishDate || '')}${tab === 'history' ? (isEn ? ' · Ended' : ' · 已结束') : ''}</div>
+                </div>
+            `).join('');
+            renderDetail(sel);
+            sidebar.scrollTop = 0;
+        };
+
+        overlay.querySelectorAll('.ll-ann-tab').forEach(btn => {
+            btn.onclick = () => {
+                if (btn.classList.contains('active')) return;
+                overlay.querySelectorAll('.ll-ann-tab').forEach(b => b.classList.toggle('active', b === btn));
+                tab = btn.getAttribute('data-tab');
+                // 「未读」只对当前公告有意义，切到历史时禁用
+                filters.style.display = tab === 'current' ? '' : 'none';
+                renderList();
+            };
+        });
+
+        filters.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-af]');
+            if (!b) return;
+            filter = b.getAttribute('data-af');
+            filters.querySelectorAll('[data-af]').forEach(x => x.classList.toggle('active', x === b));
+            renderList();
+        });
+
+        sidebar.addEventListener('click', (e) => {
+            const item = e.target.closest('.common-announce-menu-item');
+            if (!item) return;
+            const idx = parseInt(item.getAttribute('data-index'), 10);
+            if (isNaN(idx)) return;
+            sidebar.querySelectorAll('.common-announce-menu-item').forEach(el => el.classList.remove('active'));
+            item.classList.add('active');
+            renderDetail(idx);
+        });
+
+        const close = () => {
+            overlay.classList.remove('active');
+            setTimeout(() => overlay.remove(), 180);
+            document.removeEventListener('keydown', onKey);
+        };
+        const onKey = (e) => { if (e.key === 'Escape') close(); };
+        overlay.querySelector('.common-modal-close').onclick = close;
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', onKey);
+
+        renderList(focusId);
+    }
 
     // ==================== 浮动灵动岛（2026-11-30） ====================
     // 设计要点（对齐 Apple 官网观感，同时修掉旧版的两个硬伤）：
