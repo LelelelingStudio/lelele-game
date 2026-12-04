@@ -167,6 +167,25 @@
   html.dark .beta-lock-btn { background: #1f2937; color: #e2e8f0; border-color: #374151; }
   .beta-lock-btn--primary { background: #4f46e5; color: #fff; border-color: transparent; }
   .beta-lock-note { font-size: .78rem; color: #94a3b8; margin: 10px 0 0; }
+
+  /* ===== 外链安全检查遮罩（2026-12-04）===== */
+  #linkGuard {
+    position: fixed; inset: 0; z-index: 2147483000; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(8, 12, 24, .62);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity .18s ease;
+  }
+  #linkGuard.show { display: flex; opacity: 1; }
+  #linkGuard iframe {
+    width: 100%; max-width: 480px; height: min(620px, 88vh);
+    border: 0; border-radius: 20px; background: transparent;
+    box-shadow: 0 30px 70px -25px rgba(0, 0, 0, .85);
+  }
+  @media (max-width: 480px) {
+    #linkGuard { padding: 0; align-items: stretch; }
+    #linkGuard iframe { max-width: none; height: 100%; border-radius: 0; box-shadow: none; }
+  }
 </style>
 </head>
 <body>
@@ -244,6 +263,74 @@
   var params = new URLSearchParams(window.location.search);
   var gameId = params.get('id') || '';
   var game = null, targetUrl = '', sameOrigin = false, legalUrls = {};
+
+  // ===== 外链安全检查（2026-12-04）=====
+  // 所有「离开本站」的动作都先过 checkurl.html：同源放行，跨域弹检查面板。
+  // 覆盖三处入口：① 顶栏「新标签」 ② 同源游戏 iframe 内的 <a> / window.open ③ 外部调用
+  var lgEl = null, lgFrame = null, lgPending = '';
+
+  function openLinkGuard(url) {
+    var abs = '';
+    try { abs = new URL(url, location.href).href; } catch (e) { return; }
+    if (!/^https?:/i.test(abs)) return;
+    // 站内链接直接放行，不打扰
+    try {
+      if (new URL(abs).origin === location.origin) { window.open(abs, '_blank', 'noopener'); return; }
+    } catch (e) {}
+    lgPending = abs;
+    lgEl = lgEl || $('linkGuard');
+    lgFrame = lgFrame || $('linkGuardFrame');
+    if (!lgEl || !lgFrame) return;
+    lgFrame.src = '/checkurl.html?check=true&mode=embed&lang=' + (isEn() ? 'en' : 'zh') + '&url=' + encodeURIComponent(abs);
+    lgEl.classList.add('show');
+  }
+
+  function closeLinkGuard() {
+    if (lgEl) lgEl.classList.remove('show');
+    if (lgFrame) lgFrame.src = 'about:blank';
+    lgPending = '';
+  }
+
+  // 同源游戏注入：劫持 iframe 内的 <a> 点击与 window.open。
+  // 跨域 iframe 受同源策略限制，注入会抛异常 —— 那里只能在加载层做限制（见 startPlay 注释）。
+  function injectLinkGuard(f) {
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      if (!w || !d) return false;
+      if (w.__lgLinkGuard) return true;
+      w.__lgLinkGuard = true;
+
+      d.addEventListener('click', function (ev) {
+        var t = ev.target;
+        var a = t && t.closest ? t.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (!href || /^(#|javascript:|mailto:|tel:|data:)/i.test(href)) return;
+        var abs;
+        try { abs = new URL(href, d.baseURI).href; } catch (err) { return; }
+        if (!/^https?:/i.test(abs)) return;
+        var same = false;
+        try { same = new URL(abs).origin === location.origin; } catch (err) {}
+        // 站内普通跳转放行；跨域、或要开新标签，一律先检查
+        if (same && !a.target) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        openLinkGuard(abs);
+      }, true);
+
+      var origOpen = w.open;
+      w.open = function (u) {
+        if (!u) return origOpen ? origOpen.apply(w, arguments) : null;
+        var abs;
+        try { abs = new URL(String(u), d.baseURI).href; } catch (err) { return null; }
+        openLinkGuard(abs);
+        return null;
+      };
+      return true;
+    } catch (e) {
+      return false; // 跨域 iframe 不可注入
+    }
+  }
 
   // ===== 全服高分榜（纯荣誉展示，允许匿名）=====
   var SB_TABLE = 'game_scores', PLAYER_KEY = 'lelele_player_name';
@@ -612,6 +699,7 @@
     if (!f) return;
     f.addEventListener('load', function () {
       if (game && sameOrigin) injectRate(f, currentRate);
+      injectLinkGuard(f); // 同源可注入；跨域直接返回 false
     });
   })();
 
@@ -925,6 +1013,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (lgEl && lgEl.classList.contains('show')) { closeLinkGuard(); return; }
     if ($('fileModal').classList.contains('active')) { closeFile(); return; }
     if (!document.fullscreenElement && !document.webkitFullscreenElement) closePlay();
   });
@@ -932,6 +1021,15 @@
     var d = e.data;
     if (!d || typeof d !== 'object') return;
     if (d.type === 'lelele:langRequest') { applyLang(d.lang === 'en' ? 'en' : 'zh'); return; }
+    // 安全检查面板的结论（只认来自本页守卫 iframe 的消息）
+    if (d.type === 'lelele:linkResult') {
+      var gf = $('linkGuardFrame');
+      if (!gf || e.source !== gf.contentWindow) return;
+      var goUrl = d.ok && lgPending ? lgPending : '';
+      closeLinkGuard();
+      if (goUrl) { try { window.open(goUrl, '_blank', 'noopener'); } catch (err) {} }
+      return;
+    }
     // 其余消息只认来自本页游戏 iframe 的，防外部页面伪造
     var f = $('gameFrame');
     if (!f || !f.contentWindow || e.source !== f.contentWindow) return;
@@ -993,8 +1091,17 @@
     var b = $('scoreboard'); if (b) b.classList.remove('open');
   });
 
+  if ($('extLink')) $('extLink').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    openLinkGuard(targetUrl || $('extLink').getAttribute('href') || '');
+  });
+
   loadGame();
 })();
 </script>
+
+<div id="linkGuard" role="dialog" aria-modal="true" aria-label="Link safety check / 链接安全检查">
+  <iframe id="linkGuardFrame" title="Link safety check / 链接安全检查"></iframe>
+</div>
 </body>
 </html>

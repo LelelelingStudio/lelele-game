@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>链接安全检查 · Link Safety Check</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{
+    --bg:#0b1020; --card:#131a2e; --line:rgba(148,163,184,.16);
+    --fg:#e8edf7; --muted:#93a3bd; --accent:#4f46e5; --accent2:#7c3aed;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1e2a52 0%,#0b1020 60%);
+    color:var(--fg);display:flex;align-items:center;justify-content:center;padding:24px;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.embed{background:transparent;padding:0}
+  .zh-inline,.en-inline{display:none}
+  html[data-lang="zh"] .zh-inline{display:inline}
+  html[data-lang="en"] .en-inline{display:inline}
+
+  .wrap{width:100%;max-width:460px}
+  .card{
+    position:relative;background:linear-gradient(180deg,rgba(30,41,59,.92),rgba(19,26,46,.96));
+    border:1px solid var(--line);border-radius:20px;padding:28px 24px 22px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  /* 扫描光带 */
+  .card::after{
+    content:"";position:absolute;left:0;right:0;height:120px;top:-140px;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(99,102,241,.22),transparent);
+    animation:scan 2.4s ease-in-out infinite;
+  }
+  @keyframes scan{0%{top:-140px}60%{top:100%}100%{top:100%}}
+  .card.done::after{animation:none;opacity:0;transition:opacity .4s}
+
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .shield{
+    width:44px;height:44px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px -8px rgba(99,102,241,.9);
+  }
+  .shield svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .shield.pulse{animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 8px 20px -8px rgba(99,102,241,.9)}50%{box-shadow:0 8px 28px -4px rgba(124,58,237,1)}}
+  .shield.ok{background:linear-gradient(135deg,#16a34a,#22c55e)}
+  .shield.warn{background:linear-gradient(135deg,#d97706,#f59e0b)}
+  .shield.bad{background:linear-gradient(135deg,#dc2626,#ef4444)}
+  .title{font-size:16px;font-weight:700;letter-spacing:.2px}
+  .sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+  .target{
+    background:rgba(15,23,42,.7);border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;margin-bottom:16px;font-size:13px;word-break:break-all;line-height:1.5;
+  }
+  .target .host{font-weight:700;color:#c7d2fe}
+  .target .rest{color:var(--muted);font-size:12px}
+
+  .checks{list-style:none;display:flex;flex-direction:column;gap:9px;min-height:132px}
+  .checks li{
+    display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.5;
+    opacity:0;transform:translateY(6px);animation:in .32s ease forwards;
+  }
+  @keyframes in{to{opacity:1;transform:none}}
+  .dot{
+    width:16px;height:16px;border-radius:50%;flex:0 0 auto;margin-top:2px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dot svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .dot.pass{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.5)}
+  .dot.pass svg{stroke:var(--ok)}
+  .dot.note{background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45)}
+  .dot.note svg{stroke:var(--warn)}
+  .dot.risk{background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.45)}
+  .dot.risk svg{stroke:var(--bad)}
+  .checks .txt{color:#cfd8e8}
+  .checks .txt b{color:#fff}
+  .checks .detail{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+
+  .verdict{
+    margin-top:16px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;
+    opacity:0;transform:translateY(6px);animation:in .3s ease forwards;
+  }
+  .verdict.safe{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);color:#bbf7d0}
+  .verdict.caution{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#fde68a}
+  .verdict.danger{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:#fecaca}
+  .verdict .vt{font-weight:700;display:block;margin-bottom:3px}
+
+  .actions{display:flex;gap:10px;margin-top:18px}
+  .btn{
+    flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(148,163,184,.1);color:var(--fg);font-size:14px;font-weight:600;
+    cursor:pointer;font-family:inherit;transition:.18s;text-align:center;
+  }
+  .btn:hover{background:rgba(148,163,184,.18)}
+  .btn.primary{
+    border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    box-shadow:0 10px 24px -12px rgba(99,102,241,.95);
+  }
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.danger{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;border:none}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn.ghost{flex:0 0 auto;min-width:96px}
+
+  .foot{margin-top:14px;font-size:11px;color:#64748b;text-align:center;line-height:1.6}
+
+  /* 危险倒计时环 */
+  .count{font-variant-numeric:tabular-nums}
+
+  @media (max-width:420px){
+    .card{padding:22px 18px 18px;border-radius:16px}
+    .title{font-size:15px}
+    .actions{flex-direction:column-reverse}
+    .btn.ghost{min-width:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card::after,.shield.pulse{animation:none}
+    .checks li,.verdict{animation:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="head">
+      <div class="shield pulse" id="shield">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="title"><span class="zh-inline" id="tZh">正在检查这个链接</span><span class="en-inline" id="tEn">Checking this link</span></div>
+        <div class="sub"><span class="zh-inline">了了了游 · 外链安全中转</span><span class="en-inline">Lelele Game · Link Guard</span></div>
+      </div>
+    </div>
+
+    <div class="target" id="target"><span class="host">—</span></div>
+    <ul class="checks" id="checks"></ul>
+    <div id="verdictSlot"></div>
+
+    <div class="actions" id="actions" style="display:none">
+      <button class="btn ghost" id="backBtn"><span class="zh-inline">← 返回游戏</span><span class="en-inline">← Back</span></button>
+      <button class="btn primary" id="goBtn"><span class="zh-inline">继续前往</span><span class="en-inline">Continue</span></button>
+    </div>
+
+    <div class="foot">
+      <span class="zh-inline">本站只用公开特征做本地判断，不能保证目标网站一定安全。<br>不会替你自动打开任何链接。</span>
+      <span class="en-inline">Judged locally from public signals — not a guarantee.<br>Nothing opens unless you choose to continue.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 参数 ---------- */
+  var qs = new URLSearchParams(location.search);
+  var rawUrl = qs.get('url') || qs.get('u') || '';
+  // 兼容 check=true / check=ture（手写常见笔误）
+  var embed = qs.get('mode') === 'embed' || window.parent !== window;
+
+  /* ---------- 语言 ---------- */
+  function detectLang() {
+    var l = qs.get('lang');
+    if (l === 'en' || l === 'zh') return l;
+    try {
+      var saved = localStorage.getItem('lelele_lang');
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (e) {}
+    return /^en\b/i.test(navigator.language || '') ? 'en' : 'zh';
+  }
+  var LANG = detectLang();
+  document.documentElement.setAttribute('data-lang', LANG);
+  if (embed) document.body.classList.add('embed');
+
+  function T(zh, en) { return LANG === 'en' ? en : zh; }
+
+  /* ---------- 目标 URL 解析 ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var checksEl = $('checks');
+  var targetEl = $('target');
+
+  var parsed = null, parseErr = '';
+  try {
+    if (!rawUrl) throw new Error('empty');
+    // 只接受 http/https，杜绝 javascript: / data: / file:
+    parsed = new URL(rawUrl, location.href);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error('protocol');
+  } catch (e) {
+    parseErr = e.message === 'protocol'
+      ? T('这个地址的协议不受支持', 'Unsupported scheme')
+      : T('这个地址不完整或写错了', 'Malformed address');
+  }
+
+  var finalUrl = parsed ? parsed.href : '';
+  var host = '';
+  var displayHost = '';
+  if (parsed) {
+    host = parsed.hostname.toLowerCase();
+    displayHost = safeDecodeHost(host);
+    var restPath = (parsed.pathname === '/' ? '' : parsed.pathname) + parsed.search;
+    if (restPath.length > 70) restPath = restPath.slice(0, 70) + '…';
+    targetEl.innerHTML = '';
+    var hs = document.createElement('span'); hs.className = 'host'; hs.textContent = displayHost + (parsed.port ? ':' + parsed.port : '');
+    var rs = document.createElement('span'); rs.className = 'rest'; rs.textContent = restPath;
+    targetEl.appendChild(hs);
+    targetEl.appendChild(document.createElement('br'));
+    targetEl.appendChild(rs);
+  } else {
+    targetEl.textContent = rawUrl || (T('（没有拿到地址）', '(no address)'));
+  }
+
+  function safeDecodeHost(h) {
+    if (h.indexOf('xn--') === -1) return h;
+    try {
+      // 浏览器内没有 punycode 解码 API，用 URL 的自动转 Unicode 行为
+      var u = new URL('http://' + h);
+      var s = u.hostname;
+      return s === h ? h : s;
+    } catch (e) { return h; }
+  }
+
+  /* ---------- 检查规则 ---------- */
+  // 常见短链/跳板域名（只做提示，不拦截）
+  var SHORTENERS = /^(bit\.ly|t\.cn|dwz\.cn|tinyurl\.com|goo\.gl|suo\.im|url\.cn|rebrand\.ly|cutt\.ly|is\.gd|ow\.ly|s\.id|v\.gd|u\.to|shorte\.st|adf\.ly|bl\.ink|kutt\.it|3\.cn|urlz\.fr)$/i;
+  // 已知可信的托管/大站（只降低风险评分，不跳过检查）
+  var TRUSTED_SUFFIX = /(\.gov|\.edu|\.edu\.cn|\.gov\.cn)$|^(github\.com|github\.io|itch\.io|netlify\.app|vercel\.app|surge\.sh|pages\.dev|wikipedia\.org|bilibili\.com|youtube\.com|google\.com|apple\.com|microsoft\.com)$/i;
+  // 高危文件直链
+  var RISKY_EXT = /\.(exe|msi|bat|cmd|scr|apk|dmg|pkg|vbs|jar|ps1)(\?|#|$)/i;
+  var ARCHIVE_EXT = /\.(zip|rar|7z|tar|gz)(\?|#|$)/i;
+  // 诱导性关键词
+  var LURE = /(free[-_]?robux|free[-_]?vbucks|free[-_]?gift|hack|cheat|aimbot|crack|keygen|激活码|破解|外挂|刷钻|代充|充值优惠|客服|申述|解封|领奖|中奖|免费领取|一键安装)/i;
+  var LOOKALIKE = /(g[o0]{2}gle|app1e|mlcrosoft|microsofl|faceb00k|paypa1|steamcommunlty|netfl1x)/i;
+
+  function analyze() {
+    var out = [];
+    if (parseErr) {
+      out.push({ k: 'risk', t: T('地址格式不合法', 'Invalid address'), d: T('可能是被拼坏的链接，或类型不受支持。', 'The link looks broken or uses an unsupported scheme.') });
+      return { items: out, score: 100, level: 'danger' };
+    }
+
+    var score = 0;
+
+    // 1. 加密
+    if (parsed.protocol === 'https:') {
+      out.push({ k: 'pass', t: T('加密连接（HTTPS）', 'Encrypted (HTTPS)') });
+    } else {
+      score += 30;
+      out.push({ k: 'risk', t: T('不是加密连接（HTTP）', 'Not encrypted (HTTP)'), d: T('传输内容可能被第三方看到或篡改。', 'Traffic can be read or modified in transit.') });
+    }
+
+    // 2. 同源
+    var sameSite = false;
+    try {
+      var myHost = location.hostname.toLowerCase();
+      var base = myHost.replace(/^(game|pages|www)\./, '');
+      sameSite = host === myHost || host === base || host.endsWith('.' + base);
+    } catch (e) {}
+    if (sameSite) {
+      out.push({ k: 'pass', t: T('这是了了了游自己的页面', 'This is a Lelele Game page') });
+      return { items: out, score: 0, level: 'safe', sameSite: true };
+    }
+
+    // 3. IP 直连
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+      score += 35;
+      out.push({ k: 'risk', t: T('用 IP 地址直接访问', 'Raw IP address'), d: T('正规网站一般不会让你直接访问 IP。', 'Legitimate sites rarely expose a bare IP.') });
+    }
+
+    // 4. 短链
+    if (SHORTENERS.test(host)) {
+      score += 30;
+      out.push({ k: 'risk', t: T('这是一个短链接', 'This is a shortened link'), d: T('短链会隐藏真实地址，看不到最终去哪。', 'The real destination is hidden behind a redirect.') });
+    }
+
+    // 5. 同形字 / punycode
+    if (host.indexOf('xn--') !== -1 || /[^\x00-\x7f]/.test(host)) {
+      score += 30;
+      out.push({ k: 'risk', t: T('域名含非英文字符', 'Non-ASCII domain'), d: T('可能用长得像的字符冒充常见网站。', 'Lookalike characters can imitate a known site.') });
+    }
+
+    // 6. @ 混淆
+    if (rawUrl.indexOf('@') !== -1 && rawUrl.indexOf('@') < rawUrl.indexOf(host) + 8) {
+      score += 25;
+      out.push({ k: 'risk', t: T('地址里有 @ 符号', 'Contains "@"'), d: T('@ 前面的部分常被用来伪装真实域名。', 'Text before "@" is often used to fake the real domain.') });
+    }
+
+    // 7. 品牌仿冒
+    if (LOOKALIKE.test(host)) {
+      score += 55;
+      out.push({ k: 'risk', t: T('域名疑似冒充知名品牌', 'Possible brand impersonation'), d: T('注意数字 0/o、1/l 一类的替换。', 'Watch for 0/o and 1/l swaps.') });
+    }
+
+    // 8. 可执行文件
+    if (RISKY_EXT.test(parsed.pathname)) {
+      score += 45;
+      out.push({ k: 'risk', t: T('直接下载可执行程序', 'Direct executable download'), d: T('这类文件双击就会在你电脑上运行，务必确认来源。', 'Such files run on your machine — verify the source first.') });
+    } else if (ARCHIVE_EXT.test(parsed.pathname)) {
+      score += 15;
+      out.push({ k: 'note', t: T('会下载压缩包', 'Downloads an archive') });
+    }
+
+    // 9. 诱导词
+    var lure = (parsed.pathname + parsed.search).match(LURE);
+    if (lure) {
+      score += 25;
+      out.push({ k: 'note', t: T('地址里出现诱导性字眼', 'Lure-style wording in the URL'), d: '“' + lure[0] + '”' });
+    }
+
+    // 10. 非标准端口
+    if (parsed.port && parsed.port !== '80' && parsed.port !== '443') {
+      score += 12;
+      out.push({ k: 'note', t: T('使用非标准端口 ' + parsed.port, 'Non-standard port ' + parsed.port) });
+    }
+
+    // 11. 超长域名 / 多层子域
+    if (host.length > 40 || host.split('.').length > 4) {
+      score += 12;
+      out.push({ k: 'note', t: T('域名层级偏多或偏长', 'Unusually long or deeply nested domain') });
+    }
+
+    // 12. 可信托管
+    if (TRUSTED_SUFFIX.test(host)) {
+      score -= 20;
+      out.push({ k: 'pass', t: T('域名属于常见的正规平台', 'Domain belongs to a well-known platform') });
+    }
+
+    // 13. 挂靠本站子域
+    if (/\.leleleling\.site$|\.lelelegame\.surge\.sh$/i.test(host)) {
+      score -= 10;
+      out.push({ k: 'pass', t: T('域名挂在了了了岭工作室名下', 'Hosted under the Leleleling Studio domain') });
+    }
+
+    var level = score >= 55 ? 'danger' : score >= 22 ? 'caution' : 'safe';
+    return { items: out, score: score, level: level };
+  }
+
+  /* ---------- 渲染 ---------- */
+  var result = analyze();
+
+  function iconFor(k) {
+    if (k === 'pass') return '<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>';
+    if (k === 'risk') return '<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/></svg>';
+    return '<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/></svg>';
+  }
+
+  function renderItems() {
+    checksEl.innerHTML = '';
+    var i = 0;
+    (function next() {
+      if (i >= result.items.length) { finish(); return; }
+      var it = result.items[i];
+      var li = document.createElement('li');
+      li.style.animationDelay = '0ms';
+      var dot = document.createElement('span');
+      dot.className = 'dot ' + it.k;
+      dot.innerHTML = iconFor(it.k);
+      var txt = document.createElement('span');
+      txt.className = 'txt';
+      var b = document.createElement('b');
+      b.textContent = it.t;
+      txt.appendChild(b);
+      if (it.d) {
+        var d = document.createElement('span');
+        d.className = 'detail';
+        d.textContent = it.d;
+        txt.appendChild(d);
+      }
+      li.appendChild(dot);
+      li.appendChild(txt);
+      checksEl.appendChild(li);
+      i++;
+      setTimeout(next, 170 + Math.random() * 90);
+    })();
+  }
+
+  var finished = false;
+  var countdown = 0;
+  var goBtn = $('goBtn');
+  var backBtn = $('backBtn');
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    $('card').classList.add('done');
+
+    var shield = $('shield');
+    shield.classList.remove('pulse');
+    var lv = result.level;
+    shield.classList.add(lv === 'safe' ? 'ok' : lv === 'caution' ? 'warn' : 'bad');
+
+    var box = document.createElement('div');
+    box.className = 'verdict ' + lv;
+    var vt = document.createElement('span');
+    vt.className = 'vt';
+    if (lv === 'safe') {
+      vt.textContent = T('看起来没问题', 'Looks fine');
+      box.appendChild(vt);
+      box.appendChild(document.createTextNode(T('没有发现明显可疑的地方。如果不是你认识的网站，进去后也别随便输入账号密码。', 'No obvious red flags. Still, avoid entering passwords on sites you do not recognise.')));
+    } else if (lv === 'caution') {
+      vt.textContent = T('请留意', 'Heads up');
+      box.appendChild(vt);
+      box.appendChild(document.createTextNode(T('这个链接有一些可疑特征，但还不能确定是坏的。确认你认识这个网站再继续。', 'Some suspicious traits, but nothing conclusive. Continue only if you recognise the site.')));
+    } else {
+      vt.textContent = T('这个链接可能不安全', 'This link may be unsafe');
+      box.appendChild(vt);
+      box.appendChild(document.createTextNode(T('我们建议不要前往。如果一定要打开，请不要在里面输入密码、验证码或付款信息。', 'We suggest not going. If you must, never enter passwords, codes, or payment details.')));
+    }
+    $('verdictSlot').appendChild(box);
+
+    document.querySelector('.checks').style.minHeight = '0';
+
+    $('actions').style.display = 'flex';
+
+    if (lv === 'danger') {
+      goBtn.className = 'btn danger';
+      goBtn.innerHTML = '<span class="zh-inline">我了解风险，仍要前往</span><span class="en-inline">I understand, continue</span>';
+      $('actions').style.display = 'flex';
+      lockGo(4);
+    }
+  }
+
+  function lockGo(sec) {
+    countdown = sec;
+    goBtn.disabled = true;
+    var zh = goBtn.querySelector('.zh-inline'), en = goBtn.querySelector('.en-inline');
+    var baseZh = '我了解风险，仍要前往', baseEn = 'I understand, continue';
+    (function tick() {
+      if (countdown <= 0) {
+        goBtn.disabled = false;
+        if (zh) zh.textContent = baseZh;
+        if (en) en.textContent = baseEn;
+        return;
+      }
+      if (zh) zh.textContent = baseZh + '（' + countdown + '）';
+      if (en) en.textContent = baseEn + ' (' + countdown + ')';
+      countdown--;
+      setTimeout(tick, 1000);
+    })();
+  }
+
+  /* ---------- 动作 ---------- */
+  function closeWith(ok) {
+    if (embed) {
+      try {
+        window.parent.postMessage({ type: 'lelele:linkResult', ok: !!ok, url: finalUrl }, '*');
+      } catch (e) {}
+    } else if (!ok) {
+      // 独立页面：能返回就返回，不能就关标签
+      if (history.length > 1) history.back();
+      else window.close();
+      setTimeout(function () { location.replace('/index.html'); }, 400);
+    }
+  }
+
+  goBtn.addEventListener('click', function () {
+    if (goBtn.disabled) return;
+    if (embed) {
+      closeWith(true);
+    } else {
+      // 独立页面：新标签打开，本页留作返回
+      try { window.open(finalUrl, '_blank', 'noopener'); } catch (e) { location.href = finalUrl; }
+      goBtn.disabled = true;
+      goBtn.textContent = T('已在新标签打开', 'Opened in a new tab');
+    }
+  });
+
+  if (embed) {
+    backBtn.addEventListener('click', function () { closeWith(false); });
+  } else {
+    backBtn.addEventListener('click', function () { closeWith(false); });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeWith(false);
+  });
+
+  /* ---------- 起跑 ---------- */
+  if (!rawUrl || parseErr) {
+    setTimeout(finish, 320);
+  } else {
+    renderItems();
+    // 兜底：就算动画被打断，1.8s 后也一定出结果
+    setTimeout(finish, 1800);
+  }
+})();
+</script>
+</body>
+</html>
