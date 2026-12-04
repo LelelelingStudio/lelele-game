@@ -142,6 +142,36 @@
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     background:#fff; color:#64748b; font-size:14px; text-align:center; padding:20px;
   }
+
+  /* ===== 跨域游戏内部跳转提示（2026-12-04）===== */
+  /* 外链游戏跳到自家平台页后，父页面拿不到它的地址（同源策略），
+     只能靠 load 事件察觉「又翻页了」，因此这里做的是一条随时能回去的出口，而不是拦截。 */
+  .navhint {
+    position: absolute; left: 50%; top: 10px; z-index: 70;
+    transform: translate(-50%, -160%); opacity: 0; pointer-events: none;
+    display: flex; align-items: center; gap: 9px; max-width: calc(100% - 24px);
+    padding: 8px 9px 8px 13px; border-radius: 999px;
+    background: rgba(15, 23, 42, .93); color: #e2e8f0;
+    font-size: 12.5px; line-height: 1.4;
+    border: 1px solid rgba(148, 163, 184, .35);
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .75);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .2s;
+  }
+  .navhint.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .navhint .nh-ico { flex: 0 0 auto; font-size: 14px; }
+  .navhint .nh-txt { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .navhint button {
+    flex: 0 0 auto; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    border-radius: 999px; padding: 5px 11px; line-height: 1.3;
+    border: 1px solid rgba(148, 163, 184, .4); background: rgba(148, 163, 184, .15); color: #e2e8f0;
+  }
+  .navhint button.primary { background: #4f46e5; border-color: transparent; color: #fff; }
+  .navhint button:hover { filter: brightness(1.15); }
+  @media (max-width: 640px) {
+    .navhint { top: 6px; font-size: 11.5px; gap: 6px; padding: 7px 7px 7px 10px; }
+    .navhint .nh-txt { white-space: normal; }
+  }
   @media (max-width:640px){
     .pbar { gap:5px; padding:7px 8px; }
     button { padding:6px 8px; font-size:11px; }
@@ -214,6 +244,12 @@
     </div>
     <div id="ratePanel" role="menu" aria-label="Playback speed / 播放速度"></div>
     <div class="ptool-note" id="ptoolNote"></div>
+    <div class="navhint" id="navHint" role="status" aria-live="polite">
+      <span class="nh-ico">🧭</span>
+      <span class="nh-txt" id="navHintText"><span class="zh-inline">你好像翻到了别的地方</span><span class="en-inline">Looks like you left the game</span></span>
+      <button type="button" class="primary" id="navHintBack"><span class="zh-inline">回到游戏</span><span class="en-inline">Back to game</span></button>
+      <button type="button" id="navHintClose" aria-label="Dismiss / 关闭">✕</button>
+    </div>
     <div class="msg" id="msgBox" data-loader><span class="zh-inline">正在读取游戏信息…</span><span class="en-inline">Loading game…</span></div>
   </div>
   <div class="pfoot">
@@ -331,6 +367,77 @@
       return false; // 跨域 iframe 不可注入
     }
   }
+
+  // ===== 跨域游戏「内部翻页」守卫（2026-12-04）=====
+  // 同源游戏可以注入拦截点击；跨域 iframe 读不到地址（同源策略），
+  // 唯一能察觉的信号是「iframe 又加载了一次」。因此这里给一条随时能回去的出口，
+  // 默认不硬拉回，避免误伤「首页 → 点开始 → 游戏页」这类多页游戏。
+  var navGuard = { loads: 0, armed: false, timer: 0, hits: 0, autoBacks: 0, autoBackAt: 0 };
+
+  function hideNavHint() { var n = $('navHint'); if (n) n.classList.remove('show'); }
+
+  function resetNavGuard() {
+    navGuard.loads = 0; navGuard.armed = false; navGuard.hits = 0;
+    navGuard.autoBacks = 0; navGuard.autoBackAt = 0;
+    clearTimeout(navGuard.timer);
+    hideNavHint();
+  }
+
+  function showNavHint(autoBack) {
+    var n = $('navHint'), t = $('navHintText');
+    if (!n) return;
+    if (t) {
+      t.innerHTML = autoBack
+        ? '<span class="zh-inline">那条链接通向作者的平台，已帮你留在游戏里</span><span class="en-inline">That link leads off-site — you were kept in the game</span>'
+        : '<span class="zh-inline">你好像翻到了别的地方（可能是作者的平台页）</span><span class="en-inline">Looks like you left the game (maybe the author’s platform)</span>';
+    }
+    n.classList.add('show');
+    clearTimeout(n.__t);
+    n.__t = setTimeout(hideNavHint, 9000);
+  }
+
+  function backToGame() {
+    // 注意：不能整reset，否则「只自动拉回一次」的计数会被清零 → 死循环
+    navGuard.loads = 0;
+    navGuard.armed = false;
+    navGuard.hits = 0;
+    clearTimeout(navGuard.timer);
+    hideNavHint();
+    if (targetUrl) $('gameFrame').src = frameSrc(targetUrl);
+  }
+
+  function onCrossFrameLoad() {
+    if (!game || sameOrigin) return; // 同源已由注入拦截，这里只管外链游戏
+    navGuard.loads++;
+    // 首屏加载（可能含 http→https 重定向）：给 1.8 秒宽容期，之后才判定翻页
+    if (navGuard.loads <= 1 || !navGuard.armed) {
+      clearTimeout(navGuard.timer);
+      navGuard.timer = setTimeout(function () { navGuard.armed = true; }, 1800);
+      return;
+    }
+    // 进入宽容期，避免连跳时反复判定
+    navGuard.armed = false;
+    clearTimeout(navGuard.timer);
+    navGuard.timer = setTimeout(function () { navGuard.armed = true; }, 1800);
+
+    if (game.blockInner === true) {
+      // 自动拉回只做一次：如果弹回后 8 秒内又跳，说明是游戏自身流程（首页→游戏页），放行不再干预
+      var now = Date.now();
+      if (navGuard.autoBacks < 1 && (!navGuard.autoBackAt || now - navGuard.autoBackAt > 8000)) {
+        navGuard.autoBacks++;
+        navGuard.autoBackAt = now;
+        backToGame();
+        showNavHint(true);
+        return;
+      }
+    }
+    if (navGuard.hits >= 2) return; // 同一局最多提醒两次，不烦人
+    navGuard.hits++;
+    showNavHint(false);
+  }
+
+  if ($('navHintBack')) $('navHintBack').addEventListener('click', backToGame);
+  if ($('navHintClose')) $('navHintClose').addEventListener('click', hideNavHint);
 
   // ===== 全服高分榜（纯荣誉展示，允许匿名）=====
   var SB_TABLE = 'game_scores', PLAYER_KEY = 'lelele_player_name';
@@ -598,6 +705,7 @@
         $('extLink').style.display = sameOrigin ? 'none' : 'inline-flex';
         if (window.LeleleLoader) window.LeleleLoader.finish();
         $('msgBox').style.display = 'none';
+        resetNavGuard();
         $('gameFrame').src = frameSrc(targetUrl);
 
         // 同源游戏才显示倍速/截图工具（跨域 iframe 无法访问内部）
@@ -700,6 +808,7 @@
     f.addEventListener('load', function () {
       if (game && sameOrigin) injectRate(f, currentRate);
       injectLinkGuard(f); // 同源可注入；跨域直接返回 false
+      onCrossFrameLoad(); // 跨域：翻页检测（父页面只能靠 load 察觉）
     });
   })();
 
@@ -862,7 +971,7 @@
     showNote(isEn() ? 'Screenshot saved: ' + name : '截图已保存：' + name);
   });
 
-  function reload() { if (targetUrl) $('gameFrame').src = frameSrc(targetUrl); }
+  function reload() { resetNavGuard(); if (targetUrl) $('gameFrame').src = frameSrc(targetUrl); }
   $('reloadBtn').addEventListener('click', reload);
   $('footReload').addEventListener('click', reload);
   $('footHome').addEventListener('click', reload);
