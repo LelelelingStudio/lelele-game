@@ -2417,3 +2417,34 @@ function leleleOnReady(fn) {
     })();
 
 })();
+
+/* ==================== 小了 AI 助手（了了了游） ====================
+   一号接入点：所有页面都在这里挂，页面本身不用写 script。
+   规则（2026-12-04）：
+   - play.html（游戏播放器）不挂 —— 玩家进游戏后不应该有小了
+   - 嵌在 iframe 里（同源游戏包以 ?embed=1 被 play.html 载入）不挂，避免重复
+   - 后台 /github/* 不挂（本来也没引用本文件，这里再兜一层）
+   - 其余页面全挂，左下角，桌面 150px，手机由 SDK 自己缩到 110px
+   - 语言跟随站点 <html data-lang>，站点切英文时小了也回英文
+*/
+(function injectXiaole() {
+    try {
+        if (window.__xlInjected) return;
+        if (window.self !== window.top) return;              // 游戏 iframe 内
+        var path = location.pathname || '/';
+        if (/\/play\.html$/i.test(path)) return;             // 播放器页
+        if (/^\/github\//i.test(path)) return;               // 后台
+        window.__xlInjected = true;
+
+        var lang = (document.documentElement.getAttribute('data-lang') || 'zh').toLowerCase();
+        var s = document.createElement('script');
+        s.src = 'https://xiaole.leleleling.site/sdk/xiaole.js';
+        s.async = true;
+        s.setAttribute('data-preset', 'game');
+        s.setAttribute('data-anchor', 'left');
+        s.setAttribute('data-size', '150');
+        s.setAttribute('data-lang', /^en/.test(lang) ? 'en' : 'zh');
+        s.setAttribute('data-xiaole-perceive', 'summary');
+        (document.body || document.documentElement).appendChild(s);
+    } catch (e) { /* 接入失败不影响页面本身 */ }
+})();

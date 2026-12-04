@@ -2115,3 +2115,14 @@ html.dark-mode .beta-chip { background: rgba(245, 158, 11, .22); color: #fcd34d;
 @media (max-width: 600px) {
     #announcementsContainer { contain-intrinsic-size: auto 320px; }
 }
+
+/* ==================== 小了 AI 助手（左下角） ====================
+   SDK 自身已保证手机端左下站位；这里再压一层，防止宿主缓存旧版 SDK 时
+   角色在 ≤480px 跳回右下、或压住右下角的「返回顶部」按钮。 */
+@media (max-width: 480px) {
+    body.xl-anchor-left .xl-character {
+        right: auto !important;
+        left: 14px !important;
+        bottom: 14px !important;
+    }
+}
