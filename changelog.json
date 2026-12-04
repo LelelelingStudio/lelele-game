@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.0",
+    "date": "2026-12-04",
+    "content_zh": "站内 AI 助手「小了」全站上线。她常驻页面左下角，知道你正停在哪一页：在游戏详情页问「这个游戏怎么玩」，她会先读这款游戏的资料再答；问「哪几款最热门」，她去看近 30 天的真实游玩统计，而不是凭印象编。需要细节时她自己翻站内资料，翻不到就说没查到。界面中文答中文，英文答英文。游戏播放页里没有她，免得挡着玩。已知限制：她只能读站内公开数据，看不到账号、收藏与订单；账号异常、充值、封号请走意见反馈或邮件。",
+    "content_en": "XiaoLe, our in-site AI assistant, is live on every page. She sits in the bottom-left corner and knows which page you are on: on a game page, asking \"how do I play this\" makes her read that game's own data first; asking \"what's popular\" sends her to the real 30-day play stats instead of guessing. When she needs details she looks them up, and says so plainly if nothing is found. She follows the interface language, and she is not shown on the game player page so nothing blocks the screen. Known limit: she can only read public site data — no account, favorites or orders; for account issues, top-ups or bans, use the feedback button or email us."
+  },
+  {
     "version": "4.10.0",
     "date": "2026-12-03",
     "content_zh": "新增开发者编辑器：新建游戏 `/dev/new.html`、更新游戏 `/dev/update.html`。图片转换改用工作室独立站点 lsfp.leleleling.site。编辑器左侧实时预览、右侧编辑，**纯本地运行，不会直接改动线上数据**；改完导出 `.lgpkg` 投稿包，在投稿或更新表单里上传即可。单包上限 10 MB，超出请发邮件到 leleleling@2980.com。图片可以在 lsfp.leleleling.site 转成 .lsfp：像素风压缩率不错，照片类会明显失真，工具里能先看真实效果再决定。同时游戏守则升到 5.3.1：新增第 1.12 条「开发者指南：投稿与更新游戏」，说明两条提交路径、`.lgpkg` 格式、分类提议机制与存储形态只允许向下调整，12 月 7 日与 5.3.0 同步生效。更新表单补上了此前完全缺失的分类、标签、适龄分级、新的游戏截图与存储类型字段；顺带修掉一个旧 bug——「更新游戏」会把主表里的标签整行抹掉，现在会保留。",

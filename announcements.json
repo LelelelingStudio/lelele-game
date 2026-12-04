@@ -1,5 +1,14 @@
 [
     {
+        "id": "20261204-xiaole-ai-launch",
+        "title_zh": "🤖 站内 AI 助手「小了」上线：直接问她这游戏怎么玩",
+        "title_en": "🤖 XiaoLe is here — ask her how a game plays",
+        "content_zh": "我们在每个页面的左下角放了一个 AI 助手，叫小了。\n\n她能做三件事：\n\n1. 知道你正在哪一页。在详情页问「这个游戏怎么玩」，她会先读这款游戏的资料再回答，不会把别的游戏的内容套上来。\n\n2. 会自己去查。问「哪几款最热门」，她去看近 30 天的真实游玩统计；问「谁做的」，她去读作者资料。查不到就说查不到，不编。\n\n3. 跟着界面语言走。中文界面答中文，英文界面答英文。\n\n她不在游戏播放页里——进去玩的时候没有人挡着。\n\n限制也说清楚：她只能看站内公开数据，看不到你的账号、收藏和订单；账号异常、充值、封号这类事，还是走意见反馈或邮件找我们。\n\n觉得她答得不对，也欢迎点「意见反馈」告诉我们。",
+        "content_en": "We've put an AI assistant named XiaoLe in the bottom-left corner of every page.\n\nThree things she does well:\n\n1. She knows which page you are on. Ask \"how do I play this game\" on a game page and she reads that game's own data first, instead of mixing in some other title.\n\n2. She looks things up herself. Ask what's popular and she checks the real 30-day play stats; ask who made a game and she reads the author's profile. If she can't find it, she says so rather than making it up.\n\n3. She follows the interface language — Chinese in Chinese, English in English.\n\nShe is not shown on the game player page, so nothing sits in the way while you play.\n\nOne honest limit: she can only read public site data, not your account, favorites or orders. For account problems, top-ups or bans, please use the feedback button or email us.\n\nIf she gets something wrong, tell us through the feedback button.",
+        "publishDate": "2026-12-04",
+        "expireDate": "2027-01-04"
+    },
+    {
         "id": "20261203-review-7days-and-materials",
         "title_zh": "⏱️ 审核时限统一为 7 个工作日：投稿前请先看这份素材与协议清单",
         "title_en": "⏱️ Review Timeline Now 7 Business Days — Check Materials & Agreements First",
