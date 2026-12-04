@@ -956,7 +956,8 @@ function leleleOnReady(fn) {
             <a href="${MAIN_SITE_URL}/user_agreement.html${suffix}">${lang === 'zh' ? '用户协议' : 'User Agreement'}</a> ｜
             <a href="${MAIN_SITE_URL}/privacy.html${suffix}">${lang === 'zh' ? '隐私政策' : 'Privacy'}</a> ｜
             <a href="${MAIN_SITE_URL}/terms.html${suffix}">${lang === 'zh' ? '服务条款' : 'Terms'}</a> ｜
-            <a href="${MAIN_SITE_URL}/copyright.html${suffix}">${lang === 'zh' ? '版权投诉' : 'Copyright'}</a>
+            <a href="${MAIN_SITE_URL}/copyright.html${suffix}">${lang === 'zh' ? '版权投诉' : 'Copyright'}</a> ｜
+            <a href="https://pages.leleleling.site/?ref=lelele-game" target="_blank" rel="noopener">${lang === 'zh' ? '作品想发到网上？试试 LelelePages' : 'Put your page online with LelelePages'}</a>
         `;
         
         const oldFooter = document.querySelector('footer:not(.common-footer)');
