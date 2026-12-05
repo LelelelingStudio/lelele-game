@@ -134,6 +134,19 @@
 
         var h = '';
 
+        // LelelePages 推广（2026-12-05）：外链部署的推荐入口，只做介绍，不改变审核判定
+        h += '<div class="lp-promo">' +
+            '<div class="lp-promo-icon">🌐</div>' +
+            '<div class="lp-promo-main">' +
+                '<p class="lp-promo-title">' + T('想把自己的游戏发到公网上？试试 LelelePages', 'Want your game online? Try LelelePages') + '</p>' +
+                '<p class="lp-promo-desc">' + T(
+                    '整个网页项目拖进去就上线，不用注册、不用服务器。用 LelelePages 部署的页面地址稳定、手机能玩，平台核验时也省事——不过这类游戏会按「外链」收录，存档和更新由你自己维护。',
+                    'Drag a whole web project in and it goes live — no signup, no server. Pages hosted there have stable URLs and work on mobile, which makes verification easier. Such games are listed as external links, so saves and updates stay in your hands.'
+                ) + '</p>' +
+            '</div>' +
+            '<a class="lp-promo-link" href="https://pages.leleleling.site/?ref=lelele-game-submit" target="_blank" rel="noopener">' + T('了解 LelelePages →', 'Explore LelelePages →') + '</a>' +
+            '</div>';
+
         // 基础信息
         h += '<section class="dev-section" data-sec="basic">';
         h += '<h2><span class="dot"></span>' + T('基本信息', 'Basics') + '</h2>';
@@ -183,6 +196,10 @@
                 '<input type="url" id="f-url" placeholder="https://...">' +
                 '<div class="hint">' + T('外链必填；代码提交留空。', 'Required for external links; leave empty for code submissions.') + '</div></div>';
             h += '</div>';
+            h += '<div class="lp-type-note">' + T(
+                '<strong>外链是什么意思：</strong>玩家在「了了了游」的游戏页里直接打开你的网址，代码不在我们服务器上。准备走外链的话，建议先用 LelelePages 部署——HTTPS 现成、手机能玩、地址不会变，审核时不用为「页面打不开」返工；内容、存档与版本更新仍由你自己维护。',
+                '<strong>What "external" means:</strong> players open your URL inside the game page; the code is not on our servers. If you go external, deploying on LelelePages is the low-friction route — HTTPS included, mobile friendly, stable URL, so review rarely stalls on an unreachable page. You remain responsible for content, saves and updates.'
+            ) + '</div>';
         } else {
             h += '<div class="dev-field" data-f="storage"><label>' + T('存储形态变更', 'Storage tier change') + '</label>' +
                 '<select id="f-storage">' +

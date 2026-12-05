@@ -397,3 +397,57 @@ body.dev-page #devListRoot {
 @media (prefers-reduced-motion: reduce) {
     .dev-btn, .dev-game-card { transition: none; }
 }
+/* ---------- LelelePages 推广（2026-12-05） ----------
+   投稿编辑器顶部提示条 + 「存储形态」下的外链说明。
+   只做推荐与指引，不影响任何审核判定逻辑。 */
+.lp-promo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--card-border, #e6e8f0);
+    border-left: 4px solid var(--primary, #4f46e5);
+    border-radius: 0 12px 12px 0;
+    background: var(--card-bg, #fff);
+}
+.lp-promo-icon { font-size: 20px; line-height: 1.2; flex: 0 0 auto; }
+.lp-promo-main { flex: 1 1 auto; min-width: 0; }
+.lp-promo-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main, #1b1b1f);
+}
+.lp-promo-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-muted, #6b7280);
+}
+.lp-promo-link {
+    flex: 0 0 auto;
+    align-self: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary, #4f46e5);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.lp-promo-link:hover { text-decoration: underline; }
+
+.lp-type-note {
+    margin: -2px 0 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(79, 70, 229, 0.06);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-muted, #6b7280);
+}
+.lp-type-note strong { color: var(--text-main, #1b1b1f); }
+
+@media (max-width: 720px) {
+    .lp-promo { flex-wrap: wrap; }
+    .lp-promo-link { margin-left: 32px; }
+}
