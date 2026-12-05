@@ -843,7 +843,8 @@
                 else if (u.pathname === '/watch') id = u.searchParams.get('v') || '';
                 else { const m = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([0-9A-Za-z_-]+)/); id = m ? m[1] : ''; }
                 if (!id) return null;
-                return { provider: 'youtube', embedUrl: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0` };
+                // 用官方嵌入地址（www.youtube.com/embed/<id>），与 YouTube「嵌入代码」完全一致
+                return { provider: 'youtube', embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1` };
             }
             // Vimeo
             if (host === 'vimeo.com' || host === 'player.vimeo.com') {
@@ -886,11 +887,12 @@
                 if (!f) {
                     f = document.createElement('iframe');
                     f.id = 'lightboxFrame';
+                    f.setAttribute('title', embed.provider === 'youtube' ? 'YouTube video player' : 'Video player');
                     f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen');
                     f.setAttribute('allowfullscreen', '');
                     f.setAttribute('frameborder', '0');
                     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-                    f.style.cssText = 'width:min(90vw,960px);height:min(56vw,540px);border:none;border-radius:8px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,0.5);';
+                    f.style.cssText = 'width:min(90vw,960px);height:min(50.625vw,540px);border:none;border-radius:8px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,0.5);';
                     f.onclick = e => e.stopPropagation();
                     lightbox.appendChild(f);
                 }

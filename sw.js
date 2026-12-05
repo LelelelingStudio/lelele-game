@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.92 —— 视频灯箱改用 YouTube 官方嵌入地址（www.youtube.com/embed/<id>），
+ *   不再走 youtube-nocookie；iframe 补 title，尺寸锁 16:9，allow 补全。
+ *   改前详情页点视频播不出来。改了 game.html 字节，升 CACHE_NAME。
  * ★ v1.79 —— 更新游戏改走「选择台」：dashboard 侧栏「游戏编辑器」更名「更新游戏」；
  *   /dev/update.html 点卡片先弹选择台（可视化编辑 / 直接投稿），直接投稿的 Tally 链接
  *   带上 mode / game_id / author_id / author_name / version；编辑器必填项收窄（英文名、
@@ -277,7 +280,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v1.91';
+const CACHE_NAME = 'lelele-pwa-v1.92';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
