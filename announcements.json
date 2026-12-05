@@ -1,5 +1,14 @@
 [
     {
+        "id": "20261205-apogee-keep",
+        "title_zh": "🛰️ 新游戏：星轨要塞 —— 在轨道上造一座会开炮的堡垒",
+        "title_en": "🛰️ New game: APOGEE KEEP — build a space station that shoots back",
+        "content_zh": "Ant Games 的新作上架了：**星轨要塞 APOGEE KEEP**。\n\n一句话：在轨道上盖一座八角形空间站，模块往四个方向对称长，敌人从轨道外面成群冲过来。\n\n- 点击或拖放模块建造，Y 键四向对称、R 键旋转射界\n- 27 种模块各有十阶，升满会解锁终极技能\n- E 键升级中央「远地点长矛」，专门用来打断扇区首领的蓄力\n- 127 种外星战舰，打完 25 波首领可以选择胜利撤离，也可以进无尽超频继续硬撑\n\n免费、无氪金、免登录，中英双语，桌面和触屏都能玩。\n\n试用期 2 天（到 12 月 7 日）。试用期间功能可能还会调整，存档有被清空的可能，先别存太重要的进度。\n\n有问题或想反馈，游戏详情页底下可以直接说。",
+        "content_en": "Ant Games has a new one out: **APOGEE KEEP**.\n\nIn short: build an octagonal station in orbit, grow modules out in four-way symmetry, and hold off waves coming in from outside the ring.\n\n- Click or drag modules to build; Y mirrors in four directions, R rotates firing arcs\n- 27 module types, each with ten tiers — max one out to unlock its ultimate\n- E upgrades the central Apogee Lance, built for interrupting a sector boss mid-charge\n- 127 alien warship types; clear 25 boss waves to extract with your victory, or push into Endless Overclock\n\nFree, no purchases, no login, bilingual, desktop and touch.\n\nTwo-day trial (until 7 December). Features may still change during the trial and saves may be cleared, so keep anything precious elsewhere.\n\nComments and feedback are open under the game page.",
+        "publishDate": "2026-12-05",
+        "expireDate": "2026-12-26"
+    },
+    {
         "id": "20261204-notice-redesign",
         "title_zh": "🔔 公告提示改版：不再反复弹窗，右上角一眼看最新",
         "title_en": "🔔 Announcements redesigned: one quiet card instead of repeated pop-ups",

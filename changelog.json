@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.2",
+    "date": "2026-12-05",
+    "content_zh": "新游戏上架：《星轨要塞 APOGEE KEEP》。在轨道上造一座会开炮的空间站：点击或拖放模块到 3D 八角堡垒上，四向对称建造，27 种十阶模块、127 种外星战舰，打完 25 波首领可以撤离，也可以进无尽超频继续硬撑。免费、无氪金、免登录，中英双语，支持桌面和触屏。试用期 2 天，期间功能可能调整、存档有被清空的可能。",
+    "content_en": "New game: APOGEE KEEP. Build a space station in orbit that shoots back — drag modules onto a 3D octagonal fort with four-way symmetry, 27 tier-ten modules and 127 alien warship types. Clear 25 boss waves to extract, or dive into Endless Overclock. Free, no purchases, no login, bilingual, desktop and touch. Two-day trial: features may change and saves may be cleared."
+  },
+  {
     "version": "4.11.1",
     "date": "2026-12-04",
     "content_zh": "公告提示改版。以前每次进站都可能被「有新公告」弹一次，现在不会了：右上角会出现一条小提示，直接把最新公告的标题和开头几行显示出来（越往下越淡），下面两个按钮「查看完整公告」和「关闭」。点关闭后这条公告 3 天内不再出现；如果公告本身剩不到 4 天就结束，只安静 1 天，不会赖着不走。点「查看完整公告」会打开完整的公告页：左边是公告目录、右边是正文，顶部可以在「当前公告」和「历史公告」之间切换，过期很久的旧公告也能翻出来看。同时修掉了首页公告卡片标题压到日期上的老问题。",

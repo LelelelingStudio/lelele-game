@@ -1,0 +1,59 @@
+{
+  "id": 50,
+  "name_zh": "星轨要塞",
+  "name_en": "APOGEE KEEP",
+  "icon": "🛰️",
+  "cover": "https://game.leleleling.site/game/antgames/apogee-keep.webp",
+  "category_zh": "策略",
+  "category_en": "Strategy",
+  "type": "external",
+  "ageRating_zh": "全年龄",
+  "ageRating_en": "All Ages",
+  "version": "v1.0.0",
+  "author": "11",
+  "url": "https://antgames.ai/zh/play/apogee-keep/",
+  "banner": "https://game.leleleling.site/game/antgames/apogee-keep.webp",
+  "screenshots": [
+    "https://game.leleleling.site/game/antgames/apogee-keep.webp"
+  ],
+  "videos": [
+    "https://www.youtube.com/watch?v=WPRItJ-asyA"
+  ],
+  "description_zh": "在轨道上造一座会开炮的空间站。\n\n点击或拖放模块到 3D 八角空间站上进行四向对称建造（Y 键对称、R 键旋转射界、E 键升级中央远地点长矛，U/K/B 把模块升到十阶解锁终极技能）。\n\n27 种十阶模块、127 种外星战舰与多个首领。拦截金色补给陨石，集火打断扇区首领的蓄力，完成 3 项轨道契约；击败 25 波首领后胜利撤离，或者进入无尽超频继续硬撑。\n\n免费、无氪金、免登录，中英双语，支持桌面与触屏。",
+  "description_en": "Build a space station in orbit — one that shoots back.\n\nClick or drag modules onto the 3D octagonal station and build with four-way symmetry (Y to mirror, R to rotate firing arcs, E to upgrade the central Apogee Lance, U/K/B to push modules to tier ten for ultimate skills).\n\n27 tier-ten modules, 127 alien warship types and multiple bosses. Intercept golden supply meteors, focus fire to interrupt a sector boss charging up, and complete three orbital contracts. After 25 boss waves you can extract with your victory, or keep going into Endless Overclock.\n\nFree, no purchases, no login, bilingual, works on desktop and touch.",
+  "updateLog_zh": "v1.0.0：首发上线。",
+  "updateLog_en": "v1.0.0: Initial release.",
+  "summary": "3D 轨道要塞塔防：四向对称造空间站，27 种十阶模块打 127 种外星战舰。",
+  "summary_en": "A 3D orbital tower defence: build with four-way symmetry, 27 tier-ten modules against 127 alien warships.",
+  "authorName": "Ant Games",
+  "tags": {
+    "zh": [
+      "塔防",
+      "肉鸽",
+      "3D",
+      "外链"
+    ],
+    "en": [
+      "Tower Defense",
+      "Roguelite",
+      "3D",
+      "External"
+    ]
+  },
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "containsAds": true,
+  "origin_url": "https://antgames.ai/zh/",
+  "origin_name": "Ant Games",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-05",
+    "until": "2026-12-07"
+  },
+  "beta": {
+    "percent": 100
+  }
+}
