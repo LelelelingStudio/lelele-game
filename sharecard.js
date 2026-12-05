@@ -422,6 +422,7 @@
             '.sc-sw{border:2px solid transparent;border-radius:10px;padding:0;cursor:pointer;width:74px;height:44px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 2px 8px rgba(15,23,42,.12);}',
             '.sc-sw[data-on="1"]{border-color:#4338ca;box-shadow:0 0 0 3px rgba(67,56,202,.18);}',
             '.sc-share-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 0;}',
+            '.sc-share-row[data-n="6"]{grid-template-columns:repeat(6,minmax(0,1fr));}',
             '.sc-more-link{display:block;width:100%;margin:10px 0 0;padding:8px 0;border:0;background:transparent;color:#4338ca;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;text-align:center;}',
             'html.dark-mode .sc-more-link{color:#a5b4fc;}',
             '.sc-share{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;font-size:.76rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;}',
@@ -440,7 +441,7 @@
             'html.dark-mode .sc-share:hover{background:#312e81;border-color:#4338ca;}',
             'html.dark-mode .sc-more-panel{border-color:#374151;}',
             'html.dark-mode .sc-btn--ghost{background:#1f2937;color:#e2e8f0;border-color:#374151;}',
-            '@media (max-width:560px){.sc-share-row{grid-template-columns:repeat(3,minmax(0,1fr));}.sc-more-panel{grid-template-columns:repeat(3,minmax(0,1fr));}.sc-sw{width:58px;height:38px;font-size:.66rem;}}'
+            '@media (max-width:560px){.sc-share-row,.sc-share-row[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr));}.sc-more-panel{grid-template-columns:repeat(3,minmax(0,1fr));}.sc-sw{width:58px;height:38px;font-size:.66rem;}}'
         ].join('\n');
         document.head.appendChild(st);
     }
@@ -457,6 +458,7 @@
         if (group === 'cn') {
             return [
                 { key: 'save', icon: save },
+                { key: 'copyimg', icon: copyImg },
                 { key: 'system', icon: sys },
                 { key: 'copylink', icon: copyLink },
                 { key: 'weibo', icon: '🟠|' + t('微博', 'Weibo') },
@@ -602,7 +604,9 @@
 
         var row = mask.querySelector('#scShareRow');
         var more = mask.querySelector('#scMorePanel');
-        shareActionsForGroup(group).forEach(function (it) { row.appendChild(makeBtn(it)); });
+        var rowItems = shareActionsForGroup(group);
+        row.setAttribute('data-n', String(rowItems.length));
+        rowItems.forEach(function (it) { row.appendChild(makeBtn(it)); });
 
         // 「更多」是文字链，单独一行，绝不挤进主区 5 个格子
         var moreBtn = document.createElement('button');

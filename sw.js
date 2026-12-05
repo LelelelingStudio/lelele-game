@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.94 —— 分享图面板补回「复制图片」：中文分组（cn）原先只排了 保存/系统分享/复制链接/微博/QQ空间，
+ *   复制图片按钮一并消失了。现在 cn 组固定带「📋 复制图片」，主区变 6 格并新增 data-n 列数适配。
+ *   改了 sharecard.js 字节，升 CACHE_NAME。
  * ★ v1.93 —— 投稿编辑器加 LelelePages 推广：顶部提示条 + 「存储形态」下的外链说明，
  *   讲清用 Pages 部署仍是「外链」收录、存档自管；《游戏守则》1.12 同步补一条中英条款。
  *   改了 dev/core.js、dev/studio.css、game_rules.html 字节，升 CACHE_NAME。
@@ -283,7 +286,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v1.93';
+const CACHE_NAME = 'lelele-pwa-v1.94';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
