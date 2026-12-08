@@ -1,3 +1,32 @@
+# ---------------------------------------------------------------
+# 生成式引擎 / AI 爬虫：显式放行正文。
+# 站点为它们另外准备了 /llms.txt、/llms-zh.txt 与 /zh/g、/en/g 下的静态快照页。
+# ---------------------------------------------------------------
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+Allow: /
+Disallow: /dashboard.html
+Disallow: /lgstore.html
+Disallow: /profile.html
+Disallow: /user-login.html
+Disallow: /login.html
+Disallow: /gamecheck.html
+Disallow: /dev/
+Disallow: /github/admin.html
+
+# ---------------------------------------------------------------
+# 通用
+# ---------------------------------------------------------------
 User-agent: *
 Allow: /
 Disallow: /dashboard.html

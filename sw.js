@@ -1,6 +1,12 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.96 —— 接入 GEO（生成式引擎优化）：新增 /zh/g、/en/g 共 98 个静态快照页
+ *   （由 tools/build_game_pages.py 从 game/data 生成，canonical 指回详情页，head 内 JS
+ *   即跳详情页）；新增 llms.txt、llms-zh.txt、credits.html；robots.txt 显式放行 AI 爬虫；
+ *   首页补 WebSite/Organization 结构化数据与静态游戏索引；详情页补静态 description；
+ *   首页卡片加真实 <a href>。
+ *   改了 index.html、index.js、game.html、common.css 字节，升 CACHE_NAME。
  * ★ v1.95 —— SEO 清理：sitemap.xml 瘦身重建（剔除 robots 已屏蔽页、无 id 空壳模板、旧版规则、
  *   generic 模板、游戏容器页；补 hreflang），站内 sitemap.html 加 noindex 并去掉写死的 URL 总数。
  *   改了 sitemap.xml、sitemap.html 字节，升 CACHE_NAME。
@@ -289,7 +295,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v1.95';
+const CACHE_NAME = 'lelele-pwa-v1.96';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

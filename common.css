@@ -1505,6 +1505,9 @@ html.dark-mode .rank-fav-btn.is-fav { background: #be123c; color: #fff; border-c
 
 /* 卡片右上角的 💬：点一下直接进这款游戏的讨论区（不触发预览弹窗） */
 .game-card { position: relative; }
+/* 卡片内真实链接：铺满整卡，供爬虫跟随；点它由 card.onclick 拦截成预览弹窗 */
+.card-static-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.card-watch, .card-discuss { z-index: 2; }
 .card-discuss {
     position: absolute; top: 8px; right: 44px; z-index: 3;
     width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;

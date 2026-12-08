@@ -55,6 +55,21 @@
     <meta name="twitter:title" content="了了了游 · 独立游戏聚合站">
     <meta name="twitter:description" content="45 款小游戏，点开就能玩，不用注册，手机电脑都行。">
     <meta name="twitter:image" content="https://game.leleleling.site/og-default.png">
+    <!-- GEO：站点结构化数据（供搜索引擎与生成式引擎理解站点实体） -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"WebSite","@id":"https://game.leleleling.site/#website",
+       "name":"了了了游","alternateName":"Lelele Game",
+       "url":"https://game.leleleling.site/",
+       "description":"免登录、免费在线小游戏聚合站，收录独立开发者作品，中英双语。",
+       "inLanguage":["zh-CN","en"],
+       "publisher":{"@id":"https://game.leleleling.site/#org"}},
+      {"@type":"Organization","@id":"https://game.leleleling.site/#org",
+       "name":"了了了岭工作室","alternateName":"Leleleling Studio",
+       "url":"https://game.leleleling.site/",
+       "email":"leleleling@2980.com"}
+    ]}
+    </script>
 </head>
 <body>
 
@@ -670,6 +685,76 @@
         .back-to-top { position: fixed; right: 22px; bottom: 24px; z-index: 90; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(79,70,229,.35); background: #4f46e5; color: #fff; font-size: 1.3rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(79,70,229,.28); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s; transform: translateY(8px); }
         .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
         .back-to-top:hover { background: #4338ca; }
+    </style>
+
+    <!-- GEO：静态游戏索引。首页卡片由 JS 渲染，不执行 JS 的爬虫看不到；
+         这里给出真实 <a> 链接，让爬虫能顺着走到 /zh/g、/en/g 的静态快照页。 -->
+    <section class="game-index" id="gameIndex" aria-label="全部游戏索引 / All games index">
+      <h2><span class="zh-inline">全部游戏索引</span><span class="en-inline">All games index</span></h2>
+      <ul>
+        <li><a href="/zh/g/1.html" hreflang="zh-CN">爱种地的农民</a> · <a href="/en/g/1.html" hreflang="en" lang="en">Happy Farmer</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/2.html" hreflang="zh-CN">爱种地的农民快速版</a> · <a href="/en/g/2.html" hreflang="en" lang="en">Happy Farmer (Fast)</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/3.html" hreflang="zh-CN">3D射击</a> · <a href="/en/g/3.html" hreflang="en" lang="en">3D Shooter</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/4.html" hreflang="zh-CN">高级扫雷游戏</a> · <a href="/en/g/4.html" hreflang="en" lang="en">bomb-deleting game</a> <span class="gi-cat">益智</span></li>
+        <li><a href="/zh/g/5.html" hreflang="zh-CN">爱玉米的农民</a> · <a href="/en/g/5.html" hreflang="en" lang="en">Happy Corn Farmer</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/6.html" hreflang="zh-CN">等级吃吃吃</a> · <a href="/en/g/6.html" hreflang="en" lang="en">Level Eater</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/7.html" hreflang="zh-CN">点击按钮小游戏</a> · <a href="/en/g/7.html" hreflang="en" lang="en">Point The Button</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/8.html" hreflang="zh-CN">点击香蕉小游戏</a> · <a href="/en/g/8.html" hreflang="en" lang="en">Popping Banana</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/9.html" hreflang="zh-CN">太空射击</a> · <a href="/en/g/9.html" hreflang="en" lang="en">Space Shooter</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/10.html" hreflang="zh-CN">宇宙进化</a> · <a href="/en/g/10.html" hreflang="en" lang="en">Universal Evolution</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/11.html" hreflang="zh-CN">吃星球小作战</a> · <a href="/en/g/11.html" hreflang="en" lang="en">Eat Planet</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/12.html" hreflang="zh-CN">levil-evil</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/14.html" hreflang="zh-CN">钢铁军团</a> · <a href="/en/g/14.html" hreflang="en" lang="en">Iron Legion</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/15.html" hreflang="zh-CN">星种</a> · <a href="/en/g/15.html" hreflang="en" lang="en">Starseed</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/16.html" hreflang="zh-CN">MC点击游戏</a> · <a href="/en/g/16.html" hreflang="en" lang="en">MC Clicker Game</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/17.html" hreflang="zh-CN">Sword Masters</a> <span class="gi-cat">动作</span></li>
+        <li><a href="/zh/g/18.html" hreflang="zh-CN">田野成长记</a> · <a href="/en/g/18.html" hreflang="en" lang="en">Field Chronicle 3.0</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/19.html" hreflang="zh-CN">江湖行</a> · <a href="/en/g/19.html" hreflang="en" lang="en">Jianghu Journey</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/20.html" hreflang="zh-CN">雪原篝火</a> · <a href="/en/g/20.html" hreflang="en" lang="en">Snowfield Embers</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/21.html" hreflang="zh-CN">小小酒店</a> · <a href="/en/g/21.html" hreflang="en" lang="en">Cozy Stay</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/22.html" hreflang="zh-CN">一尘不染 · 上门保洁</a> · <a href="/en/g/22.html" hreflang="en" lang="en">Spotless · Home Cleaning Service</a> <span class="gi-cat">模拟经营</span></li>
+        <li><a href="/zh/g/23.html" hreflang="zh-CN">等级恶魔</a> · <a href="/en/g/23.html" hreflang="en" lang="en">Level Devil</a> <span class="gi-cat">动作</span></li>
+        <li><a href="/zh/g/24.html" hreflang="zh-CN">科学大冒险</a> · <a href="/en/g/24.html" hreflang="en" lang="en">Science Quest</a> <span class="gi-cat">益智</span></li>
+        <li><a href="/zh/g/25.html" hreflang="zh-CN">双人大富翁</a> · <a href="/en/g/25.html" hreflang="en" lang="en">Two-player Monopoly</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/26.html" hreflang="zh-CN">了了了游小跑酷</a> · <a href="/en/g/26.html" hreflang="en" lang="en">LeleleGameminiparkour</a> <span class="gi-cat">休闲 / 跑酷</span></li>
+        <li><a href="/zh/g/27.html" hreflang="zh-CN">荒野生存</a> · <a href="/en/g/27.html" hreflang="en" lang="en">Wilds Survival</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/28.html" hreflang="zh-CN">堡垒突围</a> · <a href="/en/g/28.html" hreflang="en" lang="en">Fortress Breakout</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/29.html" hreflang="zh-CN">老六小游戏</a> · <a href="/en/g/29.html" hreflang="en" lang="en">Sneaky Little Game</a> <span class="gi-cat">动作</span></li>
+        <li><a href="/zh/g/30.html" hreflang="zh-CN">枪火突围3D</a> · <a href="/en/g/30.html" hreflang="en" lang="en">Gunfire Breakout 3D</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/31.html" hreflang="zh-CN">Explore the Realm</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/32.html" hreflang="zh-CN">集装箱特区</a> · <a href="/en/g/32.html" hreflang="en" lang="en">3D Warehouse District</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/33.html" hreflang="zh-CN">2048</a> <span class="gi-cat">益智</span></li>
+        <li><a href="/zh/g/34.html" hreflang="zh-CN">迷宫冒险</a> · <a href="/en/g/34.html" hreflang="en" lang="en">Astray</a> <span class="gi-cat">冒险</span></li>
+        <li><a href="/zh/g/35.html" hreflang="zh-CN">纸片我的世界</a> · <a href="/en/g/35.html" hreflang="en" lang="en">Paper Minecraft</a> <span class="gi-cat">模拟经营</span></li>
+        <li><a href="/zh/g/36.html" hreflang="zh-CN">笨拙小鸟</a> · <a href="/en/g/36.html" hreflang="en" lang="en">Clumsy Bird</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/37.html" hreflang="zh-CN">新冠跑酷</a> · <a href="/en/g/37.html" hreflang="en" lang="en">Corona Runner</a> <span class="gi-cat">休闲 / 跑酷</span></li>
+        <li><a href="/zh/g/38.html" hreflang="zh-CN">六边形消除</a> · <a href="/en/g/38.html" hreflang="en" lang="en">Hextris</a> <span class="gi-cat">益智</span></li>
+        <li><a href="/zh/g/39.html" hreflang="zh-CN">小恐龙跑酷</a> · <a href="/en/g/39.html" hreflang="en" lang="en">T-Rex Runner</a> <span class="gi-cat">休闲 / 跑酷</span></li>
+        <li><a href="/zh/g/40.html" hreflang="zh-CN">搭塔游戏</a> · <a href="/en/g/40.html" hreflang="en" lang="en">Tower Building Game</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/41.html" hreflang="zh-CN">了了了游汉化 SaltLine FPS游戏</a> · <a href="/en/g/41.html" hreflang="en" lang="en">Chinese version SaltLine by LeleleGame</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/42.html" hreflang="zh-CN">SaltLine</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/43.html" hreflang="zh-CN">数独</a> · <a href="/en/g/43.html" hreflang="en" lang="en">Sudoku</a> <span class="gi-cat">益智</span></li>
+        <li><a href="/zh/g/44.html" hreflang="zh-CN">国际象棋</a> · <a href="/en/g/44.html" hreflang="en" lang="en">Chess</a> <span class="gi-cat">益智</span></li>
+        <li><a href="/zh/g/45.html" hreflang="zh-CN">方格生存</a> · <a href="/en/g/45.html" hreflang="en" lang="en">Square Survival</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/46.html" hreflang="zh-CN">孤星破暗</a> · <a href="/en/g/46.html" hreflang="en" lang="en">Star Against the Dark</a> <span class="gi-cat">射击</span></li>
+        <li><a href="/zh/g/47.html" hreflang="zh-CN">流星锤打稻草人</a> · <a href="/en/g/47.html" hreflang="en" lang="en">Scarecrow Smasher</a> <span class="gi-cat">休闲</span></li>
+        <li><a href="/zh/g/48.html" hreflang="zh-CN">桥梁压力测试</a> · <a href="/en/g/48.html" hreflang="en" lang="en">Bridge Stress Test</a> <span class="gi-cat">益智</span></li>
+        <li><a href="/zh/g/49.html" hreflang="zh-CN">战舰工坊</a> · <a href="/en/g/49.html" hreflang="en" lang="en">Warship Workshop</a> <span class="gi-cat">模拟经营</span></li>
+        <li><a href="/zh/g/50.html" hreflang="zh-CN">星轨要塞</a> · <a href="/en/g/50.html" hreflang="en" lang="en">APOGEE KEEP</a> <span class="gi-cat">策略</span></li>
+      </ul>
+    </section>
+    <style>
+      .game-index{max-width:1100px;margin:28px auto 0;padding:20px 18px;border-top:1px solid rgba(148,163,184,.18)}
+      .game-index h2{font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+        color:#94a3b8;margin:0 0 12px;text-align:center}
+      .game-index ul{list-style:none;margin:0;padding:0;display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 14px}
+      .game-index li{font-size:.78rem;line-height:1.9;color:#94a3b8}
+      .game-index a{color:#7c83a8;text-decoration:none}
+      .game-index a:hover{color:#4f46e5;text-decoration:underline}
+      .game-index .gi-cat{color:#b9bfd4;font-size:.72rem}
+      html.dark-mode .game-index a{color:#8b93b8}
+      html.dark-mode .game-index a:hover{color:#a5b4fc}
     </style>
 </body>
 </html>

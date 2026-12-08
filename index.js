@@ -710,7 +710,11 @@ function renderGameCard(item, isEn, showAuthor) {
     const marked = isWatchlisted(g.id);
     // 分类 emoji 兜底放进临时字段，供 coverMediaHtml 无封面时使用
     const iconG = Object.assign({}, g, { icon: g.icon || fallbackIcon });
+    // 真实 <a href>：不执行 JS 的爬虫沿它走到 /zh/g、/en/g 的静态快照页；
+    // 人类点击时由 card.onclick 的 preventDefault 拦下，仍然打开预览弹窗。
+    const langPrefix = (document.documentElement.getAttribute('data-lang') === 'en') ? '/en/g/' : '/zh/g/';
     card.innerHTML = `
+        <a class="card-static-link" href="${langPrefix}${encodeURIComponent(g.id)}.html" tabindex="-1" aria-hidden="true"></a>
         <button type="button" class="card-watch${marked ? ' marked' : ''}" data-watch-id="${escapeHtml(g.id)}" aria-label="${marked ? '移出想玩清单' : '加入想玩清单'}" title="${marked ? '移出想玩清单' : '加入想玩清单'}">${marked ? '🔖' : '📌'}</button>
         <a class="card-discuss" href="game.html?id=${encodeURIComponent(g.id)}&to=forum" aria-label="去讨论这款游戏" title="去讨论这款游戏">💬</a>
         ${coverMediaHtml(iconG, 'game-icon game-icon-cover')}
@@ -735,7 +739,7 @@ function renderGameCard(item, isEn, showAuthor) {
         if (typeof window.renderWatchlist === 'function') window.renderWatchlist();
         if (typeof window.renderForYou === 'function') window.renderForYou();
     });
-    card.onclick = () => showPreview(g);
+    card.onclick = (e) => { e.preventDefault(); showPreview(g); };
     card.onkeydown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPreview(g); }
     };

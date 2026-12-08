@@ -3,7 +3,7 @@
 > Read this file first. It explains the platform from a **game developer / integrator** point of view.
 > You do NOT need to read the repository source code to build or integrate a game here.
 > Site: https://game.leleleling.site · Analytics: https://analytics.leleleling.site
-> Version baseline: 4.9.5 (SW v1.64) · Game rules 5.3.0 · Data: 45 games / 10 authors.
+> Version baseline: 4.9.5 (SW v1.96) · Game rules 5.3.1 · Data: 49 games / 11 authors.
 
 ## What this site is
 
@@ -117,3 +117,68 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - Developer guide: https://game.leleleling.site/developer_docs.html
 - Developer SDK docs: https://game.leleleling.site/sdk-docs.html
 - Stats dashboard: https://game.leleleling.site/stats.html
+
+<!-- GEO:CATALOGUE:START · 由 tools/build_game_pages.py 生成，勿手改 -->
+## Game catalogue — 49 games
+
+- [Browse all games](https://game.leleleling.site/): filter by category and tag
+- [Submit a game](https://game.leleleling.site/dev/new.html): free, no contract
+
+- [Happy Farmer · 爱种地的农民](https://game.leleleling.site/en/g/1.html): No detailed description yet. Click the Play button above to experience the game.
+- [Happy Farmer (Fast) · 爱种地的农民快速版](https://game.leleleling.site/en/g/2.html): No detailed description yet. Click the Play button above to experience the game.
+- [3D Shooter · 3D射击](https://game.leleleling.site/en/g/3.html): No detailed description yet. Click the Play button above to experience the game.
+- [bomb-deleting game · 高级扫雷游戏](https://game.leleleling.site/en/g/4.html): No detailed description yet. Click the Play button above to experience the game.
+- [Happy Corn Farmer · 爱玉米的农民](https://game.leleleling.site/en/g/5.html): No detailed description yet. Click the Play button above to experience the game.
+- [Level Eater · 等级吃吃吃](https://game.leleleling.site/en/g/6.html): No detailed description yet. Click the Play button above to experience the game.
+- [Point The Button · 点击按钮小游戏](https://game.leleleling.site/en/g/7.html): No detailed description yet. Click the Play button above to experience the game.
+- [Popping Banana · 点击香蕉小游戏](https://game.leleleling.site/en/g/8.html): No detailed description yet. Click the Play button above to experience the game.
+- [Space Shooter · 太空射击](https://game.leleleling.site/en/g/9.html): No detailed description yet. Click the Play button above to experience the game.
+- [Universal Evolution · 宇宙进化](https://game.leleleling.site/en/g/10.html): No detailed description yet. Click the Play button above to experience the game.
+- [Eat Planet · 吃星球小作战](https://game.leleleling.site/en/g/11.html): No detailed description yet. Click the Play button above to experience the game.
+- [levil-evil](https://game.leleleling.site/en/g/12.html): Clear levels, collect keys Levil Evil is a single-screen platformer. Use Left/Right to move and Space or Up to
+- [Iron Legion · 钢铁军团](https://game.leleleling.site/en/g/14.html): Defend your base! Enemy forces will attack wave after wave -- kill enemies to earn money. [Detailed Gameplay] 
+- [Starseed · 星种](https://game.leleleling.site/en/g/15.html): This game is entirely built by pure AI. It features a highly difficult hardcore experience, extremely testing 
+- [MC Clicker Game · MC点击游戏](https://game.leleleling.site/en/g/16.html): An MC-themed clicker game. [Gameplay] Click like crazy! [Note] Please do not use auto-clickers, keep the origi
+- [Sword Masters](https://game.leleleling.site/en/g/17.html): Equip your sword and fight against monsters with your friends! Sword Masters is a multiplayer MMO game where p
+- [Field Chronicle 3.0 · 田野成长记](https://game.leleleling.site/en/g/18.html): The latest version!! Features multiple gameplay including farming, fishing, raising animals and cooking! Casua
+- [Jianghu Journey · 江湖行](https://game.leleleling.site/en/g/19.html): An adventure game. Explore! Please read the text carefully. 😊
+- [Snowfield Embers · 雪原篝火](https://game.leleleling.site/en/g/20.html): A winter-themed snowfield survival game. You wake up in a blizzard, and the only warmth is the campfire at the
+- [Cozy Stay · 小小酒店](https://game.leleleling.site/en/g/21.html): Run your own hotel! Move with WASD or click with the mouse. The management style is similar to running a real 
+- [Spotless · Home Cleaning Service · 一尘不染 · 上门保洁](https://game.leleleling.site/en/g/22.html): Ride your scooter to clean clients' homes in first-person. Scrub away all the dirt, and get paid on the spot v
+- [Level Devil · 等级恶魔](https://game.leleleling.site/en/g/23.html): A 2D platformer with a mean twist. Your goal is simple: reach the door at the end of each level — but the floo
+- [Science Quest · 科学大冒险](https://game.leleleling.site/en/g/24.html): Physics, Chemistry, and Biology — quiz challenges plus fun mini-games! A science quiz site with Easy, Medium, 
+- [Two-player Monopoly · 双人大富翁](https://game.leleleling.site/en/g/25.html): A simple two-player Monopoly game: two players take turns clicking the 'roll dice' button on their side to buy
+- [LeleleGameminiparkour · 了了了游小跑酷](https://game.leleleling.site/en/g/26.html): A neon-style 3D parkour game by LeleleLing Studio! Features two distinct gameplay modes: 1. Classic Mode: Auto
+- [Wilds Survival · 荒野生存](https://game.leleleling.site/en/g/27.html): No monsters, but you still need to survive for real: eat, drink, stay warm, hunt, and make it through 3 days! 
+- [Fortress Breakout · 堡垒突围](https://game.leleleling.site/en/g/28.html): A first-person shooter mini-game: gather supplies inside a fortress map, take down 5 enemies to break out, and
+- [Sneaky Little Game · 老六小游戏](https://game.leleleling.site/en/g/29.html): A game with rough graphics but genuinely fun gameplay — give it a try. Just jump over the spikes. Simple, righ
+- [Gunfire Breakout 3D · 枪火突围3D](https://game.leleleling.site/en/g/30.html): Survive to earn coins. Defeat enemies for coins and outlast the gunfire.
+- [Explore the Realm](https://game.leleleling.site/en/g/31.html): Use WASD or arrow keys to move. Collect six flora relics and explore the world.
+- [3D Warehouse District · 集装箱特区](https://game.leleleling.site/en/g/32.html): Inside the Game
+- [2048](https://game.leleleling.site/en/g/33.html): The classic number puzzle. Slide tiles with arrow keys; matching numbers merge - reach 2048!
+- [Astray · 迷宫冒险](https://game.leleleling.site/en/g/34.html): A 3D WebGL maze game built with Three.js and Box2D. Roll your ball through the maze to the goal.
+- [Paper Minecraft · 纸片我的世界](https://game.leleleling.site/en/g/35.html): A classic 2D sandbox survival game: mine, craft and build in your own blocky world (TurboWarp build of a commu
+- [Clumsy Bird · 笨拙小鸟](https://game.leleleling.site/en/g/36.html): A Flappy Bird-style game made with MelonJS. Tap or press space to flap through the pipes.
+- [Corona Runner · 新冠跑酷](https://game.leleleling.site/en/g/37.html): A runner adapted from the Chrome offline-page game. Jump over obstacles and keep running.
+- [Hextris · 六边形消除](https://game.leleleling.site/en/g/38.html): A hexagonal puzzle: blocks fall toward the center - rotate the hexagon to match and clear colors.
+- [T-Rex Runner · 小恐龙跑酷](https://game.leleleling.site/en/g/39.html): The classic Chrome offline dinosaur game, standalone. Jump over cacti and dodge pterodactyls.
+- [Tower Building Game · 搭塔游戏](https://game.leleleling.site/en/g/40.html): A Canvas tower-stacking game. Drop blocks precisely and build as tall as you can.
+- [Chinese version SaltLine by LeleleGame · 了了了游汉化 SaltLine FPS游戏](https://game.leleleling.site/en/g/41.html): inside the game
+- [SaltLine](https://game.leleleling.site/en/g/42.html): In the game
+- [Sudoku · 数独](https://game.leleleling.site/en/g/43.html): A Sudoku game by Leleleling Studio featuring classic, mini and mega boards, plus puzzle variants. Play daily c
+- [Chess · 国际象棋](https://game.leleleling.site/en/g/44.html): A chess game by Leleleling Studio with local two-player, computer and online modes. Online play connects oppon
+- [Square Survival · 方格生存](https://game.leleleling.site/en/g/45.html): Survive! Stay alive in a voxel world and keep upgrading your gear.
+- [Star Against the Dark · 孤星破暗](https://game.leleleling.site/en/g/46.html): You are a newborn star, and your 13 orbiting worlds are your weapons. Sharp turns, reversals and dashes swing 
+- [Scarecrow Smasher · 流星锤打稻草人](https://game.leleleling.site/en/g/47.html): An arena brawler with the controls stripped down — you only move, and the iron ball swings out on its own to s
+- [Bridge Stress Test · 桥梁压力测试](https://game.leleleling.site/en/g/48.html): Build a bridge out of wood, iron and steel, then drive a train across it — without it collapsing. Load shows u
+- [Warship Workshop · 战舰工坊](https://game.leleleling.site/en/g/49.html): Assemble a warship in 3D from 289 parts — armour, turrets, engines, power — then drop it into a battle and wat
+- [APOGEE KEEP · 星轨要塞](https://game.leleleling.site/en/g/50.html): Build a space station in orbit — one that shoots back. Click or drag modules onto the 3D octagonal station and
+
+## Static snapshot pages (for crawlers that do not run JavaScript)
+
+- Every game also has a plain-HTML page at `/zh/g/<id>.html` (Chinese) and `/en/g/<id>.html` (English),
+  containing the full description, cover, category, version and author — readable without JavaScript.
+- The canonical interactive page `/game.html?id=<id>` is client-side rendered and contains no
+  readable text without JS; the snapshot pages carry `<link rel="canonical">` back to it.
+- Copyright, third-party sources and open-source licences: https://game.leleleling.site/credits.html
+<!-- GEO:CATALOGUE:END -->

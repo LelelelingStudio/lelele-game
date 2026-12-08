@@ -1,0 +1,72 @@
+# 了了了游 Lelele Game
+
+> 免登录、免费在线小游戏聚合站，收录 49 款独立开发者作品，中英双语界面。
+> 无需注册、无需下载、无内购。
+
+English version: https://game.leleleling.site/llms.txt
+
+## 主要页面
+- [全部游戏](https://game.leleleling.site/)：浏览全部 49 款游戏，可按分类和标签筛选
+- [游戏守则](https://game.leleleling.site/game_rules.html)：内容规范与开发者条款
+- [开发者文档](https://game.leleleling.site/developer_docs.html)：投稿流程与 SDK 说明
+- [投稿入口](https://game.leleleling.site/dev/new.html)：免费投稿，无需签约
+- [关于我们](https://game.leleleling.site/about.html) · [来源与许可](https://game.leleleling.site/credits.html)
+- [隐私政策](https://game.leleleling.site/privacy.html) · [服务条款](https://game.leleleling.site/terms.html)
+
+## 游戏列表
+- [爱种地的农民](https://game.leleleling.site/zh/g/1.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [爱种地的农民快速版](https://game.leleleling.site/zh/g/2.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [3D射击](https://game.leleleling.site/zh/g/3.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [高级扫雷游戏](https://game.leleleling.site/zh/g/4.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [爱玉米的农民](https://game.leleleling.site/zh/g/5.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [等级吃吃吃](https://game.leleleling.site/zh/g/6.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [点击按钮小游戏](https://game.leleleling.site/zh/g/7.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [点击香蕉小游戏](https://game.leleleling.site/zh/g/8.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [太空射击](https://game.leleleling.site/zh/g/9.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [宇宙进化](https://game.leleleling.site/zh/g/10.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [吃星球小作战](https://game.leleleling.site/zh/g/11.html): 暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。
+- [levil-evil](https://game.leleleling.site/zh/g/12.html): 闯关拿钥匙 《levil evil》是一款单屏平台跳跃游戏。左右键移动、空格或上键起跳，按住跳更高、松手收力；R 重来、P 暂停、Esc 选关。关卡题目都写在地形里：坑、地刺、浮台
+- [钢铁军团](https://game.leleleling.site/zh/g/14.html): 守住你的基地！敌军将一波接一波地进攻 —— 击杀敌军赚取金钱。 【详细玩法】 可以买步兵坦克等部队。 操作：左键 点选/拖框选，WASD平移视角，滚轮 缩放，右键机动(直奔目标)/
+- [星种](https://game.leleleling.site/zh/g/15.html): 本作由纯 AI 全程构建。游戏主打极高难度的硬核体验，极其考验玩家的极限反应能力与复杂环境下的适应能力。准备好迎接最纯粹的挑战了吗？
+- [MC点击游戏](https://game.leleleling.site/zh/g/16.html): 一款 MC 主题的点击游戏。 【详细玩法】 疯狂点击！ 【温馨提示】 请不要使用连点器，保持游戏原本的乐趣哦。
+- [Sword Masters](https://game.leleleling.site/zh/g/17.html): 装备你的剑，与朋友一起对抗怪物吧！ 《Sword Masters》是一款多人在线 MMO 游戏，玩家将穿梭于不同的世界，斩杀各种怪物。
+- [田野成长记](https://game.leleleling.site/zh/g/18.html): 最新版本！！ 包含种地、钓鱼、饲养、烹饪等多重玩法！休闲简易，新增英语模式，可存档！！！
+- [江湖行](https://game.leleleling.site/zh/g/19.html): 一个冒险游戏 探索吧 请细细的读文字😊
+- [雪原篝火](https://game.leleleling.site/zh/g/20.html): 一个冬天主题的雪原求生游戏。你在暴风雪中醒来，唯一的温暖是雪原中央那堆篝火。 体温会持续下降，暴风雪期间掉得更快。走近木柴会自动拾取（最多同时背 3 根），带回篝火会自动投火；火越
+- [小小酒店](https://game.leleleling.site/zh/g/21.html): 经营酒店吧！！！！ 可以通过 WASD 或是鼠标点击移动，和真实酒店经营方式类似！！ 最终版本。
+- [一尘不染 · 上门保洁](https://game.leleleling.site/zh/g/22.html): 骑上小电驴上门保洁，第一人称拖地扫地，搓掉所有脏东西，客户扫码付款当场到账。 在接单大厅选择客户，骑小电驴上门，限时清理房间里的灰尘、垃圾、头发和污渍。移动鼠标控制工具，按住左键像
+- [等级恶魔](https://game.leleleling.site/zh/g/23.html): 一款“说公平其实不太公平”的2D平台跳跃游戏。你扮演一个小家伙，目标是抵达每关尽头的门——但地面会突然裂开、尖刺会凭空出现、传送门会把你送到致命的位置[reference:5]。 
+- [科学大冒险](https://game.leleleling.site/zh/g/24.html): 物理 · 化学 · 生物，闯关答题 + 趣味小游戏！ 一个科学答题网站，分简单、中等、困难三个模式，覆盖物理、化学、生物三个科目，每科十个单元，每单元三道题（选择题与填空题）。每单
+- [双人大富翁](https://game.leleleling.site/zh/g/25.html): 一个简易的双人大富翁游戏，二人轮流点击自己那一边的“roll dice”并购买地盘、交税等，根据弹窗操作。
+- [了了了游小跑酷](https://game.leleleling.site/zh/g/26.html): 了了了岭工作室出品的 3D 霓虹风跑酷游戏！ 包含两种截然不同的玩法模式： 1. 经典模式：自动向前奔跑，通过左右换道、跳跃、长按滑铲来躲避障碍，收集金币，冲击更高分数与距离。 2
+- [荒野生存](https://game.leleleling.site/zh/g/27.html): 没有怪物，但要真实地活下去：吃饱、喝足、保暖、打猎，撑过 3 天！答题赚「知识点」，买装备、学知识，让你活得更轻松。 【详细玩法】 游戏目标：活 3 天 游戏开始：开始时可以带 5
+- [堡垒突围](https://game.leleleling.site/zh/g/28.html): 这是一款第一人称射击小游戏，你需要在堡垒地图里搜集补给、击杀 5 名敌军完成突围，最后根据击杀、命中率和用时获得得分评价。 【操作】WASD 移动 · 鼠标瞄准 · 左键开火 · 
+- [老六小游戏](https://game.leleleling.site/zh/g/29.html): 一款画风不太好，但是非常好玩的游戏，可以试试。 简简单单地跳过尖刺，真的有这么简单吗？ 共 10 个单元、50 个关卡，支持二段跳。
+- [枪火突围3D](https://game.leleleling.site/zh/g/30.html): 存活获得金币。 击败敌人获得金币，在枪火中撑到最后。
+- [Explore the Realm](https://game.leleleling.site/zh/g/31.html): Use WASD or arrow keys to move. Collect six flora relics and explore the world.
+- [集装箱特区](https://game.leleleling.site/zh/g/32.html): 进入游戏查看
+- [2048](https://game.leleleling.site/zh/g/33.html): 经典数字合成游戏。用方向键滑动方块，相同数字相遇会合并，目标是合成 2048。
+- [迷宫冒险](https://game.leleleling.site/zh/g/34.html): 基于 Three.js 与 Box2D 的 3D 迷宫滚球游戏，控制小球穿过迷宫抵达终点。
+- [纸片我的世界](https://game.leleleling.site/zh/g/35.html): 经典的 2D 沙盒生存游戏，采矿、建造、合成，探索属于你的方块世界。（社区开源项目的 TurboWarp 打包版）
+- [笨拙小鸟](https://game.leleleling.site/zh/g/36.html): 用 MelonJS 制作的 Flappy Bird 风格小游戏，点击/空格让小鸟振翅，穿越管道。
+- [新冠跑酷](https://game.leleleling.site/zh/g/37.html): 改编自 Chrome 离线页小游戏的跑酷作品，跳跃躲避障碍。
+- [六边形消除](https://game.leleleling.site/zh/g/38.html):  hexagonal 拼图：方块向中心坠落，旋转六边形让同色方块相连消除。
+- [小恐龙跑酷](https://game.leleleling.site/zh/g/39.html): 经典 Chrome 断网小恐龙游戏的独立版，跳过仙人掌、躲过翼龙。
+- [搭塔游戏](https://game.leleleling.site/zh/g/40.html): 基于 Canvas 的搭塔小游戏，精准落块，把塔盖得越高越好。
+- [了了了游汉化 SaltLine FPS游戏](https://game.leleleling.site/zh/g/41.html): 游戏内部查看
+- [SaltLine](https://game.leleleling.site/zh/g/42.html): 游戏内部
+- [数独](https://game.leleleling.site/zh/g/43.html): 了了了岭工作室制作的数独游戏，提供经典数独、迷你与大型棋盘及多种变体。可挑战每日谜题、限时模式，也可查看游戏统计。
+- [国际象棋](https://game.leleleling.site/zh/g/44.html): 了了了岭工作室制作的国际象棋游戏，支持本地双人对弈、人机对弈和在线对弈。在线模式通过双方交换连接信令建立连接。
+- [方格生存](https://game.leleleling.site/zh/g/45.html): 活着！！！ 在方格世界里生存下来，并不断升级自己的装备。
+- [孤星破暗](https://game.leleleling.site/zh/g/46.html): 你是一颗新生的恒星，环绕轨道的 13 颗可升华行星就是你的武器。急转、折返与冲刺能甩动加速行星，飞得越快伤害越高。 两颗行星与恒星连成一线触发合相电弧，三颗及以上触发连珠光束并清除
+- [流星锤打稻草人](https://game.leleleling.site/zh/g/47.html): 竞技场动作游戏，操作被压到最少——你只管移动，铁球会自己甩出去砸碎稻草人。绕圈、拉距、借墙壁反弹，把成群的稻草人一次性串起来。 抽卡决定你这场拿到什么，撑过八波进攻，再打十个夜晚，
+- [桥梁压力测试](https://game.leleleling.site/zh/g/48.html): 用木材、铁和钢架桥，让火车开过去——桥不能塌。 受力会实时变色，哪根梁快撑不住一眼就看得出来；塌了还能看慢动作回放，看清是哪一节先断的。60 个关卡之外还有一个沙盒模式，可以随便造
+- [战舰工坊](https://game.leleleling.site/zh/g/49.html): 在 3D 里从零拼一艘太空战舰：289 种零件，装甲、炮塔、引擎、能源随便配，造完直接丢进战场看它自己打。 设计好不好，打一场就知道——同样的零件，布局不同结果完全不同。站内还有 
+- [星轨要塞](https://game.leleleling.site/zh/g/50.html): 在轨道上造一座会开炮的空间站。 点击或拖放模块到 3D 八角空间站上进行四向对称建造（Y 键对称、R 键旋转射界、E 键升级中央远地点长矛，U/K/B 把模块升到十阶解锁终极技能）
+
+## 基本信息
+- 收费：完全免费，无需注册，无内购
+- 平台：桌面与手机浏览器，可安装为 PWA
+- 语言：简体中文与英文
+- 任何人都可以投稿，所有投稿都会经过审核后上架
+- 联系邮箱：leleleling@2980.com
