@@ -2224,9 +2224,15 @@ html.dark-mode .beta-chip { background: rgba(245, 158, 11, .22); color: #fcd34d;
 .ll-ann-empty { padding: 28px 18px; text-align: center; color: var(--text-muted, #64748b); font-size: 0.86rem; }
 
 @media (max-width: 600px) {
-    /* 手机上右上角会挤到顶栏，改成底部通栏；上抬 92px 避开左下角「小了」 */
-    .ll-ann-toast { top: auto; bottom: 92px; left: 12px; right: 12px; width: auto; }
-    .ll-ann-toast-preview { height: 56px; }
+    /* 手机上右上角会挤到顶栏，改成底部通栏；上抬 92px 避开左下角「小了」
+       2026-12-08：实测高度 199px（占视口 41%）偏大，压到约 150px，标题只留 1 行、预览缩到 38px */
+    .ll-ann-toast { top: auto; bottom: 84px; left: 12px; right: 12px; width: auto; padding: 12px 13px 11px; border-radius: 16px; }
+    .ll-ann-toast-badge { font-size: .68rem; padding: 2px 8px; }
+    .ll-ann-toast-title { font-size: .92rem; margin-top: 6px; -webkit-line-clamp: 1; line-clamp: 1; }
+    .ll-ann-toast-preview { height: 38px; font-size: .8rem; line-height: 1.55; margin: 6px 0 10px; }
+    .ll-ann-toast-preview::after { height: 22px; }
+    .ll-ann-toast-actions .ll-ann-btn { padding: 8px 10px; font-size: .8rem; }
+    .ll-ann-toast-x { font-size: 1.1rem; padding: 0 4px; }
     .ll-ann-modal { padding: 1.2rem 1rem 1rem; }
     .ll-ann-modal-head { gap: 8px; padding-right: 34px; }
     .ll-ann-filters { margin-left: 0; }
