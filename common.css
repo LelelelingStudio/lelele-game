@@ -2233,3 +2233,50 @@ html.dark-mode .beta-chip { background: rgba(245, 158, 11, .22); color: #fcd34d;
     .ll-ann-tabs { order: 3; width: 100%; }
     .ll-ann-tab { flex: 1; justify-content: center; }
 }
+
+/* ==================== 移动端工具栏紧凑化（2026-12-08） ====================
+   问题：窄屏（434px 实测）下顶部工具栏折成 6 行、占高 505px，首屏几乎看不到游戏；
+   .tag-nav 折成 4 行占 144px；各按钮宽度参差（63/87/90/118px）显得凌乱。
+   方案：≤600px 轻压，≤480px 把筛选/标签改成横向单行滚动、字号下调，并让卡片等高。 */
+@media (max-width: 600px) {
+    body .top-bar { padding: 8px 0 6px; gap: 6px; }
+    body .right-actions { gap: 5px; }
+    body .right-actions .action-btn,
+    body .right-actions .lang-btn { font-size: 12px; padding: 5px 11px; }
+    body .tag-nav {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; max-height: 44px;
+    }
+    body .tag-nav::-webkit-scrollbar { display: none; }
+    body .tag-nav > * { flex: 0 0 auto; }
+    body .tag-nav-wrapper { height: auto; max-height: 46px; overflow: hidden; }
+}
+
+@media (max-width: 480px) {
+    body .top-bar { padding: 6px 0 4px; gap: 4px; }
+    body .top-bar-row,
+    body .nav-search-row,
+    body .right-actions { gap: 4px; }
+    body .right-actions .action-btn,
+    body .right-actions .lang-btn,
+    body .right-actions a,
+    body .right-actions button {
+        font-size: 11px; padding: 4px 9px; line-height: 1.25;
+        min-height: 0; height: auto; border-radius: 999px;
+    }
+    body .type-nav,
+    body .controls-inline {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; max-width: 100%;
+    }
+    body .type-nav::-webkit-scrollbar,
+    body .controls-inline::-webkit-scrollbar { display: none; }
+    body .type-nav > *,
+    body .controls-inline > * { flex: 0 0 auto; }
+    body .type-btn { font-size: 12px; padding: 6px 12px; }
+    body .tag-nav { max-height: 40px; }
+    /* 卡片等高：名字单行/双行混排时不再一高一矮 */
+    body .games-grid { align-items: stretch; }
+    body .game-card { height: 100%; }
+    body .game-card .game-name { min-height: 34px; }
+}

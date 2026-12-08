@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v1.97 —— 移动端工具栏紧凑化：窄屏下顶部工具栏原本折成 6 行（实测 434px 宽占 505px 高），
+ *   .tag-nav 折 4 行占 144px，按钮宽度参差；现 ≤480px 改为横向单行滚动 + 字号下调，
+ *   并让 .game-card 等高（消除单双行名字造成的一高一矮）。
+ *   改了 common.css 字节，升 CACHE_NAME。
  * ★ v1.96 —— 接入 GEO（生成式引擎优化）：新增 /zh/g、/en/g 共 98 个静态快照页
  *   （由 tools/build_game_pages.py 从 game/data 生成，canonical 指回详情页，head 内 JS
  *   即跳详情页）；新增 llms.txt、llms-zh.txt、credits.html；robots.txt 显式放行 AI 爬虫；
@@ -295,7 +299,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v1.96';
+const CACHE_NAME = 'lelele-pwa-v1.97';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
