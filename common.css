@@ -2280,3 +2280,18 @@ html.dark-mode .beta-chip { background: rgba(245, 158, 11, .22); color: #fcd34d;
     body .game-card { height: 100%; }
     body .game-card .game-name { min-height: 34px; }
 }
+
+/* 移动端标签/按钮禁止文字折行：横向滚动靠位移，不靠把「#休闲」压成两行 */
+@media (max-width: 600px) {
+    body .tag-nav > *,
+    body .tag-nav > * *,
+    body .type-nav > *,
+    body .controls-inline > *,
+    body .right-actions .action-btn,
+    body .right-actions .lang-btn,
+    body .right-actions a,
+    body .right-actions button {
+        white-space: nowrap;
+        word-break: keep-all;
+    }
+}
