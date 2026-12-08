@@ -2317,6 +2317,6 @@ html.dark-mode .beta-chip { background: rgba(245, 158, 11, .22); color: #fcd34d;
 @media (hover: none) { .card-play { opacity: 1; transform: none; } }
 html.dark-mode .card-play { background: #6366f1; }
 @media (max-width: 480px) {
-    body .card-play { width: 34px; height: 34px; font-size: .74rem; right: 4px; bottom: 4px; }
-    body .game-card .game-author { padding-right: 30px; }
+    body .card-play { width: 32px; height: 32px; font-size: .7rem; right: 5px; bottom: 5px; }
+    body .game-card .game-author { padding-right: 28px; }
 }
