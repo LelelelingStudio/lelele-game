@@ -2295,3 +2295,28 @@ html.dark-mode .beta-chip { background: rgba(245, 158, 11, .22); color: #fcd34d;
         word-break: keep-all;
     }
 }
+
+/* ==================== 卡片悬浮 ▶ 直接开始（2026-12-08） ====================
+   点卡片还是弹预览；点这个圆钮一步进 play.html 游戏容器，省掉详情页。
+   桌面 hover / 键盘聚焦才浮现，触屏设备常驻（用户要求移动端常驻）。 */
+.card-play {
+    position: absolute; right: 6px; bottom: 6px; z-index: 3;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    padding-left: 2px; border-radius: 50%;
+    background: rgba(79, 70, 229, .95); color: #fff;
+    font-size: .7rem; line-height: 1; text-decoration: none;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, .38);
+    opacity: 0; transform: scale(.85);
+    transition: opacity .18s, transform .18s, background .18s;
+}
+.game-card:hover .card-play,
+.game-card:focus-within .card-play { opacity: 1; transform: scale(1); }
+.card-play:hover { background: #4338ca; }
+.card-play:focus-visible { outline: 2px solid #4338ca; outline-offset: 2px; }
+@media (hover: none) { .card-play { opacity: 1; transform: none; } }
+html.dark-mode .card-play { background: #6366f1; }
+@media (max-width: 480px) {
+    body .card-play { width: 34px; height: 34px; font-size: .74rem; right: 4px; bottom: 4px; }
+    body .game-card .game-author { padding-right: 30px; }
+}

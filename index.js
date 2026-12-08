@@ -712,11 +712,13 @@ function renderGameCard(item, isEn, showAuthor) {
     const iconG = Object.assign({}, g, { icon: g.icon || fallbackIcon });
     // 真实 <a href>：不执行 JS 的爬虫沿它走到 /zh/g、/en/g 的静态快照页；
     // 人类点击时由 card.onclick 的 preventDefault 拦下，仍然打开预览弹窗。
-    const langPrefix = (document.documentElement.getAttribute('data-lang') === 'en') ? '/en/g/' : '/zh/g/';
+    const langIsEn = document.documentElement.getAttribute('data-lang') === 'en';
+    const langPrefix = langIsEn ? '/en/g/' : '/zh/g/';
     card.innerHTML = `
         <a class="card-static-link" href="${langPrefix}${encodeURIComponent(g.id)}.html" tabindex="-1" aria-hidden="true"></a>
         <button type="button" class="card-watch${marked ? ' marked' : ''}" data-watch-id="${escapeHtml(g.id)}" aria-label="${marked ? '移出想玩清单' : '加入想玩清单'}" title="${marked ? '移出想玩清单' : '加入想玩清单'}">${marked ? '🔖' : '📌'}</button>
         <a class="card-discuss" href="game.html?id=${encodeURIComponent(g.id)}&to=forum" aria-label="去讨论这款游戏" title="去讨论这款游戏">💬</a>
+        <a class="card-play" href="/play.html?id=${encodeURIComponent(g.id)}&lang=${langIsEn ? 'en' : 'zh'}" aria-label="直接开始游戏" title="直接开始游戏">▶</a>
         ${coverMediaHtml(iconG, 'game-icon game-icon-cover')}
         ${trialBadgeHtml(g)}${updateBetaBadgeHtml(g)}
         <div class="game-name">${finalHtmlName}</div>
@@ -727,6 +729,12 @@ function renderGameCard(item, isEn, showAuthor) {
     if (discussEntry) {
         discussEntry.addEventListener('click', (e) => { e.stopPropagation(); });
         discussEntry.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); });
+    }
+    // ▶ 直接开始：绕过详情页一步进游戏容器；同样不能触发卡片的预览弹窗
+    const playEntry = card.querySelector('.card-play');
+    if (playEntry) {
+        playEntry.addEventListener('click', (e) => { e.stopPropagation(); });
+        playEntry.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); });
     }
     const watchBtn = card.querySelector('.card-watch');
     watchBtn.addEventListener('click', (e) => {
