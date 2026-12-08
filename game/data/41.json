@@ -16,8 +16,8 @@
     "https://gamepic.surge.sh/lelelegamesaltlinechinese1.lsfp"
   ],
   "videos": [],
-  "description_zh": "游戏内部查看",
-  "description_en": "inside the game",
+  "description_zh": "SaltLine 的简体中文汉化版。原作 Felix Rieseberg，界面与游戏内文字由了了了游完成中文化，玩法与原版一致。",
+  "description_en": "Simplified Chinese localization of SaltLine. Original game by Felix Rieseberg; the UI and in-game text are localized by LeleleGame, gameplay unchanged.",
   "updateLog_zh": [
     {
       "content": "1",
@@ -32,8 +32,8 @@
       "version": "v1.0.0"
     }
   ],
-  "summary": "了了了游汉化 SaltLine FPS游戏，非原创",
-  "summary_en": "Chinese version SaltLine by LeleleGame",
+  "summary": "原作 Felix Rieseberg，了了了游汉化",
+  "summary_en": "Original by Felix Rieseberg; Chinese localization by LeleleGame",
   "authorName": "了了了岭工作室",
   "legal_urls": {
     "eula": "",
@@ -41,5 +41,7 @@
     "terms": ""
   },
   "cover": "https://gamepic.surge.sh/lelelegamechinesesaltline1.lsfp",
-  "coverFallback": true
+  "coverFallback": true,
+  "origin_name": "Felix Rieseberg",
+  "origin_url": "https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp"
 }
