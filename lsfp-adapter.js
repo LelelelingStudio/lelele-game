@@ -19,7 +19,7 @@
 
     var DECODER_URL = '/lsfp.js';
     var TIMEOUT_MS = 8000;
-    var MAX_CONCURRENCY = 2;
+    var MAX_CONCURRENCY = 4;
     var LSFP_RE = /\.lsfp(?=[?#]|$)/i;
     var IMG_EXT_RE = /\.(png|jpe?g|webp|gif|bmp|avif)$/i;
     var FALLBACK_EXTS = ['.png', '.PNG', '.jpg', '.jpeg'];
@@ -298,7 +298,46 @@
     // - 成功解码（blob:/data:）→ 显示图片
     // - 解码失败：默认露 emoji；若 data-cover-fallback="1"（如 id1/id2）→ 接受 resolve 的 http 旧图
     // - 超过 COVER_TIMEOUT_MS 仍未完成 → 直接露 emoji（太慢不等）
-    var COVER_TIMEOUT_MS = 2500;
+    //   注意：计时从调用开始，首页一次挂几十张时要排在队列里等，所以给到 8s；
+    //   同时用 IntersectionObserver 只水合进入视口附近的封面，避免一次性全排进队列。
+    var COVER_TIMEOUT_MS = 8000;
+    var coverIo = null;
+
+    function ensureCoverIo() {
+        if (coverIo || typeof IntersectionObserver !== 'function') return;
+        coverIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                coverIo.unobserve(e.target);
+                hydrateOneCover(e.target);
+            });
+        }, { rootMargin: '300px 0px' });
+    }
+
+    function hydrateOneCover(img) {
+        var url = img.getAttribute('data-cover-lsfp');
+        var allowFallback = img.getAttribute('data-cover-fallback') === '1';
+        var settled = false;
+        function fail() { if (settled) return; settled = true; img.style.display = 'none'; }
+        function ok(finalUrl) {
+            if (settled) return;
+            settled = true;
+            img.removeAttribute('data-cover-lsfp');
+            img.onload = function () { img.style.display = ''; };
+            img.onerror = fail;
+            img.src = finalUrl;
+        }
+        var timer = setTimeout(fail, COVER_TIMEOUT_MS); // 太慢 → 露 emoji
+        if (!url || typeof resolve !== 'function') { clearTimeout(timer); fail(); return; }
+        resolve(url).then(function (finalUrl) {
+            clearTimeout(timer);
+            var u = String(finalUrl || '');
+            if (/^(blob:|data:)/i.test(u)) { ok(u); return; }                    // 解码成功
+            if (allowFallback && /^https?:\/\//i.test(u)) { ok(u); return; }     // 特例：允许 png 回退
+            fail();
+        }).catch(function () { clearTimeout(timer); fail(); });
+    }
+
     function hydrateGameCovers(root) {
         var scope = root || document;
         if (!scope || !scope.querySelectorAll) return;
@@ -306,27 +345,12 @@
         Array.prototype.forEach.call(list, function (img) {
             if (img.getAttribute('data-cover-done')) return;
             img.setAttribute('data-cover-done', '1');
-            var url = img.getAttribute('data-cover-lsfp');
-            var allowFallback = img.getAttribute('data-cover-fallback') === '1';
-            var settled = false;
-            function fail() { if (settled) return; settled = true; img.style.display = 'none'; }
-            function ok(finalUrl) {
-                if (settled) return;
-                settled = true;
-                img.removeAttribute('data-cover-lsfp');
-                img.onload = function () { img.style.display = ''; };
-                img.onerror = fail;
-                img.src = finalUrl;
+            if (typeof IntersectionObserver === 'function') {
+                ensureCoverIo();
+                coverIo.observe(img);   // 进入视口附近才解码
+            } else {
+                hydrateOneCover(img);
             }
-            var timer = setTimeout(fail, COVER_TIMEOUT_MS); // 太慢 → 露 emoji
-            if (!url || typeof resolve !== 'function') { clearTimeout(timer); fail(); return; }
-            resolve(url).then(function (finalUrl) {
-                clearTimeout(timer);
-                var u = String(finalUrl || '');
-                if (/^(blob:|data:)/i.test(u)) { ok(u); return; }                    // 解码成功
-                if (allowFallback && /^https?:\/\//i.test(u)) { ok(u); return; }     // 特例：允许 png 回退
-                fail();
-            }).catch(function () { clearTimeout(timer); fail(); });
         });
     }
 
@@ -337,6 +361,7 @@
         blobUrls = [];
         resultCache = Object.create(null);
         if (io) { io.disconnect(); io = null; }
+        if (coverIo) { coverIo.disconnect(); coverIo = null; }
     }
 
     window.LeleleLsfp = {

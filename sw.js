@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.05 —— 修首页封面大面积不显示：lsfp-adapter 的封面水合并发上限只有 2、
+ *   超时 2.5s，49 张卡一次性排队 → 除前几张外全部超时退回 emoji（实测 68 个 img
+ *   里 49 个 hidden）。改为 IntersectionObserver 只水合视口附近 + 并发 4 + 超时 8s。
+ *   改了 lsfp-adapter.js 字节，升 CACHE_NAME。
  * ★ v2.03 —— 封面补全 + 修 lsfp 死链：24 个空 cover 里补了 20 个（lsfp 格式，
  *   放在 gamepic.surge.sh），并修掉数据里 30 处写成「xxx.png.lsfp」的坏地址
  *   （gamepic 上的真实文件名没有 .png，导致 12/14/15/16/18/19/20/21/24/25/28/29
@@ -310,7 +314,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.04';
+const CACHE_NAME = 'lelele-pwa-v2.05';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
