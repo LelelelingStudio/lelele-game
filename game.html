@@ -935,7 +935,7 @@
 
         // 横幅点击：有视频则播放视频，否则打开横幅大图
         window.onBannerClick = function() {
-            const banner = currentGameData && currentGameData.banner;
+            const banner = currentGameData && (currentGameData.banner || currentGameData.cover);
             if (!banner) return;
             if (isVideoUrl(banner)) { openVideoLightbox(banner); return; }
             const area = document.getElementById('bannerArea');
@@ -1179,23 +1179,27 @@
             bannerArea.classList.remove('has-video');
             bannerArea.style.backgroundImage = DEFAULT_BANNER_BG;
 
-            if (game.banner) {
+            // 没有 banner 时用封面兜底，避免详情页顶部只剩一个大 emoji
+            const bannerSrc = (typeof game.banner === 'string' && game.banner) ? game.banner
+                            : ((typeof game.cover === 'string' && /^https?:\/\//i.test(game.cover.trim())) ? game.cover.trim() : '');
+
+            if (bannerSrc) {
                 bannerArea.classList.remove('no-image');
                 bannerIcon.style.display = 'none';
                 bannerArea.onclick = onBannerClick;
                 bannerArea.style.cursor = 'pointer';
 
-                if (isDirectVideo(game.banner)) {
+                if (isDirectVideo(bannerSrc)) {
                     // ① 横幅指向视频文件：静音自动循环播放
                     bannerArea.classList.add('has-video');
                     bannerArea.style.backgroundImage = 'none';
-                    bannerVideo.src = game.banner;
+                    bannerVideo.src = bannerSrc;
                     bannerVideo.style.display = 'block';
                     bannerMuteBtn.style.display = 'flex';
                     bannerMuteBtn.textContent = bannerVideo.muted ? '🔇' : '🔊';
                     bannerVideo.play().catch(() => {});
                     bannerArea.setAttribute('title', en ? 'Click to watch video' : '点击观看视频');
-                } else if (isVideoUrl(game.banner)) {
+                } else if (isVideoUrl(bannerSrc)) {
                     // ② 横幅是平台视频链接（B站/YouTube 等）：无法自动播放，降级为图标 + 点击播放
                     bannerArea.classList.remove('has-video');
                     bannerIcon.style.display = 'block';
@@ -1205,19 +1209,19 @@
                     // ③ 普通图片横幅：LSFP 必须先经适配层解析再赋值
                     // （CSS background-image 没有 onerror，直接写 .lsfp 会永远空白）
                     const lsfpApi = window.LeleleLsfp;
-                    const isLsfpBanner = /\.lsfp(?=[?#]|$)/i.test(game.banner || '');
+                    const isLsfpBanner = /\.lsfp(?=[?#]|$)/i.test(bannerSrc);
                     bannerArea.removeAttribute('data-lsfp-hydrated');
                     bannerArea.removeAttribute('data-lsfp-resolved');
                     if (isLsfpBanner && lsfpApi) {
                         bannerArea.style.backgroundImage = DEFAULT_BANNER_BG;
-                        bannerArea.setAttribute('data-lsfp-src', game.banner);
-                        bannerArea.setAttribute('data-lsfp-fallback', lsfpApi.fallbackOf(game.banner) || '');
+                        bannerArea.setAttribute('data-lsfp-src', bannerSrc);
+                        bannerArea.setAttribute('data-lsfp-fallback', lsfpApi.fallbackOf(bannerSrc) || '');
                         bannerArea.setAttribute('data-lsfp-bg', '');
                         lsfpApi.hydrate(bannerArea);
                     } else {
                         // 适配层缺席时直接退到旧图，绝不把 .lsfp 塞进 CSS 背景
                         const fallbackBanner = isLsfpBanner
-                            ? game.banner.replace(/\.lsfp(?=[?#]|$)/i, '') : game.banner;
+                            ? bannerSrc.replace(/\.lsfp(?=[?#]|$)/i, '') : bannerSrc;
                         bannerArea.style.backgroundImage = `url('${escapeHtml(fallbackBanner)}')`;
                         bannerArea.removeAttribute('data-lsfp-src');
                         bannerArea.removeAttribute('data-lsfp-bg');
