@@ -1826,6 +1826,17 @@
                 
                 if (detailRes.ok) {
                     currentGameData = await detailRes.json();
+                    // 详情 JSON 不带封面，封面只存在主表里；补进来供横幅兜底用
+                    if (!currentGameData.cover) {
+                        try {
+                            const mRes = await window.leleleFetch('main_game_data.json', {}, 3000);
+                            if (mRes && mRes.ok) {
+                                const mList = await mRes.json();
+                                const hit = mList.find(g => String(g.id) === String(currentGameId));
+                                if (hit && hit.cover) currentGameData.cover = hit.cover;
+                            }
+                        } catch (e) { /* 补不到就用默认横幅 */ }
+                    }
                     renderGamePage(currentGameData);
                     finishLoad();
                     document.getElementById('loadingState').style.display = 'none';

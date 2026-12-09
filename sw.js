@@ -1,6 +1,8 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.07 —— 补 v2.06 的漏：详情页读 game/data/<id>.json，那份数据里根本没有 cover
+ *   字段（封面只在主表），所以 bannerSrc 还是空。现在加载详情后从主表把 cover 补进对象。
  * ★ v2.06 —— 详情页横幅空缺时用封面兜底（bannerSrc = banner || cover），
  *   原来没有 banner 的游戏顶部只有一大块渐变色加一个 emoji。改了 game.html 字节，升 CACHE_NAME。
  * ★ v2.05 —— 修首页封面大面积不显示：lsfp-adapter 的封面水合并发上限只有 2、
@@ -316,7 +318,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.06';
+const CACHE_NAME = 'lelele-pwa-v2.07';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
