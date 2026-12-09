@@ -154,7 +154,7 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - [Sneaky Little Game · 老六小游戏](https://game.leleleling.site/en/g/29.html): A game with rough graphics but genuinely fun gameplay — give it a try. Just jump over the spikes. Simple, righ
 - [Gunfire Breakout 3D · 枪火突围3D](https://game.leleleling.site/en/g/30.html): Survive to earn coins. Defeat enemies for coins and outlast the gunfire.
 - [Explore the Realm](https://game.leleleling.site/en/g/31.html): Use WASD or arrow keys to move. Collect six flora relics and explore the world.
-- [3D Warehouse District · 集装箱特区](https://game.leleleling.site/en/g/32.html): Inside the Game
+- [3D Warehouse District · 集装箱特区](https://game.leleleling.site/en/g/32.html): A first-person 3D shooter set in a container warehouse district. Hold off wave after wave of zombies: left-cli
 - [2048](https://game.leleleling.site/en/g/33.html): The classic number puzzle. Slide tiles with arrow keys; matching numbers merge - reach 2048!
 - [Astray · 迷宫冒险](https://game.leleleling.site/en/g/34.html): A 3D WebGL maze game built with Three.js and Box2D. Roll your ball through the maze to the goal.
 - [Paper Minecraft · 纸片我的世界](https://game.leleleling.site/en/g/35.html): A classic 2D sandbox survival game: mine, craft and build in your own blocky world (TurboWarp build of a commu
@@ -163,8 +163,8 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - [Hextris · 六边形消除](https://game.leleleling.site/en/g/38.html): A hexagonal puzzle: blocks fall toward the center - rotate the hexagon to match and clear colors.
 - [T-Rex Runner · 小恐龙跑酷](https://game.leleleling.site/en/g/39.html): The classic Chrome offline dinosaur game, standalone. Jump over cacti and dodge pterodactyls.
 - [Tower Building Game · 搭塔游戏](https://game.leleleling.site/en/g/40.html): A Canvas tower-stacking game. Drop blocks precisely and build as tall as you can.
-- [Chinese version SaltLine by LeleleGame · 了了了游汉化 SaltLine FPS游戏](https://game.leleleling.site/en/g/41.html): inside the game
-- [SaltLine](https://game.leleleling.site/en/g/42.html): In the game
+- [Chinese version SaltLine by LeleleGame · 了了了游汉化 SaltLine FPS游戏](https://game.leleleling.site/en/g/41.html): Simplified Chinese localization of SaltLine. Original game by Felix Rieseberg; the UI and in-game text are loc
+- [SaltLine](https://game.leleleling.site/en/g/42.html): A web shooter by Felix Rieseberg packed into a single HTML file. Enemies close in from every direction, so sur
 - [Sudoku · 数独](https://game.leleleling.site/en/g/43.html): A Sudoku game by Leleleling Studio featuring classic, mini and mega boards, plus puzzle variants. Play daily c
 - [Chess · 国际象棋](https://game.leleleling.site/en/g/44.html): A chess game by Leleleling Studio with local two-player, computer and online modes. Online play connects oppon
 - [Square Survival · 方格生存](https://game.leleleling.site/en/g/45.html): Survive! Stay alive in a voxel world and keep upgrading your gear.

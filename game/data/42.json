@@ -16,8 +16,8 @@
     "https://gamepic.surge.sh/ninisaltline1.lsfp"
   ],
   "videos": [],
-  "description_zh": "游戏内部",
-  "description_en": "In the game",
+  "description_zh": "Felix Rieseberg 用单个 HTML 文件做的网页射击游戏，整个游戏塞进一个文件里，打开就能玩。敌人会从四面八方围上来，考验走位和开火节奏。",
+  "description_en": "A web shooter by Felix Rieseberg packed into a single HTML file. Enemies close in from every direction, so survival comes down to movement and firing rhythm.",
   "updateLog_zh": [
     {
       "content": "1",

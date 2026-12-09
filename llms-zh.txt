@@ -44,7 +44,7 @@ English version: https://game.leleleling.site/llms.txt
 - [老六小游戏](https://game.leleleling.site/zh/g/29.html): 一款画风不太好，但是非常好玩的游戏，可以试试。 简简单单地跳过尖刺，真的有这么简单吗？ 共 10 个单元、50 个关卡，支持二段跳。
 - [枪火突围3D](https://game.leleleling.site/zh/g/30.html): 存活获得金币。 击败敌人获得金币，在枪火中撑到最后。
 - [Explore the Realm](https://game.leleleling.site/zh/g/31.html): Use WASD or arrow keys to move. Collect six flora relics and explore the world.
-- [集装箱特区](https://game.leleleling.site/zh/g/32.html): 进入游戏查看
+- [集装箱特区](https://game.leleleling.site/zh/g/32.html): 第一人称 3D 射击，你要在集装箱仓库区里顶住一波接一波的僵尸。左键开枪、右键扔手榴弹，v2.0 的手榴弹伤害更高，清场更快。
 - [2048](https://game.leleleling.site/zh/g/33.html): 经典数字合成游戏。用方向键滑动方块，相同数字相遇会合并，目标是合成 2048。
 - [迷宫冒险](https://game.leleleling.site/zh/g/34.html): 基于 Three.js 与 Box2D 的 3D 迷宫滚球游戏，控制小球穿过迷宫抵达终点。
 - [纸片我的世界](https://game.leleleling.site/zh/g/35.html): 经典的 2D 沙盒生存游戏，采矿、建造、合成，探索属于你的方块世界。（社区开源项目的 TurboWarp 打包版）
@@ -53,8 +53,8 @@ English version: https://game.leleleling.site/llms.txt
 - [六边形消除](https://game.leleleling.site/zh/g/38.html):  hexagonal 拼图：方块向中心坠落，旋转六边形让同色方块相连消除。
 - [小恐龙跑酷](https://game.leleleling.site/zh/g/39.html): 经典 Chrome 断网小恐龙游戏的独立版，跳过仙人掌、躲过翼龙。
 - [搭塔游戏](https://game.leleleling.site/zh/g/40.html): 基于 Canvas 的搭塔小游戏，精准落块，把塔盖得越高越好。
-- [了了了游汉化 SaltLine FPS游戏](https://game.leleleling.site/zh/g/41.html): 游戏内部查看
-- [SaltLine](https://game.leleleling.site/zh/g/42.html): 游戏内部
+- [了了了游汉化 SaltLine FPS游戏](https://game.leleleling.site/zh/g/41.html): SaltLine 的简体中文汉化版。原作 Felix Rieseberg，界面与游戏内文字由了了了游完成中文化，玩法与原版一致。
+- [SaltLine](https://game.leleleling.site/zh/g/42.html): Felix Rieseberg 用单个 HTML 文件做的网页射击游戏，整个游戏塞进一个文件里，打开就能玩。敌人会从四面八方围上来，考验走位和开火节奏。
 - [数独](https://game.leleleling.site/zh/g/43.html): 了了了岭工作室制作的数独游戏，提供经典数独、迷你与大型棋盘及多种变体。可挑战每日谜题、限时模式，也可查看游戏统计。
 - [国际象棋](https://game.leleleling.site/zh/g/44.html): 了了了岭工作室制作的国际象棋游戏，支持本地双人对弈、人机对弈和在线对弈。在线模式通过双方交换连接信令建立连接。
 - [方格生存](https://game.leleleling.site/zh/g/45.html): 活着！！！ 在方格世界里生存下来，并不断升级自己的装备。

@@ -17,8 +17,8 @@
     "https://gamepic.surge.sh/zombieapolocase1.lsfp https://gamepic.surge.sh/zombieapolocase2.lsfp https://gamepic.surge.sh/zombieapolocase3.lsfp"
   ],
   "videos": [],
-  "description_zh": "进入游戏查看",
-  "description_en": "Inside the Game",
+  "description_zh": "第一人称 3D 射击，你要在集装箱仓库区里顶住一波接一波的僵尸。左键开枪、右键扔手榴弹，v2.0 的手榴弹伤害更高，清场更快。",
+  "description_en": "A first-person 3D shooter set in a container warehouse district. Hold off wave after wave of zombies: left-click to fire, right-click to throw grenades, which hit much harder in v2.0.",
   "updateLog_zh": [
     {
       "content": "v2.0大更新! 增加手榴弹, 让僵尸死的更快! 右键来发射.",
