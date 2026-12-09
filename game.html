@@ -1180,8 +1180,11 @@
             bannerArea.style.backgroundImage = DEFAULT_BANNER_BG;
 
             // 没有 banner 时用封面兜底，避免详情页顶部只剩一个大 emoji
+            const useCoverBanner = !(typeof game.banner === 'string' && game.banner);
             const bannerSrc = (typeof game.banner === 'string' && game.banner) ? game.banner
                             : ((typeof game.cover === 'string' && /^https?:\/\//i.test(game.cover.trim())) ? game.cover.trim() : '');
+            // 封面多是方图/竖图，横幅是 2.7:1 的扁条，cover 铺满后居中会把标题切掉，略往上取景
+            bannerArea.style.backgroundPosition = useCoverBanner ? 'center 35%' : 'center center';
 
             if (bannerSrc) {
                 bannerArea.classList.remove('no-image');
