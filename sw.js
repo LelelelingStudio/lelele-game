@@ -1,6 +1,11 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.09 —— 无效 id 兜底（4.11.3）：game.html 在 id 不存在/已下架时不再停在一张
+ *   静态错误文案，改成 common.js 新增的 LeleleNotFound：提示 + 7 秒倒计时 + 随机跳转。
+ *   顺手补上 play.html 里一个悬空的 `.catch`（只有属性访问、没有处理函数），
+ *   原来播放器加载失败时是整页空白、连报错都没有。改了 common.js / common.css /
+ *   game.html / play.html 字节，升 CACHE_NAME。
  * ★ v2.07 —— 补 v2.06 的漏：详情页读 game/data/<id>.json，那份数据里根本没有 cover
  *   字段（封面只在主表），所以 bannerSrc 还是空。现在加载详情后从主表把 cover 补进对象。
  * ★ v2.06 —— 详情页横幅空缺时用封面兜底（bannerSrc = banner || cover），
@@ -318,7 +323,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.08';
+const CACHE_NAME = 'lelele-pwa-v2.09';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
