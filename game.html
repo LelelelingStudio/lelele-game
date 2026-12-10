@@ -1802,7 +1802,7 @@
                     showLoadDiagnosis(currentGameId);
                 } else {
                     stopLoadTick();
-                    showError((isEn() ? 'Missing game ID parameter. URL: ' : '缺少游戏 ID 参数。当前链接：') + window.location.href);
+                    showNotFound('');
                     return;
                 }
             }
@@ -1882,11 +1882,29 @@
                     }
                 }
 
-                showError(isEn() ? 'Game not found or removed.' : '该游戏不存在或已被下架。');
+                                showNotFound();
             } catch (e) {
                 console.error('加载失败:', e);
                 showError(isEn() ? 'Network error, please try again later.' : '网络或数据加载失败，请稍后重试。');
             }
+        }
+
+        // 无效 id / 已下架：走统一兜底页（7 秒倒计时 + 随机跳转），见 plan 第六节
+        function showNotFound(id) {
+            stopLoadTick();
+            if (window.LelelePager) window.LelelePager.unmount();
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('gameCard').style.display = 'none';
+            setLegalRailVisible(false);
+            if (window.LeleleNotFound) {
+                window.LeleleNotFound.show({
+                    container: document.getElementById('errorState'),
+                    currentId: (id === undefined ? currentGameId : id),
+                    mode: 'detail'
+                });
+                return;
+            }
+            showError(isEn() ? 'Game not found or removed.' : '该游戏不存在或已被下架。');
         }
 
         function showError(msg) {

@@ -780,7 +780,11 @@
   }
 
   function loadGame() {
-    if (!gameId) { showMsg(isEn() ? 'Missing ?id= parameter.' : '缺少 ?id= 参数。'); return; }
+    if (!gameId) {
+      if (window.LeleleNotFound) window.LeleleNotFound.show({ container: $('msgBox'), currentId: '', mode: 'play' });
+      else showMsg(isEn() ? 'Missing ?id= parameter.' : '缺少 ?id= 参数。');
+      return;
+    }
     fetchJSON('/main_game_data.json?t=' + Date.now())
       .then(function (list) {
         _catalogCache = Array.isArray(list) ? list : [];
@@ -799,7 +803,18 @@
         }
         startPlay();
       })
-      .catch
+      .catch(function (err) {
+        var msg = String((err && err.message) || '');
+        if (/not found|No playable URL/i.test(msg)) {
+          if (window.LeleleNotFound) {
+            window.LeleleNotFound.show({ container: $('msgBox'), currentId: gameId, mode: 'play' });
+            return;
+          }
+          showMsg(isEn() ? 'Game not found or removed.' : '该游戏不存在或已被下架。');
+          return;
+        }
+        showMsg(isEn() ? 'Failed to load. Please try again later.' : '加载失败，请稍后重试。');
+      });
   }
 
   // ===== 播放器工具：倍速 / 截图（仅同源游戏；跨域 iframe 不可控，直接隐藏）=====

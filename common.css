@@ -2326,3 +2326,38 @@ html.dark-mode .card-play { background: #6366f1; }
     body .card-play { width: 32px; height: 32px; font-size: .7rem; right: 5px; bottom: 5px; }
     body .game-card .game-author { padding-right: 28px; }
 }
+
+/* ===== 无效 id 兜底（plan 第六节）：不存在/已下架 + 7 秒倒计时 + 随机跳转 ===== */
+.nf-wrap { display: flex; justify-content: center; padding: 48px 16px 64px; }
+.nf-card {
+    width: 100%; max-width: 460px; text-align: center;
+    padding: 36px 26px 30px; border-radius: 24px;
+    border: 1px solid var(--card-border); background: var(--card-bg);
+    box-shadow: 0 18px 46px rgba(15, 23, 42, .08);
+}
+.nf-emoji { font-size: 2.6rem; line-height: 1; margin-bottom: 14px; }
+.nf-title { font-size: 1.18rem; margin: 0 0 10px; color: var(--text-main); }
+.nf-desc { font-size: .9rem; color: var(--text-muted); margin: 0 0 18px; line-height: 1.7; }
+.nf-count { font-size: .82rem; color: var(--text-muted); margin-bottom: 22px; }
+.nf-num {
+    display: inline-block; min-width: 2ch; text-align: right;
+    font-size: 1.7rem; font-weight: 700; color: var(--primary);
+    font-variant-numeric: tabular-nums; margin-right: 6px;
+}
+.nf-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.nf-go {
+    padding: 11px 22px; border-radius: 999px; border: 0;
+    background: var(--primary); color: #fff; font-size: .9rem;
+    font-family: inherit; cursor: pointer; transition: background .18s;
+}
+.nf-go:hover { background: #4338ca; }
+.nf-home {
+    padding: 11px 18px; border-radius: 999px;
+    border: 1px solid var(--card-border); color: var(--text-main);
+    text-decoration: none; font-size: .86rem;
+}
+html.dark-mode .nf-card { box-shadow: 0 18px 46px rgba(0, 0, 0, .4); }
+@media (max-width: 480px) {
+    .nf-card { padding: 28px 18px 24px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .nf-go { transition: none; } }

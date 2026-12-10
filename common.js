@@ -2543,3 +2543,131 @@ function leleleOnReady(fn) {
         (document.body || document.documentElement).appendChild(s);
     } catch (e) { /* 接入失败不影响页面本身 */ }
 })();
+
+/* ===== 无效 id 兜底（plan 第六节）：提示 + 7 秒倒计时 + 随机跳转 =====
+ * 数据里找不到这个 id，或该条目已下架时调用：
+ *   LeleleNotFound.show({ container, currentId, mode: 'detail' | 'play' })
+ * 目标从主列表现场随机取（排除当前 id、排除没有 url 的条目），语言跟随当前界面。
+ * 同一会话连续两次兜底说明目标页本身有问题，直接降到静态详情页，避免来回跳。
+ */
+(function () {
+    'use strict';
+    if (window.LeleleNotFound) return;
+
+    var WAIT_SECONDS = 7;
+    var TRIES_KEY = 'lelele:nf-tries';
+
+    function isEnPage() {
+        return (document.documentElement.getAttribute('data-lang') || 'zh') === 'en';
+    }
+
+    function candidates(list, excludeId, needUrl) {
+        return (list || []).filter(function (g) {
+            if (!g || g.id === undefined || g.id === null || String(g.id) === '') return false;
+            if (String(g.id) === String(excludeId)) return false;
+            if (needUrl && !(typeof g.url === 'string' && g.url.trim())) return false;
+            return true;
+        });
+    }
+
+    function targetUrl(game, mode, en) {
+        var id = encodeURIComponent(String(game.id));
+        if (mode === 'snapshot') return '/' + (en ? 'en' : 'zh') + '/g/' + id + '.html';
+        if (mode === 'play') return '/play.html?id=' + id + (en ? '&lang=en' : '');
+        return '/game.html?id=' + id + (en ? '&lang=en' : '');
+    }
+
+    function loadList() {
+        if (typeof window.leleleFetch === 'function') {
+            return window.leleleFetch('main_game_data.json', {}, 6000)
+                .then(function (r) { return r.ok ? r.json() : []; })
+                .catch(function () { return []; });
+        }
+        return fetch('main_game_data.json?t=' + Date.now())
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .catch(function () { return []; });
+    }
+
+    function make(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined) n.textContent = text;
+        return n;
+    }
+
+    window.LeleleNotFound = {
+        show: function (opts) {
+            opts = opts || {};
+            var en = isEnPage();
+            var box = opts.container || document.getElementById('errorState') || document.body;
+            var mode = opts.mode === 'play' ? 'play' : 'detail';
+
+            var tries = 0;
+            try {
+                tries = Number(sessionStorage.getItem(TRIES_KEY)) || 0;
+                sessionStorage.setItem(TRIES_KEY, String(tries + 1));
+            } catch (e) { /* 隐私模式：不计数 */ }
+            if (tries >= 2) mode = 'snapshot';
+
+            loadList().then(function (list) {
+                var pool = candidates(list, opts.currentId, mode === 'play');
+                if (!pool.length && mode === 'play') pool = candidates(list, opts.currentId, false);
+                var game = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+                var goUrl = game ? targetUrl(game, mode, en) : '/index.html';
+                var gameName = game ? (en ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en)) : '';
+
+                box.className = 'error-state';
+                box.style.display = 'block';
+                box.innerHTML = '';
+                box.setAttribute('role', 'status');
+
+                var wrap = make('div', 'nf-wrap');
+                var card = make('div', 'nf-card');
+
+                card.appendChild(make('div', 'nf-emoji', '🧭'));
+                card.appendChild(make('h2', 'nf-title', en
+                    ? 'This game does not exist or has been removed.'
+                    : '这个游戏不存在或已下架'));
+                card.appendChild(make('p', 'nf-desc', game
+                    ? (en ? 'You can try another one right away.' : '换一款玩吧，站里还有很多。')
+                    : (en ? 'Taking you back to the home page.' : '正在带你回到首页。')));
+
+                var count = make('div', 'nf-count');
+                var num = make('span', 'nf-num', String(WAIT_SECONDS));
+                count.appendChild(num);
+                count.appendChild(document.createTextNode(en ? 's · auto-jumping to ' + (gameName || 'home') : ' 秒后自动前往' + (game ? '《' + gameName + '》' : '首页')));
+                card.appendChild(count);
+
+                var actions = make('div', 'nf-actions');
+                var goBtn = make('button', 'nf-go', en ? 'Go now' : '立即前往');
+                goBtn.type = 'button';
+                var homeLink = make('a', 'nf-home', en ? 'Back to home' : '返回首页');
+                homeLink.href = '/index.html';
+                actions.appendChild(goBtn);
+                actions.appendChild(homeLink);
+                card.appendChild(actions);
+
+                wrap.appendChild(card);
+                box.appendChild(wrap);
+
+                document.title = (en ? 'Game not found' : '游戏不存在') + ' · ' + (en ? 'Lelele Game' : '了了了游');
+
+                var left = WAIT_SECONDS;
+                var timer = setInterval(function () {
+                    left -= 1;
+                    if (left <= 0) {
+                        clearInterval(timer);
+                        window.location.replace(goUrl);
+                        return;
+                    }
+                    num.textContent = String(left);
+                }, 1000);
+
+                goBtn.addEventListener('click', function () {
+                    clearInterval(timer);
+                    window.location.replace(goUrl);
+                });
+            });
+        }
+    };
+})();
