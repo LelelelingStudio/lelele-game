@@ -2,8 +2,8 @@
   {
     "version": "4.11.3",
     "date": "2026-12-10",
-    "content_zh": "打不开的链接不再一片空白。游戏不存在或已下架时，会显示一张提示页：说明原因、7 秒倒计时、一个「立即前往」按钮，到点自动随机带你去玩另一款现存游戏；语言跟着当前界面走，连续两次兜底则直接落到该游戏的静态详情页，避免来回跳。",
-    "content_en": "Dead links no longer go blank. If a game does not exist or has been removed, you now get a notice page: what happened, a 7-second countdown and a \"Go now\" button, then an automatic jump to another game that still exists. Language follows the interface, and a second fallback in the same session lands on the game's static detail page instead of bouncing around."
+    "content_zh": "打不开的链接不再一片空白。游戏不存在或已下架时，会显示一张提示页：一颗会晃的骰子、一圈慢慢退完的 7 秒倒计时，加上「立即前往」按钮。到点随机带你去玩一款现存游戏——不提前告诉你是哪款，让骰子决定；语言跟着当前界面走，连续两次兜底则直接落到静态详情页，避免来回跳。",
+    "content_en": "Dead links no longer go blank. If a game does not exist or has been removed, you now get a notice page: a wobbling dice, a 7-second ring counting down, and a \"Go now\" button. When it hits zero you are taken to a random game that still exists — we won't spoil which one, let the dice decide. Language follows the interface, and a second fallback in the same session lands on the static detail page instead of bouncing around."
   },
   {
     "version": "4.11.2",

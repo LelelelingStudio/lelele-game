@@ -2614,7 +2614,6 @@ function leleleOnReady(fn) {
                 if (!pool.length && mode === 'play') pool = candidates(list, opts.currentId, false);
                 var game = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
                 var goUrl = game ? targetUrl(game, mode, en) : '/index.html';
-                var gameName = game ? (en ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en)) : '';
 
                 box.className = 'error-state';
                 box.style.display = 'block';
@@ -2624,19 +2623,23 @@ function leleleOnReady(fn) {
                 var wrap = make('div', 'nf-wrap');
                 var card = make('div', 'nf-card');
 
-                card.appendChild(make('div', 'nf-emoji', '🧭'));
+                card.appendChild(make('div', 'nf-emoji', '🎲'));
                 card.appendChild(make('h2', 'nf-title', en
                     ? 'This game does not exist or has been removed.'
                     : '这个游戏不存在或已下架'));
                 card.appendChild(make('p', 'nf-desc', game
-                    ? (en ? 'You can try another one right away.' : '换一款玩吧，站里还有很多。')
+                    ? (en ? 'Let the dice decide — another one is on the way.' : '让骰子决定吧，带你去下一款。')
                     : (en ? 'Taking you back to the home page.' : '正在带你回到首页。')));
 
-                var count = make('div', 'nf-count');
+                // 圆环倒计时：一秒退一格，不剧透会落到哪一款
+                var ring = make('div', 'nf-ring');
                 var num = make('span', 'nf-num', String(WAIT_SECONDS));
-                count.appendChild(num);
-                count.appendChild(document.createTextNode(en ? 's · auto-jumping to ' + (gameName || 'home') : ' 秒后自动前往' + (game ? '《' + gameName + '》' : '首页')));
-                card.appendChild(count);
+                ring.appendChild(num);
+                ring.style.setProperty('--p', '100');
+                card.appendChild(ring);
+                card.appendChild(make('div', 'nf-count', en
+                    ? 's · picking a random game for you'
+                    : '秒后随机带你去玩一款游戏'));
 
                 var actions = make('div', 'nf-actions');
                 var goBtn = make('button', 'nf-go', en ? 'Go now' : '立即前往');
@@ -2661,6 +2664,7 @@ function leleleOnReady(fn) {
                         return;
                     }
                     num.textContent = String(left);
+                    ring.style.setProperty('--p', String(Math.round(left / WAIT_SECONDS * 100)));
                 }, 1000);
 
                 goBtn.addEventListener('click', function () {

@@ -178,6 +178,45 @@
     .dots i { width:9px; height:9px; }
     .url { font-size:11px; }
   }
+  /* ===== 无效 id 兜底面板（本页不引 common.css，样式自带一份） ===== */
+  .nf-card {
+    position: relative; overflow: hidden; max-width: 440px; padding: 28px 22px; text-align: center;
+    animation: nf-pop .42s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  .nf-card::before {
+    content: ''; position: absolute; left: -20%; right: -20%; top: -60%; height: 130%;
+    background: radial-gradient(closest-side, rgba(79,70,229,.16), transparent 72%);
+    pointer-events: none; animation: nf-glow 6.5s ease-in-out infinite;
+  }
+  .nf-emoji { display: inline-block; font-size: 2.2rem; margin-bottom: 8px; animation: nf-dice 3.2s ease-in-out infinite; }
+  .nf-title { font-size: 1.02rem; font-weight: 600; color: #1e293b; margin-bottom: 8px; }
+  .nf-desc { font-size: 13px; color: #64748b; margin-bottom: 16px; }
+  .nf-ring {
+    position: relative; width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: conic-gradient(#4f46e5 calc(var(--p, 100) * 1%), rgba(148,163,184,.22) 0);
+  }
+  .nf-ring::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }
+  .nf-num { position: relative; font-size: 1.4rem; font-weight: 700; color: #4f46e5; font-variant-numeric: tabular-nums; }
+  .nf-count { font-size: 13px; color: #64748b; margin-bottom: 16px; }
+  .nf-go {
+    padding: 10px 22px; border: 0; border-radius: 999px; background: #4f46e5; color: #fff;
+    font-size: 14px; font-family: inherit; cursor: pointer; margin-right: 8px;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .nf-go:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(79,70,229,.3); }
+  .nf-home {
+    display: inline-block; padding: 10px 16px; border: 1px solid #e2e8f0; border-radius: 999px;
+    color: #334155; font-size: 13px; text-decoration: none; transition: transform .18s;
+  }
+  .nf-home:hover { transform: translateY(-2px); }
+  @keyframes nf-pop { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes nf-glow { 0%,100% { transform: translate(-6%,-4%) scale(1); opacity: .75; } 50% { transform: translate(6%,5%) scale(1.12); opacity: 1; } }
+  @keyframes nf-dice { 0%,100% { transform: rotate(-8deg) translateY(0); } 25% { transform: rotate(10deg) translateY(-5px); } 50% { transform: rotate(-4deg) translateY(0); } 75% { transform: rotate(6deg) translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .nf-card, .nf-emoji, .nf-card::before { animation: none; }
+    .nf-go, .nf-home { transition: none; }
+  }
 </style>
 <style>
   /* 公测锁定页（未中签） */
@@ -821,46 +860,55 @@
     });
     var pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
     var go = pick ? '/game.html?id=' + encodeURIComponent(String(pick.id)) + (en ? '&lang=en' : '') : '/index.html';
-    var name = pick ? (en ? (pick.name_en || pick.name_zh) : (pick.name_zh || pick.name_en)) : '';
 
     var b = $('msgBox');
     b.style.display = 'flex';
     b.innerHTML = '';
 
     var card = document.createElement('div');
-    card.style.cssText = 'max-width:440px;padding:26px 20px;text-align:center;line-height:1.7;';
+    card.className = 'nf-card';
 
     var emo = document.createElement('div');
-    emo.textContent = '🧭';
-    emo.style.cssText = 'font-size:2.2rem;margin-bottom:10px;';
+    emo.className = 'nf-emoji';
+    emo.textContent = '🎲';
     card.appendChild(emo);
 
     var title = document.createElement('div');
+    title.className = 'nf-title';
     title.textContent = en ? 'This game does not exist or has been removed.' : '这个游戏不存在或已下架';
-    title.style.cssText = 'font-size:1.02rem;font-weight:600;color:#1e293b;margin-bottom:8px;';
     card.appendChild(title);
 
-    var count = document.createElement('div');
-    count.style.cssText = 'font-size:13px;color:#64748b;margin-bottom:18px;';
+    var desc = document.createElement('div');
+    desc.className = 'nf-desc';
+    desc.textContent = pick
+      ? (en ? 'Let the dice decide — another one is on the way.' : '让骰子决定吧，带你去下一款。')
+      : (en ? 'Taking you back to the home page.' : '正在带你回到首页。');
+    card.appendChild(desc);
+
+    var ring = document.createElement('div');
+    ring.className = 'nf-ring';
+    ring.style.setProperty('--p', '100');
     var num = document.createElement('span');
+    num.className = 'nf-num';
     num.textContent = '7';
-    num.style.cssText = 'display:inline-block;min-width:2ch;text-align:right;font-size:1.5rem;font-weight:700;color:#4f46e5;font-variant-numeric:tabular-nums;margin-right:4px;';
-    count.appendChild(num);
-    count.appendChild(document.createTextNode(en
-      ? 's · auto-jumping to ' + (name || 'home')
-      : ' 秒后自动前往' + (pick ? '《' + name + '》' : '首页')));
+    ring.appendChild(num);
+    card.appendChild(ring);
+
+    var count = document.createElement('div');
+    count.className = 'nf-count';
+    count.textContent = en ? 's · picking a random game for you' : '秒后随机带你去玩一款游戏';
     card.appendChild(count);
 
     var goBtn = document.createElement('button');
     goBtn.type = 'button';
+    goBtn.className = 'nf-go';
     goBtn.textContent = en ? 'Go now' : '立即前往';
-    goBtn.style.cssText = 'padding:10px 22px;border:0;border-radius:999px;background:#4f46e5;color:#fff;font-size:14px;font-family:inherit;cursor:pointer;margin-right:8px;';
     card.appendChild(goBtn);
 
     var home = document.createElement('a');
+    home.className = 'nf-home';
     home.href = '/index.html';
     home.textContent = en ? 'Back to home' : '返回首页';
-    home.style.cssText = 'display:inline-block;padding:10px 16px;border:1px solid #e2e8f0;border-radius:999px;color:#334155;font-size:13px;text-decoration:none;';
     card.appendChild(home);
 
     b.appendChild(card);
@@ -870,6 +918,7 @@
       left -= 1;
       if (left <= 0) { clearInterval(timer); window.location.replace(go); return; }
       num.textContent = String(left);
+      ring.style.setProperty('--p', String(Math.round(left / 7 * 100)));
     }, 1000);
     goBtn.addEventListener('click', function () { clearInterval(timer); window.location.replace(go); });
   }
