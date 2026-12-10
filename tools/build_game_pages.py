@@ -394,7 +394,7 @@ English version: {SITE}/llms.txt
 - 平台：桌面与手机浏览器，可安装为 PWA
 - 语言：简体中文与英文
 - 任何人都可以投稿，所有投稿都会经过审核后上架
-- 联系邮箱：leleleling@2980.com
+- 联系邮箱：team@game.leleleling.site
 """
     open(os.path.join(ROOT, "llms-zh.txt"), "w", encoding="utf-8").write(llms_zh)
     print("llms.txt / llms-zh.txt 已重建")

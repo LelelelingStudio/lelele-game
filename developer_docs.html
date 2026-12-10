@@ -492,7 +492,7 @@
         <pre><code>^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$</code></pre>
         <p>再把主站 <code>https://game.leleleling.site</code> 单独加入白名单。切勿使用 <code>Access-Control-Allow-Origin: *</code> 配合凭据请求。</p>
 
-        <p><strong>② 专属域名怎么拿。</strong>投稿审核通过后，平台会为 C 形态游戏分配专属部署域名（形如 <code>https://&lt;slug&gt;-game.leleleling.site</code>），用于承载前端页面。该域名由平台统一管理，不可自行仿冒或挪作他用；需要开通或变更时，在你后台的投稿条目里提交申请，或发邮件至 <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a>。当前处于过渡阶段：首批 C 形态可先用你自有域名部署前端，专属域名由运维就位后再切换。</p>
+        <p><strong>② 专属域名怎么拿。</strong>投稿审核通过后，平台会为 C 形态游戏分配专属部署域名（形如 <code>https://&lt;slug&gt;-game.leleleling.site</code>），用于承载前端页面。该域名由平台统一管理，不可自行仿冒或挪作他用；需要开通或变更时，在你后台的投稿条目里提交申请，或发邮件至 <a href="mailto:team@game.leleleling.site" class="legal-link">team@game.leleleling.site</a>。当前处于过渡阶段：首批 C 形态可先用你自有域名部署前端，专属域名由运维就位后再切换。</p>
 
         <p><strong>③ 自查。</strong>上线前在平台播放器里打开游戏，调用 <code>LeleleSDK.backend.checkCors()</code>（规划别名 <code>LG.backend.checkCors()</code>，随带后端能力同步提供），它会逐一探测两个来源是否被正确放行并返回结果。未通过的不予通过审核。</p>
 
@@ -556,7 +556,7 @@ export default {
         <p>A: 您的数据会实时更新，图表默认展示近 30 天的趋势。</p>
 
         <p><strong>Q: 我该怎么下架游戏？</strong></p>
-        <p>A: 您可以在后台注销账号，或者发送邮件至 <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a> 申请下架特定游戏。下架后 30 天内，我们将停止对该游戏的新增使用。</p>
+        <p>A: 您可以在后台注销账号，或者发送邮件至 <a href="mailto:team@game.leleleling.site" class="legal-link">team@game.leleleling.site</a> 申请下架特定游戏。下架后 30 天内，我们将停止对该游戏的新增使用。</p>
 
         <p><strong>Q: 我在本地用 127.0.0.1 / localhost 调试带后端的游戏，接口报 CORS 错误，是不是坏了？</strong></p>
         <p>A: 这是预期行为。后端白名单只允许 <code>game.leleleling.site</code> 与平台专属域名族，本地来源不在其中。调试时请把前端放到平台域名下（或用 Hosts / 代理把本地请求伪装成允许的来源），不要为了本地调试把线上后端改成 <code>*</code>。</p>
@@ -716,7 +716,7 @@ export default {
         <pre><code>^https:\/\/(?:(?:pages?|games?)-[a-z0-9-]+|[a-z0-9-]+-(?:pages?|games?))\.leleleling\.site$</code></pre>
         <p>Add the main site <code>https://game.leleleling.site</code> to the allowlist separately. Never use <code>Access-Control-Allow-Origin: *</code> together with credentialed requests.</p>
 
-        <p><strong>② Getting a dedicated domain.</strong> After approval, the Platform assigns form C games a dedicated deployment domain (e.g. <code>https://&lt;slug&gt;-game.leleleling.site</code>) to host the front end. It is Platform-managed; do not impersonate or repurpose it. To activate or change it, file a request in your Dashboard submission entry or email <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a>. During the transition period, early form C games may host the front end on your own domain and switch once operations are ready.</p>
+        <p><strong>② Getting a dedicated domain.</strong> After approval, the Platform assigns form C games a dedicated deployment domain (e.g. <code>https://&lt;slug&gt;-game.leleleling.site</code>) to host the front end. It is Platform-managed; do not impersonate or repurpose it. To activate or change it, file a request in your Dashboard submission entry or email <a href="mailto:team@game.leleleling.site" class="legal-link">team@game.leleleling.site</a>. During the transition period, early form C games may host the front end on your own domain and switch once operations are ready.</p>
 
         <p><strong>③ Self-check.</strong> Before going live, open the game in the Platform player and call <code>LeleleSDK.backend.checkCors()</code> (planned alias <code>LG.backend.checkCors()</code>, shipped with the backend capability), which probes both origins and reports the result. Failures will not be approved.</p>
 
@@ -780,7 +780,7 @@ export default {
         <p>A: Data updates in real-time. The chart shows the last 30 days by default.</p>
 
         <p><strong>Q: How do I take down my game?</strong></p>
-        <p>A: You can delete your account in the Dashboard, or email <a href="mailto:leleleling@2980.com" class="legal-link">leleleling@2980.com</a> to request removal of a specific game. We will cease new use of the game within 30 days of removal.</p>
+        <p>A: You can delete your account in the Dashboard, or email <a href="mailto:team@game.leleleling.site" class="legal-link">team@game.leleleling.site</a> to request removal of a specific game. We will cease new use of the game within 30 days of removal.</p>
 
         <p><strong>Q: I'm debugging a backend game on 127.0.0.1 / localhost and get a CORS error — is it broken?</strong></p>
         <p>A: That is expected. The backend allowlist only contains <code>game.leleleling.site</code> and the Platform's dedicated domain family; local origins are not included. For debugging, host the front end under a Platform domain (or use a Hosts entry / proxy so local requests appear as an allowed origin). Do not relax the production backend to <code>*</code> just for local debugging.</p>

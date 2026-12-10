@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.4",
+    "date": "2026-12-10",
+    "content_zh": "站内对外联系邮箱统一换成 team@game.leleleling.site。此前联系我们、版权投诉、用户协议、隐私政策、开发者文档、游戏守则和致谢页里混着旧邮箱，现在统一成一个业务信箱：投稿、反馈、侵权投诉、数据权利请求都发这里即可。发信前记得在标题写上事由和游戏名，处理更快。",
+    "content_en": "One contact address across the site: team@game.leleleling.site. Contact us, copyright complaints, the user agreement, privacy policy, developer docs, the game rules and the credits page used to mix in an older mailbox; they now all point to the same business inbox, so submissions, feedback, takedown notices and data-rights requests can go to one place. Put the subject and the game name in your subject line and it gets handled faster."
+  },
+  {
     "version": "4.11.3",
     "date": "2026-12-10",
     "content_zh": "打不开的链接不再一片空白。游戏不存在或已下架时，会显示一张提示页：一颗会晃的骰子、一圈慢慢退完的 7 秒倒计时，加上「立即前往」按钮。到点随机带你去玩一款现存游戏——不提前告诉你是哪款，让骰子决定；语言跟着当前界面走，连续两次兜底则直接落到静态详情页，避免来回跳。",

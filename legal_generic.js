@@ -76,7 +76,7 @@
                     {
                         heading: '第六条 · 联系与争议',
                         paragraphs: [
-                            '涉及本平台展示与导航服务、以及官方游戏内容、运营或数据的意见，可联系 leleleling@2980.com；涉及第三方游戏内容、运营或数据的争议，请直接联系该游戏的开发者。',
+                            '涉及本平台展示与导航服务、以及官方游戏内容、运营或数据的意见，可联系 team@game.leleleling.site；涉及第三方游戏内容、运营或数据的争议，请直接联系该游戏的开发者。',
                             '本协议的解释与适用以适用法律法规为准；争议应首先友好协商解决。'
                         ]
                     }
@@ -106,7 +106,7 @@
                         heading: '第三条 · 游戏的数据处理',
                         paragraphs: [
                             '官方游戏由本平台直接开发与运营，运行于本站范围内，仅处理维持浏览体验所必需的最少信息（如语言偏好、收藏记录），不设置独立账号体系，具体见本平台《隐私政策》。第三方游戏由其开发者独立提供并运行，可能收集设备标识、浏览记录、Cookie、账号或支付相关信息，收集范围、用途、保存期限与第三方共享情况均由该开发者决定，并在其自身隐私政策中说明。',
-                            '对于第三方游戏，本平台不托管其代码，不接收、不存储、不分析其产生的任何用户数据，也无法代为行使删除、导出或更正等权利，相关请求请直接向该游戏开发者提出；官方游戏的数据权利请求可向 leleleling@2980.com 提出。'
+                            '对于第三方游戏，本平台不托管其代码，不接收、不存储、不分析其产生的任何用户数据，也无法代为行使删除、导出或更正等权利，相关请求请直接向该游戏开发者提出；官方游戏的数据权利请求可向 team@game.leleleling.site 提出。'
                         ]
                     },
                     {
@@ -124,7 +124,7 @@
                     {
                         heading: '第六条 · 更新与联系',
                         paragraphs: [
-                            '本政策可因合规要求更新，更新后于本页面公布。有关本平台自身信息处理的疑问，可联系 leleleling@2980.com。'
+                            '本政策可因合规要求更新，更新后于本页面公布。有关本平台自身信息处理的疑问，可联系 team@game.leleleling.site。'
                         ]
                     }
                 ]
@@ -224,7 +224,7 @@
                     {
                         heading: '6. Contact and Disputes',
                         paragraphs: [
-                            'For matters concerning the Platform\'s display and navigation service or an Official Game\'s content, operation or data, contact leleleling@2980.com. For disputes about a third-party game, please contact its developer directly.',
+                            'For matters concerning the Platform\'s display and navigation service or an Official Game\'s content, operation or data, contact team@game.leleleling.site. For disputes about a third-party game, please contact its developer directly.',
                             'This Agreement is governed by applicable law; disputes should first be resolved amicably.'
                         ]
                     }
@@ -254,7 +254,7 @@
                         heading: '3. Data Processing by Games',
                         paragraphs: [
                             'Official Games are developed and operated by the Platform and run within this site; they process only the minimum information necessary for browsing (such as language preference and favourites), have no separate account system, and are covered by the Platform\'s Privacy Policy. A third-party game is provided and operated independently by its developer and may collect device identifiers, browsing records, cookies, account or payment data; the scope, purpose, retention and sharing of such data are determined by that developer and described in its own privacy policy.',
-                            'For a third-party game, the Platform does not host its code and does not receive, store or analyse any user data it generates, nor can it act on deletion, export or correction requests; please direct those to the developer. Data-rights requests concerning an Official Game may be sent to leleleling@2980.com.'
+                            'For a third-party game, the Platform does not host its code and does not receive, store or analyse any user data it generates, nor can it act on deletion, export or correction requests; please direct those to the developer. Data-rights requests concerning an Official Game may be sent to team@game.leleleling.site.'
                         ]
                     },
                     {
@@ -272,7 +272,7 @@
                     {
                         heading: '6. Updates and Contact',
                         paragraphs: [
-                            'This Policy may be updated for compliance reasons; updates are published on this page. Questions about the Platform\'s own data handling may be sent to leleleling@2980.com.'
+                            'This Policy may be updated for compliance reasons; updates are published on this page. Questions about the Platform\'s own data handling may be sent to team@game.leleleling.site.'
                         ]
                     }
                 ]
