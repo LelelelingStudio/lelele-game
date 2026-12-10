@@ -1895,6 +1895,9 @@
             if (window.LelelePager) window.LelelePager.unmount();
             document.getElementById('loadingState').style.display = 'none';
             document.getElementById('gameCard').style.display = 'none';
+            // 游戏都不存在了，底下的讨论区没有意义，一并收起来
+            var forum = document.querySelector('section.forum-section');
+            if (forum) forum.style.display = 'none';
             setLegalRailVisible(false);
             if (window.LeleleNotFound) {
                 window.LeleleNotFound.show({
