@@ -781,8 +781,7 @@
 
   function loadGame() {
     if (!gameId) {
-      if (window.LeleleNotFound) window.LeleleNotFound.show({ container: $('msgBox'), currentId: '', mode: 'play' });
-      else showMsg(isEn() ? 'Missing ?id= parameter.' : '缺少 ?id= 参数。');
+      nfRedirect([], '');
       return;
     }
     fetchJSON('/main_game_data.json?t=' + Date.now())
@@ -806,15 +805,73 @@
       .catch(function (err) {
         var msg = String((err && err.message) || '');
         if (/not found|No playable URL/i.test(msg)) {
-          if (window.LeleleNotFound) {
-            window.LeleleNotFound.show({ container: $('msgBox'), currentId: gameId, mode: 'play' });
-            return;
-          }
-          showMsg(isEn() ? 'Game not found or removed.' : '该游戏不存在或已被下架。');
+          nfRedirect(_catalogCache, gameId);
           return;
         }
         showMsg(isEn() ? 'Failed to load. Please try again later.' : '加载失败，请稍后重试。');
       });
+  }
+
+  // 播放页不引 common.js，兜底自己来：提示 + 7 秒倒计时，再落到随机游戏的详情页。
+  // （随机跳另一款 play.html 会来回空转，所以直接给详情页 —— 也就是 plan 第六节的退化路径）
+  function nfRedirect(list, currentId) {
+    var en = isEn();
+    var pool = (list || []).filter(function (g) {
+      return g && g.id != null && String(g.id) !== String(currentId);
+    });
+    var pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    var go = pick ? '/game.html?id=' + encodeURIComponent(String(pick.id)) + (en ? '&lang=en' : '') : '/index.html';
+    var name = pick ? (en ? (pick.name_en || pick.name_zh) : (pick.name_zh || pick.name_en)) : '';
+
+    var b = $('msgBox');
+    b.style.display = 'flex';
+    b.innerHTML = '';
+
+    var card = document.createElement('div');
+    card.style.cssText = 'max-width:440px;padding:26px 20px;text-align:center;line-height:1.7;';
+
+    var emo = document.createElement('div');
+    emo.textContent = '🧭';
+    emo.style.cssText = 'font-size:2.2rem;margin-bottom:10px;';
+    card.appendChild(emo);
+
+    var title = document.createElement('div');
+    title.textContent = en ? 'This game does not exist or has been removed.' : '这个游戏不存在或已下架';
+    title.style.cssText = 'font-size:1.02rem;font-weight:600;color:#1e293b;margin-bottom:8px;';
+    card.appendChild(title);
+
+    var count = document.createElement('div');
+    count.style.cssText = 'font-size:13px;color:#64748b;margin-bottom:18px;';
+    var num = document.createElement('span');
+    num.textContent = '7';
+    num.style.cssText = 'display:inline-block;min-width:2ch;text-align:right;font-size:1.5rem;font-weight:700;color:#4f46e5;font-variant-numeric:tabular-nums;margin-right:4px;';
+    count.appendChild(num);
+    count.appendChild(document.createTextNode(en
+      ? 's · auto-jumping to ' + (name || 'home')
+      : ' 秒后自动前往' + (pick ? '《' + name + '》' : '首页')));
+    card.appendChild(count);
+
+    var goBtn = document.createElement('button');
+    goBtn.type = 'button';
+    goBtn.textContent = en ? 'Go now' : '立即前往';
+    goBtn.style.cssText = 'padding:10px 22px;border:0;border-radius:999px;background:#4f46e5;color:#fff;font-size:14px;font-family:inherit;cursor:pointer;margin-right:8px;';
+    card.appendChild(goBtn);
+
+    var home = document.createElement('a');
+    home.href = '/index.html';
+    home.textContent = en ? 'Back to home' : '返回首页';
+    home.style.cssText = 'display:inline-block;padding:10px 16px;border:1px solid #e2e8f0;border-radius:999px;color:#334155;font-size:13px;text-decoration:none;';
+    card.appendChild(home);
+
+    b.appendChild(card);
+
+    var left = 7;
+    var timer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) { clearInterval(timer); window.location.replace(go); return; }
+      num.textContent = String(left);
+    }, 1000);
+    goBtn.addEventListener('click', function () { clearInterval(timer); window.location.replace(go); });
   }
 
   // ===== 播放器工具：倍速 / 截图（仅同源游戏；跨域 iframe 不可控，直接隐藏）=====

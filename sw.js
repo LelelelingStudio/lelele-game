@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.11 —— 播放页兜底补齐：play.html 不引 common.js，拿不到 LeleleNotFound，
+ *   所以在页内自带一份 nfRedirect（提示 + 7 秒倒计时 → 随机游戏的详情页）。
+ *   改了 play.html 字节，升 CACHE_NAME。
  * ★ v2.10 —— 无效 id 兜底页收尾：兜底时把底部的游戏讨论区一并收起（游戏都不存在，
  *   留个讨论区没意义）。改了 game.html 字节，升 CACHE_NAME。
  * ★ v2.09 —— 无效 id 兜底（4.11.3）：game.html 在 id 不存在/已下架时不再停在一张
@@ -325,7 +328,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.10';
+const CACHE_NAME = 'lelele-pwa-v2.11';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
