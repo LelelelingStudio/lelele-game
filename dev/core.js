@@ -788,7 +788,7 @@
         var mb = (size / 1024 / 1024).toFixed(1);
         modal(T('投稿包超过 10 MB', 'Package exceeds 10 MB'),
             '<p>' + T('这个包是 ', 'This package is ') + mb + ' MB' + T('，超过了上传上限。', ', over the upload limit.') + '</p>' +
-            '<p>' + T('请把代码包和这份说明直接发到 <b>leleleling@2980.com</b>，标题写「[更新] 游戏名 版本号」。', 'Email the code archive and this note to <b>leleleling@2980.com</b> with the subject "[Update] Game name version".') + '</p>' +
+            '<p>' + T('请把代码包和这份说明直接发到 <b>team@game.leleleling.site</b>，标题写「[更新] 游戏名 版本号」。', 'Email the code archive and this note to <b>team@game.leleleling.site</b> with the subject "[Update] Game name version".') + '</p>' +
             '<div class="dev-modal-foot">' +
             '<button type="button" class="dev-btn" id="btn-copy-mail">' + T('复制邮件内容', 'Copy email text') + '</button>' +
             '<button type="button" class="dev-btn primary" data-close="1">' + T('知道了', 'Got it') + '</button>' +

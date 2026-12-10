@@ -53,6 +53,6 @@ Andy Huang · Kevin Liao · Jonathan · Wheat · Emolingo games · Zanie · Jere
 
 ## 五、联系方式
 
-授权咨询、侵权举报、下架请求：**leleleling@2980.com**
+授权咨询、侵权举报、下架请求：**team@game.leleleling.site**
 
 我们承诺在收到有效通知后 7 个工作日内响应。

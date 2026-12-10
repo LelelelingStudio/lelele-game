@@ -1,6 +1,11 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.14 —— 站内对外联系邮箱统一换成 team@game.leleleling.site：about / copyright /
+ *   credits / terms / user_agreement / privacy / developer_docs / game_rules(5.3.1) /
+ *   legal_generic.js 等页面里的 leleleling@2980.com 全部替换。改了这批 HTML 与 JS 字节，
+ *   升 CACHE_NAME。
+ *
  * ★ v2.13 —— 兜底页修数字被盖住：圆环内层白圈（::after）没有 z-index，把倒计时数字
  *   整个盖住了，线上截到的是个空圆环。补层级并改文案。改了 common.js / common.css /
  *   play.html 字节，升 CACHE_NAME。
@@ -334,7 +339,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.13';
+const CACHE_NAME = 'lelele-pwa-v2.14';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
