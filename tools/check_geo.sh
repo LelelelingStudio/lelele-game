@@ -77,7 +77,21 @@ for b in GPTBot OAI-SearchBot ClaudeBot PerplexityBot Google-Extended; do
 done
 
 echo "== 8. 缓存版本 =="
-grep -q "lelele-pwa-v1.96" sw.js && ok "sw.js = v1.96" || bad "sw.js 未升版本"
+# 不再写死版本号：从 sw.js 现读，线上模式再和线上比一次。
+# 写死会让「升了版本反而报错、退回旧版才通过」，这种自检比没有更坏。
+LOCAL_SW=$(grep -o "lelele-pwa-v[0-9][0-9.]*" sw.js | head -1)
+if [ -z "$LOCAL_SW" ]; then
+  bad "sw.js 里找不到 CACHE_NAME 版本号"
+elif [ "${1:-}" = "--online" ]; then
+  REMOTE_SW=$(curl -s --max-time 15 "$SITE/sw.js" | grep -o "lelele-pwa-v[0-9][0-9.]*" | head -1)
+  if [ -n "$REMOTE_SW" ] && [ "$LOCAL_SW" = "$REMOTE_SW" ]; then
+    ok "sw.js 本地与线上一致 $LOCAL_SW"
+  else
+    bad "sw.js 本地 ${LOCAL_SW:-空} ≠ 线上 ${REMOTE_SW:-空}，可能还没生效"
+  fi
+else
+  ok "sw.js 当前 ${LOCAL_SW}（上线后跑 --online 比对线上）"
+fi
 
 if [ "${1:-}" = "--online" ]; then
   echo "== 9. 线上抓取对比（模拟 AI 爬虫） =="
