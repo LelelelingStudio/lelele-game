@@ -2638,8 +2638,8 @@ function leleleOnReady(fn) {
                 ring.style.setProperty('--p', '100');
                 card.appendChild(ring);
                 card.appendChild(make('div', 'nf-count', en
-                    ? 's · picking a random game for you'
-                    : '秒后随机带你去玩一款游戏'));
+                    ? 'Counting down, then a random game — no spoilers.'
+                    : '倒计时结束后，随机带你去玩一款游戏'));
 
                 var actions = make('div', 'nf-actions');
                 var goBtn = make('button', 'nf-go', en ? 'Go now' : '立即前往');

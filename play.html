@@ -196,8 +196,8 @@
     display: grid; place-items: center;
     background: conic-gradient(#4f46e5 calc(var(--p, 100) * 1%), rgba(148,163,184,.22) 0);
   }
-  .nf-ring::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }
-  .nf-num { position: relative; font-size: 1.4rem; font-weight: 700; color: #4f46e5; font-variant-numeric: tabular-nums; }
+  .nf-ring::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: #fff; z-index: 0; }
+  .nf-num { position: relative; z-index: 1; font-size: 1.4rem; font-weight: 700; color: #4f46e5; font-variant-numeric: tabular-nums; }
   .nf-count { font-size: 13px; color: #64748b; margin-bottom: 16px; }
   .nf-go {
     padding: 10px 22px; border: 0; border-radius: 999px; background: #4f46e5; color: #fff;
@@ -896,7 +896,7 @@
 
     var count = document.createElement('div');
     count.className = 'nf-count';
-    count.textContent = en ? 's · picking a random game for you' : '秒后随机带你去玩一款游戏';
+    count.textContent = en ? 'Counting down, then a random game — no spoilers.' : '倒计时结束后，随机带你去玩一款游戏';
     card.appendChild(count);
 
     var goBtn = document.createElement('button');

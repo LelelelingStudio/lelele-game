@@ -2357,9 +2357,10 @@ html.dark-mode .card-play { background: #6366f1; }
 }
 .nf-ring::after {
     content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--card-bg);
+    z-index: 0;
 }
 .nf-num {
-    position: relative; font-size: 1.5rem; font-weight: 700; color: var(--primary);
+    position: relative; z-index: 1; font-size: 1.5rem; font-weight: 700; color: var(--primary);
     font-variant-numeric: tabular-nums;
 }
 .nf-count { font-size: .85rem; color: var(--text-muted); margin-bottom: 20px; }
