@@ -950,6 +950,65 @@
     });
   })();
 
+  // ===== 键盘焦点桥（同源游戏）=====
+  // 症状：鼠标能点（挖方块），键盘不能动（人物走不了）。原因是游戏跑在 iframe 里，
+  // Scratch/TurboWarp 只在「它自己那个 document」上收 keydown；canvas 默认不可聚焦，
+  // 点一下画面并不保证焦点进了 iframe，按键就全落在播放页外壳上，游戏收不到。
+  // 做法两层：① 点画面/进全屏后主动 contentWindow.focus()；② 焦点还在外壳时，
+  // 把按键原样转发进 iframe，别让用户按半天没反应。
+  (function bindKeyboardBridge() {
+    var f = $('gameFrame');
+    if (!f) return;
+    var KEY_RE = /^(Arrow(Up|Down|Left|Right)|Space|Enter|Escape|Shift(Left|Right)|Control(Left|Right)|Alt(Left|Right)|Tab|Key[A-Z]|Digit\d|Numpad\d|Backspace)$/;
+
+    function frameFocused() {
+      try { return f.contentDocument && f.contentDocument.hasFocus && f.contentDocument.hasFocus(); }
+      catch (e) { return false; }
+    }
+    function focusFrame() {
+      if (!game || !sameOrigin) return;
+      try { f.contentWindow.focus(); } catch (e) {}
+    }
+    function relay(e) {
+      if (!game || !sameOrigin) return false;
+      if (e.isComposing) return false;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return false;
+      // 没码也没 key 的输入法/组合事件不转
+      if (!KEY_RE.test(e.code || '') && !(e.key && (e.key.length === 1 || KEY_RE.test('Key' + e.key.toUpperCase())))) return false;
+      var w;
+      try { w = f.contentWindow; } catch (err) { return false; }
+      if (!w || !w.document) return false;
+      // 焦点已经在游戏里就不重复派发，否则会一个键算两次
+      if (frameFocused()) return false;
+      focusFrame();
+      try {
+        var ev = new KeyboardEvent(e.type, {
+          key: e.key, code: e.code, location: e.location || 0,
+          bubbles: true, cancelable: true,
+          ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat
+        });
+        // keyCode/which 在构造函数里不可写，Scratch 的一些老积木还要读它
+        try { Object.defineProperty(ev, 'keyCode', { get: function () { return e.keyCode; } }); } catch (e1) {}
+        try { Object.defineProperty(ev, 'which', { get: function () { return e.which || e.keyCode; } }); } catch (e2) {}
+        (w.document.activeElement || w.document.body || w.document).dispatchEvent(ev);
+      } catch (err) {}
+      return true;
+    }
+
+    var stage = document.querySelector('.stage');
+    if (stage) stage.addEventListener('pointerdown', focusFrame, true);
+    f.addEventListener('load', function () { setTimeout(focusFrame, 80); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') return; // Esc 留给播放页自己（关全屏/退出）
+      if (relay(e)) { e.preventDefault(); }
+    }, true);
+    document.addEventListener('keyup', function (e) {
+      if (e.key === 'Escape') return;
+      if (relay(e)) { e.preventDefault(); }
+    }, true);
+  })();
+
   var RATES = [0.5, 1, 1.5, 2];
   var currentRate = 1;
   function toolStorage(key, val) {
