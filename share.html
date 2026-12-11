@@ -225,7 +225,12 @@
             var name = isEn() ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
             setText('shGameName', name || gameNameParam || (isEn() ? 'A game on LeleleGame' : '了了了游的一款游戏'));
 
-            var beta = !!(g.trial && g.trial.status === 'trial');
+            var beta = false;
+            if (g && g.trial && g.trial.status === 'trial') {
+                var _u = g.trial.until ? String(g.trial.until) : '';
+                var _end = _u ? Date.parse(_u.length === 10 ? _u + 'T23:59:59+08:00' : _u) : NaN;
+                beta = !isFinite(_end) || Date.now() <= _end;
+            }
             var iconBox = $('shIcon');
             if (beta) iconBox.classList.add('is-beta');
             iconBox.innerHTML = '<span class="sh-icon-emoji">' + (g.icon || '🎮') + '</span>';

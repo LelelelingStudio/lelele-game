@@ -37,6 +37,11 @@
  *   还修了纸片我的世界（id 35）打不开：.gitignore 曾忽略 assets/project.json，
  *   线上 404 返回 HTML 让游戏 JSON 解析失败，现已纳入版本控制。
  *   改了 main_game_data.json、game/data/*.json、zh|en/g/*.html 字节，升 CACHE_NAME。
+ * ★ v2.15 —— 试用期过期改由前端按 trial.until / beta_until 自己算（静态站没有后端
+ *   会去更新 status，导致 Ant Games 五款到期 4~6 天仍挂「公测中」角标、分享图仍打码、
+ *   仍进不了相似推荐）；雪花从整屏 canvas 每帧重绘改为 CSS 合成层动画，修掉低端机
+ *   上整页持续微闪。改了 index.js / game.html / play.html / share.html / sharecard.js /
+ *   beta.js / common.js / common.css / main_game_data.json，升 CACHE_NAME。
  * ★ v1.99 —— 首页卡片加悬浮 ▶：点它一步进 play.html，点卡片本身仍是预览弹窗。
  *   改了 index.js / common.css，升 CACHE_NAME。
  * ★ v1.98 —— 补 v1.97 的漏洞：tag-chip 只有 39px 宽，「#休闲」被挤成竖排两行。
@@ -339,7 +344,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.14';
+const CACHE_NAME = 'lelele-pwa-v2.15';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

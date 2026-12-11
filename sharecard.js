@@ -69,7 +69,13 @@
 
     var FONT = '-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
 
-    function isBeta(game) { return !!(game && game.trial && game.trial.status === 'trial'); }
+    // 静态站没有后端更新 trial.status，按 until 自己算截止；过期后不再打码
+    function isBeta(game) {
+        if (!game || !game.trial || game.trial.status !== 'trial') return false;
+        if (!game.trial.until) return true;
+        var u = new Date(String(game.trial.until) + 'T23:59:59');
+        return isNaN(u.getTime()) ? true : Date.now() <= u.getTime();
+    }
 
     /* ---------- 画游戏图标：公测时做像素化 + 马赛克 ---------- */
     function drawIcon(ctx, game, th, x, y, size) {

@@ -743,6 +743,16 @@
 
     <script>
         // 兜底：本地保留 escapeHtml，避免 Cloudflare 缓存旧版 common.js 时本页调用未定义函数而整页崩溃
+        // trial 是否仍在有效期：静态站没有后端更新 status，按 until 自行过期，
+        // 与 lgTrialRender 的判定口径一致（until 可能是 YYYY-MM-DD 或完整时间戳）
+        function trialAlive(t) {
+            if (!t || t.status !== 'trial') return false;
+            if (!t.until) return true;
+            var raw = String(t.until);
+            var end = Date.parse(raw.length === 10 ? raw + 'T23:59:59+08:00' : raw);
+            return isFinite(end) ? Date.now() <= end : true;
+        }
+
         function escapeHtml(str) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -1427,7 +1437,7 @@
             const pick = list
                 .filter(g => String(g.id) !== String(me.id))
                 // 公测游戏一律不进推荐：点进去又是一堵墙
-                .filter(g => !(g.trial && g.trial.status === 'trial'))
+                .filter(g => !trialAlive(g.trial))
                 .map(g => {
                     const gt = [].concat((g.tags && g.tags.zh) || [], (g.tags && g.tags.en) || []);
                     const inter = gt.filter(t => myTags.has(t)).length;
@@ -1479,7 +1489,7 @@
             betaGateState = null;
             if (!game) return;
             var trial = await betaResolveTrial(game);
-            if (!trial || trial.status !== 'trial') return;
+            if (!trialAlive(trial)) return;
             if (typeof lgTrialRender === 'function') lgTrialRender(trial);
             // 展示层闸门：beta.js 缺失/加载失败时按"正常可玩"放行（不是访问控制，资源地址本就可直开）
             if (!window.LgBeta || typeof window.LgBeta.evaluate !== 'function') return;
@@ -1964,7 +1974,7 @@
                 const myTags = new Set([].concat((me.tags && me.tags.zh) || [], (me.tags && me.tags.en) || []));
                 // 守则 5.3.0：公测抽签中的游戏不进入相似推荐池（未试中签玩家不得经推荐发现其内容）
                 // 主表只有 beta:1 开关位，完整 trial 在 game/data/<id>.json，两处都判
-                const scored = list.filter(g => String(g.id) !== String(me.id) && !g.beta && !(g.trial && g.trial.status === 'trial')).map(g => {
+                const scored = list.filter(g => String(g.id) !== String(me.id) && !g.beta && !trialAlive(g.trial)).map(g => {
                     const gt = [].concat((g.tags && g.tags.zh) || [], (g.tags && g.tags.en) || []);
                     const inter = gt.filter(t => myTags.has(t)).length;
                     const union = new Set([...myTags, ...gt]).size || 1;

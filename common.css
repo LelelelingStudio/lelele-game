@@ -75,7 +75,9 @@ html.dark-mode body {
     .activity-sticker { display: none; }
 }
 
-#snowfall-canvas {
+/* 雪花层：只用 CSS transform 动画，交给合成器在 GPU 上跑。
+   旧版是整屏 canvas 每帧 clearRect 全屏重绘，低端机 / 集成显卡上会持续微闪。 */
+#snowfall-layer {
     position: fixed;
     top: 0;
     left: 0;
@@ -83,6 +85,25 @@ html.dark-mode body {
     height: 100%;
     pointer-events: none;
     z-index: 9990;
+    overflow: hidden;
+}
+#snowfall-layer .snowflake {
+    position: absolute;
+    top: -12px;
+    display: block;
+    border-radius: 50%;
+    background: #fff;
+    will-change: transform;
+    animation-name: lgSnowDrop;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@keyframes lgSnowDrop {
+    from { transform: translate3d(0, -6vh, 0); }
+    to   { transform: translate3d(var(--drift, 0px), 106vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #snowfall-layer { display: none; }
 }
 
 @media (max-width: 600px) {

@@ -654,24 +654,46 @@ window.renderGames = function() {
     filtered.forEach(item => renderGameCard(item, isEn, false));
 };
 
-// 试用期角标：只信 trial.status（后端给），绝不按日期自己算，避免改系统时间骗过
+// 站点是纯静态托管，没有后端会来更新 trial.status。旧实现只认这个死字段，
+// 导致到期后角标永远摘不掉（Ant Games 五款超期 4~6 天仍显示「公测中」）。
+// 现在改用 until 自己算截止时间；改系统时间最多让角标早停几小时，不涉及任何权限。
+function trialUntilTs(until) {
+    if (!until) return null;
+    var u = new Date(String(until) + 'T23:59:59');
+    return isNaN(u.getTime()) ? null : u.getTime();
+}
+
+// trial 是否仍在有效期内。status 不是 trial 一律 false；没有 until 时按 status 走。
+function trialAlive(t) {
+    if (!t || t.status !== 'trial') return false;
+    var end = trialUntilTs(t.until);
+    return end === null ? true : Date.now() <= end;
+}
+
+// 剩余天数：从 until 算，取代静态 JSON 里根本不存在的 trial.daysLeft
+function trialDaysLeft(t) {
+    var end = t && trialUntilTs(t.until);
+    if (end === null) return null;
+    return Math.max(0, Math.ceil((end - Date.now()) / 86400000));
+}
+
+// 试用期角标
 function trialBadgeHtml(g) {
     var t = g && g.trial;
     if (!t || (t.status !== 'trial' && t.status !== 'expired')) {
-        // 主表为瘦身只带 beta:1 开关（完整 trial 在 game/data/<id>.json）
-        // 开关在就显示基础角标；天数等细节留给详情页用 id.json 的 trial 展示
+        // 主表为瘦身只带 beta:1 开关 + beta_until 截止日（完整 trial 在 game/data/<id>.json）
         if (g && g.beta) {
+            var bend = trialUntilTs(g.beta_until);
+            if (bend !== null && Date.now() > bend) return '';   // 已过期：不再显示角标
             var en0 = document.documentElement.getAttribute('data-lang') === 'en';
             return `<span class="trial-badge" title="${en0 ? 'In trial period' : '试用阶段，规则与功能可能调整'}">🧪 ${en0 ? 'Closed beta' : '公测中'}</span>`;
         }
         return '';
     }
     var isEn = document.documentElement.getAttribute('data-lang') === 'en';
-    if (t.status === 'expired') {
-        return `<span class="trial-badge ended" title="${isEn ? 'Trial has ended' : '测试期已结束'}">🧪 ${isEn ? 'Trial ended' : '测试已结束'}</span>`;
-    }
-    // 剩余天数只用平台下发的 trial.daysLeft（服务端算），绝不拿本地日期减 start —— 改系统时间就能骗过
-    var d = (typeof t.daysLeft === 'number' && isFinite(t.daysLeft)) ? Math.max(0, Math.round(t.daysLeft)) : null;
+    // 已到期：按普通游戏处理，不挂任何角标
+    if (!trialAlive(t)) return '';
+    var d = trialDaysLeft(t);
     var label = (d !== null && d > 0)
         ? (isEn ? 'Closed beta · ' + d + 'd left' : '公测中 · 还剩 ' + d + ' 天')
         : (isEn ? 'Closed beta' : '公测中');

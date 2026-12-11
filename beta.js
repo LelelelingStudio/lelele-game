@@ -247,6 +247,13 @@
     var status = trial && trial.status ? String(trial.status) : '';
     var forced = devOverride();
 
+    // 静态站没有后端更新 trial.status：按 until 自行过期，避免过期后仍走抽签流程
+    if (status === 'trial' && trial.until) {
+      var _raw = String(trial.until);
+      var _end = Date.parse(_raw.length === 10 ? _raw + 'T23:59:59+08:00' : _raw);
+      if (isFinite(_end) && Date.now() > _end) status = 'expired';
+    }
+
     if (status !== 'trial') {
       return Promise.resolve({ state: 'open', status: status || 'none', percent: 100, bucket: null, degraded: false, reason: '', trial: trial });
     }
