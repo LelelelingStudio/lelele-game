@@ -961,10 +961,6 @@
     if (!f) return;
     var KEY_RE = /^(Arrow(Up|Down|Left|Right)|Space|Enter|Escape|Shift(Left|Right)|Control(Left|Right)|Alt(Left|Right)|Tab|Key[A-Z]|Digit\d|Numpad\d|Backspace)$/;
 
-    function frameFocused() {
-      try { return f.contentDocument && f.contentDocument.hasFocus && f.contentDocument.hasFocus(); }
-      catch (e) { return false; }
-    }
     function focusFrame() {
       if (!game || !sameOrigin) return;
       try { f.contentWindow.focus(); } catch (e) {}
@@ -979,8 +975,8 @@
       var w;
       try { w = f.contentWindow; } catch (err) { return false; }
       if (!w || !w.document) return false;
-      // 焦点已经在游戏里就不重复派发，否则会一个键算两次
-      if (frameFocused()) return false;
+      // 不用 hasFocus() 判重：子文档的 hasFocus() 在部分浏览器里恒为 true，
+      // 会把转发直接短路掉。父文档能收到 keydown 本身就说明焦点没在游戏里，转发即可。
       focusFrame();
       try {
         var ev = new KeyboardEvent(e.type, {
