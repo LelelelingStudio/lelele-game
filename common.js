@@ -870,73 +870,41 @@ function leleleOnReady(fn) {
         } catch (e) {}
     }
 
+    // 雪花：改用 CSS 合成层动画。
+    // 旧实现是整屏 fixed canvas，每帧 clearRect 全屏重绘再画点；在低端机 / 集成显卡上
+    // 持续占满合成带宽，表现为整页持续微闪（2017 款 MacBook Air 上尤其明显）。
+    // 现在只挂一层 pointer-events:none 的容器，每片雪花是纯 transform 动画，
+    // 由合成器在 GPU 上跑，不占主线程，也没有逐帧全屏清屏。
     function initSnowfall() {
-        if (document.getElementById('snowfall-canvas')) return;
-        const canvas = document.createElement('canvas');
-        canvas.id = 'snowfall-canvas';
-        document.body.appendChild(canvas);
-        
-        const ctx = canvas.getContext('2d');
-        // 性能：雪花是「整屏 fixed 覆盖层」，每帧都会触发全屏合成。原来 100 片 60fps
-        // 在低端机/集成显卡上持续吃绘制带宽（表现为滚动发涩）。
-        // 现改为：片数减半、限制到 ~30fps、页面不可见时直接停帧。
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-        const snowflakes = [];
-        const maxSnowflakes = window.innerWidth < 768 ? 24 : 56; 
-        
-        for (let i = 0; i < maxSnowflakes; i++) {
-            snowflakes.push({
-                x: Math.random() * width, y: Math.random() * height,
-                r: Math.random() * 3 + 1, d: Math.random() * maxSnowflakes,
-                speedY: Math.random() * 1 + 0.5, speedX: Math.random() * 1 - 0.5
-            });
-        }
-        
-        function draw() {
-            ctx.clearRect(0, 0, width, height);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-            ctx.beginPath();
-            for (let i = 0; i < maxSnowflakes; i++) {
-                const f = snowflakes[i];
-                ctx.moveTo(f.x, f.y);
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
-            }
-            ctx.fill();
-            update();
-        }
-        
-        let angle = 0;
-        function update() {
-            angle += 0.01;
-            for (let i = 0; i < maxSnowflakes; i++) {
-                const f = snowflakes[i];
-                f.y += Math.cos(angle + f.d) + f.speedY;
-                f.x += Math.sin(angle) * 1.5 + f.speedX;
-                if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
-                if (f.x > width) f.x = 0;
-                if (f.x < 0) f.x = width;
-            }
-        }
-        
-        // ~30fps（33ms 节流）：观感几乎不变，整屏重绘次数砍一半
-        let lastPaint = 0;
-        function loop(ts) {
-            requestAnimationFrame(loop);
-            if (document.hidden) return;              // 切到后台标签页就停
-            if (ts - lastPaint < 33) return;
-            lastPaint = ts;
-            draw();
-        }
-        requestAnimationFrame(loop);
+        if (document.getElementById('snowfall-layer')) return;
+        // 系统开了「减少动效」就不画
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        } catch (e) {}
+        // 兜底：SW 缓存里可能还留着旧版 canvas 节点，一并清掉
+        var staleCanvas = document.getElementById('snowfall-canvas');
+        if (staleCanvas) staleCanvas.remove();
 
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-        document.addEventListener('visibilitychange', function () {
-            if (!document.hidden) lastPaint = 0;
-        });
+        var layer = document.createElement('div');
+        layer.id = 'snowfall-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        var count = window.innerWidth < 768 ? 16 : 34;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < count; i++) {
+            var f = document.createElement('i');
+            f.className = 'snowflake';
+            var size = (1.5 + Math.random() * 2.5).toFixed(1);
+            f.style.width = size + 'px';
+            f.style.height = size + 'px';
+            f.style.left = (Math.random() * 100).toFixed(2) + '%';
+            f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+            f.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
+            f.style.animationDelay = '-' + (Math.random() * 18).toFixed(1) + 's';
+            f.style.setProperty('--drift', ((Math.random() * 2 - 1) * 30).toFixed(0) + 'px');
+            frag.appendChild(f);
+        }
+        layer.appendChild(frag);
+        document.body.appendChild(layer);
     }
 
     // ==================== Footer 注入逻辑 ====================
