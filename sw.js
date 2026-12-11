@@ -37,6 +37,11 @@
  *   还修了纸片我的世界（id 35）打不开：.gitignore 曾忽略 assets/project.json，
  *   线上 404 返回 HTML 让游戏 JSON 解析失败，现已纳入版本控制。
  *   改了 main_game_data.json、game/data/*.json、zh|en/g/*.html 字节，升 CACHE_NAME。
+ * ★ v2.16 —— 规则文案与实现对齐：1.9 测试期、3.6 测试期时间线、SDK 的 trial.daysLeft
+ *   说明原写「只认平台下发的 status / daysLeft，前端不得按本地日期推断」，但静态站没有后端
+ *   去更新这些字段（v2.15 已改为按 trial.until / beta_until 自行过期）。现改成：展示层按
+ *   声明的截止日自动判断，抽签与开放范围仍以平台记录的状态与比例为准。改了
+ *   game_rules.html / developer_docs.html / sdk-docs.html，升 CACHE_NAME。
  * ★ v2.15 —— 试用期过期改由前端按 trial.until / beta_until 自己算（静态站没有后端
  *   会去更新 status，导致 Ant Games 五款到期 4~6 天仍挂「公测中」角标、分享图仍打码、
  *   仍进不了相似推荐）；雪花从整屏 canvas 每帧重绘改为 CSS 合成层动画，修掉低端机
@@ -344,7 +349,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.15';
+const CACHE_NAME = 'lelele-pwa-v2.16';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

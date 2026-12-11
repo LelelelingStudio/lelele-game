@@ -528,7 +528,7 @@ export default {
         <p>前端握手示例（随 SDK 升级提供）：<code>await LG.handshake('https://你的后端域名');</code>。后端域名与联系邮箱须在投稿信息中如实填写。</p>
 
         <h3>3.6 测试期时间线</h3>
-        <p>新收录游戏有测试期，用于风险控制和收集反馈。状态只以平台记录的 <code>trial.status</code> 为准，前端不得用本地日期自行推断（改系统时间无法骗过）。</p>
+        <p>新收录游戏有测试期，用于风险控制和收集反馈。展示层（角标与剩余天数）按记录声明的截止日自动判断；抽签与开放范围仍以平台记录的状态与比例为准，改本地时间不影响任何权限。</p>
         <div class="trial-timeline">
             <div class="tt-step"><b>Day 0 · 上架</b>显示「🧪 测试中」角标与横幅；照常参与排名，不置灰。</div>
             <div class="tt-step"><b>测试中</b>普通 3 天 / 带后端 7 天。期间不得收费、不得超范围收集数据。</div>
@@ -565,7 +565,7 @@ export default {
         <p>A: 可以。在后台投稿条目里提交变更申请，或发邮件说明新域名与原因。审核通过后平台更新记录；专属部署域名由平台统一管理，个人不能自行更换。变更期间可能短暂影响请求，建议在测试期内完成。</p>
 
         <p><strong>Q: 测试期能提前结束吗？</strong></p>
-        <p>A: 可以。投稿者可在后台申请提前转正式；若存在违规（如测试期收费、超范围收集数据），平台也会提前终止测试期并下架。提前结束不免除已发生违规的责任。测试期状态只以平台记录的 <code>trial.status</code> 为准，前端不能靠改本地日期绕过。</p>
+        <p>A: 可以。投稿者可在后台申请提前转正式；若存在违规（如测试期收费、超范围收集数据），平台也会提前终止测试期并下架。提前结束不免除已发生违规的责任。测试期的展示按声明的截止日自动过期；能否进入抽签、是否全员开放仍以平台记录为准，改本地日期绕不过去。</p>
     </div>
 
     <!-- ==================== 英文版 ==================== -->
@@ -752,7 +752,7 @@ export default {
         <p>Front-end handshake (shipped with the SDK upgrade): <code>await LG.handshake('https://your-backend.example.com');</code>. The backend origin and contact email must be stated truthfully in the submission.</p>
 
         <h3>3.6 Trial Period Timeline</h3>
-        <p>Newly indexed games have a trial period for risk control and feedback. Status is determined solely by the Platform's recorded <code>trial.status</code>; the front end must never infer it from local dates.</p>
+        <p>Newly indexed games have a trial period for risk control and feedback. Display (the label and days remaining) follows each record's declared end date; the lottery and open-access scope still follow the Platform's recorded status and rate, so a local clock change grants nothing.</p>
         <div class="trial-timeline">
             <div class="tt-step"><b>Day 0 · Listed</b>Show "🧪 Testing" label and banner; ranking unaffected, no gray-out.</div>
             <div class="tt-step"><b>During trial</b>3 days ordinary / 7 days with backend. No charges, no out-of-scope data collection.</div>
@@ -789,7 +789,7 @@ export default {
         <p>A: Yes. File a change request in your Dashboard submission entry or email us with the new domain and reason. After approval the Platform updates its record; the dedicated deployment domain is Platform-managed and cannot be changed by individuals. Do the change during the trial if possible, as requests may be briefly affected.</p>
 
         <p><strong>Q: Can the trial period end early?</strong></p>
-        <p>A: Yes. Submitters can request early promotion in the Dashboard; the Platform may also end the trial and delist for violations (e.g. charging fees or collecting data out of scope during the trial). Early termination does not absolve responsibility for violations that already occurred. Trial status is determined solely by the Platform's <code>trial.status</code> — changing local dates cannot bypass it.</p>
+        <p>A: Yes. Submitters can request early promotion in the Dashboard; the Platform may also end the trial and delist for violations (e.g. charging fees or collecting data out of scope during the trial). Early termination does not absolve responsibility for violations that already occurred. Trial display expires on its declared end date; whether a game enters the lottery and whether it is fully open still follow the Platform's record, which a local date change cannot bypass.</p>
     </div>
 
 </div>
