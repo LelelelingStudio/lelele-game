@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.17 —— 播放页补键盘焦点桥：同源游戏跑在 iframe 里，点画面不保证焦点进 iframe，
+ *   出现「鼠标能挖方块、键盘走不动人」。改成点画面主动 contentWindow.focus()，
+ *   焦点还在外壳时把 keydown/keyup 原样转发进游戏 document。改了 play.html 字节，升 CACHE_NAME。
+ *
  * ★ v2.14 —— 站内对外联系邮箱统一换成 team@game.leleleling.site：about / copyright /
  *   credits / terms / user_agreement / privacy / developer_docs / game_rules(5.3.1) /
  *   legal_generic.js 等页面里的 leleleling@2980.com 全部替换。改了这批 HTML 与 JS 字节，
@@ -349,7 +353,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.16';
+const CACHE_NAME = 'lelele-pwa-v2.17';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

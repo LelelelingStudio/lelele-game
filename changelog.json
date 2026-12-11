@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.5",
+    "date": "2026-12-11",
+    "content_zh": "修好「鼠标能点、键盘走不动」。有些游戏的画面在播放器里是嵌套的一层窗口，点一下不一定能把键盘焦点送进去，于是能挖方块却走不动人物。现在点画面会主动把焦点交给游戏，焦点还在播放器外壳上时也会把按键原样转送进去；Esc 仍留给「退出全屏/关闭播放器」。",
+    "content_en": "Fixed games where the mouse worked but the keyboard did nothing. Some games render inside a nested window, so clicking the picture did not always move keyboard focus inside it — you could mine blocks but not walk. Clicking the picture now hands focus to the game, and while focus is still on the player shell the keystrokes are forwarded into the game as-is. Escape is still reserved for exiting full screen or closing the player."
+  },
+  {
     "version": "4.11.4",
     "date": "2026-12-10",
     "content_zh": "站内对外联系邮箱统一换成 team@game.leleleling.site。此前联系我们、版权投诉、用户协议、隐私政策、开发者文档、游戏守则和致谢页里混着旧邮箱，现在统一成一个业务信箱：投稿、反馈、侵权投诉、数据权利请求都发这里即可。发信前记得在标题写上事由和游戏名，处理更快。",
