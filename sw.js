@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.20 —— 撤掉上一版多余的「复制 UUID」UI（开发者嫌麻烦）。账号标识改为纯后台
+ *   自动嵌入：导出包的 manifest/README 自带 UUID、投稿表单链接自带 author_uuid，
+ *   用户不需要看见也不需要复制；提示条只说清「投稿后自动开通」。
  * ★ v2.19 —— 未绑定账号自助取 UUID：编辑器提示条显示并一键复制账号 UUID，
  *   玩家个人中心资料卡也加「复制账号 UUID」，方便发给站方开开发者身份。
  * ★ v2.18 —— 编辑器解除「未绑定开发者 ID」的硬拦截：所有人都能进 dev/new.html
@@ -358,7 +361,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.19';
+const CACHE_NAME = 'lelele-pwa-v2.20';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
