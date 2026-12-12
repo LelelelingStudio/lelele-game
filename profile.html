@@ -211,6 +211,12 @@
                     <div>
                         <div class="profile-name" id="profileName">—</div>
                         <div class="profile-email" id="profileEmail">—</div>
+                        <button type="button" id="copyUuidBtn" hidden style="margin-top:6px;padding:3px 9px;
+                            font-size:0.76rem;line-height:1.6;border-radius:7px;cursor:pointer;
+                            border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);
+                            color:var(--text-muted);font-family:inherit;">
+                            <span class="zh-inline">复制账号 UUID</span><span class="en-inline">Copy account UUID</span>
+                        </button>
                         <span class="role-badge" id="roleBadge" hidden></span>
                     </div>
                 </div>
@@ -405,6 +411,26 @@
 
             document.getElementById('profileName').textContent = name;
             document.getElementById('profileEmail').textContent = email || '—';
+
+            // 账号 UUID：给站方就能开通开发者身份，这里给一个一键复制
+            (function () {
+                var b = document.getElementById('copyUuidBtn');
+                if (!b || !currentUser.id) return;
+                b.hidden = false;
+                b.title = currentUser.id;
+                b.addEventListener('click', function () {
+                    var ok = function () {
+                        b.dataset.old = b.dataset.old || b.innerHTML;
+                        b.textContent = isEn() ? 'Copied!' : '已复制';
+                        setTimeout(function () { b.innerHTML = b.dataset.old; }, 1500);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(currentUser.id).then(ok, function () { window.prompt('UUID', currentUser.id); });
+                    } else {
+                        window.prompt('UUID', currentUser.id);
+                    }
+                });
+            })();
 
             const avatarBox = document.getElementById('avatarBox');
             const avatarFallback = document.getElementById('avatarFallback');
