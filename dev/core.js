@@ -92,6 +92,7 @@
             dirty: {},
             devId: null,
             authorName: '',
+            userId: null,
             original: null
         };
     }
@@ -669,7 +670,7 @@
                 type: state.mode === 'new' ? 'create' : 'update',
                 gameId: state.id || null,
                 exportedAt: new Date().toISOString(),
-                author: { devId: state.devId || null, name: state.authorName || '' },
+                author: { devId: state.devId || null, name: state.authorName || '', userId: state.userId || null },
                 version: state.version.trim(),
                 meta: {
                     name_zh: state.name_zh.trim(), name_en: state.name_en.trim(),
@@ -725,6 +726,7 @@
             var qs = ['mode=' + (state.mode === 'update' ? 'update' : 'create')];
             if (state.id) qs.push('game_id=' + encodeURIComponent(state.id));
             if (state.devId) qs.push('author_id=' + encodeURIComponent(state.devId));
+            else if (state.userId) qs.push('author_uuid=' + encodeURIComponent(state.userId));
             if (state.authorName) qs.push('author_name=' + encodeURIComponent(state.authorName));
             if (state.version && String(state.version).trim()) qs.push('version=' + encodeURIComponent(String(state.version).trim()));
             if (isEnExport) qs.push('lang=en');
@@ -759,6 +761,7 @@
         lines.push('Game: ' + m.meta.name_zh + ' / ' + m.meta.name_en);
         lines.push('Version: ' + m.version);
         lines.push('Author devId: ' + (m.author.devId || '-') + ' (' + (m.author.name || '-') + ')');
+        if (!m.author.devId && m.author.userId) lines.push('Account UUID: ' + m.author.userId);
         lines.push('Exported: ' + m.exportedAt);
         lines.push('');
         lines.push('Category: ' + m.meta.category_zh + ' / ' + m.meta.category_en +
@@ -1026,19 +1029,18 @@
                     '<a class="dev-btn primary" href="/login.html?next=' + encodeURIComponent(location.pathname + location.search) + '">' +
                     T('去登录', 'Sign in') + '</a>');
             }
-            if (!auth.devId) {
-                return showStatus('🚧', T('还没有开发者身份', 'No developer profile yet'),
-                    T('当前账号还没有绑定作者信息。完成创作者认证后再回来。', 'This account has no author profile yet. Complete creator certification and come back.'),
-                    '<a class="dev-btn primary" href="/apply-certification.html">' + T('去认证', 'Get certified') + '</a>');
-            }
+            // 不再拦未绑定开发者 ID 的账号：编辑器只做本地打包，不写线上数据，
+            // 让所有人都能用；没有 devId 时顶部给一条提示，导出包里带上 Supabase UUID
+            // 供审核对上账号。只有「编辑别人的游戏」仍然拒绝。
             state = blankState(mode, params.id);
-            state.devId = auth.devId;
-            state.authorName = auth.authorName;
+            state.devId = auth.devId || null;
+            state.authorName = auth.authorName || '';
+            state.userId = (auth.user && auth.user.id) || null;
 
             if (params.id) {
                 return loadGame(params.id).then(function (g) {
                     if (!g) return showStatus('🔍', T('找不到这个游戏', 'Game not found'), T('链接里的游戏 ID 可能不对。', 'The game ID in the link may be wrong.'));
-                    if (String(g.author) !== String(auth.devId)) {
+                    if (!auth.devId || String(g.author) !== String(auth.devId)) {
                         return showStatus('🙅', T('你不是这个游戏的作者', 'You are not the author of this game'),
                             T('这个游戏属于其他开发者，无法在这里编辑。', 'This game belongs to another developer and cannot be edited here.'));
                     }
@@ -1064,6 +1066,17 @@
             (mode === 'new' ? '🔄 ' + T('想更新已有游戏？', 'Updating an existing game?') : '➕ ' + T('想新建游戏？', 'Creating a new game?')) + '</a>' +
             '<a class="dev-btn ghost" href="/game_rules.html#developers" target="_blank" rel="noopener">📜 ' + T('开发者指南', 'Developer guide') + '</a>' +
             '</div>' +
+            (state.devId ? '' :
+                '<div class="dev-guestbar" style="margin:0 0 14px;padding:12px 16px;border-radius:14px;' +
+                'background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--text-main,#1e293b);' +
+                'font-size:13.5px;line-height:1.7;">' +
+                '<span class="zh-inline"><b>🧑‍💻 这里是游戏开发者才会来的页面。</b>你的账号还没有绑定开发者 ID——' +
+                '可以先编辑、导出投稿包，审核通过后平台会给你绑定作者身份。想提前绑定，' +
+                '<a href="/apply-certification.html" style="color:#b45309;font-weight:700;">去认证</a>。</span>' +
+                '<span class="en-inline"><b>🧑‍💻 This page is for game developers.</b> Your account has no developer ID yet — ' +
+                'you can edit and export a submission package now; the platform binds your author profile after review. ' +
+                'To bind early, <a href="/apply-certification.html" style="color:#b45309;font-weight:700;">get certified</a>.</span>' +
+                '</div>') +
             '<div class="dev-body">' +
             '<div class="dev-pane dev-pane--preview" id="devPreview"></div>' +
             '<div class="dev-splitter" id="devSplitter"></div>' +
