@@ -1070,12 +1070,12 @@
                 '<div class="dev-guestbar" style="margin:0 0 14px;padding:12px 16px;border-radius:14px;' +
                 'background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--text-main,#1e293b);' +
                 'font-size:13.5px;line-height:1.7;">' +
-                '<span class="zh-inline"><b>🧑‍💻 这里是游戏开发者才会来的页面。</b>你的账号还没有绑定开发者 ID——' +
-                '可以先编辑、导出投稿包，审核通过后平台会给你绑定作者身份。想提前绑定，' +
-                '<a href="/apply-certification.html" style="color:#b45309;font-weight:700;">去认证</a>。</span>' +
-                '<span class="en-inline"><b>🧑‍💻 This page is for game developers.</b> Your account has no developer ID yet — ' +
-                'you can edit and export a submission package now; the platform binds your author profile after review. ' +
-                'To bind early, <a href="/apply-certification.html" style="color:#b45309;font-weight:700;">get certified</a>.</span>' +
+                '<b>🧑‍💻 ' + T('这里是游戏开发者才会来的页面。', 'This page is for game developers.') + '</b> ' +
+                T('你的账号还没有绑定开发者 ID——可以先编辑、导出投稿包，审核通过后平台会给你绑定作者身份。想提前绑定，',
+                  'Your account has no developer ID yet — you can edit and export a submission package now; the platform binds your author profile after review. To bind it early, ') +
+                '<a href="/apply-certification.html" style="color:#b45309;font-weight:700;">' +
+                T('去认证', 'get certified') + '</a>' +
+                T('。', '.') +
                 '</div>') +
             '<div class="dev-body">' +
             '<div class="dev-pane dev-pane--preview" id="devPreview"></div>' +
