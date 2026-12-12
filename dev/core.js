@@ -1071,24 +1071,11 @@
                 'background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--text-main,#1e293b);' +
                 'font-size:13.5px;line-height:1.7;">' +
                 '<b>🧑‍💻 ' + T('这里是游戏开发者才会来的页面。', 'This page is for game developers.') + '</b> ' +
-                T('你的账号还没有绑定开发者 ID——可以先编辑、导出投稿包，审核通过后平台会给你绑定作者身份。想提前绑定，',
-                  'Your account has no developer ID yet — you can edit and export a submission package now; the platform binds your author profile after review. To bind it early, ') +
-                '<a href="/apply-certification.html" style="color:#b45309;font-weight:700;">' +
-                T('去认证', 'get certified') + '</a>' +
+                T('你的账号还没有开通开发者身份。可以先编辑、导出投稿包——账号标识会在导出时自动带上，审核通过后就自动开通，之后就能更新自己发布的游戏。',
+                  'Your developer profile is not activated yet. You can edit and export a package now — your account is attached automatically on export, and the profile activates once reviewed. After that you can update your own published games.') +
+                ' <a href="/apply-certification.html" style="color:#b45309;font-weight:700;">' +
+                T('了解认证', 'About certification') + '</a>' +
                 T('。', '.') +
-                (state.userId ?
-                    '<div style="margin-top:9px;padding-top:9px;border-top:1px dashed rgba(180,131,9,.3);' +
-                    'display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
-                    '<span style="font-size:12.5px;opacity:.9;">' + T('你的账号 UUID', 'Your account UUID') + '</span>' +
-                    '<code id="devUuidText" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;' +
-                    'font-size:12px;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.65);' +
-                    'border:1px solid rgba(180,131,9,.28);user-select:all;">' + esc(state.userId) + '</code>' +
-                    '<button type="button" id="devCopyUuid" style="border:1px solid rgba(180,131,9,.4);' +
-                    'background:rgba(255,255,255,.7);border-radius:8px;padding:3px 10px;font-size:12px;' +
-                    'cursor:pointer;font-weight:600;color:#92400e;">' + T('复制', 'Copy') + '</button>' +
-                    '<span style="font-size:12px;opacity:.75;">' +
-                    T('把这个发给站方，就能给你分配开发者 ID。', 'Send this to the site team to get a developer ID.') +
-                    '</span></div>' : '') +
                 '</div>') +
             '<div class="dev-body">' +
             '<div class="dev-pane dev-pane--preview" id="devPreview"></div>' +
@@ -1098,28 +1085,6 @@
 
         els.preview = document.getElementById('devPreview');
         bind();
-        (function () {
-            var btn = document.getElementById('devCopyUuid');
-            if (!btn || !state.userId) return;
-            btn.addEventListener('click', function () {
-                var txt = state.userId;
-                var done = function () {
-                    btn.textContent = T('已复制', 'Copied');
-                    setTimeout(function () { btn.textContent = T('复制', 'Copy'); }, 1600);
-                };
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(txt).then(done, function () {
-                        var r = document.createRange(), sel = window.getSelection();
-                        var el = document.getElementById('devUuidText');
-                        if (el) { r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r); }
-                    });
-                } else {
-                    var el = document.getElementById('devUuidText');
-                    if (el) { var r = document.createRange(), sel = window.getSelection();
-                        r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r); }
-                }
-            });
-        })();
         fillForm();
         renderLogs();
         renderThumbs();
