@@ -8,7 +8,7 @@
   "type": "local",
   "ageRating_zh": "6+",
   "ageRating_en": "6+",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "author": "3",
   "url": "/game/square_survival/index.html",
   "banner": "/game/square_survival/banner.png",
@@ -20,12 +20,22 @@
   "description_en": "Survive!\n\nStay alive in a voxel world and keep upgrading your gear.",
   "updateLog_zh": [
     {
+      "version": "v1.1.0",
+      "date": "2026-12-14",
+      "content": "更新到 v1.1.0，已替换作者提交的新版游戏包。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-11-25",
       "content": "游戏首发上线！"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.1.0",
+      "date": "2026-12-14",
+      "content": "Updated to v1.1.0; the author's new build has been replaced."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-11-25",
