@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>开发者 SDK 文档 · LeleleSDK Docs · 了了了游</title>
-    <meta name="description" content="了了了游开发者 SDK：一行脚本接入排行榜、评分、成绩分享与游戏跳转。Lelele Game developer SDK docs.">
+    <meta name="description" content="了了了游开发者 SDK：一行脚本接入评分、成绩分享与游戏跳转。Lelele Game developer SDK docs.">
     <script>
         (function () {
             try {
@@ -65,7 +65,7 @@
         <div class="doc-hero">
             <span class="doc-badge">v1.1</span>
             <h1><span class="zh-inline">开发者 SDK</span><span class="en-inline">Developer SDK</span></h1>
-            <p><span class="zh-inline">引入一个脚本，调用几个函数，你的游戏即可接入平台排行榜、评分、成绩分享与游戏跳转。无需后端、无需密钥。</span><span class="en-inline">Add one script, call a few functions, and your game gains leaderboards, ratings, score sharing and game navigation. No backend, no API key.</span></p>
+            <p><span class="zh-inline">引入一个脚本，调用几个函数，你的游戏即可接入评分、成绩分享与游戏跳转。无需后端、无需密钥。</span><span class="en-inline">Add one script, call a few functions, and your game gains ratings, score sharing and game navigation. No backend, no API key.</span></p>
         </div>
 
         <nav class="doc-nav">
@@ -89,25 +89,14 @@
 
             <div class="api-card">
                 <div class="api-sig">submitScore(score, options?) <span class="api-ret">boolean</span></div>
-                <p class="api-desc"><span class="zh-inline">上报分数到本游戏的全服榜。可选昵称，未填写时平台自动生成。</span><span class="en-inline">Submit a score to this game's global leaderboard. Nickname is optional; one is generated if omitted.</span></p>
-                <p class="api-params"><span class="zh-inline">参数</span><span class="en-inline">Params</span>: <code>score</code> <span class="zh-inline">非负数字</span><span class="en-inline">non-negative number</span>; <code>options.name</code> <span class="zh-inline">可选昵称</span><span class="en-inline">optional nickname</span></p>
+                <p class="api-desc"><span class="zh-inline">上报分数给平台记录。可传 options.name 备注玩家名。</span><span class="en-inline">Report a score to the platform. Pass options.name to note the player.</span></p>
+                <p class="api-params"><span class="zh-inline">参数</span><span class="en-inline">Params</span>: <code>score</code> <span class="zh-inline">非负数字</span><span class="en-inline">non-negative number</span>; <code>options.name</code> <span class="zh-inline">可选备注名</span><span class="en-inline">optional name note</span></p>
             </div>
 
             <div class="api-card">
                 <div class="api-sig">submitRating(rating) <span class="api-ret">boolean</span></div>
                 <p class="api-desc"><span class="zh-inline">上报玩家对游戏的评分，范围为 0.5 到 5。</span><span class="en-inline">Submit a player rating for the game, from 0.5 to 5.</span></p>
                 <p class="api-params"><span class="zh-inline">参数</span><span class="en-inline">Params</span>: <code>rating</code> 0.5–5</p>
-            </div>
-
-            <div class="api-card">
-                <div class="api-sig">getLeaderboard() <span class="api-ret">Promise&lt;Array&gt;</span></div>
-                <p class="api-desc"><span class="zh-inline">读取本游戏全服榜前十，返回 <code>[{ name, score }]</code>。可用于在你的游戏里自绘榜单。</span><span class="en-inline">Read this game's global top 10 as <code>[{ name, score }]</code>, so you can draw your own leaderboard.</span></p>
-                <div class="code">LeleleSDK.getLeaderboard().then(rows =&gt; {<br>&nbsp;&nbsp;rows.forEach((r, i) =&gt; console.log(i + 1, r.name, r.score));<br>});</div>
-            </div>
-
-            <div class="api-card">
-                <div class="api-sig">getPlayerName() <span class="api-ret">Promise&lt;string|null&gt;</span></div>
-                <p class="api-desc"><span class="zh-inline">获取当前玩家昵称，可用于游戏内问候语。未取得时返回 <code>null</code>。</span><span class="en-inline">Get the current player's nickname for in-game greeting. Returns <code>null</code> if unavailable.</span></p>
             </div>
 
             <div class="api-card">
@@ -186,18 +175,15 @@
                 <span class="en-inline">The SDK only takes effect when your game runs inside the platform player. Calling any function on a standalone game page is safe and silent. Context-dependent functions return a <code>Promise</code> that resolves to <code>null</code> or an empty array when unavailable.</span>
             </div>
             <ul>
-                <li><span class="zh-inline">排行榜与评分为荣誉展示，客户端上报，不防作弊。</span><span class="en-inline">Leaderboards and ratings are honor-system, client-reported, not anti-cheat.</span></li>
-                <li><span class="zh-inline">未登录玩家也可参与，昵称由平台自动生成。</span><span class="en-inline">Anonymous players can participate; a nickname is generated automatically.</span></li>
-                <li><span class="zh-inline">成绩与评分由平台负责存储和展示，你无需管理任何数据。</span><span class="en-inline">The platform stores and displays scores and ratings; you manage no data.</span></li>
+                <li><span class="zh-inline">评分是荣誉展示，客户端上报，不防作弊。</span><span class="en-inline">Ratings are honor-system, client-reported, not anti-cheat.</span></li>
+                <li><span class="zh-inline">分数与评分由宿主播放器处理，你无需管理任何数据。</span><span class="en-inline">Scores and ratings are handled by the host player; you manage no data.</span></li>
             </ul>
         </section>
 
         <section class="doc-section" id="faq">
             <h2>❓ <span class="zh-inline">常见问题</span><span class="en-inline">FAQ</span></h2>
             <details class="faq"><summary><span class="zh-inline">需要后端或 API 密钥吗？</span><span class="en-inline">Do I need a backend or API key?</span></summary><p><span class="zh-inline">不需要。引入脚本后直接调用函数即可。</span><span class="en-inline">No. Just add the script and call the functions.</span></p></details>
-            <details class="faq"><summary><span class="zh-inline">玩家昵称从哪来？</span><span class="en-inline">Where does the player nickname come from?</span></summary><p><span class="zh-inline">登录玩家使用其显示名；未登录时平台生成一个本地随机昵称。</span><span class="en-inline">Signed-in players use their display name; others get a local random nickname.</span></p></details>
             <details class="faq"><summary><span class="zh-inline">成绩提交后还能修改吗？</span><span class="en-inline">Can a submitted score be changed?</span></summary><p><span class="zh-inline">提交后不可由开发者修改。如需更正，请让玩家重新提交。</span><span class="en-inline">Developers cannot edit a submitted score. Ask the player to resubmit instead.</span></p></details>
-            <details class="faq"><summary><span class="zh-inline">榜单是实时的吗？</span><span class="en-inline">Is the leaderboard live?</span></summary><p><span class="zh-inline">是的，提交成绩后刷新榜单即可看到更新。</span><span class="en-inline">Yes. Refresh the leaderboard after a score is submitted to see updates.</span></p></details>
         </section>
     </div>
 <script src="https://xiaole.leleleling.site/sdk/xiaole.js" data-preset="game" data-anchor="left" data-size="150" data-xiaole-perceive="summary" defer></script>
