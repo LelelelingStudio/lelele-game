@@ -1,0 +1,54 @@
+{
+  "id": 51,
+  "name_zh": "秘法幸存者",
+  "name_en": "Arcane Survivors",
+  "icon": "⚡",
+  "cover": "",
+  "category_zh": "动作",
+  "category_en": "Action",
+  "type": "internal",
+  "ageRating_zh": "12+",
+  "ageRating_en": "12+",
+  "version": "v1.0.0",
+  "author": "4",
+  "url": "https://arcane-survivors.pages.leleleling.site/",
+  "banner": "",
+  "screenshots": [],
+  "videos": [],
+  "description_zh": "选择一位秘法法师，在秘境场地里抵挡一波波魔物。普攻自动施放，1~4 或点按法术栏释放技能，右下角秘法重炮按住蓄力、松开炮击；存活到黎明即通关。\n\n肉鸽生存：升级三选一强化，击败 Boss 解锁新的场地与难度。",
+  "description_en": "Pick an arcane caster and hold off waves of monsters across the stages. Basic attacks fire automatically; press 1–4 or tap a spell to cast it; hold the rune cannon to charge and release to fire. Survive until dawn to clear the run.\n\nRoguelike survival: level up with three-choice upgrades; defeat bosses to unlock new stages and difficulties.",
+  "updateLog_zh": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-16",
+      "content": "游戏首发上线，由了了了岭工作室通过 LelelePages 托管部署。"
+    }
+  ],
+  "updateLog_en": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-16",
+      "content": "Initial release, hosted and deployed by Leleleling Studio on LelelePages."
+    }
+  ],
+  "summary": "秘法肉鸽生存：选法师，抵御魔物浪潮活到黎明。",
+  "summary_en": "Arcane roguelike survival: pick your caster and survive the monster waves until dawn.",
+  "authorName": "Jonathan",
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "tags": {
+    "zh": [
+      "动作",
+      "生存",
+      "肉鸽"
+    ],
+    "en": [
+      "Action",
+      "Survival",
+      "Roguelike"
+    ]
+  }
+}

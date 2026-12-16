@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.7",
+    "date": "2026-12-16",
+    "content_zh": "新游戏上架：秘法幸存者（id 51，Arcane Survivors），作者 Jonathan。肉鸽生存动作游戏，由工作室通过 LelelePages 托管部署，已接入平台 SDK 上报本局积分。",
+    "content_en": "New game: Arcane Survivors (id 51), by Jonathan. A roguelike action survival game hosted by the studio on LelelePages; the platform SDK score reporting has been integrated."
+  },
+  {
     "version": "4.11.6",
     "date": "2026-12-14",
     "content_zh": "方格生存（id 45）更新到 v1.1.0：作者廖宸翰通过投稿表单提交新版游戏包，已替换站内文件并更新版本标记。",
