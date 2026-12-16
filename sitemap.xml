@@ -667,6 +667,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://game.leleleling.site/game.html?id=51</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://game.leleleling.site/game.html?id=51&amp;lang=en</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://game.leleleling.site/game.html?id=33</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
