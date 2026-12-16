@@ -1356,6 +1356,11 @@
                 if (!el) return;
                 // 外部收录游戏不是我们发布的版本，说「正在更新测试中」会误导；这类只留试用横幅
                 if (g.type === 'external') { el.hidden = true; return; }
+                // 仍处于发布公测期：本次更新并入发布公测，不另算更新公测（守则 1.11）
+                if (trialAlive(g.trial)) { el.hidden = true; return; }
+                // 首发（中文日志仅一条版本记录）不属于本体更新，不挂更新测试横幅
+                var zhLogs = g.updateLog_zh || [];
+                if (zhLogs.length <= 1) { el.hidden = true; return; }
                 var arr = [].concat(g.updateLog_zh || [], g.updateLog_en || []);
                 var latest = '';
                 arr.forEach(function (lg) { if (lg && lg.date && lg.date > latest) latest = lg.date; });

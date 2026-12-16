@@ -703,6 +703,12 @@ function trialBadgeHtml(g) {
 // 更新公测角标：本体更新后 3 天内显示（守则 1.11）。只是提示，不禁任何功能
 function updateBetaBadgeHtml(g) {
     if (!g || !g.upd) return '';
+    // 发布公测期内：只挂公测角标，不再挂更新测试角标（守则 1.11）
+    if (g.trial && trialAlive(g.trial)) return '';
+    if (g.beta) {
+        var bend = trialUntilTs(g.beta_until);
+        if (bend === null || Date.now() <= bend) return '';
+    }
     var p = String(g.upd).split('-');
     if (p.length !== 3) return '';
     var d0 = new Date(+p[0], +p[1] - 1, +p[2]);
