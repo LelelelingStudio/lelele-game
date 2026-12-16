@@ -12,8 +12,11 @@
   "version": "v1.0.0",
   "author": "4",
   "url": "https://arcane-survivors.pages.leleleling.site/",
-  "banner": "",
-  "screenshots": [],
+  "banner": "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
+  "screenshots": [
+    "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
+    "https://gamepic.surge.sh/arcane-survivors-shot.lsfp"
+  ],
   "videos": [],
   "description_zh": "选择一位秘法法师，在秘境场地里抵挡一波波魔物。普攻自动施放，1~4 或点按法术栏释放技能，右下角秘法重炮按住蓄力、松开炮击；存活到黎明即通关。\n\n肉鸽生存：升级三选一强化，击败 Boss 解锁新的场地与难度。",
   "description_en": "Pick an arcane caster and hold off waves of monsters across the stages. Basic attacks fire automatically; press 1–4 or tap a spell to cast it; hold the rune cannon to charge and release to fire. Survive until dawn to clear the run.\n\nRoguelike survival: level up with three-choice upgrades; defeat bosses to unlock new stages and difficulties.",
