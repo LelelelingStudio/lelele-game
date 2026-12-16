@@ -138,6 +138,15 @@
   .legal-note { color:#cbd5e1; border:0; padding:8px 10px; background:rgba(148,163,184,.1); border-radius:8px; }
   .legal-foot { margin-top:14px; padding-top:10px; border-top:1px dashed #475569; font-size:12px; }
   .legal-foot a { color:#a5b4fc; }
+  /* ===== 移动端不适配提示弹窗（2026-12-16）===== */
+  .mobile-modal { position:fixed; inset:0; z-index:3100; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(2,6,23,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .mobile-modal.active { display:flex; }
+  .mobile-box { width:min(420px,100%); background:#1e293b; color:#e2e8f0; border:1px solid #475569; border-radius:16px; padding:26px 22px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+  .mobile-ico { font-size:2rem; margin-bottom:10px; }
+  .mobile-title { font-size:16px; font-weight:600; margin-bottom:10px; }
+  .mobile-desc { font-size:13px; line-height:1.7; color:#cbd5e1; margin-bottom:18px; }
+  .mobile-ok { padding:10px 22px; border:0; border-radius:999px; background:#4f46e5; color:#fff; font-size:14px; font-family:inherit; cursor:pointer; }
+  .mobile-ok:hover { filter:brightness(1.15); }
   .msg {
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     background:#fff; color:#64748b; font-size:14px; text-align:center; padding:20px;
@@ -331,13 +340,22 @@
   </div>
 </div>
 
+<div class="mobile-modal" id="mobileNotice" role="dialog" aria-modal="true" aria-label="Mobile compatibility notice / 移动端适配提示">
+  <div class="mobile-box">
+    <div class="mobile-ico">📱</div>
+    <h3 class="mobile-title"><span class="zh-inline">移动端体验提示</span><span class="en-inline">Mobile Compatibility Notice</span></h3>
+    <p class="mobile-desc"><span class="zh-inline">本游戏没有做专门的移动端适配，触屏上部分操作（比如移动角色）可能无法使用，建议改用电脑浏览器游玩。</span><span class="en-inline">This game is not optimized for touch devices; some controls (such as moving) may not work. We recommend playing on a desktop browser.</span></p>
+    <button type="button" class="mobile-ok" id="mobileNoticeOk"><span class="zh-inline">知道了，继续游玩</span><span class="en-inline">Got it, continue</span></button>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(window.location.search);
   var gameId = params.get('id') || '';
-  var game = null, targetUrl = '', sameOrigin = false, legalUrls = {};
+  var game = null, detail = null, targetUrl = '', sameOrigin = false, legalUrls = {};
 
   // ===== 外链安全检查（2026-12-04）=====
   // 所有「离开本站」的动作都先过 checkurl.html：同源放行，跨域弹检查面板。
@@ -685,6 +703,35 @@
   function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
   function isEn() { return document.documentElement.getAttribute('data-lang') === 'en'; }
 
+  // ===== 移动端适配提示（2026-12-16）=====
+  // 触屏设备进入时，若游戏未声明 mobileReady，弹一次提示；本机 7 天内不再重复提示。
+  var MOBILE_NOTE_TTL = 7 * 24 * 3600 * 1000;
+  function touchDevice() {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+    return ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  }
+  function mobileAdapted() {
+    var g = game || {}, d = detail || {};
+    return g.mobileReady === true || d.mobileReady === true;
+  }
+  function mobileNoteKey() { return 'lg-mobile-note-' + String(gameId); }
+  function mobileNoteDismissed() {
+    try {
+      var v = parseInt(localStorage.getItem(mobileNoteKey()), 10);
+      return !isNaN(v) && (Date.now() - v) < MOBILE_NOTE_TTL;
+    } catch (e) { return false; }
+  }
+  function maybeShowMobileNotice() {
+    if (!game || !touchDevice() || mobileAdapted() || mobileNoteDismissed()) return;
+    var el = $('mobileNotice'); if (!el) return;
+    el.classList.add('active');
+  }
+  function dismissMobileNotice() {
+    var el = $('mobileNotice'); if (el) el.classList.remove('active');
+    save(mobileNoteKey(), String(Date.now()));
+  }
+  $('mobileNoticeOk').addEventListener('click', dismissMobileNotice);
+
   // 试用期判定：本站是纯静态托管，没有后端会更新 trial.status，
   // 只认死字段会让过期游戏永远停在公测。按 until 自己算截止时间。
   function trialAlive(t) {
@@ -793,11 +840,13 @@
         // 协议直链（与 game.html 同契约）：读 game/data/<id>.json 的 legal_urls
         fetchJSON('/game/data/' + encodeURIComponent(gameId) + '.json?t=' + Date.now())
           .then(function (d) {
+            detail = d || null;
             legalUrls = (d && d.legal_urls && typeof d.legal_urls === 'object') ? d.legal_urls : {};
             // 详情里的 authorName 兜底：authors/index.json 被 sw 快速回退拿旧版时也能显示真名
             if (!authorName && d && typeof d.authorName === 'string' && d.authorName) { authorName = d.authorName; refreshInfo(); }
+            maybeShowMobileNotice();
           })
-          .catch(function () { legalUrls = {}; });
+          .catch(function () { legalUrls = {}; maybeShowMobileNotice(); });
   }
 
   function showBetaLock(game, res) {
