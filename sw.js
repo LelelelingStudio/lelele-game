@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.22 —— 秘法幸存者（id 51）接入发布公测 trial；修复首发被误标「更新测试中」：
+ *   公测期内不挂更新公测角标/横幅，首发单条日志不算本体更新。改了 game.html / index.js /
+ *   main_game_data.json / game/data/51.json 字节，升 CACHE_NAME 清旧缓存。
  * ★ v2.21 —— 方格生存（id 45）替换为作者投稿的 v1.1.0 游戏包，升 CACHE_NAME 让旧缓存失效。
  * ★ v2.20 —— 撤掉上一版多余的「复制 UUID」UI（开发者嫌麻烦）。账号标识改为纯后台
  *   自动嵌入：导出包的 manifest/README 自带 UUID、投稿表单链接自带 author_uuid，
@@ -362,7 +365,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.21';
+const CACHE_NAME = 'lelele-pwa-v2.22';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
