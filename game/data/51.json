@@ -12,6 +12,14 @@
   "version": "v1.0.0",
   "author": "4",
   "url": "https://arcane-survivors.pages.leleleling.site/",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-16",
+    "until": "2026-12-19"
+  },
+  "beta": {
+    "percent": 100
+  },
   "banner": "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
   "screenshots": [
     "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
@@ -24,14 +32,14 @@
     {
       "version": "v1.0.0",
       "date": "2026-12-16",
-      "content": "游戏首发上线，由了了了岭工作室通过 LelelePages 托管部署。"
+      "content": "首发上线（公测期 3 天，之后全员开放），由了了了岭工作室通过 LelelePages 托管部署。"
     }
   ],
   "updateLog_en": [
     {
       "version": "v1.0.0",
       "date": "2026-12-16",
-      "content": "Initial release, hosted and deployed by Leleleling Studio on LelelePages."
+      "content": "Initial release (3-day public trial, then open to everyone), hosted and deployed by Leleleling Studio on LelelePages."
     }
   ],
   "summary": "秘法肉鸽生存：选法师，抵御魔物浪潮活到黎明。",
