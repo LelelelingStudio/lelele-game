@@ -9,7 +9,7 @@
   "type": "internal",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "author": "4",
   "url": "https://arcane-survivors.pages.leleleling.site/",
   "trial": {
@@ -30,12 +30,22 @@
   "description_en": "Pick an arcane caster and hold off waves of monsters across the stages. Basic attacks fire automatically; press 1–4 or tap a spell to cast it; hold the rune cannon to charge and release to fire. Survive until dawn to clear the run.\n\nRoguelike survival: level up with three-choice upgrades; defeat bosses to unlock new stages and difficulties.",
   "updateLog_zh": [
     {
+      "version": "v1.1.0",
+      "date": "2026-12-17",
+      "content": "新增「代打模式」：在秘境商店用局内积分解锁后，会自动施放已习得的手动法术；战斗中可随时通过按钮或 T 键开关。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-12-16",
       "content": "首发上线（公测期 3 天，之后全员开放），由了了了岭工作室通过 LelelePages 托管部署。"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.1.0",
+      "date": "2026-12-17",
+      "content": "Adds Auto-Cast Mode: unlock it in the secret-realm shop with in-run points to automatically cast learned manual spells; toggle it anytime in battle via the button or the T key."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-12-16",
