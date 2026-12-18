@@ -119,7 +119,7 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - Stats dashboard: https://game.leleleling.site/stats.html
 
 <!-- GEO:CATALOGUE:START · 由 tools/build_game_pages.py 生成，勿手改 -->
-## Game catalogue — 49 games
+## Game catalogue — 52 games
 
 - [Browse all games](https://game.leleleling.site/): filter by category and tag
 - [Submit a game](https://game.leleleling.site/dev/new.html): free, no contract
@@ -173,6 +173,9 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - [Bridge Stress Test · 桥梁压力测试](https://game.leleleling.site/en/g/48.html): Build a bridge out of wood, iron and steel, then drive a train across it — without it collapsing. Load shows u
 - [Warship Workshop · 战舰工坊](https://game.leleleling.site/en/g/49.html): Assemble a warship in 3D from 289 parts — armour, turrets, engines, power — then drop it into a battle and wat
 - [APOGEE KEEP · 星轨要塞](https://game.leleleling.site/en/g/50.html): Build a space station in orbit — one that shoots back. Click or drag modules onto the 3D octagonal station and
+- [Arcane Survivors · 秘法幸存者](https://game.leleleling.site/en/g/51.html): Pick an arcane caster and hold off waves of monsters across the stages. Basic attacks fire automatically; pres
+- [Mall Monopoly 3D · 商场大富翁3D](https://game.leleleling.site/en/g/52.html): A first-person 3D mall Monopoly: stroll through a neon-lit multi-level mall, roll the dice, buy stores, upgrad
+- [Avalanche Escape · 逃离雪崩](https://game.leleleling.site/en/g/53.html): An endless snowboard runner in the browser: after takeoff you ride down the slope automatically, with the aval
 
 ## Static snapshot pages (for crawlers that do not run JavaScript)
 

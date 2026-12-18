@@ -1,0 +1,64 @@
+{
+  "id": 53,
+  "name_zh": "逃离雪崩",
+  "name_en": "Avalanche Escape",
+  "icon": "🎿",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "internal",
+  "ageRating_zh": "全年龄",
+  "ageRating_en": "All Ages",
+  "version": "v1.0.0",
+  "author": "5",
+  "url": "https://avalanche-escape.pages.leleleling.site/",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-18",
+    "until": "2026-12-21"
+  },
+  "beta": {
+    "percent": 100
+  },
+  "banner": "https://gamepic.surge.sh/avalanche-escape-cover.lsfp",
+  "screenshots": [
+    "https://gamepic.surge.sh/avalanche-escape-cover.lsfp",
+    "https://gamepic.surge.sh/avalanche-escape-shot.lsfp"
+  ],
+  "videos": [],
+  "description_zh": "电脑浏览器上的无尽滑雪游戏：出发后角色自动沿雪坡向前滑行，左上角显示雪崩距离。短按空格跳过障碍，腾空时长按空格做后空翻，松开后调整姿态，尽量让雪板顺着坡面落地。赛道随机生成，有陡坡、冰川峡谷和悬崖，可边观察地形边决定何时起跳。\n\n追上野生动物并接触即可骑乘；空中的雪鹰需要跳起接近。已骑着坐骑时，会跳到新坐骑背上，原坐骑继续前进。沿途金币可在商店解锁角色、坐骑和尾迹；每局结束可查看滑行距离、分数与最高速度，继续挑战个人纪录。",
+  "description_en": "An endless snowboard runner in the browser: after takeoff you ride down the slope automatically, with the avalanche distance shown in the top-left. Tap Space to jump obstacles; hold Space in the air for a backflip, release to adjust your posture and try to land with the board aligned to the slope. The track is procedurally generated with steep drops, glacier canyons and cliffs, so read the terrain before you commit to a jump.\n\nTouch wildlife to ride it; leap to reach the flying snow eagle. Already mounted? You leap onto the new animal while the old mount keeps going. Coins unlock characters, mounts and trails in the shop; after each run you review distance, score and top speed to chase your personal record.",
+  "updateLog_zh": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-18",
+      "content": "首发上线（公测期 3 天，之后全员开放），由了了了岭工作室通过 LelelePages 托管部署，并由工作室接入平台 SDK（成绩上报与成绩分享）。"
+    }
+  ],
+  "updateLog_en": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-18",
+      "content": "Initial release (3-day public trial, then open to everyone), hosted and deployed by Leleleling Studio on LelelePages; the studio integrated the platform SDK (score submission and score sharing)."
+    }
+  ],
+  "summary": "在随机生成的冰川峡谷里滑雪逃离雪崩，跳过障碍、做后空翻，还能追上野生动物换乘。",
+  "summary_en": "Ski a procedural glacier canyon and outrun the avalanche — jump obstacles, backflip, and ride wildlife.",
+  "authorName": "Wheat",
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "tags": {
+    "zh": [
+      "滑雪",
+      "跑酷",
+      "生存"
+    ],
+    "en": [
+      "Skiing",
+      "Runner",
+      "Survival"
+    ]
+  }
+}

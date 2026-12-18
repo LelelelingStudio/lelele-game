@@ -1,0 +1,63 @@
+{
+  "id": 52,
+  "name_zh": "商场大富翁3D",
+  "name_en": "Mall Monopoly 3D",
+  "icon": "💴",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "internal",
+  "ageRating_zh": "全年龄",
+  "ageRating_en": "All Ages",
+  "version": "v1.0.0",
+  "author": "3",
+  "url": "https://mall-monopoly-3d.pages.leleleling.site/",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-18",
+    "until": "2026-12-21"
+  },
+  "beta": {
+    "percent": 100
+  },
+  "banner": "",
+  "screenshots": [
+    "https://gamepic.surge.sh/mall-monopoly-3d-shot.lsfp"
+  ],
+  "videos": [],
+  "description_zh": "第一人称视角的 3D 商场大富翁：在霓虹闪烁的立体商场里逛街，掷骰走格，盘下店铺、装修升级、向对手收租，把另外三位玩家逼破产，成为商场唯一霸主。\n\n外圈 40 间店铺围成一圈，中央是喷泉水景与绿植中庭；四角是旋转对称的圆形服务台，不会卡墙角。掷两颗骰子移动，掷出双数可再走一次；买下店铺即可装修，最高 4 级，集齐同色区可升级为「地标」并让该区租金翻倍。踩到机会 / 命运格会抽卡，可能得奖金属、红利，也可能被罚或传送。经过起点领 ¥200 与 1 颗幸运星；幸运星可在掷骰前「祈愿」抬高骰点。\n\n操作：W A S D 或右下虚拟摇杆行走，移动鼠标环视；底部按钮栏用于祈愿、掷骰、买店、装修、结束回合。Three.js 驱动，桌面端需联网加载 Three.js。",
+  "description_en": "A first-person 3D mall Monopoly: stroll through a neon-lit multi-level mall, roll the dice, buy stores, upgrade their decor, collect rent from rivals, and drive the other three players bankrupt to rule the mall alone.\n\nForty stores line the outer ring around a fountain-and-greenery atrium; four symmetric round service desks sit at the corners so you never get stuck in a wall. Roll two dice to move; doubles grant another turn. Buy a store and renovate it up to level 4; own every store in a color set to upgrade it to a Landmark and double that set's rent. Chance / Fate cards may award bonuses or send you into fines or a teleport. Passing the start grants ¥200 and a lucky star; spend stars before rolling to nudge the dice.\n\nControls: WASD or the on-screen joystick to walk, move the mouse to look around; the bottom bar holds wish, roll, buy, renovate and end-turn buttons. Powered by Three.js; desktop needs network to load Three.js.",
+  "updateLog_zh": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-18",
+      "content": "首发上线（公测期 3 天，之后全员开放），由了了了岭工作室通过 LelelePages 托管部署，并由工作室接入平台 SDK（成绩上报与成绩分享）。"
+    }
+  ],
+  "updateLog_en": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-18",
+      "content": "Initial release (3-day public trial, then open to everyone), hosted and deployed by Leleleling Studio on LelelePages; the studio integrated the platform SDK (score submission and score sharing)."
+    }
+  ],
+  "summary": "赚最多的钱，成为商场里的霸主！！！",
+  "summary_en": "Earn the most money and become the mall's sole boss!",
+  "authorName": "Kevin Liao",
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "tags": {
+    "zh": [
+      "休闲",
+      "益智",
+      "经济"
+    ],
+    "en": [
+      "Casual",
+      "Puzzle",
+      "Economy"
+    ]
+  }
+}
