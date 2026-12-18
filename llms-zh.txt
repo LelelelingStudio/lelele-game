@@ -1,12 +1,12 @@
 # 了了了游 Lelele Game
 
-> 免登录、免费在线小游戏聚合站，收录 49 款独立开发者作品，中英双语界面。
+> 免登录、免费在线小游戏聚合站，收录 52 款独立开发者作品，中英双语界面。
 > 无需注册、无需下载、无内购。
 
 English version: https://game.leleleling.site/llms.txt
 
 ## 主要页面
-- [全部游戏](https://game.leleleling.site/)：浏览全部 49 款游戏，可按分类和标签筛选
+- [全部游戏](https://game.leleleling.site/)：浏览全部 52 款游戏，可按分类和标签筛选
 - [游戏守则](https://game.leleleling.site/game_rules.html)：内容规范与开发者条款
 - [开发者文档](https://game.leleleling.site/developer_docs.html)：投稿流程与 SDK 说明
 - [投稿入口](https://game.leleleling.site/dev/new.html)：免费投稿，无需签约
@@ -63,6 +63,9 @@ English version: https://game.leleleling.site/llms.txt
 - [桥梁压力测试](https://game.leleleling.site/zh/g/48.html): 用木材、铁和钢架桥，让火车开过去——桥不能塌。 受力会实时变色，哪根梁快撑不住一眼就看得出来；塌了还能看慢动作回放，看清是哪一节先断的。60 个关卡之外还有一个沙盒模式，可以随便造
 - [战舰工坊](https://game.leleleling.site/zh/g/49.html): 在 3D 里从零拼一艘太空战舰：289 种零件，装甲、炮塔、引擎、能源随便配，造完直接丢进战场看它自己打。 设计好不好，打一场就知道——同样的零件，布局不同结果完全不同。站内还有 
 - [星轨要塞](https://game.leleleling.site/zh/g/50.html): 在轨道上造一座会开炮的空间站。 点击或拖放模块到 3D 八角空间站上进行四向对称建造（Y 键对称、R 键旋转射界、E 键升级中央远地点长矛，U/K/B 把模块升到十阶解锁终极技能）
+- [秘法幸存者](https://game.leleleling.site/zh/g/51.html): 选择一位秘法法师，在秘境场地里抵挡一波波魔物。普攻自动施放，1~4 或点按法术栏释放技能，右下角秘法重炮按住蓄力、松开炮击；存活到黎明即通关。 肉鸽生存：升级三选一强化，击败 Bo
+- [商场大富翁3D](https://game.leleleling.site/zh/g/52.html): 第一人称视角的 3D 商场大富翁：在霓虹闪烁的立体商场里逛街，掷骰走格，盘下店铺、装修升级、向对手收租，把另外三位玩家逼破产，成为商场唯一霸主。 外圈 40 间店铺围成一圈，中央是
+- [逃离雪崩](https://game.leleleling.site/zh/g/53.html): 电脑浏览器上的无尽滑雪游戏：出发后角色自动沿雪坡向前滑行，左上角显示雪崩距离。短按空格跳过障碍，腾空时长按空格做后空翻，松开后调整姿态，尽量让雪板顺着坡面落地。赛道随机生成，有陡坡
 
 ## 基本信息
 - 收费：完全免费，无需注册，无内购
