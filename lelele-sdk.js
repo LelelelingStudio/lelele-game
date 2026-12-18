@@ -97,6 +97,22 @@
         return true;
     }
 
+    // 触屏控件声明：告诉宿主本游戏需要哪些按键、偏好哪种虚拟布局。
+    // options: { keys: ['KeyW','KeyA','KeyS','KeyD'], layout: 'dpad'|'joystick'|'hybrid', title: '移动' }
+    // keys 用 KeyboardEvent.code（KeyW / ArrowUp / Space / ShiftLeft …）；宿主在触屏设备上
+    // 据此弹出虚拟键盘 / 摇杆。未声明时宿主按通用键位兜底。
+    function setControls(options) {
+        if (!inPlatform()) { warn('未在播放器内运行'); return false; }
+        var opts = options || {};
+        var keys = Array.isArray(opts.keys)
+            ? opts.keys.map(function (k) { return String(k); }).slice(0, 16)
+            : [];
+        var layout = ['dpad', 'joystick', 'hybrid'].indexOf(opts.layout) >= 0 ? opts.layout : 'dpad';
+        var title = (typeof opts.title === 'string' && opts.title.trim()) ? opts.title.trim().slice(0, 20) : '';
+        post({ type: 'lelele:controls', keys: keys, layout: layout, title: title });
+        return true;
+    }
+
     function isInPlatformApi() { return inPlatform(); }
 
     function warn(msg, val) {
@@ -110,6 +126,7 @@
         nextGame: nextGame,
         shareScore: shareScore,
         openDetail: openDetail,
-        version: '1.3.0-frontend'
+        setControls: setControls,
+        version: '1.4.0-frontend'
     };
 })();

@@ -48,5 +48,13 @@
     }
 };
 </script>
-    
+
+<script src="/lelele-sdk.js"></script>
+<script>
+  // 试点：向播放器声明触屏虚拟按键（空格/上跳），平台外为静默空操作
+  window.addEventListener('load', function () {
+    if (window.LeleleSDK) LeleleSDK.setControls({ keys: ['Space', 'ArrowUp'], layout: 'dpad', title: '跳跃' });
+  });
+</script>
+
 </html>
