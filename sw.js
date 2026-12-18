@@ -1,6 +1,10 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.25 —— 上门保洁（id 22）从不可直连的 surge.sh 迁入自有 LelelePages：
+ *   新地址 https://upclean.pages.leleleling.site/ ，目录主表/详情/快照与特效跳过
+ *   名单同步换域名。改了 main_game_data.json / game/data/22.json / special_common.json
+ *   与 zh|en/g/22.html，升 CACHE_NAME 清旧缓存。
  * ★ v2.24 —— 新增 id 52《商场大富翁3D》（Kevin Liao）、id 53《逃离雪崩》（Wheat）：
  *   均由工作室通过 LelelePages 托管并代接平台 SDK（成绩上报/分享），3 天发布公测。
  *   改了 main_game_data.json / game/data/52.json / game/data/53.json 与快照页，升 CACHE_NAME。
@@ -371,7 +375,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.24';
+const CACHE_NAME = 'lelele-pwa-v2.25';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
