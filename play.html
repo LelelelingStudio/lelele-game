@@ -264,6 +264,52 @@
     #linkGuard { padding: 0; align-items: stretch; }
     #linkGuard iframe { max-width: none; height: 100%; border-radius: 0; box-shadow: none; }
   }
+
+  /* ===== 触屏虚拟键盘 / 摇杆（2026-12-18）===== */
+  .vc-toggle {
+    position: absolute; left: 12px; bottom: 12px; z-index: 62;
+    width: 46px; height: 46px; border-radius: 14px; display: none; align-items: center; justify-content: center;
+    font-size: 1.25rem; cursor: pointer;
+    background: rgba(15,23,42,.8); color: #e2e8f0; border: 1px solid rgba(148,163,184,.45);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .vc-toggle.show { display: inline-flex; }
+  .vc-toggle[aria-expanded="true"] { background: #4f46e5; border-color: #6366f1; color: #fff; }
+  .vc-panel {
+    position: absolute; left: 12px; bottom: 66px; z-index: 62; width: min(236px, 64vw);
+    display: none; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px;
+    background: rgba(15,23,42,.86); border: 1px solid rgba(148,163,184,.35);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 18px 44px -16px rgba(0,0,0,.7); color: #e2e8f0;
+    touch-action: none;
+  }
+  .vc-panel.open { display: flex; }
+  .vc-head { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  .vc-head .vc-title { font-weight: 800; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vc-seg { display: flex; gap: 4px; }
+  .vc-seg button, .vc-close {
+    border: 1px solid rgba(148,163,184,.35); background: rgba(148,163,184,.14); color: #cbd5e1;
+    border-radius: 8px; padding: 4px 8px; font: 600 11px/1 inherit; cursor: pointer;
+  }
+  .vc-seg button.on { background: #4f46e5; border-color: #6366f1; color: #fff; }
+  .vc-dpad { display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(2, 54px); gap: 6px; justify-content: center; }
+  .vc-btn {
+    border: 1px solid rgba(148,163,184,.3); background: rgba(148,163,184,.16); color: #e2e8f0;
+    border-radius: 14px; font: 700 15px/1 inherit; cursor: pointer; user-select: none; -webkit-user-select: none;
+    touch-action: none; display: flex; align-items: center; justify-content: center;
+  }
+  .vc-btn.on { background: #4f46e5; border-color: #6366f1; color: #fff; transform: scale(.96); }
+  .vc-dpad .vc-btn[data-k="ArrowUp"] { grid-column: 2; grid-row: 1; }
+  .vc-dpad .vc-btn[data-k="ArrowLeft"] { grid-column: 1; grid-row: 2; }
+  .vc-dpad .vc-btn[data-k="ArrowDown"] { grid-column: 2; grid-row: 2; }
+  .vc-dpad .vc-btn[data-k="ArrowRight"] { grid-column: 3; grid-row: 2; }
+  .vc-joy { width: 128px; height: 128px; margin: 4px auto; border-radius: 50%; position: relative;
+    background: rgba(148,163,184,.14); border: 1px solid rgba(148,163,184,.3); touch-action: none; }
+  .vc-knob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; border-radius: 50%;
+    background: #4f46e5; border: 1px solid #6366f1; transform: translate(-50%,-50%); box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+  .vc-keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .vc-keys .vc-btn { width: 46px; height: 40px; font-size: 12px; border-radius: 10px; }
+  .vc-note { font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center; }
 </style>
 </head>
 <body>
@@ -292,6 +338,21 @@
     </div>
     <div id="ratePanel" role="menu" aria-label="Playback speed / 播放速度"></div>
     <div class="ptool-note" id="ptoolNote"></div>
+    <button type="button" class="vc-toggle" id="vcToggle" aria-expanded="false" aria-controls="vcPanel" title="Virtual controls / 虚拟按键">🎮</button>
+    <div class="vc-panel" id="vcPanel" role="group" aria-label="Virtual game controls / 虚拟游戏按键">
+      <div class="vc-head">
+        <span class="vc-title"><span class="zh-inline">虚拟按键</span><span class="en-inline">Controls</span></span>
+        <span class="vc-seg" id="vcSeg">
+          <button type="button" data-layout="dpad" class="on">方向键</button>
+          <button type="button" data-layout="joystick">摇杆</button>
+        </span>
+        <button type="button" class="vc-close" id="vcClose" aria-label="Close / 关闭">✕</button>
+      </div>
+      <div id="vcDpad" class="vc-dpad"></div>
+      <div id="vcJoy" class="vc-joy" hidden><div class="vc-knob" id="vcKnob"></div></div>
+      <div class="vc-keys" id="vcKeys"></div>
+      <div class="vc-note"><span class="zh-inline">按住按键操作；跨域游戏可能收不到虚拟按键。</span><span class="en-inline">Hold to play; virtual keys may not reach cross-origin games.</span></div>
+    </div>
     <div class="navhint" id="navHint" role="status" aria-live="polite">
       <span class="nh-ico">🧭</span>
       <span class="nh-txt" id="navHintText"><span class="zh-inline">你好像翻到了别的地方</span><span class="en-inline">Looks like you left the game</span></span>
@@ -805,6 +866,12 @@
         $('extLink').href = targetUrl;
         try { sameOrigin = new URL(targetUrl, window.location.href).origin === window.location.origin; }
         catch (e) { sameOrigin = false; }
+        // 提前预热目标源 DNS/TLS（跨源 Pages 游戏首连更快）
+        try {
+          var po = new URL(targetUrl, window.location.href);
+          var pre = document.createElement('link');
+          pre.rel = 'preconnect'; pre.href = po.origin; document.head.appendChild(pre);
+        } catch (e) {}
         // 跨源游戏常驻「新标签」入口（地址栏右侧）；同源不需要
         $('extLink').style.display = sameOrigin ? 'none' : 'inline-flex';
         if (window.LeleleLoader) window.LeleleLoader.finish();
@@ -829,6 +896,7 @@
 
         // 简略版详情：名称 + 作者 + 收藏 + 跳详情页
         refreshInfo();
+        if (window.__vcRefresh) window.__vcRefresh();
         if (game.author) {
           fetchJSON('/authors/index.json?t=' + Date.now()).then(function (authors) {
             var a = (authors || []).find(function (x) { return String(x.id) === String(game.author); });
@@ -1052,6 +1120,168 @@
       if (e.key === 'Escape') return;
       if (relay(e)) { e.preventDefault(); }
     }, true);
+  })();
+
+  // ===== 触屏虚拟键盘 / 摇杆（2026-12-18）=====
+  (function bindVirtualControls() {
+    var f = $('gameFrame'), toggle = $('vcToggle'), panel = $('vcPanel');
+    if (!f || !toggle || !panel) return;
+    var dpad = $('vcDpad'), joy = $('vcJoy'), knob = $('vcKnob'),
+        keysBox = $('vcKeys'), seg = $('vcSeg');
+
+    var VC_KEYS = {
+      ArrowUp:    { key:'ArrowUp',    code:'ArrowUp',    keyCode:38, label:'▲' },
+      ArrowDown:  { key:'ArrowDown',  code:'ArrowDown',  keyCode:40, label:'▼' },
+      ArrowLeft:  { key:'ArrowLeft',  code:'ArrowLeft',  keyCode:37, label:'◀' },
+      ArrowRight: { key:'ArrowRight', code:'ArrowRight', keyCode:39, label:'▶' },
+      KeyW: { key:'w',    code:'KeyW',    keyCode:87, label:'W' },
+      KeyA: { key:'a',    code:'KeyA',    keyCode:65, label:'A' },
+      KeyS: { key:'s',    code:'KeyS',    keyCode:83, label:'S' },
+      KeyD: { key:'d',    code:'KeyD',    keyCode:68, label:'D' },
+      Space:      { key:' ',   code:'Space',      keyCode:32, label:'␣' },
+      ShiftLeft:  { key:'Shift',code:'ShiftLeft',  keyCode:16, label:'⇧' },
+      Enter:      { key:'Enter',code:'Enter',      keyCode:13, label:'↵' }
+    };
+
+    var declared = { keys: [], layout: '', title: '' };
+    var held = {};
+    var layout = stored('lelele_vc_layout', '') || 'dpad';
+    if (layout !== 'joystick' && layout !== 'dpad') layout = 'dpad';
+
+    function meta(code) { return VC_KEYS[code] || null; }
+
+    function dispatch(code, action) {
+      var m = meta(code); if (!m) return;
+      // 次级通道：给接入 SDK 的跨域游戏一个按键消息（同源同时直接注入 document）
+      try { f.contentWindow.postMessage({ type: 'lelele:key', code: m.code, key: m.key, action: action }, '*'); } catch (e) {}
+      if (!sameOrigin) return;
+      try {
+        var w = f.contentWindow, d = w.document;
+        var ev = new KeyboardEvent(action === 'down' ? 'keydown' : 'keyup', {
+          key: m.key, code: m.code, location: 0, bubbles: true, cancelable: true, repeat: false
+        });
+        try { Object.defineProperty(ev, 'keyCode', { get: function () { return m.keyCode; } }); } catch (e1) {}
+        try { Object.defineProperty(ev, 'which', { get: function () { return m.keyCode; } }); } catch (e2) {}
+        (d.activeElement || d.body || d).dispatchEvent(ev);
+      } catch (e) {}
+    }
+    function press(code) {
+      if (held[code]) return; held[code] = true; dispatch(code, 'down');
+      var b = panel.querySelector('[data-k="' + code + '"]'); if (b) b.classList.add('on');
+    }
+    function release(code) {
+      if (!held[code]) return; delete held[code]; dispatch(code, 'up');
+      var b = panel.querySelector('[data-k="' + code + '"]'); if (b) b.classList.remove('on');
+    }
+    function releaseAll() { Object.keys(held).forEach(release); }
+
+    function bindBtn(btn, code) {
+      var on = function (ev) { ev.preventDefault(); press(code); };
+      var off = function (ev) { ev.preventDefault(); release(code); };
+      btn.addEventListener('pointerdown', on);
+      btn.addEventListener('pointerup', off);
+      btn.addEventListener('pointerleave', off);
+      btn.addEventListener('pointercancel', off);
+      btn.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+    }
+
+    function defaultExtra() { return ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'Enter']; }
+
+    function build() {
+      dpad.innerHTML = '';
+      ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'].forEach(function (code) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
+        b.textContent = meta(code).label; bindBtn(b, code); dpad.appendChild(b);
+      });
+      var extra = (declared.keys && declared.keys.length)
+        ? declared.keys.filter(function (c) { return VC_KEYS[c]; })
+        : defaultExtra();
+      keysBox.innerHTML = '';
+      extra.forEach(function (code) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
+        b.textContent = meta(code).label; bindBtn(b, code); keysBox.appendChild(b);
+      });
+      applyLayout(layout);
+    }
+
+    function applyLayout(l) {
+      if (l === 'hybrid') l = 'joystick';
+      layout = l; save('lelele_vc_layout', l);
+      dpad.hidden = l !== 'dpad'; joy.hidden = l !== 'joystick';
+      Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) {
+        b.classList.toggle('on', b.dataset.layout === l);
+      });
+    }
+
+    seg.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-layout]'); if (b) applyLayout(b.dataset.layout);
+    });
+    $('vcClose').addEventListener('click', function () {
+      panel.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); releaseAll();
+    });
+    toggle.addEventListener('click', function () {
+      panel.classList.toggle('open');
+      var open = panel.classList.contains('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      if (!open) releaseAll();
+    });
+
+    // 摇杆：八方向，松开回中
+    var joyActive = false, joyId = null, joyPrev = [];
+    function joyDir(cx, cy) {
+      var r = joy.getBoundingClientRect();
+      var dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+      var mag = Math.hypot(dx, dy), R = r.width / 2;
+      if (mag < R * 0.32) return { dirs: [], knobX: 0, knobY: 0 };
+      var dirs = [];
+      if (Math.sin(Math.atan2(dy, dx)) < -0.35) dirs.push('ArrowUp');
+      if (Math.sin(Math.atan2(dy, dx)) > 0.35) dirs.push('ArrowDown');
+      if (Math.cos(Math.atan2(dy, dx)) < -0.35) dirs.push('ArrowLeft');
+      if (Math.cos(Math.atan2(dy, dx)) > 0.35) dirs.push('ArrowRight');
+      return { dirs: dirs, knobX: dx * 0.32, knobY: dy * 0.32 };
+    }
+    function joyMove(ev) {
+      var d = joyDir(ev.clientX, ev.clientY);
+      knob.style.transform = 'translate(calc(-50% + ' + d.knobX + 'px), calc(-50% + ' + d.knobY + 'px))';
+      joyPrev.forEach(function (c) { if (d.dirs.indexOf(c) < 0) release(c); });
+      d.dirs.forEach(function (c) { press(c); });
+      joyPrev = d.dirs;
+    }
+    function joyEnd(ev) {
+      if (joyId !== null && ev.pointerId !== joyId) return;
+      joyActive = false; joyId = null; joyPrev = []; releaseAll();
+      knob.style.transform = 'translate(-50%,-50%)';
+    }
+    joy.addEventListener('pointerdown', function (ev) {
+      joyActive = true; joyId = ev.pointerId;
+      try { joy.setPointerCapture(joyId); } catch (e) {}
+      joyMove(ev);
+    });
+    joy.addEventListener('pointermove', function (ev) { if (joyActive && ev.pointerId === joyId) joyMove(ev); });
+    joy.addEventListener('pointerup', joyEnd);
+    joy.addEventListener('pointercancel', joyEnd);
+
+    // 游戏通过 SDK 声明所需按键 / 布局
+    window.addEventListener('message', function (e) {
+      var d = e.data; if (!d || typeof d !== 'object') return;
+      if (e.source !== f.contentWindow) return;
+      if (d.type === 'lelele:controls') {
+        declared = { keys: Array.isArray(d.keys) ? d.keys : [], layout: d.layout || '', title: d.title || '' };
+        if (declared.layout && ['dpad', 'joystick', 'hybrid'].indexOf(declared.layout) >= 0) applyLayout(declared.layout);
+        build();
+      }
+    });
+
+    function refresh() {
+      var show = touchDevice() && !!game;
+      toggle.classList.toggle('show', show);
+      if (!show) { panel.classList.remove('open'); releaseAll(); }
+      build();
+    }
+    window.__vcRefresh = refresh;
+    f.addEventListener('load', releaseAll);
   })();
 
   var RATES = [0.5, 1, 1.5, 2];
