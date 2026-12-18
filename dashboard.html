@@ -1349,8 +1349,21 @@
         const ANALYTICS_BASE = 'https://analytics.leleleling.site';
         const SITE_ID = 1;
 
-        function eventNameOf(game) {
-            return 'play-game_' + (game.name_zh || game.name_en || game.id);
+        // 线上埋点当前按 id 记录（play-game_<id>），历史上也有按中/英文名记录的；
+        // 排行与趋势都按别名集合归一，改名或切换语言都不丢历史游玩数据。
+        function eventAliases(game) {
+            const raw = [String(game.id || ''), game.name_zh, game.name_en, game.name, game.title]
+                .concat(Array.isArray(game.previousNames) ? game.previousNames : [])
+                .filter(Boolean).map(String);
+            return Array.from(new Set(raw.map(r => 'play-game_' + r)));
+        }
+        function primaryEvent(game) { return eventAliases(game)[0]; }
+        function rankFor(game, rankInfo) {
+            if (!rankInfo) return undefined;
+            for (const ev of eventAliases(game)) {
+                if (rankInfo.ranks.has(ev)) return rankInfo.ranks.get(ev);
+            }
+            return undefined;
         }
 
         const rankCache = {};
@@ -1379,22 +1392,23 @@
         }
 
         async function fetchSeries(game, range) {
-            const params = new URLSearchParams({
-                range: range,
-                event: eventNameOf(game),
-                cmp: '1'
-            });
-            const res = await dashFetch(`${ANALYTICS_BASE}/api/timeseries?${params.toString()}`);
-            if (!res.ok) throw new Error('timeseries HTTP ' + res.status);
-            const json = await res.json();
-
-            const points = json.points || [];
-            return {
-                labels: points.map(p => p.label),
-                cur: points.map(p => p.cur ?? 0),
-                prev: points.map(p => (p.prev === null || p.prev === undefined) ? 0 : p.prev),
-                granularity: json.granularity || 'day'
-            };
+            const empty = { labels: [], cur: [], prev: [], granularity: 'day' };
+            for (const ev of eventAliases(game)) {
+                const params = new URLSearchParams({ range: range, event: ev, cmp: '1' });
+                const res = await dashFetch(`${ANALYTICS_BASE}/api/timeseries?${params.toString()}`);
+                if (!res.ok) continue;
+                const json = await res.json();
+                const points = json.points || [];
+                const total = points.reduce((a, p) => a + (Number(p.cur) || 0), 0);
+                if (total <= 0 && ev !== primaryEvent(game)) continue; // 别名事件若空，再试下一个
+                return {
+                    labels: points.map(p => p.label),
+                    cur: points.map(p => p.cur ?? 0),
+                    prev: points.map(p => (p.prev === null || p.prev === undefined) ? 0 : p.prev),
+                    granularity: json.granularity || 'day'
+                };
+            }
+            return empty;
         }
 
         async function loadChartData() {
@@ -1415,7 +1429,7 @@
                 const rankInfo = await rankInfoPromise;
 
                 let series;
-                if (rankInfo && !rankInfo.ranks.has(eventNameOf(game))) {
+                if (rankInfo && rankFor(game, rankInfo) === undefined) {
                     series = null;
                 } else {
                     series = await fetchSeries(game, range);
@@ -1460,7 +1474,7 @@
                 return;
             }
 
-            const rank = rankInfo.ranks.get(eventNameOf(game));
+            const rank = rankFor(game, rankInfo);
             const total = rankInfo.total;
 
             if (rank) {
