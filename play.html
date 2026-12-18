@@ -646,8 +646,28 @@
     return best;
   }
   function replySDK(req, data) {
-    if (!inIframe()) return;
-    try { window.parent.postMessage({ type: 'lelele:sdk:res', id: req.id, data: data }, '*'); } catch (e) {}
+    var f = $('gameFrame');
+    if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage({ type: 'lelele:sdk:res', id: req.id, data: data }, '*'); } catch (e) {}
+  }
+  // 宿主主动向游戏 iframe 广播事件（pause / resume / fullscreenchange …）
+  function broadcastToChild(event, data) {
+    var f = $('gameFrame');
+    if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage({ type: 'lelele:event', event: event, data: data || null }, '*'); } catch (e) {}
+  }
+  // 构造当前游戏的 /share.html 带参链接（供 SDK share / getShareURL 使用）
+  function buildShareURL(extra) {
+    extra = extra || {};
+    var q = 'id=' + encodeURIComponent(String(gameId || ''));
+    var pname = getPlayerName();
+    if (pname) q += '&name=' + encodeURIComponent(pname);
+    var gname = game ? (isEn() ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en)) : '';
+    if (gname) q += '&game=' + encodeURIComponent(gname);
+    var sc = Number(extra.score);
+    if (isFinite(sc) && sc >= 0) q += '&score=' + encodeURIComponent(Math.floor(sc));
+    if (typeof extra.text === 'string' && extra.text.trim()) q += '&text=' + encodeURIComponent(extra.text.trim().slice(0, 80));
+    return window.location.origin + '/share.html?' + q;
   }
   function inIframe() { try { return window.self !== window.top; } catch (e) { return true; } }
 
@@ -1407,8 +1427,9 @@
     var open = panel.classList.toggle('open');
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  // 截图：取同源 iframe 里面积最大的 canvas；canvas 被跨域贴图污染时友好提示
-  $('shotBtn') && $('shotBtn').addEventListener('click', function () {
+  // 截图：取同源 iframe 里面积最大的 canvas；canvas 被跨域贴图污染时返回原因。
+  // 返回 { url, name, reason }；无画布/被污染时 url 为 null。
+  function captureScreenshot() {
     var f = $('gameFrame');
     var canvas = null, area = 0;
     try {
@@ -1420,27 +1441,29 @@
         });
       }
     } catch (e) { canvas = null; }
-    if (!canvas || !area) {
-      showNote(isEn() ? 'No canvas found in this game — cannot screenshot.' : '这个游戏里没有画布，截不了图。');
-      return;
-    }
+    if (!canvas || !area) return { url: null, name: '', reason: 'no-canvas' };
     var url;
     try { url = canvas.toDataURL('image/png'); }
-    catch (e) {
-      showNote(isEn()
-        ? 'This game uses cross-origin images, so the canvas cannot be exported.'
-        : '这个游戏用了跨域素材，画布不允许导出，截不了图。');
-      return;
-    }
+    catch (e) { return { url: null, name: '', reason: 'tainted' }; }
     var stamp = new Date();
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var name = ((isEn() ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en)) || 'lelele') +
       '-截图-' + stamp.getFullYear() + pad(stamp.getMonth() + 1) + pad(stamp.getDate()) + '-' +
       pad(stamp.getHours()) + pad(stamp.getMinutes()) + pad(stamp.getSeconds()) + '.png';
+    return { url: url, name: name, reason: '' };
+  }
+  $('shotBtn') && $('shotBtn').addEventListener('click', function () {
+    var shot = captureScreenshot();
+    if (!shot.url) {
+      showNote(shot.reason === 'tainted'
+        ? (isEn() ? 'This game uses cross-origin images, so the canvas cannot be exported.' : '这个游戏用了跨域素材，画布不允许导出，截不了图。')
+        : (isEn() ? 'No canvas found in this game — cannot screenshot.' : '这个游戏里没有画布，截不了图。'));
+      return;
+    }
     var a = document.createElement('a');
-    a.href = url; a.download = name;
+    a.href = shot.url; a.download = shot.name;
     document.body.appendChild(a); a.click(); a.remove();
-    showNote(isEn() ? 'Screenshot saved: ' + name : '截图已保存：' + name);
+    showNote(isEn() ? 'Screenshot saved: ' + shot.name : '截图已保存：' + shot.name);
   });
 
   function reload() { resetNavGuard(); if (targetUrl) $('gameFrame').src = frameSrc(targetUrl); }
@@ -1509,9 +1532,15 @@
       if (zh) zh.textContent = inFull ? '退出全屏' : '全屏';
       if (en) en.textContent = inFull ? 'Exit Full' : 'Fullscreen';
     });
+    broadcastToChild('fullscreenchange', { fullscreen: inFull });
   }
   document.addEventListener('fullscreenchange', updateFullLabel);
   document.addEventListener('webkitfullscreenchange', updateFullLabel);
+  // 切后台 / 回前台：通知游戏暂停 / 继续
+  document.addEventListener('visibilitychange', function () {
+    broadcastToChild(document.visibilityState === 'hidden' ? 'pause' : 'resume',
+      { hidden: document.visibilityState === 'hidden' });
+  });
 
   // ===== 协议三按钮（与 game.html 4.1.0 同契约）=====
   // 合法 https 直链 → 新标签打开游戏方协议；缺失/空串/非法 → 弹窗渲染 legal_generic.js 平台万能协议
@@ -1626,6 +1655,26 @@
       trackRating(rating);
       return;
     }
+    // 游戏资源就绪：关闭加载层、刷新虚拟控件显隐
+    if (d.type === 'lelele:ready') {
+      var lb = $('msgBox'); if (lb) lb.style.display = 'none';
+      if (window.__vcRefresh) window.__vcRefresh();
+      return;
+    }
+    // 游戏弹一条短时提示
+    if (d.type === 'lelele:toast') {
+      var t = (typeof d.text === 'string' ? d.text : '').trim().slice(0, 80);
+      if (t) showNote(t, 3200);
+      return;
+    }
+    // 游戏声明已做触屏适配：压制移动端不适配提示
+    if (d.type === 'lelele:mobile') {
+      var readyMobile = d.ready !== false;
+      if (game) game.mobileReady = readyMobile;
+      if (detail) detail.mobileReady = readyMobile;
+      maybeShowMobileNotice();
+      return;
+    }
     if (d.type === 'lelele:sdk:req') {
       var action = String(d.action || '');
       if (action === 'leaderboard') {
@@ -1639,6 +1688,11 @@
           gameName: game ? (isEn() ? (game.name_en || game.name_zh) : (game.name_zh || game.name_en)) : '',
           origin: window.location.origin
         });
+      } else if (action === 'screenshot') {
+        var shot = captureScreenshot();
+        replySDK(d, { data: shot.url });
+      } else if (action === 'share') {
+        replySDK(d, { url: buildShareURL(d.payload || {}) });
       } else if (action === 'nextGame') {
         var next = pickSimilar(d.category || null);
         replySDK(d, { ok: !!next });
