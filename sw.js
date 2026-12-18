@@ -1,6 +1,9 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.27 —— SDK 扩充 ready / toast / declareMobile / share / screenshot / on·off，
+ *   宿主向游戏广播 pause/resume/fullscreenchange；修复 SDK 回话清理与回复目标。
+ *   改了 play.html / lelele-sdk.js / sdk-docs.html / game/trexrunner/index.html，升 CACHE_NAME。
  * ★ v2.26 —— 触屏虚拟键盘/摇杆（play.html）、SDK setControls 接口（lelele-sdk.js）、
  *   预缓存双语离线页 /offline.html，导航离线兜底改读该页；加载器补浮动/流光动画。
  *   改了 play.html / lelele-sdk.js / loader.css / sw.js，新增 offline.html，升 CACHE_NAME。
@@ -378,7 +381,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.26';
+const CACHE_NAME = 'lelele-pwa-v2.27';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

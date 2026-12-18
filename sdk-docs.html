@@ -126,6 +126,42 @@
                 <p class="api-desc"><span class="zh-inline">向播放器声明本游戏需要的触屏按键与虚拟布局，方便手机玩家用虚拟键盘 / 摇杆操作。<code>keys</code> 填 <code>KeyboardEvent.code</code>（如 <code>KeyW</code>、<code>ArrowUp</code>、<code>Space</code>、<code>ShiftLeft</code>）；<code>layout</code> 可选 <code>dpad</code>（方向键）、<code>joystick</code>（摇杆）、<code>hybrid</code>。不声明时播放器按通用键位兜底。</span><span class="en-inline">Declare the touch keys and virtual layout your game needs, so mobile players get an on-screen D-pad or joystick. <code>keys</code> use <code>KeyboardEvent.code</code> (e.g. <code>KeyW</code>, <code>ArrowUp</code>, <code>Space</code>, <code>ShiftLeft</code>); <code>layout</code> is <code>dpad</code>, <code>joystick</code> or <code>hybrid</code>. A generic layout is used if you skip this.</span></p>
                 <div class="code">LeleleSDK.setControls({<br>&nbsp;&nbsp;keys: ['KeyW','KeyA','KeyS','KeyD','Space'],<br>&nbsp;&nbsp;layout: 'joystick', title: '移动'<br>});</div>
             </div>
+
+            <div class="api-card">
+                <div class="api-sig">ready() <span class="api-ret">boolean</span></div>
+                <p class="api-desc"><span class="zh-inline">游戏关键资源 / 首帧就绪后调用一次，播放器据此关闭加载层、刷新虚拟控件显隐。</span><span class="en-inline">Call once when your game's key assets / first frame are ready; the player hides the loader and refreshes virtual controls.</span></p>
+                <div class="code">window.addEventListener('load', () =&gt; LeleleSDK.ready());</div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">toast(message) <span class="api-ret">boolean</span></div>
+                <p class="api-desc"><span class="zh-inline">在播放器上弹一条短时提示（最多 80 字）。用于操作反馈、成就、规则提醒等。</span><span class="en-inline">Show a short transient notice in the player (max 80 chars), for feedback, achievements or rule hints.</span></p>
+                <div class="code">LeleleSDK.toast('关卡完成！');</div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">declareMobile(options) <span class="api-ret">boolean</span></div>
+                <p class="api-desc"><span class="zh-inline">声明本游戏已做触屏适配，播放器据此不再弹出「移动端可能不适配」提示。<code>options.ready</code> 默认 <code>true</code>。</span><span class="en-inline">Declare your game is touch-ready; the player then suppresses the "may not suit mobile" notice. <code>options.ready</code> defaults to <code>true</code>.</span></p>
+                <div class="code">LeleleSDK.declareMobile({ ready: true });</div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">getShareURL(options) / share(options) <span class="api-ret">Promise&lt;string|null&gt;</span></div>
+                <p class="api-desc"><span class="zh-inline">生成当前游戏的 <code>/share.html</code> 带参链接；<code>share()</code> 额外在新标签打开。可选 <code>score</code>、<code>text</code>。</span><span class="en-inline">Build the <code>/share.html</code> link for this game; <code>share()</code> also opens it in a new tab. Optional <code>score</code> and <code>text</code>.</span></p>
+                <div class="code">const url = await LeleleSDK.getShareURL({ score: 1234, text: '快来挑战' });<br>LeleleSDK.share({ score: 1234 });</div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">screenshot() <span class="api-ret">Promise&lt;dataURL|null&gt;</span></div>
+                <p class="api-desc"><span class="zh-inline">请求播放器截取当前游戏画面；无画布或画布被跨域素材污染时返回 <code>null</code>。</span><span class="en-inline">Ask the player to capture the current frame; returns <code>null</code> if there is no canvas or it is tainted by cross-origin assets.</span></p>
+                <div class="code">const shot = await LeleleSDK.screenshot();</div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">on(event, cb) / off(event, cb) <span class="api-ret">void</span></div>
+                <p class="api-desc"><span class="zh-inline">监听播放器下发的生命周期事件：<code>pause</code>（切后台）、<code>resume</code>（回前台）、<code>fullscreenchange</code>（全屏切换，附带 <code>{ fullscreen }</code>）。</span><span class="en-inline">Subscribe to player lifecycle events: <code>pause</code> (tab hidden), <code>resume</code> (back to foreground), <code>fullscreenchange</code> (with <code>{ fullscreen }</code>).</span></p>
+                <div class="code">LeleleSDK.on('pause', () =&gt; pauseGame());<br>LeleleSDK.on('resume', () =&gt; resumeGame());</div>
+            </div>
         </section>
 
         <section class="doc-section" id="backend">

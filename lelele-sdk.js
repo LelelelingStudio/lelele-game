@@ -37,12 +37,30 @@
             }, 1500);
         });
     }
+    // 宿主 → 子游戏事件订阅（pause / resume / fullscreenchange …）
+    var listeners = Object.create(null);
+    function on(event, cb) {
+        if (typeof event !== 'string' || typeof cb !== 'function') return;
+        (listeners[event] = listeners[event] || []).push(cb);
+    }
+    function off(event, cb) {
+        if (!listeners[event]) return;
+        listeners[event] = listeners[event].filter(function (f) { return f !== cb; });
+    }
+    function emit(event, data) {
+        (listeners[event] || []).forEach(function (cb) { try { cb(data); } catch (e) {} });
+    }
+
     window.addEventListener('message', function (e) {
         var d = e.data;
-        if (!d || d.type !== 'lelele:sdk:res') return;
+        if (!d || typeof d !== 'object') return;
         if (e.source !== window.parent) return;
-        var cb = pending[d.id];
-        if (cb) { delete pending[id]; cb.resolve(d.data); }
+        if (d.type === 'lelele:sdk:res') {
+            var cb = pending[d.id];
+            if (cb) { delete pending[d.id]; cb.resolve(d.data); }
+        } else if (d.type === 'lelele:event') {
+            if (d.event) emit(d.event, d.data || null);
+        }
     });
 
     // ---------- 对外 API ----------
@@ -113,6 +131,64 @@
         return true;
     }
 
+    // 游戏资源加载完成：通知宿主关闭加载层、刷新虚拟控件显隐。
+    // 适合在首帧渲染 / 关键资源就绪后调用一次。
+    function ready() {
+        if (!inPlatform()) { warn('未在播放器内运行'); return false; }
+        post({ type: 'lelele:ready' });
+        return true;
+    }
+
+    // 宿主弹一条短时提示（toast）。文本会被截断到 80 字。
+    function toast(message) {
+        if (!inPlatform()) { warn('未在播放器内运行'); return false; }
+        var text = (typeof message === 'string' && message.trim()) ? message.trim().slice(0, 80) : '';
+        if (!text) return false;
+        post({ type: 'lelele:toast', text: text });
+        return true;
+    }
+
+    // 声明本游戏已做触屏适配：宿主据此压制「移动端可能不适配」提示。
+    // options: { ready: true }（默认 true）
+    function declareMobile(options) {
+        if (!inPlatform()) { warn('未在播放器内运行'); return false; }
+        var opts = options || {};
+        var ready = opts.ready !== false;
+        post({ type: 'lelele:mobile', ready: ready });
+        return true;
+    }
+
+    // 生成当前游戏的分享链接（复用 /share.html 带参页）。
+    // options: { score?: number, text?: string }；返回 Promise<url|null>。
+    function getShareURL(options) {
+        var opts = options || {};
+        return request('share', opts, null).then(function (info) {
+            if (!info || !info.origin) return null;
+            var q = 'id=' + encodeURIComponent(info.id || '');
+            if (info.name) q += '&name=' + encodeURIComponent(info.name);
+            if (info.gameName) q += '&game=' + encodeURIComponent(info.gameName);
+            var score = Number(opts.score);
+            if (isFinite(score) && score >= 0) q += '&score=' + encodeURIComponent(Math.floor(score));
+            if (typeof opts.text === 'string' && opts.text.trim()) q += '&text=' + encodeURIComponent(opts.text.trim().slice(0, 80));
+            return info.origin + '/share.html?' + q;
+        });
+    }
+
+    // 生成分享链接并在新标签打开。返回 Promise<url|null>。
+    function share(options) {
+        return getShareURL(options).then(function (url) {
+            if (url) { try { window.open(url, '_blank', 'noopener'); } catch (e) {} }
+            return url;
+        });
+    }
+
+    // 请求宿主截取当前游戏画面（同源可导出时返回 dataURL，跨域污染/无画布返回 null）。
+    function screenshot() {
+        return request('screenshot', {}, null).then(function (res) {
+            return (res && typeof res.data === 'string') ? res.data : null;
+        });
+    }
+
     function isInPlatformApi() { return inPlatform(); }
 
     function warn(msg, val) {
@@ -127,6 +203,14 @@
         shareScore: shareScore,
         openDetail: openDetail,
         setControls: setControls,
-        version: '1.4.0-frontend'
+        ready: ready,
+        toast: toast,
+        declareMobile: declareMobile,
+        getShareURL: getShareURL,
+        share: share,
+        screenshot: screenshot,
+        on: on,
+        off: off,
+        version: '1.5.0-frontend'
     };
 })();
