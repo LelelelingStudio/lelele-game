@@ -32,6 +32,10 @@
     <script src="/boot.js"></script>
     <script src="/theme-init.js"></script>
     <script src="/qr.js"></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     <link rel="stylesheet" href="/common.css">
     <style>
         .sh-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px calc(60px + env(safe-area-inset-bottom)); }
@@ -126,7 +130,7 @@
 </head>
 <body>
     <div class="sh-wrap">
-        <a class="sh-back" href="/index.html">← <span class="zh-inline">返回首页</span><span class="en-inline">Back home</span></a>
+        <a class="sh-back" href="/index.html">← <span data-i18n="nav.home">返回首页</span></a>
 
         <div id="shBody" hidden>
             <div class="sh-hero" id="shHero">
@@ -149,8 +153,8 @@
             </div>
 
             <div class="sh-actions">
-                <a class="sh-btn sh-btn--primary" id="shPlay">🎮 <span class="zh-inline">进入游戏详情</span><span class="en-inline">Open the game</span></a>
-                <button type="button" class="sh-btn" id="shSecondary">🔁 <span class="zh-inline">我也来挑战</span><span class="en-inline">Challenge too</span></button>
+                <a class="sh-btn sh-btn--primary" id="shPlay">🎮 <span data-i18n="share.detail">进入游戏详情</span></a>
+                <button type="button" class="sh-btn" id="shSecondary">🔁 <span data-i18n="share.challenge">我也来挑战</span></button>
             </div>
             <p class="sh-note"><span class="zh-inline">成绩由玩家自报，未经官方记录校验。</span><span class="en-inline">Scores are self-reported and not verified by the platform.</span></p>
 
@@ -158,20 +162,20 @@
 
             <div class="sh-qr" id="shQR" hidden>
                 <div class="sh-qr__frame" id="shQRFrame"></div>
-                <p class="sh-qr__cap"><span class="zh-inline">扫码在手机上打开这款游戏</span><span class="en-inline">Scan to open on your phone</span></p>
+                <p class="sh-qr__cap"><span data-i18n="share.qrCaption">扫码在手机上打开这款游戏</span></p>
             </div>
 
             <div class="board">
-                <div class="board-title">🏆 <span class="zh-inline">该游戏全服榜</span><span class="en-inline">Global top 10</span></div>
-                <div id="boardList"><div class="board-empty"><span class="zh-inline">加载中…</span><span class="en-inline">Loading…</span></div></div>
+                <div class="board-title">🏆 <span data-i18n="share.boardTitle">该游戏全服榜</span></div>
+                <div id="boardList"><div class="board-empty"><span data-i18n="common.loading">加载中…</span></div></div>
             </div>
         </div>
 
         <div class="sh-invalid" id="shInvalid" hidden>
             <div class="sh-invalid-icon">🔗</div>
-            <h1><span class="zh-inline">这个分享链接不完整</span><span class="en-inline">Incomplete share link</span></h1>
+            <h1><span data-i18n="share.invalidTitle">这个分享链接不完整</span></h1>
             <p><span class="zh-inline">缺少游戏或成绩信息，无法展示。请让分享者重新发一次。</span><span class="en-inline">Game or score info is missing. Ask the sharer to send it again.</span></p>
-            <a href="/index.html" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;background:#4f46e5;color:#fff;text-decoration:none;font-weight:700;">🏠 <span class="zh-inline">返回首页</span><span class="en-inline">Back home</span></a>
+            <a href="/index.html" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;background:#4f46e5;color:#fff;text-decoration:none;font-weight:700;">🏠 <span data-i18n="nav.home">返回首页</span></a>
         </div>
     </div>
 

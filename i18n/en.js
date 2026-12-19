@@ -25,5 +25,12 @@ window.LELELE_I18N_EN = {
   "nav.dashboard": "Dashboard",
 
   // footer
-  "footer.copyright": "© 2026 Leleleling Studio · lelele Game"
+  "footer.copyright": "© 2026 Leleleling Studio · lelele Game",
+
+  // share share-card page
+  "share.detail": "Open the game",
+  "share.challenge": "Challenge too",
+  "share.qrCaption": "Scan to open on your phone",
+  "share.boardTitle": "Global top 10",
+  "share.invalidTitle": "Incomplete share link"
 };
