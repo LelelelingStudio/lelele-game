@@ -198,5 +198,14 @@ window.LELELE_I18N_ZH = {
   "au.unregistered": "该作者还未在这里填写自己的资料。",
   "au.contrib": "作者贡献榜",
   "au.games": "🎮 TA 的游戏",
-  "au.notFound": "找不到该作者的信息或作品。"
+  "au.notFound": "找不到该作者的信息或作品。",
+
+  // gk 游玩榜
+  "gk.title": "🎮 游戏游玩榜",
+  "gk.top": "🔥 热门排行",
+  "gk.bottom": "🧊 冷门排行",
+  "gk.plays": "访问次数",
+  "gk.error": "加载失败，请确保后端接口已部署并允许跨域",
+  "gk.linkFav": "查看收藏榜",
+  "gk.templates": "协议模板中心"
 };
