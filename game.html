@@ -210,6 +210,9 @@
         a.tag:hover { filter: brightness(1.06); text-decoration: underline; }
         /* 守则 1.12 要求：含第三方广告的游戏须在详情页标注，见 game.containsAds */
         .tag.ads { background: rgba(245, 158, 11, 0.14); color: #b45309; cursor: help; }
+        /* 触屏适配：mobileReady 声明后标注「触屏可玩」 */
+        .tag.mobile { background: rgba(0, 113, 227, 0.12); color: #0071e3; }
+        html.dark-mode .tag.mobile { background: rgba(41, 151, 255, 0.16); color: #2997ff; }
 
         .action-buttons { display: flex; gap: 12px; align-items: center; }
         .btn {
@@ -1274,6 +1277,10 @@
             if (game.version) tagsHtml += `<span class="tag version">${escapeHtml(game.version)}</span>`;
             // 守则 1.12：含第三方广告须申报并在详情页标注
             if (game.containsAds) tagsHtml += `<span class="tag ads" title="${en ? 'This game loads third-party ads or analytics.' : '该游戏加载了第三方广告或统计脚本。'}">${en ? 'Contains ads' : '含第三方广告'}</span>`;
+            // 触屏适配：详情数据声明 mobileReady，或主表收录记录里标了 mobileReady，即标注「触屏可玩」
+            var _catalogHit = (typeof gameCatalogCache !== 'undefined' ? gameCatalogCache : []).find(function (x) { return String(x.id) === String(game.id); });
+            var _mobileReady = game.mobileReady === true || (_catalogHit && _catalogHit.mobileReady === true);
+            if (_mobileReady) tagsHtml += `<span class="tag mobile" title="${en ? 'This game is optimized for touch devices.' : '本游戏已针对触屏设备适配。'}">📱 ${en ? 'Touch-ready' : '触屏可玩'}</span>`;
             document.getElementById('metaTags').innerHTML = tagsHtml;
 
             const authorBar = document.getElementById('authorBar');
