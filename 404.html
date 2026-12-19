@@ -206,7 +206,7 @@
 
             <form class="error-search" id="errorSearch">
                 <input type="text" id="errorSearchInput" autocomplete="off" aria-label="Search games">
-                <button type="submit" id="errorSearchBtn">🔍 <span class="zh-inline">搜索</span><span class="en-inline">Search</span></button>
+                <button type="submit" id="errorSearchBtn">🔍 <span data-i18n="nav.search">搜索</span></button>
             </form>
 
             <div class="error-foot">
@@ -217,6 +217,10 @@
     </div>
 
     <script src="/common.js" defer></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     <script>
         (function () {
             var en = document.documentElement.getAttribute('data-lang') === 'en';
