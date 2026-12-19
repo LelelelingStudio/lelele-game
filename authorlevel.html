@@ -27,6 +27,10 @@
     <title>认证等级说明 · 了了了游</title>
     <meta name="description" content="了了了游开发者认证等级说明：等级规则、权益与申请条件。Lelele Game creator certification levels and benefits.">
     <link rel="stylesheet" href="/common.css">
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     <style>
         body { background: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
         .lv-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
@@ -56,7 +60,7 @@
 <body>
     <div class="lv-wrap">
         <div class="lv-top">
-            <a class="lv-home" href="/index.html">← <span class="zh-inline">返回首页</span><span class="en-inline">Home</span></a>
+            <a class="lv-home" href="/index.html">← <span data-i18n="nav.home">返回首页</span></a>
             <div class="lang-switch" role="group">
                 <button class="lang-btn active" data-lang-btn="zh" onclick="setLang('zh')">中文</button>
                 <button class="lang-btn" data-lang-btn="en" onclick="setLang('en')">English</button>
@@ -67,25 +71,25 @@
         <p class="lv-tagline" id="lvTagline"></p>
 
         <div class="lv-card">
-            <div class="lv-sub"><span class="zh-inline">晋升要求</span><span class="en-inline">Requirements</span></div>
+            <div class="lv-sub"><span data-i18n="al.requirements">晋升要求</span></div>
             <ul class="lv-list" id="lvReq"></ul>
-            <div class="lv-sub"><span class="zh-inline">你将获得</span><span class="en-inline">What you get</span></div>
+            <div class="lv-sub"><span data-i18n="al.benefits">你将获得</span></div>
             <ul class="lv-list" id="lvBenefit"></ul>
         </div>
 
         <div class="lv-apply">
-            <a id="lvApplyBtn" href="apply-certification.html"><span class="zh-inline">🏅 申请此等级认证</span><span class="en-inline">🏅 Apply for this level</span></a>
+            <a id="lvApplyBtn" href="apply-certification.html"><span data-i18n="al.apply">🏅 申请此等级认证</span></a>
         </div>
 
-        <p class="lv-other"><span class="zh-inline">查看全部等级：</span><span class="en-inline">See all levels: </span><a href="apply-certification.html">AUTHOR_CERTIFICATION</a></p>
+        <p class="lv-other"><span data-i18n="al.allLevels">查看全部等级：</span><a href="apply-certification.html">AUTHOR_CERTIFICATION</a></p>
 
         <div class="lv-footer">
-            <a href="apply-certification.html"><span class="zh-inline">认证规则</span><span class="en-inline">Certification Rules</span></a>
-            <a href="apply-certification.html"><span class="zh-inline">申请认证</span><span class="en-inline">Apply</span></a>
-            <a href="game_rules.html"><span class="zh-inline">游戏守则</span><span class="en-inline">Game Rules</span></a>
-            <a href="terms.html"><span class="zh-inline">服务条款</span><span class="en-inline">Terms</span></a>
-            <a href="user_agreement.html"><span class="zh-inline">用户协议</span><span class="en-inline">User Agreement</span></a>
-            <a href="privacy.html"><span class="zh-inline">隐私政策</span><span class="en-inline">Privacy</span></a>
+            <a href="apply-certification.html"><span data-i18n="al.certRules">认证规则</span></a>
+            <a href="apply-certification.html"><span data-i18n="al.applyCert">申请认证</span></a>
+            <a href="game_rules.html"><span data-i18n="play.rules">游戏守则</span></a>
+            <a href="terms.html"><span data-i18n="legal.terms">服务条款</span></a>
+            <a href="user_agreement.html"><span data-i18n="play.userAgreement">用户协议</span></a>
+            <a href="privacy.html"><span data-i18n="legal.privacy">隐私政策</span></a>
         </div>
     </div>
 

@@ -183,5 +183,20 @@ window.LELELE_I18N_ZH = {
   "lg.title": "📦 我的离线游戏",
   "lg.import": "导入 .lgstore",
   "lg.backup": "⬇ 备份全部",
-  "lg.restore": "⬆ 恢复备份"
+  "lg.restore": "⬆ 恢复备份",
+
+  // al 认证等级说明页
+  "al.requirements": "晋升要求",
+  "al.benefits": "你将获得",
+  "al.apply": "🏅 申请此等级认证",
+  "al.allLevels": "查看全部等级：",
+  "al.certRules": "认证规则",
+  "al.applyCert": "申请认证",
+
+  // au 作者主页
+  "au.avatarFail": "头像加载失败",
+  "au.unregistered": "该作者还未在这里填写自己的资料。",
+  "au.contrib": "作者贡献榜",
+  "au.games": "🎮 TA 的游戏",
+  "au.notFound": "找不到该作者的信息或作品。"
 };
