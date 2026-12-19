@@ -31,6 +31,7 @@
     </script>
     <script src="/boot.js"></script>
     <script src="/theme-init.js"></script>
+    <script src="/qr.js"></script>
     <link rel="stylesheet" href="/common.css">
     <style>
         .sh-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px calc(60px + env(safe-area-inset-bottom)); }
@@ -98,6 +99,12 @@
         .sh-info { margin-top: 20px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--card-border, #e2e8f0); background: var(--card-bg, #fff); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .86rem; color: var(--text-muted, #64748b); }
         .sh-info strong { color: var(--text-main, #0f172a); }
 
+        /* 扫码面板 */
+        .sh-qr { margin-top: 18px; padding: 18px; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .sh-qr__frame { background: #fff; border-radius: 14px; padding: 12px; line-height: 0; }
+        .sh-qr__frame svg { height: auto; width: clamp(132px, 34vw, 188px); }
+        .sh-qr__cap { font-size: .82rem; color: var(--text-muted, #64748b); margin: 0; text-align: center; }
+
         /* 榜单 */
         .board { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--card-border); }
         .board-title { font-weight: 800; font-size: 1rem; color: var(--text-main); margin-bottom: 12px; }
@@ -148,6 +155,11 @@
             <p class="sh-note"><span class="zh-inline">成绩由玩家自报，未经官方记录校验。</span><span class="en-inline">Scores are self-reported and not verified by the platform.</span></p>
 
             <div class="sh-info" id="shInfo"></div>
+
+            <div class="sh-qr" id="shQR" hidden>
+                <div class="sh-qr__frame" id="shQRFrame"></div>
+                <p class="sh-qr__cap"><span class="zh-inline">扫码在手机上打开这款游戏</span><span class="en-inline">Scan to open on your phone</span></p>
+            </div>
 
             <div class="board">
                 <div class="board-title">🏆 <span class="zh-inline">该游戏全服榜</span><span class="en-inline">Global top 10</span></div>
@@ -220,6 +232,18 @@
         }
 
         $('shPlay').href = '/game.html?id=' + encodeURIComponent(id) + '&lang=' + (isEn() ? 'en' : 'zh');
+
+        // 离线二维码：编码简短的游戏详情链接（成绩卡参数过长，不进二维码）
+        (function renderQR() {
+            var panel = $('shQR');
+            var frame = $('shQRFrame');
+            if (!panel || !frame || !window.LeleleQR) return;
+            var shortUrl = location.origin + '/game.html?id=' + encodeURIComponent(id);
+            var svg = window.LeleleQR.svg(shortUrl, { level: 'M', scale: 8 });
+            if (!svg) return;
+            frame.innerHTML = svg;
+            panel.hidden = false;
+        })();
 
         function renderGame(g) {
             var name = isEn() ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);

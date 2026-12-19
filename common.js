@@ -118,6 +118,34 @@ function leleleOnReady(fn) {
                 .replace(/'/g, '&#39;');
         };
     }
+
+    // M7 标签同义归一：把同一概念的不同写法（中/英、近义、旧称）归到同一个规范标签。
+    // 未命中别名的标签保持原样，仅做去空白与小写化作为匹配键。
+    var LELELE_TAG_CONCEPTS = {
+        external: { zh: '外链', en: 'External', aliases: ['外链', '外网游戏', 'external', 'external game'] },
+        internal: { zh: '站内', en: 'Internal', aliases: ['站内游戏', '本站游戏', '站内', 'internal', 'local'] },
+        parkour:  { zh: '跑酷', en: 'Runner', aliases: ['跑酷', 'runner', 'casual / parkour', '休闲 / 跑酷', '休闲/跑酷'] }
+    };
+    var LELELE_TAG_ALIAS = {};
+    Object.keys(LELELE_TAG_CONCEPTS).forEach(function (key) {
+        var c = LELELE_TAG_CONCEPTS[key];
+        LELELE_TAG_ALIAS[String(c.zh).toLowerCase().trim()] = key;
+        LELELE_TAG_ALIAS[String(c.en).toLowerCase().trim()] = key;
+        c.aliases.forEach(function (a) { LELELE_TAG_ALIAS[String(a).toLowerCase().trim()] = key; });
+    });
+    if (typeof window.leleleTagConcept !== 'function') {
+        window.leleleTagConcept = function (label) {
+            var raw = String(label == null ? '' : label).trim();
+            var key = LELELE_TAG_ALIAS[raw.toLowerCase()];
+            if (key) return { key: key, zh: LELELE_TAG_CONCEPTS[key].zh, en: LELELE_TAG_CONCEPTS[key].en };
+            return { key: raw.toLowerCase(), zh: raw, en: raw };
+        };
+    }
+    if (typeof window.leleleTagLabel !== 'function') {
+        window.leleleTagLabel = function (concept, isEn) {
+            return isEn ? (concept.en || concept.zh) : (concept.zh || concept.en);
+        };
+    }
     if (typeof window.getFavorites !== 'function') {
         window.getFavorites = function () {
             try { return JSON.parse(localStorage.getItem('lelele_favs') || '[]'); } catch (e) { return []; }

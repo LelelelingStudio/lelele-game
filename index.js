@@ -558,17 +558,19 @@ function renderTagNav() {
     const nav = document.getElementById('tagNav');
     if (!wrap || !nav) return;
     const isEn = document.documentElement.getAttribute('data-lang') === 'en';
-    const tagSet = new Set();
+    const tagMap = new Map();
     gameData.forEach(g => {
         const arr = (g.tags && Array.isArray(g.tags[isEn ? 'en' : 'zh'])) ? g.tags[isEn ? 'en' : 'zh'] : [];
-        arr.forEach(t => tagSet.add(t));
+        arr.forEach(t => { const c = window.leleleTagConcept(t); tagMap.set(c.key, c); });
     });
-    if (!tagSet.size) { wrap.hidden = true; return; }
+    if (!tagMap.size) { wrap.hidden = true; return; }
     wrap.hidden = false;
     let html = '';
     if (selectedTags.length) html += `<button type="button" class="tag-chip clear" data-tag="__clear__">${isEn ? '✕ Clear tags' : '✕ 清除标签'}</button>`;
-    Array.from(tagSet).forEach(tag => {
-        html += `<button type="button" class="tag-chip${selectedTags.includes(tag) ? ' active' : ''}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`;
+    Array.from(tagMap.values()).forEach(concept => {
+        const label = window.leleleTagLabel(concept, isEn);
+        const active = selectedTags.includes(concept.key);
+        html += `<button type="button" class="tag-chip${active ? ' active' : ''}" data-tag="${escapeHtml(concept.key)}">#${escapeHtml(label)}</button>`;
     });
     nav.innerHTML = html;
     nav.querySelectorAll('[data-tag]').forEach(btn => btn.addEventListener('click', () => {
@@ -643,7 +645,8 @@ window.renderGames = function() {
         const cat = isEn ? g.category_en : g.category_zh;
         const matchCat = (currentCategory === 'all') || (cat === currentCategory);
         const gTags = (g.tags && Array.isArray(g.tags[isEn ? 'en' : 'zh'])) ? g.tags[isEn ? 'en' : 'zh'] : [];
-        const matchTags = !selectedTags.length || selectedTags.every(t => gTags.includes(t));
+        const gTagKeys = gTags.map(t => window.leleleTagConcept(t).key);
+        const matchTags = !selectedTags.length || selectedTags.every(k => gTagKeys.includes(k));
         return matchType && matchCat && matchTags;
     });
 
@@ -1549,9 +1552,10 @@ leleleOnReady( () => {
                 pool = base.filter(g => {
                     const cat = isEn ? g.category_en : g.category_zh;
                     const gTags = (g.tags && Array.isArray(g.tags[isEn ? 'en' : 'zh'])) ? g.tags[isEn ? 'en' : 'zh'] : [];
+                    const gTagKeys = gTags.map(t => window.leleleTagConcept(t).key);
                     return (currentType === 'all' || g.type === currentType)
                         && (currentCategory === 'all' || cat === currentCategory)
-                        && (!selectedTags.length || selectedTags.every(t => gTags.includes(t)));
+                        && (!selectedTags.length || selectedTags.every(k => gTagKeys.includes(k)));
                 });
             }
             if (!pool || !pool.length) { if (window.toast) window.toast(isEn ? 'No games in this filter' : '该范围内暂无游戏'); return; }
