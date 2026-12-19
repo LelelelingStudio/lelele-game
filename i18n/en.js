@@ -96,6 +96,30 @@ window.LELELE_I18N_EN = {
   "share.title": "Share this game",
   "share.linkLabel": "Game link",
 
+  // play
+  "play.newTab": "New tab",
+  "play.reload": "Reload",
+  "play.details": "Details",
+  "play.vcTitle": "Controls",
+  "play.dpad": "D-pad",
+  "play.joystick": "Joystick",
+  "play.vcSettings": "Key setup",
+  "play.size": "Size",
+  "play.sizeSm": "S",
+  "play.sizeMd": "M",
+  "play.sizeLg": "L",
+  "play.order": "Order",
+  "play.reorder": "Reorder",
+  "play.backToGame": "Back to game",
+  "play.rules": "Game Rules",
+  "play.userAgreement": "User Agreement",
+  "play.copyright": "Copyright",
+  "play.studio": "Leleleling Studio",
+  "play.boardTitle": "Global Top 10",
+  "play.boardToggle": "Top 10",
+  "play.mobileTitle": "Mobile Compatibility Notice",
+  "play.mobileOk": "Got it, continue",
+
   // footer
   "footer.copyright": "© 2026 Leleleling Studio · lelele Game",
 

@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="/loader.css">
 <script src="/beta.js" defer></script>
 <script src="/loader.js" defer></script>
+<script src="/i18n/manifest.js" defer></script>
+<script src="/i18n/zh.js" defer></script>
+<script src="/i18n/en.js" defer></script>
+<script src="/i18n/core.js" defer></script>
 <style>
   :root { --bar:#1e293b; --bar2:#0f172a; --fg:#e2e8f0; --muted:#94a3b8; --btn:#334155; --btn-h:#475569; --accent:#4f46e5; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -351,19 +355,19 @@
   <div class="pbar">
     <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
     <div class="url" id="urlBar">about:blank</div>
-    <a class="newtablink" id="extLink" href="#" target="_blank" rel="noopener noreferrer" title="Open in new tab / 在新标签页打开"><span class="zh-inline">↗ 新标签</span><span class="en-inline">↗ New tab</span></a>
+    <a class="newtablink" id="extLink" href="#" target="_blank" rel="noopener noreferrer" title="Open in new tab / 在新标签页打开"><span aria-hidden="true">↗</span> <span data-i18n="play.newTab">新标签</span></a>
     <button type="button" class="langbtn" id="langBtn" title="Switch language / 切换语言"><span class="zh-inline">🌐 EN</span><span class="en-inline">🌐 中文</span></button>
-    <button type="button" id="reloadBtn">↻ <span class="zh-inline">重载</span><span class="en-inline">Reload</span></button>
+    <button type="button" id="reloadBtn">↻ <span data-i18n="play.reload">重载</span></button>
     <button type="button" id="muteBtn" title="Mute / 静音" aria-label="Mute"><span id="muteIcon">🔊</span></button>
     <button type="button" id="fullBtn">⛶ <span class="zh-inline">全屏</span><span class="en-inline">Fullscreen</span></button>
-    <button type="button" id="closeBtn">✕ <span class="zh-inline">关闭</span><span class="en-inline">Close</span></button>
+    <button type="button" id="closeBtn">✕ <span data-i18n="common.close">关闭</span></button>
   </div>
   <div class="gameinfo" id="gameInfo">
     <span class="gi-name" id="giName"></span>
     <span class="gi-author" id="giAuthor"></span>
     <span class="gi-spacer"></span>
     <button type="button" class="fav-btn" id="favBtn">⭐ <span class="zh-inline">收藏</span><span class="en-inline">Favorite</span></button>
-    <button type="button" class="detail-btn" id="detailBtn">📄 <span class="zh-inline">查看详情</span><span class="en-inline">Details</span></button>
+    <button type="button" class="detail-btn" id="detailBtn">📄 <span data-i18n="play.details">查看详情</span></button>
   </div>
   <div class="stage">
     <iframe id="gameFrame" title="Game" allow="autoplay; fullscreen; pointer-lock; gamepad; microphone; camera; clipboard-write; accelerometer; gyroscope" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -376,10 +380,10 @@
     <button type="button" class="vc-toggle" id="vcToggle" aria-expanded="false" aria-controls="vcPanel" title="Virtual controls / 虚拟按键">🎮</button>
     <div class="vc-panel" id="vcPanel" role="group" aria-label="Virtual game controls / 虚拟游戏按键">
       <div class="vc-head">
-        <span class="vc-title"><span class="zh-inline">虚拟按键</span><span class="en-inline">Controls</span></span>
+        <span class="vc-title" data-i18n="play.vcTitle">虚拟按键</span>
         <span class="vc-seg" id="vcSeg">
-          <button type="button" data-layout="dpad" class="on"><span class="zh-inline">方向键</span><span class="en-inline">D-pad</span></button>
-          <button type="button" data-layout="joystick"><span class="zh-inline">摇杆</span><span class="en-inline">Joystick</span></button>
+          <button type="button" data-layout="dpad" class="on" data-i18n="play.dpad">方向键</button>
+          <button type="button" data-layout="joystick" data-i18n="play.joystick">摇杆</button>
         </span>
         <button type="button" class="vc-close" id="vcClose" aria-label="Close / 关闭">✕</button>
       </div>
@@ -387,19 +391,19 @@
       <div id="vcJoy" class="vc-joy" hidden><div class="vc-knob" id="vcKnob"></div></div>
       <div class="vc-keys" id="vcKeys"></div>
       <div class="vc-config">
-        <button type="button" class="vc-config-toggle" id="vcCfgBtn" aria-expanded="false">⚙️ <span class="zh-inline">按键设置</span><span class="en-inline">Key setup</span></button>
+        <button type="button" class="vc-config-toggle" id="vcCfgBtn" aria-expanded="false">⚙️ <span data-i18n="play.vcSettings">按键设置</span></button>
         <div class="vc-config-body" id="vcCfgBody" hidden>
           <div class="vc-cfg-row">
-            <span class="vc-cfg-label"><span class="zh-inline">大小</span><span class="en-inline">Size</span></span>
+            <span class="vc-cfg-label" data-i18n="play.size">大小</span>
             <span class="vc-seg" id="vcSizeSeg">
-              <button type="button" data-size="sm"><span class="zh-inline">小</span><span class="en-inline">S</span></button>
-              <button type="button" data-size="md"><span class="zh-inline">中</span><span class="en-inline">M</span></button>
-              <button type="button" data-size="lg"><span class="zh-inline">大</span><span class="en-inline">L</span></button>
+              <button type="button" data-size="sm" data-i18n="play.sizeSm">小</button>
+              <button type="button" data-size="md" data-i18n="play.sizeMd">中</button>
+              <button type="button" data-size="lg" data-i18n="play.sizeLg">大</button>
             </span>
           </div>
           <div class="vc-cfg-row">
-            <span class="vc-cfg-label"><span class="zh-inline">排序</span><span class="en-inline">Order</span></span>
-            <button type="button" class="vc-key-toggle" id="vcEditBtn" aria-pressed="false"><span class="zh-inline">↔ 调整顺序</span><span class="en-inline">↔ Reorder</span></button>
+            <span class="vc-cfg-label" data-i18n="play.order">排序</span>
+            <button type="button" class="vc-key-toggle" id="vcEditBtn" aria-pressed="false"><span aria-hidden="true">↔</span> <span data-i18n="play.reorder">调整顺序</span></button>
           </div>
           <div class="vc-cfg-row" id="vcKeyToggles"></div>
         </div>
@@ -409,46 +413,46 @@
     <div class="navhint" id="navHint" role="status" aria-live="polite">
       <span class="nh-ico">🧭</span>
       <span class="nh-txt" id="navHintText"><span class="zh-inline">你好像翻到了别的地方</span><span class="en-inline">Looks like you left the game</span></span>
-      <button type="button" class="primary" id="navHintBack"><span class="zh-inline">回到游戏</span><span class="en-inline">Back to game</span></button>
+      <button type="button" class="primary" id="navHintBack" data-i18n="play.backToGame">回到游戏</button>
       <button type="button" id="navHintClose" aria-label="Dismiss / 关闭">✕</button>
     </div>
     <div class="msg" id="msgBox" data-loader><span class="zh-inline">正在读取游戏信息…</span><span class="en-inline">Loading game…</span></div>
   </div>
   <div class="pfoot">
-    <button type="button" id="footReload">↻ <span class="zh-inline">重载</span><span class="en-inline">Reload</span></button>
-    <button type="button" id="footHome">🏠 <span class="zh-inline">重试</span><span class="en-inline">Retry</span></button>
+    <button type="button" id="footReload">↻ <span data-i18n="play.reload">重载</span></button>
+    <button type="button" id="footHome">🏠 <span data-i18n="common.retry">重试</span></button>
     <button type="button" id="footFull">⛶ <span class="zh-inline">全屏</span><span class="en-inline">Fullscreen</span></button>
-    <button type="button" id="footClose">✕ <span class="zh-inline">关闭</span><span class="en-inline">Close</span></button>
-    <button type="button" class="filebtn" id="legalEulaBtn">📄 <span class="zh-inline">用户协议</span><span class="en-inline">EULA</span></button>
-    <button type="button" class="filebtn" id="legalPrivacyBtn">🔒 <span class="zh-inline">隐私政策</span><span class="en-inline">Privacy Policy</span></button>
-    <button type="button" class="filebtn" id="legalTermsBtn">📜 <span class="zh-inline">服务条款</span><span class="en-inline">Terms of Service</span></button>
+    <button type="button" id="footClose">✕ <span data-i18n="common.close">关闭</span></button>
+    <button type="button" class="filebtn" id="legalEulaBtn">📄 <span data-i18n="legal.eula">用户协议</span></button>
+    <button type="button" class="filebtn" id="legalPrivacyBtn">🔒 <span data-i18n="legal.privacy">隐私政策</span></button>
+    <button type="button" class="filebtn" id="legalTermsBtn">📜 <span data-i18n="legal.terms">服务条款</span></button>
   </div>
   <div class="sitefoot">
-    <a href="/index.html"><span class="zh-inline">返回首页</span><span class="en-inline">Back to Home</span></a>
+    <a href="/index.html" data-i18n="nav.home">返回首页</a>
     <span>·</span>
-    <a href="/game_rules.html"><span class="zh-inline">游戏守则</span><span class="en-inline">Game Rules</span></a>
+    <a href="/game_rules.html" data-i18n="play.rules">游戏守则</a>
     <span>·</span>
-    <a href="/user_agreement.html"><span class="zh-inline">用户协议</span><span class="en-inline">User Agreement</span></a>
+    <a href="/user_agreement.html" data-i18n="play.userAgreement">用户协议</a>
     <span>·</span>
-    <a href="/privacy.html"><span class="zh-inline">隐私政策</span><span class="en-inline">Privacy</span></a>
+    <a href="/privacy.html" data-i18n="legal.privacy">隐私政策</a>
     <span>·</span>
-    <a href="/terms.html"><span class="zh-inline">服务条款</span><span class="en-inline">Terms</span></a>
+    <a href="/terms.html" data-i18n="legal.terms">服务条款</a>
     <span>·</span>
-    <a href="/copyright.html"><span class="zh-inline">版权投诉</span><span class="en-inline">Copyright</span></a>
-    <span>· © 2026 <span class="zh-inline">了了了岭工作室</span><span class="en-inline">Leleleling Studio</span></span>
+    <a href="/copyright.html" data-i18n="play.copyright">版权投诉</a>
+    <span>· © 2026 <span data-i18n="play.studio">了了了岭工作室</span></span>
   </div>
 </div>
 
 <div class="scoreboard" id="scoreboard">
-  <h4>🏆 <span class="zh-inline">全服高分榜</span><span class="en-inline">Global Top 10</span>
+  <h4>🏆 <span data-i18n="play.boardTitle">全服高分榜</span>
     <button type="button" id="sbClose">✕</button></h4>
-  <div id="sbBody" data-loader data-loader-compact="1"><div class="sb-empty"><span class="zh-inline">加载中…</span><span class="en-inline">Loading…</span></div></div>
+  <div id="sbBody" data-loader data-loader-compact="1"><div class="sb-empty" data-i18n="common.loading">加载中…</div></div>
 </div>
-<button type="button" class="score-toggle" id="sbToggle">🏆 <span class="zh-inline">高分榜</span><span class="en-inline">Top 10</span></button>
+<button type="button" class="score-toggle" id="sbToggle">🏆 <span data-i18n="play.boardToggle">高分榜</span></button>
 
 <div class="file-modal" id="fileModal" role="dialog" aria-modal="true" aria-label="Game files / 游戏文件">
   <div class="file-box">
-    <div class="file-head"><strong id="fileTitle">—</strong><button type="button" id="fileClose">✕ <span class="zh-inline">关闭</span><span class="en-inline">Close</span></button></div>
+    <div class="file-head"><strong id="fileTitle">—</strong><button type="button" id="fileClose">✕ <span data-i18n="common.close">关闭</span></button></div>
     <div class="file-tip" id="fileTip"></div>
     <pre class="file-body" id="fileBody">…</pre>
   </div>
@@ -457,9 +461,9 @@
 <div class="mobile-modal" id="mobileNotice" role="dialog" aria-modal="true" aria-label="Mobile compatibility notice / 移动端适配提示">
   <div class="mobile-box">
     <div class="mobile-ico">📱</div>
-    <h3 class="mobile-title"><span class="zh-inline">移动端体验提示</span><span class="en-inline">Mobile Compatibility Notice</span></h3>
+    <h3 class="mobile-title" data-i18n="play.mobileTitle">移动端体验提示</h3>
     <p class="mobile-desc"><span class="zh-inline">本游戏没有做专门的移动端适配，触屏上部分操作（比如移动角色）可能无法使用，建议改用电脑浏览器游玩。</span><span class="en-inline">This game is not optimized for touch devices; some controls (such as moving) may not work. We recommend playing on a desktop browser.</span></p>
-    <button type="button" class="mobile-ok" id="mobileNoticeOk"><span class="zh-inline">知道了，继续游玩</span><span class="en-inline">Got it, continue</span></button>
+    <button type="button" class="mobile-ok" id="mobileNoticeOk" data-i18n="play.mobileOk">知道了，继续游玩</button>
   </div>
 </div>
 
@@ -933,6 +937,8 @@
     } catch (e) {}
     // 信息条（游戏名/作者）跟随语言重绘
     if (game && typeof refreshInfo === 'function') refreshInfo();
+    // 通知 i18n 核心重刷 data-i18n 节点
+    window.dispatchEvent(new Event('langChanged'));
   }
   applyLang(initialLang);
 
