@@ -1374,8 +1374,13 @@
       if (!keyToggles) return;
       var declaredMode = !!(declared.keys && declared.keys.length);
       var active = currentExtra();
+      // 开关行 = 默认键 ∪ 当前生效键：被关掉的默认键仍显示为关，预设/启发式独有键也有开关。
+      // 方向键（Arrow*）归属方向键区，不在此显隐体系内，一律排除。
+      var list = defaultExtra().slice();
+      active.forEach(function (code) { if (list.indexOf(code) < 0) list.push(code); });
+      list = list.filter(function (code) { return VC_KEYS[code] && code.indexOf('Arrow') !== 0; });
       keyToggles.innerHTML = '';
-      defaultExtra().forEach(function (code) {
+      list.forEach(function (code) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'vc-key-toggle' + (active.indexOf(code) >= 0 ? ' on' : '');
         b.textContent = meta(code).label; b.dataset.k = code;
