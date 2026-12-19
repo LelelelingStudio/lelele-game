@@ -125,10 +125,15 @@ def check_main_and_details():
     if not only_main and not only_detail:
         ok("首页索引与详情页 id 完全对齐")
 
+    main_by_id = {str(g.get("id", "")).strip(): g for g in main if str(g.get("id", "")).strip()}
+
     for gid in sorted(detail_ids, key=lambda x: int(x)):
         d = load_json("game/data/%s.json" % gid)
         if d is None:
             continue
+        main_rec = main_by_id.get(gid)
+        if d.get("mobileReady") is True and main_rec and main_rec.get("mobileReady") is not True:
+            warn("id=%s 详情声明 mobileReady=true，但主表未镜像（首页筛选/角标会漏判），请跑 scripts/sync-beta-field.mjs" % gid)
         required = ["name_zh", "name_en", "url", "author", "description_zh", "description_en"]
         missing = [k for k in required if not str(d.get(k, "")).strip()]
         if missing:

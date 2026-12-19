@@ -424,6 +424,8 @@ window.renderForYou = function renderForYou() {
         const pinIds = new Set(pinned.map(g => String(g.id)));
         items = pinned.concat(items.filter(g => !pinIds.has(String(g.id)))).slice(0, 8);
     }
+    // 触屏筛选下，推荐条只出触屏适配款
+    if (touchOnly) items = items.filter(isTouchReady);
     renderStrip('forYouRow', 'forYouTrack', items, 8);
 };
 // 继续玩：按最近游玩顺序（新→旧）从主列表取回游戏对象
@@ -530,12 +532,14 @@ function renderWeekly() {
     const wrap = document.getElementById('weeklyCarousel');
     const track = document.getElementById('weeklyTrack');
     if (!wrap || !track) return;
-    if (!_weeklyItems || !_weeklyItems.length) { wrap.hidden = true; return; }
+    let weeklyItems = _weeklyItems || [];
+    if (touchOnly) weeklyItems = weeklyItems.filter(isTouchReady);
+    if (!weeklyItems.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
     const isEn = document.documentElement.getAttribute('data-lang') === 'en';
     const perPage = 4;
-    const start = ((_weeklyOffset % _weeklyItems.length) + _weeklyItems.length) % _weeklyItems.length;
-    const shown = Array.from({ length: Math.min(perPage, _weeklyItems.length) }, (_, i) => _weeklyItems[(start + i) % _weeklyItems.length]);
+    const start = ((_weeklyOffset % weeklyItems.length) + weeklyItems.length) % weeklyItems.length;
+    const shown = Array.from({ length: Math.min(perPage, weeklyItems.length) }, (_, i) => weeklyItems[(start + i) % weeklyItems.length]);
     track.innerHTML = shown.map(g => {
         const name = isEn ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
         return `<a class="weekly-card" href="game.html?id=${encodeURIComponent(g.id)}${isEn ? '&lang=en' : ''}">
@@ -556,6 +560,12 @@ let selectedTags = [];
 // F4 触屏可玩筛选：仅保留主表/详情记录声明 mobileReady === true 的游戏
 let touchOnly = false;
 function isTouchReady(g) { return !!(g && g.mobileReady === true); }
+// 触屏筛选空态文案：与普通分类空态区分，避免玩家以为站点出错
+function touchEmptyMsg(isEn) {
+    return isEn
+        ? 'No touch-ready games here yet. Check other games for now 👇'
+        : '暂无已适配触屏的游戏，先看看其他玩法吧 👇';
+}
 function renderTagNav() {
     const wrap = document.getElementById('tagNavWrapper');
     const nav = document.getElementById('tagNav');
@@ -607,11 +617,17 @@ window.renderGames = function() {
 
     if (isSearch) {
         if (searchScope === 'author') {
-            const authorResults = window.leleleSearchAuthors(searchKeyword, authorsData, gameData);
+            let authorResults = window.leleleSearchAuthors(searchKeyword, authorsData, gameData);
+            // 触屏筛选下：只保留名下至少有一款触屏适配作品的作者
+            if (touchOnly) {
+                authorResults = authorResults.filter(a => Array.isArray(a.games) && a.games.some(isTouchReady));
+            }
             status.style.display = 'none';
             if (authorResults.length === 0) {
                 status.style.display = 'block';
-                status.innerHTML = `<span class="zh-inline">没有找到匹配的作者</span><span class="en-inline">No matching authors found</span>`;
+                status.innerHTML = touchOnly
+                    ? `<span class="zh-inline">${touchEmptyMsg(false)}</span><span class="en-inline">${touchEmptyMsg(true)}</span>`
+                    : `<span class="zh-inline">没有找到匹配的作者</span><span class="en-inline">No matching authors found</span>`;
                 return;
             }
             if (scopeBar) renderSearchScopeBar(authorResults.length, true);
@@ -624,9 +640,15 @@ window.renderGames = function() {
 
         if (filtered.length === 0) {
             status.style.display = 'block';
-            status.innerHTML = `<span class="zh-inline">没有找到匹配的游戏，看看下面的热门推荐 👇</span><span class="en-inline">No match found — check these popular games 👇</span>`;
+            status.innerHTML = touchOnly
+                ? `<span class="zh-inline">${touchEmptyMsg(false)}</span><span class="en-inline">${touchEmptyMsg(true)}</span>`
+                : `<span class="zh-inline">没有找到匹配的游戏，看看下面的热门推荐 👇</span><span class="en-inline">No match found — check these popular games 👇</span>`;
             // M6：空结果兜底，用按热度排好的榜单前 6 款推荐，不让页面变成死胡同
-            const recList = (rankedGames.length ? rankedGames : gameData).slice(0, 6);
+            let recList = (rankedGames.length ? rankedGames : gameData).slice(0, 6);
+            if (touchOnly) {
+                const touchRec = recList.filter(isTouchReady);
+                if (touchRec.length) recList = touchRec; // 触屏兜底若无适配款，再退回全量推荐
+            }
             recList.forEach(item => renderGameCard(item, isEn, true));
             return;
         }
@@ -657,7 +679,11 @@ window.renderGames = function() {
 
     if (filtered.length === 0) {
         status.style.display = 'block';
-        status.innerHTML = `<span class="zh-inline">该分类下暂无游戏，敬请期待 ✨</span><span class="en-inline">No games in this category yet ✨</span>`;
+        if (touchOnly) {
+            status.innerHTML = `<span class="zh-inline">${touchEmptyMsg(false)}</span><span class="en-inline">${touchEmptyMsg(true)}</span>`;
+        } else {
+            status.innerHTML = `<span class="zh-inline">该分类下暂无游戏，敬请期待 ✨</span><span class="en-inline">No games in this category yet ✨</span>`;
+        }
         return;
     }
 
@@ -1005,6 +1031,11 @@ window.addEventListener('langChanged', () => {
     updateSearchPlaceholder();
     renderCategories();
     renderGames();
+    // 各横排推荐条/周更轮播的卡片文案需随语言刷新
+    if (typeof window.renderForYou === 'function') window.renderForYou();
+    if (typeof window.renderContinue === 'function') window.renderContinue();
+    if (typeof window.renderWatchlist === 'function') window.renderWatchlist();
+    if (typeof renderWeekly === 'function') renderWeekly();
 });
 
 // ==================== 游戏快捷预览与收藏 ====================
@@ -1554,11 +1585,12 @@ leleleOnReady( () => {
     if (randomBtn) {
         randomBtn.addEventListener('click', () => {
             if (!gameData || !gameData.length) { if (window.toast) window.toast('数据加载中…'); return; }
-            const scope = (document.getElementById('randomFilter') || {}).value || 'all';
-            const pool = scope === 'all' ? gameData : gameData.filter(g => g.type === scope);
-            if (!pool.length) { if (window.toast) window.toast('该范围内暂无游戏'); return; }
-            const item = pool[Math.floor(Math.random() * pool.length)];
             const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+            const scope = (document.getElementById('randomFilter') || {}).value || 'all';
+            let pool = scope === 'all' ? gameData : gameData.filter(g => g.type === scope);
+            if (touchOnly) pool = pool.filter(isTouchReady);
+            if (!pool.length) { if (window.toast) window.toast(isEn ? 'No games in this filter' : '该范围内暂无游戏'); return; }
+            const item = pool[Math.floor(Math.random() * pool.length)];
             window.location.href = 'game.html?id=' + encodeURIComponent(item.id) + (isEn ? '&lang=en' : '');
         });
     }

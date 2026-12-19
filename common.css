@@ -1734,8 +1734,7 @@ html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
   background: rgba(0, 113, 227, .92);
   color: #fff;
 }
-html.dark-mode .trial-badge.touch-badge,
-[data-theme="dark"] .trial-badge.touch-badge {
+html.dark-mode .trial-badge.touch-badge {
   background: rgba(41, 151, 255, .92);
   color: #06192e;
 }
@@ -1755,7 +1754,7 @@ html.dark-mode .trial-badge.touch-badge,
 /* 作者样式里的 display:flex 会盖掉浏览器默认的 [hidden]{display:none}，
    导致 hidden=true 的横幅照样显示（所有游戏都挂「试用阶段」）。这里显式兜住。 */
 .trial-banner[hidden] { display: none !important; }
-[data-theme="dark"] .trial-banner {
+html.dark-mode .trial-banner {
   background: rgba(255, 176, 32, .1);
   border-color: rgba(255, 176, 32, .3);
 }
@@ -1764,15 +1763,15 @@ html.dark-mode .trial-badge.touch-badge,
   background: rgba(56, 152, 255, .12);
   border-color: rgba(56, 152, 255, .34);
 }
-[data-theme="dark"] .trial-banner.update-beta {
+html.dark-mode .trial-banner.update-beta {
   background: rgba(56, 152, 255, .12);
   border-color: rgba(56, 152, 255, .28);
 }
-[data-theme="dark"] .trial-badge {
+html.dark-mode .trial-badge {
   background: rgba(255, 186, 60, .9);
   color: #2a1e00;
 }
-[data-theme="dark"] .trial-badge.update-beta {
+html.dark-mode .trial-badge.update-beta {
   background: rgba(72, 164, 255, .92);
   color: #06192e;
 }
