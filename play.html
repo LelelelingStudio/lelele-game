@@ -320,6 +320,7 @@
     <a class="newtablink" id="extLink" href="#" target="_blank" rel="noopener noreferrer" title="Open in new tab / 在新标签页打开"><span class="zh-inline">↗ 新标签</span><span class="en-inline">↗ New tab</span></a>
     <button type="button" class="langbtn" id="langBtn" title="Switch language / 切换语言"><span class="zh-inline">🌐 EN</span><span class="en-inline">🌐 中文</span></button>
     <button type="button" id="reloadBtn">↻ <span class="zh-inline">重载</span><span class="en-inline">Reload</span></button>
+    <button type="button" id="muteBtn" title="Mute / 静音" aria-label="Mute"><span id="muteIcon">🔊</span></button>
     <button type="button" id="fullBtn">⛶ <span class="zh-inline">全屏</span><span class="en-inline">Fullscreen</span></button>
     <button type="button" id="closeBtn">✕ <span class="zh-inline">关闭</span><span class="en-inline">Close</span></button>
   </div>
@@ -1524,6 +1525,21 @@
   }
   $('fullBtn').addEventListener('click', toggleFull);
   $('footFull').addEventListener('click', toggleFull);
+
+  // S26：全局静音偏好预留位。宿主存偏好并向游戏广播 mute 事件；
+  // 跨域游戏音频仍需游戏自身监听事件后静音，这里不强行控制 iframe 内音量。
+  var muteBtn = $('muteBtn'), muteIcon = $('muteIcon');
+  var muted = false;
+  try { muted = localStorage.getItem('lelele_muted') === '1'; } catch (e) {}
+  function renderMute() { if (muteIcon) muteIcon.textContent = muted ? '🔇' : '🔊'; }
+  function broadcastMute() { broadcastToChild('mute', { muted: muted }); }
+  renderMute();
+  if (muteBtn) muteBtn.addEventListener('click', function () {
+    muted = !muted;
+    try { localStorage.setItem('lelele_muted', muted ? '1' : '0'); } catch (e) {}
+    renderMute(); broadcastMute();
+  });
+  broadcastMute();
   function updateFullLabel() {
     var inFull = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement);
     ['fullBtn', 'footFull'].forEach(function (id) {

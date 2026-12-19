@@ -733,7 +733,7 @@ function renderGameCard(item, isEn, showAuthor) {
         authorHtml = `<div class="game-author">${escapeHtml(g.author)}</div>`;
     }
     // 分类 emoji 兜底（#32）
-    const CAT_EMOJI = { '射击': '🔫', 'Shooter': '🔫', '益智': '🧩', 'Puzzle': '🧩', '冒险': '🗺️', 'Adventure': '🗺️', '动作': '⚔️', 'Action': '⚔️', '模拟经营': '🏗️', 'Simulation': '🏗️', '休闲': '🎯', 'Casual': '🎯' };
+    const CAT_EMOJI = { '射击': '🔫', 'Shooter': '🔫', '益智': '🧩', 'Puzzle': '🧩', '冒险': '🗺️', 'Adventure': '🗺️', '动作': '⚔️', 'Action': '⚔️', '模拟经营': '🏗️', 'Simulation': '🏗️', '休闲': '🎯', 'Casual': '🎯', '策略': '♟️', 'Strategy': '♟️', '休闲 / 跑酷': '🏃', 'Casual / Parkour': '🏃' };
     const fallbackIcon = CAT_EMOJI[g.category_zh] || CAT_EMOJI[g.category_en] || '🎮';
     const card = document.createElement('div');
     card.className = 'game-card';
@@ -1481,6 +1481,13 @@ window.addEventListener("message", function(event) {
 
 // ==================== 页面初始化 ====================
 leleleOnReady( () => {
+    // S27：点进游玩页前记下列表滚动位置，返回时还原
+    document.addEventListener('click', function (e) {
+        const a = e.target.closest && e.target.closest('a[href*="play.html"]');
+        if (!a) return;
+        try { localStorage.setItem('lelele_play_scroll', String(Math.max(0, window.scrollY))); } catch (err) {}
+    }, true);
+
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('submitted') === '1') {
         window.history.replaceState({}, document.title, window.location.pathname);
@@ -1493,7 +1500,15 @@ leleleOnReady( () => {
         setTimeout(() => { if (window.toast) window.toast(submittedMsg, 7000); }, 400);
     }
     
-    loadGames();
+    loadGames().then(() => {
+        // S27：从游玩页返回时，还原离开前的列表滚动位置
+        let saved = null;
+        try { saved = Number(localStorage.getItem('lelele_play_scroll')); } catch (err) {}
+        if (saved && saved > 0) {
+            setTimeout(() => window.scrollTo(0, saved), 120);
+            try { localStorage.removeItem('lelele_play_scroll'); } catch (err) {}
+        }
+    });
     initSubmitFlow();
 
     const aboutBtn = document.getElementById('linkAbout');

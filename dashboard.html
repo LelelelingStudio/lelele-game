@@ -1340,7 +1340,9 @@
                 function cardHTML(g) {
                     const name = isEn ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
                     const { detail, play } = gameUrls(g);
-                    const plays = Number(dashPlay[String(g.id)]) || 0;
+                    // S12：无记录显示「—」，有记录（含真实 0）才显示数字
+                    const hasPlay = Object.prototype.hasOwnProperty.call(dashPlay, String(g.id));
+                    const plays = hasPlay ? (Number(dashPlay[String(g.id)]) || 0) : null;
                     const favs = Math.max(0, Number(dashFav[String(g.id)]) || 0);
                     return `
                         <div class="game-select-card" onclick="selectGame(${g.id})">
@@ -1350,7 +1352,7 @@
                             <div class="game-select-icon">${escHtml(g.icon || '🎮')}</div>
                             <div class="game-select-name">${escHtml(name)}</div>
                             <div class="card-stats" data-stats="${g.id}">
-                                <span>🎮 <b data-play>${plays}</b></span>
+                                <span>🎮 <b data-play>${plays === null ? '—' : plays}</b></span>
                                 <span>⭐ <b data-fav>${favs}</b></span>
                             </div>
                             <div class="card-links">
@@ -1366,10 +1368,11 @@
                     myGames.forEach(g => {
                         const box = grid.querySelector(`[data-stats="${g.id}"]`);
                         if (!box) return;
-                        const plays = Number(dashPlay[String(g.id)]) || 0;
+                        const hasPlay = Object.prototype.hasOwnProperty.call(dashPlay, String(g.id));
+                        const plays = hasPlay ? (Number(dashPlay[String(g.id)]) || 0) : null;
                         const favs = Math.max(0, Number(dashFav[String(g.id)]) || 0);
                         const p = box.querySelector('[data-play]'), f = box.querySelector('[data-fav]');
-                        if (p) p.textContent = plays; if (f) f.textContent = favs;
+                        if (p) p.textContent = plays === null ? '—' : plays; if (f) f.textContent = favs;
                     });
                 });
             }
