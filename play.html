@@ -378,8 +378,8 @@
       <div class="vc-head">
         <span class="vc-title"><span class="zh-inline">虚拟按键</span><span class="en-inline">Controls</span></span>
         <span class="vc-seg" id="vcSeg">
-          <button type="button" data-layout="dpad" class="on">方向键</button>
-          <button type="button" data-layout="joystick">摇杆</button>
+          <button type="button" data-layout="dpad" class="on"><span class="zh-inline">方向键</span><span class="en-inline">D-pad</span></button>
+          <button type="button" data-layout="joystick"><span class="zh-inline">摇杆</span><span class="en-inline">Joystick</span></button>
         </span>
         <button type="button" class="vc-close" id="vcClose" aria-label="Close / 关闭">✕</button>
       </div>
@@ -1266,7 +1266,7 @@
     // F8：辅助按键显隐（数组）；空串 = 未自定义，走默认组合
     var keysKey = 'lelele_vc_keys_' + String(gameId || 'default');
     function readSavedKeys() {
-      var raw = stored(keysKey, '');
+      var raw = stored(keysKey, '') || stored('lelele_vc_keys', '');
       if (raw === '') return null;
       try { var arr = JSON.parse(raw); return Array.isArray(arr) ? arr.filter(function (c) { return VC_KEYS[c]; }) : null; }
       catch (e) { return null; }
@@ -1289,7 +1289,8 @@
         return ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft'];
       }
       if (/跑酷|parkour|冒险|adventure|跳跃|jump|平台|platform/.test(hay)) {
-        return ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'Space'];
+        // 方向键已由方向键面板/摇杆承载，辅助键不再重复，只留跳跃
+        return ['Space'];
       }
       return ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'Enter'];
     }
@@ -1313,11 +1314,11 @@
     }
     function press(code) {
       if (held[code]) return; held[code] = true; dispatch(code, 'down');
-      var b = panel.querySelector('[data-k="' + code + '"]'); if (b) b.classList.add('on');
+      var b = panel.querySelector('[data-k="' + code + '"]'); if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
     }
     function release(code) {
       if (!held[code]) return; delete held[code]; dispatch(code, 'up');
-      var b = panel.querySelector('[data-k="' + code + '"]'); if (b) b.classList.remove('on');
+      var b = panel.querySelector('[data-k="' + code + '"]'); if (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }
     }
     function releaseAll() { Object.keys(held).forEach(release); }
 
@@ -1391,7 +1392,7 @@
       dpad.innerHTML = '';
       ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'].forEach(function (code) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
+        b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code; b.setAttribute('aria-pressed', 'false');
         b.textContent = meta(code).label; bindBtn(b, code); dpad.appendChild(b);
       });
       var extra = currentExtra();
@@ -1420,7 +1421,7 @@
           keysBox.appendChild(wrap);
         } else {
           var b = document.createElement('button');
-          b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
+          b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code; b.setAttribute('aria-pressed', 'false');
           b.textContent = meta(code).label; bindBtn(b, code); keysBox.appendChild(b);
         }
       });
@@ -1472,7 +1473,10 @@
       materializeKeys();
       var from = savedKeys.indexOf(dragCode), to = savedKeys.indexOf(target);
       if (from < 0 || to < 0) return;
-      savedKeys.splice(from, 1); savedKeys.splice(to, 0, dragCode);
+      savedKeys.splice(from, 1);
+      // 删除后 from<to 时目标下标前移一位，插入位置相应回退，避免 off-by-one
+      var insertAt = to > from ? to - 1 : to;
+      savedKeys.splice(insertAt, 0, dragCode);
       persistKeys(); build();
     });
     applySize(size);
