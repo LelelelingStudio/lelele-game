@@ -21,6 +21,55 @@ window.LELELE_I18N_ZH = {
   "nav.search": "搜索",
   "nav.submit": "投稿",
   "nav.dashboard": "开发者面板",
+  "nav.about": "关于",
+  "nav.docs": "文档",
+  "nav.support": "支持我们",
+  "nav.studio": "工作室",
+
+  // 通用筛选范围
+  "scope.all": "全部",
+  "scope.game": "游戏",
+  "scope.author": "作者",
+
+  // home 首页
+  "home.refreshHint": "网太卡？点这里刷新",
+  "home.recommend": "推荐游戏",
+  "home.random": "随机游玩",
+  "home.settings": "设置",
+  "home.typeAll": "全部",
+  "home.typeLocal": "本站游戏",
+  "home.typeExternal": "外网游戏",
+  "home.typeTouch": "触屏可玩",
+  "home.favList": "收藏",
+  "home.lucky": "手气不错",
+  "home.rankTitle": "游戏排名",
+  "home.rankSubtitle": "近 30 天 · 月度热度榜",
+  "home.rankMore": "查看更多",
+  "home.announcements": "最新公告",
+  "home.weekly": "本周新游与更新",
+  "home.forYou": "猜你喜欢",
+  "home.continue": "继续玩",
+  "home.watchlist": "想玩清单",
+  "home.manageGroups": "管理分组 →",
+  "home.gems": "冷门宝藏",
+  "home.gemsSub": "玩过的人少，但评价很高",
+  "home.library": "游戏库",
+  "home.libraryHint": "点击卡片即可开始游戏",
+  "home.rankModalTitle": "前 25 名排行 · 近 30 天",
+  "home.rankTabTotal": "总榜",
+  "home.rankTabFav": "收藏榜",
+  "home.rankTabPlay": "游玩榜",
+  "home.myFavs": "我的收藏",
+  "home.recommendTitle": "推荐一款游戏",
+
+  // submit 投稿流程弹窗
+  "submit.guide": "投稿须知",
+  "submit.stepNext": "下一步：确认授权 →",
+  "submit.authTitle": "授权确认",
+  "submit.authAgree": "同意授权，开始填写表单 →",
+
+  // forum 全站论坛
+  "forum.title": "全站论坛",
 
   // footer 页脚
   "footer.copyright": "© 2026 了了了岭工作室 · 了了了游",

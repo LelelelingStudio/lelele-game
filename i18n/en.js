@@ -23,6 +23,55 @@ window.LELELE_I18N_EN = {
   "nav.search": "Search",
   "nav.submit": "Submit a game",
   "nav.dashboard": "Dashboard",
+  "nav.about": "About",
+  "nav.docs": "Docs",
+  "nav.support": "Support Us",
+  "nav.studio": "Studio",
+
+  // scope
+  "scope.all": "All",
+  "scope.game": "Games",
+  "scope.author": "Authors",
+
+  // home
+  "home.refreshHint": "Slow? Click to refresh",
+  "home.recommend": "Recommend",
+  "home.random": "Random",
+  "home.settings": "Settings",
+  "home.typeAll": "All",
+  "home.typeLocal": "Local",
+  "home.typeExternal": "External",
+  "home.typeTouch": "Touch-ready",
+  "home.favList": "Favs",
+  "home.lucky": "Lucky",
+  "home.rankTitle": "Top Games",
+  "home.rankSubtitle": "Last 30 days · monthly ranking",
+  "home.rankMore": "View more",
+  "home.announcements": "Announcements",
+  "home.weekly": "New & Updated This Week",
+  "home.forYou": "For You",
+  "home.continue": "Continue Playing",
+  "home.watchlist": "Watchlist",
+  "home.manageGroups": "Manage groups →",
+  "home.gems": "Hidden Gems",
+  "home.gemsSub": "Few plays, high praise",
+  "home.library": "Game Library",
+  "home.libraryHint": "Tap a card to play",
+  "home.rankModalTitle": "Top 25 · last 30 days",
+  "home.rankTabTotal": "Overall",
+  "home.rankTabFav": "Favorites",
+  "home.rankTabPlay": "Plays",
+  "home.myFavs": "My Favorites",
+  "home.recommendTitle": "Recommend a Game",
+
+  // submit
+  "submit.guide": "Submission Guidelines",
+  "submit.stepNext": "Next: License →",
+  "submit.authTitle": "License Confirmation",
+  "submit.authAgree": "Agree, go to form →",
+
+  // forum
+  "forum.title": "Site Forum",
 
   // footer
   "footer.copyright": "© 2026 Leleleling Studio · lelele Game",
