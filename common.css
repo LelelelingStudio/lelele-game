@@ -1136,6 +1136,15 @@ html.dark-mode .lelele-settings-card { background: rgba(30,41,59,0.92); }
         .rank-author { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; color: #4f46e5; text-decoration: none; font-weight: 700; font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .rank-author:hover { text-decoration: underline; }
         .rank-author-plain { color: var(--text-muted); }
+        /* C3：暗色下银牌/铜牌台换深银/深铜底，名称与作者翻浅色；金牌台保留原金色渐变设计 */
+        html.dark-mode .rank-card.rank-2 { background: linear-gradient(135deg, rgba(51,65,85,.92), rgba(30,41,59,.96)); border-color: rgba(148,163,184,.22); }
+        html.dark-mode .rank-card.rank-3 { background: linear-gradient(135deg, rgba(96,60,28,.88), rgba(30,41,59,.96)); border-color: rgba(217,119,6,.22); }
+        html.dark-mode .rank-card.rank-2 .rank-name,
+        html.dark-mode .rank-card.rank-3 .rank-name { color: var(--text-main); text-shadow: 0 2px 4px rgba(0,0,0,.35); }
+        html.dark-mode .rank-card.rank-2 .rank-author,
+        html.dark-mode .rank-card.rank-3 .rank-author { color: #a5b4fc; }
+        html.dark-mode .rank-card.rank-2 .rank-icon,
+        html.dark-mode .rank-card.rank-3 .rank-icon { background: var(--card-bg); }
         .rank-empty { width: 100%; min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(148,163,184,0.45); border-radius: 18px; color: var(--text-muted); background: rgba(255,255,255,0.45); font-size: 0.95rem; }
         .rank-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
         .rank-tab { border: 1px solid rgba(79,70,229,0.25); background: rgba(79,70,229,0.06); color: #4f46e5; font-weight: 700; font-size: 0.9rem; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-family: inherit; transition: all 0.2s; }
