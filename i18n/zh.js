@@ -229,5 +229,23 @@ window.LELELE_I18N_ZH = {
   "pf.resetHint": "请输入新密码（至少 6 位）。",
   "pf.newPwd": "新密码",
   "pf.confirmPwd": "确认新密码",
-  "pf.saveReset": "确认修改"
+  "pf.saveReset": "确认修改",
+
+  // dv 开发者入驻
+  "dv.title": "开发者入驻",
+  "dv.steps": "三步搞定",
+  "dv.step1Title": "注册开发者账号",
+  "dv.signUp": "去注册 →",
+  "dv.step2Title": "提交游戏",
+  "dv.openSubmit": "打开投稿 →",
+  "dv.editor": "用编辑器",
+  "dv.step3Title": "等审核结果",
+  "dv.requirements": "投稿要求",
+  "dv.materialsTitle": "素材与协议：最常被退回的几处",
+  "dv.badgeTitle": "认证与徽章",
+  "dv.levelDetails": "看等级说明",
+  "dv.applyCert": "申请认证",
+  "dv.devDocs": "开发者文档",
+  "dv.sdkDocs": "SDK 文档",
+  "dv.recommend": "推荐游戏"
 };

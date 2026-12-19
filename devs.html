@@ -26,6 +26,10 @@
     <title>开发者入驻 · 了了了游</title>
     <meta name="description" content="了了了游开发者入驻：注册开发者账号、提交游戏、了解认证等级与素材要求。">
     <link rel="stylesheet" href="/common.css">
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     <script src="/boot.js"></script>
     <style>
         body { background: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
@@ -63,7 +67,7 @@
 <body>
     <div class="devs-wrap">
         <div class="devs-top">
-            <a class="devs-home" id="devsHomeLink" href="/index.html">← <span class="zh-inline">返回首页</span><span class="en-inline">Home</span></a>
+            <a class="devs-home" id="devsHomeLink" href="/index.html">← <span data-i18n="nav.home">返回首页</span></a>
             <div class="lang-switch" role="group">
                 <button class="lang-btn active" data-lang-btn="zh" onclick="setLang('zh')">中文</button>
                 <button class="lang-btn" data-lang-btn="en" onclick="setLang('en')">English</button>
@@ -71,47 +75,46 @@
         </div>
 
         <h1 class="devs-title">
-            <span class="zh-inline">开发者入驻</span>
-            <span class="en-inline">For Developers</span>
+            <span data-i18n="dv.title">开发者入驻</span>
         </h1>
         <p class="devs-lead">
             <span class="zh-inline">了了了游是一个浏览器小游戏的聚合站。你可以把自己的游戏放上来，玩家点开就能玩，不需要下载。外链、纯前端包、自己部署后端的游戏都可以提交，审核周期为 7 个工作日，结果通过邮件告知。下面是完整的三步和几个常见注意点。</span>
             <span class="en-inline">lelele Game is a hub for small browser games. Put your game here and players can jump straight in — no download. External links, pure front-end bundles, and games with your own backend are all accepted. Review takes 7 business days and the result comes by email. Here are the three steps and the details people most often trip over.</span>
         </p>
 
-        <h2 class="devs-h2"><span class="zh-inline">三步搞定</span><span class="en-inline">Three steps</span></h2>
+        <h2 class="devs-h2"><span data-i18n="dv.steps">三步搞定</span></h2>
         <div class="devs-grid">
             <div class="devs-card">
                 <span class="devs-step">01</span>
-                <h3><span class="zh-inline">注册开发者账号</span><span class="en-inline">Create a developer account</span></h3>
+                <h3><span data-i18n="dv.step1Title">注册开发者账号</span></h3>
                 <p>
                     <span class="zh-inline">用邮箱注册，或用 Google / GitHub / Discord 等账号一键登录。账号只用于管理你的作品和作者页。</span>
                     <span class="en-inline">Sign up with email, or sign in with Google / GitHub / Discord. The account is only used to manage your games and author page.</span>
                 </p>
-                <a class="dev-btn" href="/login.html?mode=register"><span class="zh-inline">去注册 →</span><span class="en-inline">Sign up →</span></a>
+                <a class="dev-btn" href="/login.html?mode=register"><span data-i18n="dv.signUp">去注册 →</span></a>
             </div>
             <div class="devs-card">
                 <span class="devs-step">02</span>
-                <h3><span class="zh-inline">提交游戏</span><span class="en-inline">Submit your game</span></h3>
+                <h3><span data-i18n="dv.step2Title">提交游戏</span></h3>
                 <p>
                     <span class="zh-inline">用投稿表单把游戏信息、封面、截图交上来；想一次交齐也可以用在线的投稿编辑器，导出 <code>.lgpkg</code> 再上传。</span>
                     <span class="en-inline">Use the submission form with your game info, cover and screenshots; or use the online editor, export a <code>.lgpkg</code> and upload that.</span>
                 </p>
-                <a class="dev-btn" href="/index.html?submit=1"><span class="zh-inline">打开投稿 →</span><span class="en-inline">Submit →</span></a>
-                <a class="dev-btn ghost" href="/dev/new.html"><span class="zh-inline">用编辑器</span><span class="en-inline">Editor</span></a>
+                <a class="dev-btn" href="/index.html?submit=1"><span data-i18n="dv.openSubmit">打开投稿 →</span></a>
+                <a class="dev-btn ghost" href="/dev/new.html"><span data-i18n="dv.editor">用编辑器</span></a>
             </div>
             <div class="devs-card">
                 <span class="devs-step">03</span>
-                <h3><span class="zh-inline">等审核结果</span><span class="en-inline">Wait for review</span></h3>
+                <h3><span data-i18n="dv.step3Title">等审核结果</span></h3>
                 <p>
                     <span class="zh-inline">7 个工作日内完成审核，结果发到你填的邮箱。通过后游戏上线，作者页与作品页会自动生成。</span>
                     <span class="en-inline">Review finishes within 7 business days and the result goes to the email you provide. Once approved, the game goes live with an author page and a game page.</span>
                 </p>
-                <a class="dev-btn ghost" href="/game_rules.html#submission-forms"><span class="zh-inline">投稿要求</span><span class="en-inline">Requirements</span></a>
+                <a class="dev-btn ghost" href="/game_rules.html#submission-forms"><span data-i18n="dv.requirements">投稿要求</span></a>
             </div>
         </div>
 
-        <h2 class="devs-h2"><span class="zh-inline">素材与协议：最常被退回的几处</span><span class="en-inline">Materials &amp; agreements: what gets sent back</span></h2>
+        <h2 class="devs-h2"><span data-i18n="dv.materialsTitle">素材与协议：最常被退回的几处</span></h2>
         <ul class="devs-list">
             <li>
                 <span class="zh-inline"><strong>封面</strong>：正方形，512×512 及以上。不要把横版宣传图裁成方形，标题会被切掉。</span>
@@ -135,7 +138,7 @@
             </li>
         </ul>
 
-        <h2 class="devs-h2"><span class="zh-inline">认证与徽章</span><span class="en-inline">Certification &amp; badges</span></h2>
+        <h2 class="devs-h2"><span data-i18n="dv.badgeTitle">认证与徽章</span></h2>
         <p class="devs-lead" style="margin-bottom:12px;">
             <span class="zh-inline">站内作者认证共 6 级，从「普通创作者」到「开发团队」。认证不是上线的前提——游戏通过审核就能上线，认证是额外的身份标识，用于作品页和作者页展示。</span>
             <span class="en-inline">There are 6 levels of author certification, from Creator up to Development Team. Certification is not a requirement to go live — an approved game is listed either way. Certification is an extra identity badge shown on your games and author page.</span>
@@ -151,8 +154,8 @@
             </li>
         </ul>
         <div class="devs-actions">
-            <a class="devs-btn" href="/authorlevel.html?level=6"><span class="zh-inline">看等级说明</span><span class="en-inline">Level details</span></a>
-            <a class="devs-btn" style="background:#059669;" href="/apply-certification.html"><span class="zh-inline">申请认证</span><span class="en-inline">Apply</span></a>
+            <a class="devs-btn" href="/authorlevel.html?level=6"><span data-i18n="dv.levelDetails">看等级说明</span></a>
+            <a class="devs-btn" style="background:#059669;" href="/apply-certification.html"><span data-i18n="dv.applyCert">申请认证</span></a>
         </div>
         <p class="devs-note">
             <span class="zh-inline">如果你更想推荐别人的游戏而不是自己投稿，可以用「推荐」通道：不需要注册账号，填完表单等邮件即可。</span>
@@ -160,12 +163,12 @@
         </p>
 
         <div class="devs-footer">
-            <a href="/game_rules.html"><span class="zh-inline">游戏守则</span><span class="en-inline">Game Rules</span></a>
-            <a href="/developer_docs.html"><span class="zh-inline">开发者文档</span><span class="en-inline">Developer Docs</span></a>
-            <a href="/sdk-docs.html"><span class="zh-inline">SDK 文档</span><span class="en-inline">SDK Docs</span></a>
-            <a href="/index.html?recommend=1"><span class="zh-inline">推荐游戏</span><span class="en-inline">Recommend a game</span></a>
-            <a href="/terms.html"><span class="zh-inline">服务条款</span><span class="en-inline">Terms</span></a>
-            <a href="/privacy.html"><span class="zh-inline">隐私政策</span><span class="en-inline">Privacy</span></a>
+            <a href="/game_rules.html"><span data-i18n="play.rules">游戏守则</span></a>
+            <a href="/developer_docs.html"><span data-i18n="dv.devDocs">开发者文档</span></a>
+            <a href="/sdk-docs.html"><span data-i18n="dv.sdkDocs">SDK 文档</span></a>
+            <a href="/index.html?recommend=1"><span data-i18n="dv.recommend">推荐游戏</span></a>
+            <a href="/terms.html"><span data-i18n="legal.terms">服务条款</span></a>
+            <a href="/privacy.html"><span data-i18n="legal.privacy">隐私政策</span></a>
         </div>
         <p class="devs-copy">© leleleling Studio · Lelelegame</p>
     </div>

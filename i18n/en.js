@@ -231,5 +231,23 @@ window.LELELE_I18N_EN = {
   "pf.resetHint": "Enter a new password (at least 6 characters).",
   "pf.newPwd": "New password",
   "pf.confirmPwd": "Confirm new password",
-  "pf.saveReset": "Save"
+  "pf.saveReset": "Save",
+
+  // dv for developers
+  "dv.title": "For Developers",
+  "dv.steps": "Three steps",
+  "dv.step1Title": "Create a developer account",
+  "dv.signUp": "Sign up →",
+  "dv.step2Title": "Submit your game",
+  "dv.openSubmit": "Submit →",
+  "dv.editor": "Editor",
+  "dv.step3Title": "Wait for review",
+  "dv.requirements": "Requirements",
+  "dv.materialsTitle": "Materials & agreements: what gets sent back",
+  "dv.badgeTitle": "Certification & badges",
+  "dv.levelDetails": "Level details",
+  "dv.applyCert": "Apply",
+  "dv.devDocs": "Developer Docs",
+  "dv.sdkDocs": "SDK Docs",
+  "dv.recommend": "Recommend a game"
 };
