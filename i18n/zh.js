@@ -1,0 +1,27 @@
+/* ==========================================================================
+ * lelele-game i18n 中文包（全局）
+ * 键按命名空间前缀分组：brand. / common. / nav. / footer. / ui.（见 manifest.js）
+ * 长文法律/规则文案不进字典（q6）；游戏名/简介等数据双语仍在 data JSON（q10）。
+ * Phase A 仅种子公共框架词；逐页迁移时补充页面私有词。
+ * ========================================================================== */
+window.LELELE_I18N_ZH = {
+  // brand 品牌专有词
+  "brand.name": "了了了游",
+
+  // common 通用大词
+  "common.close": "关闭",
+  "common.favorites": "收藏",
+  "common.play": "游玩",
+  "common.retry": "重试",
+  "common.loading": "加载中…",
+  "common.networkError": "加载失败，请检查网络后重试",
+
+  // nav 顶部导航
+  "nav.home": "返回首页",
+  "nav.search": "搜索",
+  "nav.submit": "投稿",
+  "nav.dashboard": "开发者面板",
+
+  // footer 页脚
+  "footer.copyright": "© 2026 了了了岭工作室 · 了了了游"
+};
