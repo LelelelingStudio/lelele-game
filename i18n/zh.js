@@ -71,6 +71,29 @@ window.LELELE_I18N_ZH = {
   // forum 全站论坛
   "forum.title": "全站论坛",
 
+  // detail 游戏详情页
+  "detail.loading": "正在加载游戏详情",
+  "detail.share": "分享",
+  "detail.play": "开始游戏",
+  "detail.desc": "游戏简介",
+  "detail.screenshots": "游戏截图",
+  "detail.similar": "更多类似游戏",
+  "detail.updateLog": "更新日志",
+  "detail.forumTitle": "游戏讨论区",
+  "detail.copyLink": "复制链接",
+  "detail.copy": "复制",
+  "detail.email": "邮箱",
+  "detail.more": "更多分享",
+
+  // legal 协议入口
+  "legal.eula": "用户协议",
+  "legal.privacy": "隐私政策",
+  "legal.terms": "服务条款",
+
+  // share 分享弹窗补充
+  "share.title": "分享游戏",
+  "share.linkLabel": "游戏链接",
+
   // footer 页脚
   "footer.copyright": "© 2026 了了了岭工作室 · 了了了游",
 

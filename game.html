@@ -543,13 +543,13 @@
 
     <div class="top-bar">
         <a href="/index.html" class="back-btn" id="backBtn">
-            ← <span class="zh-inline">返回首页</span><span class="en-inline">Back to Home</span>
+            ← <span data-i18n="nav.home">返回首页</span>
         </a>
-        
+
         <div class="site-title" onclick="window.location.href='/index.html'">
             <img src="lelelegame.svg" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <span class="logo-fallback" style="display:none;">🎮</span>
-            <span class="zh-inline">了了了游</span><span class="en-inline">lelele Game</span>
+            <span data-i18n="brand.name">了了了游</span>
         </div>
 
         <div class="lang-switch" role="group">
@@ -568,7 +568,7 @@
                 <span class="load-runner" id="loadRunner">🎮</span>
             </div>
             <div class="load-status">
-                <span class="zh-inline">正在加载游戏详情</span><span class="en-inline">Loading game details</span>
+                <span data-i18n="detail.loading">正在加载游戏详情</span>
                 <span class="load-pct" id="loadPct">0%</span>
             </div>
         </div>
@@ -594,10 +594,10 @@
                     <div class="action-buttons">
                         <button class="btn btn-fav" id="favBtn" onclick="toggleFav()"></button>
                         <button class="btn btn-share" id="shareBtn" onclick="openShare()" title="分享 / Share">
-                            <span class="zh-inline">🔗 分享</span><span class="en-inline">🔗 Share</span>
+                            <span aria-hidden="true">🔗</span> <span data-i18n="detail.share">分享</span>
                         </button>
                         <button class="btn btn-play" id="playBtn" onclick="playGame()">
-                            <span class="zh-inline">🎮 开始游戏</span><span class="en-inline">🎮 Play Game</span>
+                            <span aria-hidden="true">🎮</span> <span data-i18n="detail.play">开始游戏</span>
                         </button>
                     </div>
                 </div>
@@ -617,29 +617,21 @@
                     <span class="en-inline">🧪 This game is in its <b>trial period</b>: features and rules may change, and saves may be cleared.</span>
                 </div>
 
-                <div class="section-title">
-                    <span class="zh-inline">📖 游戏简介</span><span class="en-inline">📖 Description</span>
-                </div>
+                <div class="section-title"><span aria-hidden="true">📖</span> <span data-i18n="detail.desc">游戏简介</span></div>
                 <div class="game-description" id="gameDesc"></div>
 
                 <div id="screenshotsContainer" style="display:none;">
-                    <div class="section-title">
-                        <span class="zh-inline">🖼️ 游戏截图</span><span class="en-inline">🖼️ Screenshots</span>
-                    </div>
+                    <div class="section-title"><span aria-hidden="true">🖼️</span> <span data-i18n="detail.screenshots">游戏截图</span></div>
                     <div class="screenshots-grid" id="screenshotsGrid"></div>
                 </div>
 
                 <div id="similarGames" class="similar-wrap" style="display:none;">
-                    <div class="section-title">
-                        <span class="zh-inline">🎯 更多类似游戏</span><span class="en-inline">🎯 More Like This</span>
-                    </div>
+                    <div class="section-title"><span aria-hidden="true">🎯</span> <span data-i18n="detail.similar">更多类似游戏</span></div>
                     <div class="similar-grid" id="similarGrid"></div>
                 </div>
 
                 <details id="updateLogContainer" class="update-log-details" style="display:none;">
-                    <summary class="section-title update-log-summary">
-                        <span class="zh-inline">📝 更新日志</span><span class="en-inline">📝 Update Log</span>
-                    </summary>
+                    <summary class="section-title update-log-summary"><span aria-hidden="true">📝</span> <span data-i18n="detail.updateLog">更新日志</span></summary>
                     <div class="timeline" id="timeline"></div>
                 </details>
             </div>
@@ -654,16 +646,14 @@
                 <div class="forum-head">
                     <div class="forum-icon" aria-hidden="true">💬</div>
                     <div class="forum-head-text">
-                        <h2 class="forum-title" id="gameForumTitle">
-                            <span class="zh-inline">游戏讨论区</span><span class="en-inline">Game Discussion</span>
-                        </h2>
+                        <h2 class="forum-title" id="gameForumTitle" data-i18n="detail.forumTitle">游戏讨论区</h2>
                         <p class="forum-sub" data-forum-subject>
                             <span class="zh-inline" data-forum-subject-zh>玩过的人都在这里聊——攻略、吐槽、找同好。</span>
                             <span class="en-inline" data-forum-subject-en>Talk with other players — tips, thoughts, and finding people to play with.</span>
                         </p>
                     </div>
                     <button type="button" class="forum-link-btn" id="forumLinkBtn" title="Copy a direct link to this discussion / 复制这个讨论区的直达链接">
-                        🔗 <span class="zh-inline">复制链接</span><span class="en-inline">Copy link</span>
+                        🔗 <span data-i18n="detail.copyLink">复制链接</span>
                     </button>
                 </div>
                 <p class="forum-tip">
@@ -684,15 +674,15 @@
         <div class="legal-rail" id="legalRail" role="group" aria-label="Legal agreements">
             <button class="legal-rail-btn" type="button" data-legal="eula" aria-label="用户协议 / EULA">
                 <span aria-hidden="true">📜</span>
-                <span class="legal-tip"><span class="zh-inline">用户协议</span><span class="en-inline">EULA</span></span>
+                <span class="legal-tip" data-i18n="legal.eula">用户协议</span>
             </button>
             <button class="legal-rail-btn" type="button" data-legal="privacy" aria-label="隐私政策 / Privacy Policy">
                 <span aria-hidden="true">🛡️</span>
-                <span class="legal-tip"><span class="zh-inline">隐私政策</span><span class="en-inline">Privacy Policy</span></span>
+                <span class="legal-tip" data-i18n="legal.privacy">隐私政策</span>
             </button>
             <button class="legal-rail-btn" type="button" data-legal="terms" aria-label="服务条款 / Terms of Service">
                 <span aria-hidden="true">⚖️</span>
-                <span class="legal-tip"><span class="zh-inline">服务条款</span><span class="en-inline">Terms of Service</span></span>
+                <span class="legal-tip" data-i18n="legal.terms">服务条款</span>
             </button>
         </div>
 
@@ -716,32 +706,36 @@
     <!-- 统一分享弹窗：复制链接 / X / Instagram / Facebook / 邮箱 / 系统分享 -->
     <dialog id="shareModal" class="share-modal" aria-label="Share game">
         <div class="share-modal-head">
-            <h3>🔗 <span class="zh-inline">分享游戏</span><span class="en-inline">Share this game</span></h3>
+            <h3><span aria-hidden="true">🔗</span> <span data-i18n="share.title">分享游戏</span></h3>
             <button type="button" class="share-modal-close" onclick="closeShare()" aria-label="Close">×</button>
         </div>
         <div class="share-modal-body">
             <div class="share-game-name" id="shareGameName"></div>
-            <label class="share-link-label" for="shareLink"><span class="zh-inline">游戏链接</span><span class="en-inline">Game link</span></label>
+            <label class="share-link-label" for="shareLink" data-i18n="share.linkLabel">游戏链接</label>
             <div class="share-link-row">
                 <input id="shareLink" type="text" readonly>
-                <button type="button" class="share-copy" onclick="copyShareLink()"><span class="zh-inline">复制</span><span class="en-inline">Copy</span></button>
+                <button type="button" class="share-copy" onclick="copyShareLink()" data-i18n="detail.copy">复制</button>
             </div>
             <div class="share-qr" id="shareQR" hidden>
                 <div class="share-qr__frame" id="shareQRFrame"></div>
-                <p class="share-qr__cap"><span class="zh-inline">扫码在手机上打开这款游戏</span><span class="en-inline">Scan to open on your phone</span></p>
+                <p class="share-qr__cap" data-i18n="share.qrCaption">扫码在手机上打开这款游戏</p>
             </div>
             <div class="share-options">
                 <a class="share-opt" id="shareX" href="#" target="_blank" rel="noopener noreferrer">𝕏 <span>X / Twitter</span></a>
                 <a class="share-opt" id="shareIG" href="#" target="_blank" rel="noopener noreferrer">📷 <span>Instagram</span></a>
                 <a class="share-opt" id="shareFB" href="#" target="_blank" rel="noopener noreferrer">f <span>Facebook</span></a>
-                <a class="share-opt" id="shareMail" href="#">✉️ <span class="zh-inline">邮箱</span><span class="en-inline">Email</span></a>
-                <button type="button" class="share-opt" id="shareNative" onclick="nativeShare()">📱 <span class="zh-inline">更多分享</span><span class="en-inline">More</span></button>
+                <a class="share-opt" id="shareMail" href="#">✉️ <span data-i18n="detail.email">邮箱</span></a>
+                <button type="button" class="share-opt" id="shareNative" onclick="nativeShare()">📱 <span data-i18n="detail.more">更多分享</span></button>
             </div>
             <p class="share-note"><span class="zh-inline">Instagram 不支持直接带链接发帖，点按后会在新标签打开，请复制链接粘贴到你的简介或 Story。</span><span class="en-inline">Instagram has no direct link-posting: it opens in a new tab — copy the link above and paste it into your bio or Story.</span></p>
         </div>
     </dialog>
 
     <script src="/loader.js" defer></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     <script src="/qr.js"></script>
     <script src="/beta.js" defer></script>
     <script src="/common.js" defer></script>

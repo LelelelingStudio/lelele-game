@@ -73,6 +73,29 @@ window.LELELE_I18N_EN = {
   // forum
   "forum.title": "Site Forum",
 
+  // detail
+  "detail.loading": "Loading game details",
+  "detail.share": "Share",
+  "detail.play": "Play Game",
+  "detail.desc": "Description",
+  "detail.screenshots": "Screenshots",
+  "detail.similar": "More Like This",
+  "detail.updateLog": "Update Log",
+  "detail.forumTitle": "Game Discussion",
+  "detail.copyLink": "Copy link",
+  "detail.copy": "Copy",
+  "detail.email": "Email",
+  "detail.more": "More",
+
+  // legal
+  "legal.eula": "EULA",
+  "legal.privacy": "Privacy Policy",
+  "legal.terms": "Terms of Service",
+
+  // share modal
+  "share.title": "Share this game",
+  "share.linkLabel": "Game link",
+
   // footer
   "footer.copyright": "© 2026 Leleleling Studio · lelele Game",
 
