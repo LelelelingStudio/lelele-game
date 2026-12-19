@@ -375,7 +375,7 @@ function stripCardHtml(g, isEn, badge) {
     const tagHtml = tags.map(t => `<span class="for-you-tag">${escapeHtml(t)}</span>`).join('');
     return `<a class="for-you-card" href="game.html?id=${encodeURIComponent(g.id)}">
         ${badge ? `<span class="strip-badge">${escapeHtml(badge)}</span>` : ''}
-        ${trialBadgeHtml(g)}${updateBetaBadgeHtml(g)}
+        ${trialBadgeHtml(g)}${updateBetaBadgeHtml(g)}${touchBadgeHtml(g)}
         ${coverMediaHtml(g, 'cover-media')}
         <span class="for-you-name">${name}</span>
         <span class="for-you-author">${author}</span>
@@ -553,6 +553,9 @@ function bindWeeklyNav() {
 
 // 标签多选筛选（#5）
 let selectedTags = [];
+// F4 触屏可玩筛选：仅保留主表/详情记录声明 mobileReady === true 的游戏
+let touchOnly = false;
+function isTouchReady(g) { return !!(g && g.mobileReady === true); }
 function renderTagNav() {
     const wrap = document.getElementById('tagNavWrapper');
     const nav = document.getElementById('tagNav');
@@ -617,6 +620,7 @@ window.renderGames = function() {
         }
 
         filtered = window.leleleSearch(searchKeyword, sourceList, isEn, searchScope);
+        if (touchOnly) filtered = filtered.filter(isTouchReady);
 
         if (filtered.length === 0) {
             status.style.display = 'block';
@@ -647,7 +651,8 @@ window.renderGames = function() {
         const gTags = (g.tags && Array.isArray(g.tags[isEn ? 'en' : 'zh'])) ? g.tags[isEn ? 'en' : 'zh'] : [];
         const gTagKeys = gTags.map(t => window.leleleTagConcept(t).key);
         const matchTags = !selectedTags.length || selectedTags.every(k => gTagKeys.includes(k));
-        return matchType && matchCat && matchTags;
+        const matchTouch = !touchOnly || isTouchReady(g);
+        return matchType && matchCat && matchTags && matchTouch;
     });
 
     if (filtered.length === 0) {
@@ -727,6 +732,13 @@ function updateBetaBadgeHtml(g) {
     return `<span class="trial-badge update-beta" title="${en ? 'Updated within the last 3 days; old saves may not carry over' : '3 天内刚更新，旧存档可能不兼容'}">🆕 ${en ? 'Update in testing' : '更新测试中'}</span>`;
 }
 
+// 触屏可玩角标：仅在数据明确声明 mobileReady 时显示（不凭猜测置 true）
+function touchBadgeHtml(g) {
+    if (!isTouchReady(g)) return '';
+    var en = document.documentElement.getAttribute('data-lang') === 'en';
+    return `<span class="trial-badge touch-badge" title="${en ? 'Optimized for touch devices' : '已针对触屏设备适配'}">📱 ${en ? 'Touch-ready' : '触屏可玩'}</span>`;
+}
+
 function renderGameCard(item, isEn, showAuthor) {
     const grid = document.getElementById('gamesGrid');
     const g = item.game || item;
@@ -754,7 +766,7 @@ function renderGameCard(item, isEn, showAuthor) {
         <a class="card-discuss" href="game.html?id=${encodeURIComponent(g.id)}&to=forum" aria-label="去讨论这款游戏" title="去讨论这款游戏">💬</a>
         <a class="card-play" href="/play.html?id=${encodeURIComponent(g.id)}&lang=${langIsEn ? 'en' : 'zh'}" aria-label="直接开始游戏" title="直接开始游戏">▶</a>
         ${coverMediaHtml(iconG, 'game-icon game-icon-cover')}
-        ${trialBadgeHtml(g)}${updateBetaBadgeHtml(g)}
+        ${trialBadgeHtml(g)}${updateBetaBadgeHtml(g)}${touchBadgeHtml(g)}
         <div class="game-name">${finalHtmlName}</div>
         ${authorHtml}
     `;
@@ -926,12 +938,24 @@ searchClearBtn.addEventListener('click', () => {
 
 document.getElementById('typeNav').addEventListener('click', (e) => {
     const btn = e.target.closest('.type-btn');
-    if (!btn) return;
+    if (!btn || btn.classList.contains('touch-toggle')) return;
     document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentType = btn.dataset.type;
     renderGames();
 });
+
+// F4：触屏可玩筛选开关（与类型导航互不复用，避免改写 currentType）
+const touchFilterBtn = document.getElementById('touchFilterBtn');
+if (touchFilterBtn) {
+    touchFilterBtn.addEventListener('click', () => {
+        touchOnly = !touchOnly;
+        touchFilterBtn.classList.toggle('active', touchOnly);
+        touchFilterBtn.setAttribute('aria-pressed', String(touchOnly));
+        searchPage = 1;
+        renderGames();
+    });
+}
 
 document.getElementById('categoryNav').addEventListener('click', (e) => {
     const btn = e.target.closest('.category-btn');
@@ -1548,6 +1572,7 @@ leleleOnReady( () => {
             let pool = base;
             if (searchKeyword.trim()) {
                 pool = window.leleleSearch(searchKeyword, base, isEn, searchScope);
+                if (touchOnly) pool = pool.filter(isTouchReady);
             } else {
                 pool = base.filter(g => {
                     const cat = isEn ? g.category_en : g.category_zh;
@@ -1555,7 +1580,8 @@ leleleOnReady( () => {
                     const gTagKeys = gTags.map(t => window.leleleTagConcept(t).key);
                     return (currentType === 'all' || g.type === currentType)
                         && (currentCategory === 'all' || cat === currentCategory)
-                        && (!selectedTags.length || selectedTags.every(k => gTagKeys.includes(k)));
+                        && (!selectedTags.length || selectedTags.every(k => gTagKeys.includes(k)))
+                        && (!touchOnly || isTouchReady(g));
                 });
             }
             if (!pool || !pool.length) { if (window.toast) window.toast(isEn ? 'No games in this filter' : '该范围内暂无游戏'); return; }
