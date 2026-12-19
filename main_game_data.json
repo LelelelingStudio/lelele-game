@@ -499,7 +499,7 @@
     "category_zh": "动作",
     "category_en": "Action",
     "type": "external",
-    "author": "Unept",
+    "author": "15",
     "url": "https://playleveldevil.com/play/",
     "cover": "https://gamepic.surge.sh/leveldevil1.lsfp",
     "tags": {
@@ -733,7 +733,7 @@
     "category_zh": "益智",
     "category_en": "Puzzle",
     "type": "local",
-    "author": "Gabriele Cirulli",
+    "author": "16",
     "url": "/game/g2048/index.html",
     "cover": "https://gamepic.surge.sh/g2048shot1.lsfp",
     "tags": {
@@ -756,7 +756,7 @@
     "category_zh": "冒险",
     "category_en": "Adventure",
     "type": "local",
-    "author": "wwwtyro",
+    "author": "17",
     "url": "/game/astray/index.html",
     "cover": "https://gamepic.surge.sh/astray1.lsfp",
     "tags": {
@@ -779,7 +779,7 @@
     "category_zh": "模拟经营",
     "category_en": "Simulation",
     "type": "local",
-    "author": "Paper Minecraft 社区",
+    "author": "18",
     "url": "/game/papermc/index.html",
     "cover": "https://gamepic.surge.sh/papermc1.lsfp",
     "tags": {
@@ -802,7 +802,7 @@
     "category_zh": "休闲",
     "category_en": "Casual",
     "type": "local",
-    "author": "Ellison Leão",
+    "author": "19",
     "url": "/game/clumsybird/index.html",
     "cover": "https://gamepic.surge.sh/clumsybird1.lsfp",
     "tags": {
@@ -825,7 +825,7 @@
     "category_zh": "休闲 / 跑酷",
     "category_en": "Casual / Parkour",
     "type": "local",
-    "author": "zouariste",
+    "author": "20",
     "url": "/game/coronarunner/index.html",
     "cover": "https://gamepic.surge.sh/coronarunner1.lsfp",
     "tags": {
@@ -848,7 +848,7 @@
     "category_zh": "益智",
     "category_en": "Puzzle",
     "type": "local",
-    "author": "Team Snowman",
+    "author": "21",
     "url": "/game/hextris/index.html",
     "cover": "https://gamepic.surge.sh/hextris1.lsfp",
     "tags": {
@@ -871,7 +871,7 @@
     "category_zh": "休闲 / 跑酷",
     "category_en": "Casual / Parkour",
     "type": "local",
-    "author": "牛さん",
+    "author": "22",
     "url": "/game/trexrunner/index.html",
     "cover": "https://gamepic.surge.sh/trexrunner1.lsfp",
     "tags": {
@@ -894,7 +894,7 @@
     "category_zh": "休闲",
     "category_en": "Casual",
     "type": "local",
-    "author": "BMQB, Inc",
+    "author": "23",
     "url": "/game/towerminecraft/index.html",
     "cover": "https://gamepic.surge.sh/towerminecraft1.lsfp",
     "tags": {

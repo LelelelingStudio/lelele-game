@@ -71,14 +71,6 @@
     "name_en": "Ant Games"
   },
   {
-    "id": 12,
-    "uuid": "c4a6a8c1-453a-4181-849e-8f1486b33f73",
-    "name_zh": "LelelelingStudio2",
-    "name_en": "LelelelingStudio2",
-    "authorlevel": 6,
-    "official": true
-  },
-  {
     "id": 13,
     "uuid": "6a2a021e-b1b5-409a-9fa0-527e8b1767b6",
     "name_zh": "joshua67",
@@ -91,6 +83,69 @@
     "uuid": "a6ad633d-ed38-4004-9cc7-434ce44dd1e2",
     "name_zh": "s_cedarzhang",
     "name_en": "s_cedarzhang",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 15,
+    "name_zh": "Unept",
+    "name_en": "Unept",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 16,
+    "name_zh": "Gabriele Cirulli",
+    "name_en": "Gabriele Cirulli",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 17,
+    "name_zh": "wwwtyro",
+    "name_en": "wwwtyro",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 18,
+    "name_zh": "Paper Minecraft 社区",
+    "name_en": "Paper Minecraft Community",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 19,
+    "name_zh": "Ellison Leão",
+    "name_en": "Ellison Leão",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 20,
+    "name_zh": "zouariste",
+    "name_en": "zouariste",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 21,
+    "name_zh": "Team Snowman",
+    "name_en": "Team Snowman",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 22,
+    "name_zh": "牛さん",
+    "name_en": "Ushi",
+    "authorlevel": 1,
+    "official": false
+  },
+  {
+    "id": 23,
+    "name_zh": "BMQB, Inc",
+    "name_en": "BMQB, Inc",
     "authorlevel": 1,
     "official": false
   }
