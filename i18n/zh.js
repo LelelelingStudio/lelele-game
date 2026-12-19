@@ -94,6 +94,30 @@ window.LELELE_I18N_ZH = {
   "share.title": "分享游戏",
   "share.linkLabel": "游戏链接",
 
+  // play 播放器页
+  "play.newTab": "新标签",
+  "play.reload": "重载",
+  "play.details": "查看详情",
+  "play.vcTitle": "虚拟按键",
+  "play.dpad": "方向键",
+  "play.joystick": "摇杆",
+  "play.vcSettings": "按键设置",
+  "play.size": "大小",
+  "play.sizeSm": "小",
+  "play.sizeMd": "中",
+  "play.sizeLg": "大",
+  "play.order": "排序",
+  "play.reorder": "调整顺序",
+  "play.backToGame": "回到游戏",
+  "play.rules": "游戏守则",
+  "play.userAgreement": "用户协议",
+  "play.copyright": "版权投诉",
+  "play.studio": "了了了岭工作室",
+  "play.boardTitle": "全服高分榜",
+  "play.boardToggle": "高分榜",
+  "play.mobileTitle": "移动端体验提示",
+  "play.mobileOk": "知道了，继续游玩",
+
   // footer 页脚
   "footer.copyright": "© 2026 了了了岭工作室 · 了了了游",
 
