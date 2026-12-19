@@ -1,8 +1,8 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
- * ★ v2.34 —— 分享卡片离线二维码（自研 qr.js，零依赖）；法律协议变更缓冲期改为公布后满 5 天生效。
- *   改了 share.html / qr.js / user_agreement.html / privacy.html / terms.html / sw.js。
+ * ★ v2.34 —— 分享卡片离线二维码（自研 qr.js，零依赖）；标签同义归一；法律协议变更缓冲期改为公布后满 5 天生效；
+ *   虚拟按键布局按游戏分别保存。改了 share.html / qr.js / common.js / index.js / tag.html / play.html / 三个法律协议页 / sw.js。
  * ★ v2.33 —— 第二批小项 + SDK：分类图标补齐、文档版本对齐、SDK 调试开关、dashboard 无数据显示「—」、
  *   进游玩返回保留滚动位置、播放页静音偏好预留位、SDK 新增本地最高分/成就接口与文档。
  * ★ v2.32 —— 详情页标签去重：与分类重复的题材标签不再重复出 chip。改了 game.html / sw.js。

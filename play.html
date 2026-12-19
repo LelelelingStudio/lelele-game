@@ -1166,7 +1166,9 @@
 
     var declared = { keys: [], layout: '', title: '' };
     var held = {};
-    var layout = stored('lelele_vc_layout', '') || 'dpad';
+    // F8：布局优先按本游戏保存，回退全局偏好；再兜底方向键
+    var layoutKey = 'lelele_vc_layout_' + String(gameId || 'default');
+    var layout = stored(layoutKey, '') || stored('lelele_vc_layout', '') || 'dpad';
     if (layout !== 'joystick' && layout !== 'dpad') layout = 'dpad';
 
     function meta(code) { return VC_KEYS[code] || null; }
@@ -1229,7 +1231,7 @@
 
     function applyLayout(l) {
       if (l === 'hybrid') l = 'joystick';
-      layout = l; save('lelele_vc_layout', l);
+      layout = l; save(layoutKey, l); save('lelele_vc_layout', l);
       dpad.hidden = l !== 'dpad'; joy.hidden = l !== 'joystick';
       Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) {
         b.classList.toggle('on', b.dataset.layout === l);
