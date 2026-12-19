@@ -20,6 +20,22 @@
             setTimeout(function () { location.href = target; }, 900);
         })();
     </script>
+    <script>
+        (function () {
+            try {
+                var p = new URLSearchParams(location.search), s = localStorage.getItem('lelele_lang'), lang;
+                if (p.get('lang') === 'en' || p.get('lang') === 'zh') lang = p.get('lang');
+                else if (s === 'en' || s === 'zh') lang = s;
+                else { var n = (navigator.language || 'zh').toLowerCase(); lang = n.indexOf('zh') === 0 ? 'zh' : 'en'; }
+                document.documentElement.setAttribute('data-lang', lang);
+                document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+            } catch (e) {}
+        })();
+    </script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     <style>
         .submit-redirect {
             max-width: 520px;
@@ -33,15 +49,13 @@
 </head>
 <body class="dev-page">
     <div class="submit-redirect">
-        <h1>正在前往投稿编辑器…</h1>
+        <h1 data-i18n="submit.redirecting">正在前往投稿编辑器…</h1>
         <p>
-            <span class="zh-inline">如果页面没有自动跳转，请点击下面的按钮。</span>
-            <span class="en-inline">If you are not redirected automatically, use the button below.</span>
+            <span data-i18n="submit.redirectHint">如果页面没有自动跳转，请点击下面的按钮。</span>
         </p>
         <p>
             <a class="dev-btn primary" href="/dev/new.html">
-                <span class="zh-inline">✏️ 打开投稿编辑器</span>
-                <span class="en-inline">✏️ Open the submission editor</span>
+                <span data-i18n="submit.openEditor">✏️ 打开投稿编辑器</span>
             </a>
         </p>
         <p style="margin-top:18px;font-size:13px;">
