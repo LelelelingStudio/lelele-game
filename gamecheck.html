@@ -28,6 +28,10 @@
     <script src="/boot.js"></script>
     <script src="/loader.js" defer></script>
     <script src="/theme-init.js"></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
 
     <link rel="stylesheet" href="/common.css">
     <link rel="stylesheet" href="/loader.css">
@@ -86,11 +90,10 @@
 <div class="container">
     <div class="header">
         <h1>
-            <span class="zh-inline">🎮 游戏游玩榜</span>
-            <span class="en-inline">🎮 Plays Leaderboard</span>
+            <span data-i18n="gk.title">🎮 游戏游玩榜</span>
         </h1>
         <div class="controls">
-            <label for="timeRange"><span class="zh-inline">时间范围</span><span class="en-inline">Time period</span></label>
+            <label for="timeRange"><span data-i18n="fav.timeRange">时间范围</span></label>
             <select id="timeRange" onchange="syncParamsAndFetch()">
                 <option value="today">今天 / Today</option>
                 <option value="7d">近 7 天 / 7d</option>
@@ -98,7 +101,7 @@
                 <option value="90d">近 90 天 / 90d</option>
                 <option value="12mo">近 12 个月 / 12mo</option>
             </select>
-            <label for="topLimit"><span class="zh-inline">显示数量</span><span class="en-inline">Results</span></label>
+            <label for="topLimit"><span data-i18n="fav.limit">显示数量</span></label>
             <select id="topLimit" onchange="syncParamsAndFetch()">
                 <option value="5">Top 5</option>
                 <option value="10" selected>Top 10</option>
@@ -112,29 +115,29 @@
             <button type="button" id="exportCsvBtn" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(79,70,229,.3);background:rgba(79,70,229,.08);color:#4f46e5;font-weight:700;cursor:pointer;">⬇ CSV</button>
         </div>
     </div>
-    <div id="loading" class="loading"><span class="zh-inline">数据加载中...</span><span class="en-inline">Loading...</span></div>
-    <div id="error" class="error"><span class="zh-inline">加载失败，请确保后端接口已部署并允许跨域</span><span class="en-inline">Load failed. Please check the analytics backend and CORS.</span></div>
+    <div id="loading" class="loading"><span data-i18n="common.loading">数据加载中...</span></div>
+    <div id="error" class="error"><span data-i18n="gk.error">加载失败，请确保后端接口已部署并允许跨域</span></div>
     <div class="grid" id="rankContainer" style="display: none;">
-        <div class="card"><h2><span class="zh-inline">🔥 热门排行</span><span class="en-inline">🔥 Most Played</span></h2><div id="topList"></div></div>
-        <div class="card"><h2><span class="zh-inline">🧊 冷门排行</span><span class="en-inline">🧊 Least Played</span></h2><div id="bottomList"></div></div>
+        <div class="card"><h2><span data-i18n="gk.top">🔥 热门排行</span></h2><div id="topList"></div></div>
+        <div class="card"><h2><span data-i18n="gk.bottom">🧊 冷门排行</span></h2><div id="bottomList"></div></div>
     </div>
     <div class="table-container" id="tableContainer" style="display: none;">
         <table>
             <thead>
                 <tr>
-                    <th><span class="zh-inline">排名</span><span class="en-inline">Rank</span></th>
-                    <th><span class="zh-inline">游戏名称</span><span class="en-inline">Game</span></th>
-                    <th><span class="zh-inline">访问次数</span><span class="en-inline">Plays</span></th>
-                    <th><span class="zh-inline">占比</span><span class="en-inline">Share</span></th>
+                    <th><span data-i18n="fav.rank">排名</span></th>
+                    <th><span data-i18n="fav.name">游戏名称</span></th>
+                    <th><span data-i18n="gk.plays">访问次数</span></th>
+                    <th><span data-i18n="fav.share">占比</span></th>
                 </tr>
             </thead>
             <tbody id="tableBody"></tbody>
         </table>
     </div>
     <div class="foot">
-        <a id="linkFav" href="/favgames.html">⭐ <span class="zh-inline">查看收藏榜</span><span class="en-inline">Favorites Leaderboard</span></a>
+        <a id="linkFav" href="/favgames.html">⭐ <span data-i18n="gk.linkFav">查看收藏榜</span></a>
         ·
-        <a id="linkHome" href="/index.html"><span class="zh-inline">返回首页</span><span class="en-inline">Back to Home</span></a>
+        <a id="linkHome" href="/index.html"><span data-i18n="nav.home">返回首页</span></a>
     </div>
 </div>
 <script>
@@ -207,6 +210,7 @@
         document.querySelectorAll('.lang-btn').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.langBtn === lang);
         });
+        if (window.LELELE_I18N) window.LELELE_I18N.applyAll();
         syncParamsToUrl();
         updateFooterLinks(lang);
         fetchData();
@@ -377,8 +381,8 @@
 </script>
 
 <div style="margin:28px 0 10px;text-align:center;font-size:.88rem;color:#64748b">
-    <a href="user_agreement.html" style="color:#4a6cff"><span class="zh-inline">用户协议</span><span class="en-inline">User Agreement</span></a>
-    · <a href="legal_templates.html" style="color:#4a6cff"><span class="zh-inline">协议模板中心</span><span class="en-inline">Legal Templates</span></a>
+    <a href="user_agreement.html" style="color:#4a6cff"><span data-i18n="play.userAgreement">用户协议</span></a>
+    · <a href="legal_templates.html" style="color:#4a6cff"><span data-i18n="gk.templates">协议模板中心</span></a>
 </div>
 <script src="https://xiaole.leleleling.site/sdk/xiaole.js" data-preset="game" data-anchor="left" data-size="150" data-xiaole-perceive="summary" defer></script>
 </body>

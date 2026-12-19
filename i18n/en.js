@@ -200,5 +200,14 @@ window.LELELE_I18N_EN = {
   "au.unregistered": "This author hasn't set up their profile yet.",
   "au.contrib": "Top Contributors",
   "au.games": "🎮 Games by this Author",
-  "au.notFound": "Author or games not found."
+  "au.notFound": "Author or games not found.",
+
+  // gk plays leaderboard
+  "gk.title": "🎮 Plays Leaderboard",
+  "gk.top": "🔥 Most Played",
+  "gk.bottom": "🧊 Least Played",
+  "gk.plays": "Plays",
+  "gk.error": "Load failed. Please check the analytics backend and CORS.",
+  "gk.linkFav": "Favorites Leaderboard",
+  "gk.templates": "Legal Templates"
 };
