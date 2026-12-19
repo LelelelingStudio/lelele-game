@@ -213,5 +213,23 @@ window.LELELE_I18N_EN = {
 
   // ap certification application
   "ap.title": "Lelelegame · Official Developer Certification Application",
-  "ap.allDocs": "All Documentation"
+  "ap.allDocs": "All Documentation",
+
+  // pf profile
+  "pf.statsTitle": "📊 My Play Stats",
+  "pf.played": "Games played",
+  "pf.watch": "Watchlist",
+  "pf.week": "Plays this week",
+  "pf.statsNote": "Counted locally in this browser only, never uploaded",
+  "pf.devPanel": "💻 Open dashboard",
+  "pf.logout": "Sign out",
+  "pf.recent": "Recently opened",
+  "pf.clear": "Clear",
+  "pf.favTitle": "My Favorites",
+  "pf.favEmpty": "No favorites yet. Browse the home page!",
+  "pf.resetTitle": "🔑 Reset password",
+  "pf.resetHint": "Enter a new password (at least 6 characters).",
+  "pf.newPwd": "New password",
+  "pf.confirmPwd": "Confirm new password",
+  "pf.saveReset": "Save"
 };

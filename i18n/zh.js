@@ -211,5 +211,23 @@ window.LELELE_I18N_ZH = {
 
   // ap 认证申请页
   "ap.title": "了了了游 · 开发者官方认证申请",
-  "ap.allDocs": "所有页面文档"
+  "ap.allDocs": "所有页面文档",
+
+  // pf 个人中心
+  "pf.statsTitle": "📊 我的游玩数据",
+  "pf.played": "玩过款数",
+  "pf.watch": "想玩",
+  "pf.week": "本周游玩",
+  "pf.statsNote": "仅统计此浏览器本地记录，不上传服务器",
+  "pf.devPanel": "💻 进入开发者后台",
+  "pf.logout": "退出登录",
+  "pf.recent": "最近打开",
+  "pf.clear": "清除",
+  "pf.favTitle": "我的收藏",
+  "pf.favEmpty": "还没有收藏任何游戏，去首页逛逛吧～",
+  "pf.resetTitle": "🔑 重置密码",
+  "pf.resetHint": "请输入新密码（至少 6 位）。",
+  "pf.newPwd": "新密码",
+  "pf.confirmPwd": "确认新密码",
+  "pf.saveReset": "确认修改"
 };

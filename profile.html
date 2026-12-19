@@ -33,6 +33,10 @@
 
     <link rel="stylesheet" href="/common.css">
     <link rel="stylesheet" href="/loader.css">
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     <script src="/boot.js"></script>
     <script src="/loader.js" defer></script>
     <script defer src="/vendor/supabase-js.js" fetchpriority="low"></script>
@@ -192,7 +196,7 @@
 <body>
     <div class="page-wrap">
         <div class="top-bar">
-            <a href="/index.html" class="back-link">← <span class="zh-inline">返回首页</span><span class="en-inline">Back to home</span></a>
+            <a href="/index.html" class="back-link">← <span data-i18n="nav.home">返回首页</span></a>
             <div class="lang-switch">
                 <button class="lang-btn" data-lang-btn="zh" onclick="setLang('zh'); updateLangBtn();">中文</button>
                 <button class="lang-btn" data-lang-btn="en" onclick="setLang('en'); updateLangBtn();">English</button>
@@ -200,7 +204,7 @@
         </div>
 
         <div class="loading" id="loadingBox" data-loader data-loader-compact="1">
-            <span class="zh-inline">正在加载…</span><span class="en-inline">Loading…</span>
+            <span data-i18n="common.loading">正在加载…</span>
         </div>
 
         <div id="profileRoot" hidden>
@@ -219,25 +223,25 @@
             <!-- 本地游玩统计（纯浏览器本地，不入库） -->
             <div class="card">
                 <div class="section-title">
-                    <span class="zh-inline">📊 我的游玩数据</span><span class="en-inline">📊 My Play Stats</span>
+                    <span data-i18n="pf.statsTitle">📊 我的游玩数据</span>
                 </div>
                 <div class="local-stats" id="localStats">
-                    <div class="stat-cell"><span class="stat-num" id="statPlayed">0</span><span class="stat-label"><span class="zh-inline">玩过款数</span><span class="en-inline">Games played</span></span></div>
-                    <div class="stat-cell"><span class="stat-num" id="statFavs">0</span><span class="stat-label"><span class="zh-inline">收藏</span><span class="en-inline">Favorites</span></span></div>
-                    <div class="stat-cell"><span class="stat-num" id="statWatch">0</span><span class="stat-label"><span class="zh-inline">想玩</span><span class="en-inline">Watchlist</span></span></div>
-                    <div class="stat-cell"><span class="stat-num" id="statWeek">0</span><span class="stat-label"><span class="zh-inline">本周游玩</span><span class="en-inline">Plays this week</span></span></div>
+                    <div class="stat-cell"><span class="stat-num" id="statPlayed">0</span><span class="stat-label"><span data-i18n="pf.played">玩过款数</span></span></div>
+                    <div class="stat-cell"><span class="stat-num" id="statFavs">0</span><span class="stat-label"><span data-i18n="common.favorites">收藏</span></span></div>
+                    <div class="stat-cell"><span class="stat-num" id="statWatch">0</span><span class="stat-label"><span data-i18n="pf.watch">想玩</span></span></div>
+                    <div class="stat-cell"><span class="stat-num" id="statWeek">0</span><span class="stat-label"><span data-i18n="pf.week">本周游玩</span></span></div>
                 </div>
-                <div class="stat-note"><span class="zh-inline">仅统计此浏览器本地记录，不上传服务器</span><span class="en-inline">Counted locally in this browser only, never uploaded</span></div>
+                <div class="stat-note"><span data-i18n="pf.statsNote">仅统计此浏览器本地记录，不上传服务器</span></div>
             </div>
 
             <!-- 操作 -->
             <div class="card">
                 <div class="btn-row">
                     <a class="btn-ghost" id="devPanelLink" href="dashboard.html" hidden>
-                        <span class="zh-inline">💻 进入开发者后台</span><span class="en-inline">💻 Open dashboard</span>
+                        <span data-i18n="pf.devPanel">💻 进入开发者后台</span>
                     </a>
                     <button class="btn-main" id="logoutBtn" type="button">
-                        <span class="zh-inline">退出登录</span><span class="en-inline">Sign out</span>
+                        <span data-i18n="pf.logout">退出登录</span>
                     </button>
                 </div>
             </div>
@@ -245,9 +249,9 @@
             <!-- 最近打开（本地记录，不登录也有） -->
             <div class="card" id="recentCard" hidden>
                 <div class="section-title">
-                    <span class="zh-inline">最近打开</span><span class="en-inline">Recently opened</span>
+                    <span data-i18n="pf.recent">最近打开</span>
                     <button type="button" class="recent-clear" id="recentClear" title="Clear / 清除">
-                        <span class="zh-inline">清除</span><span class="en-inline">Clear</span>
+                        <span data-i18n="pf.clear">清除</span>
                     </button>
                 </div>
                 <div class="recent-strip" id="recentStrip"></div>
@@ -256,11 +260,11 @@
             <!-- 我的收藏 -->
             <div class="card">
                 <div class="section-title">
-                    <span class="zh-inline">我的收藏</span><span class="en-inline">My Favorites</span>
+                    <span data-i18n="pf.favTitle">我的收藏</span>
                 </div>
                 <div class="fav-list" id="favList"></div>
                 <div class="empty-tip" id="favEmpty" hidden>
-                    <span class="zh-inline">还没有收藏任何游戏，去首页逛逛吧～</span><span class="en-inline">No favorites yet. Browse the home page!</span>
+                    <span data-i18n="pf.favEmpty">还没有收藏任何游戏，去首页逛逛吧～</span>
                 </div>
             </div>
         </div>
@@ -269,14 +273,14 @@
     <!-- 密码重置（玩家）：?type=recovery 或 PASSWORD_RECOVERY 事件触发 -->
     <div class="modal-overlay" id="resetModal" hidden>
         <div class="card reset-card">
-            <div class="section-title">🔑 <span class="zh-inline">重置密码</span><span class="en-inline">Reset password</span></div>
-            <p class="reset-hint"><span class="zh-inline">请输入新密码（至少 6 位）。</span><span class="en-inline">Enter a new password (at least 6 characters).</span></p>
-            <label class="reset-field-label" for="resetPwd"><span class="zh-inline">新密码</span><span class="en-inline">New password</span></label>
+            <div class="section-title">🔑 <span data-i18n="pf.resetTitle">重置密码</span></div>
+            <p class="reset-hint"><span data-i18n="pf.resetHint">请输入新密码（至少 6 位）。</span></p>
+            <label class="reset-field-label" for="resetPwd"><span data-i18n="pf.newPwd">新密码</span></label>
             <input type="password" id="resetPwd" autocomplete="new-password" placeholder="新密码 / New password">
-            <label class="reset-field-label" for="resetPwd2"><span class="zh-inline">确认新密码</span><span class="en-inline">Confirm new password</span></label>
+            <label class="reset-field-label" for="resetPwd2"><span data-i18n="pf.confirmPwd">确认新密码</span></label>
             <input type="password" id="resetPwd2" autocomplete="new-password" placeholder="确认新密码 / Confirm">
             <div class="btn-row">
-                <button class="btn-main" id="resetSubmit" type="button"><span class="zh-inline">确认修改</span><span class="en-inline">Save</span></button>
+                <button class="btn-main" id="resetSubmit" type="button"><span data-i18n="pf.saveReset">确认修改</span></button>
             </div>
             <div class="reset-msg" id="resetMsg"></div>
         </div>
