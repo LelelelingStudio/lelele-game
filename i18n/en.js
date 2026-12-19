@@ -185,5 +185,20 @@ window.LELELE_I18N_EN = {
   "lg.title": "📦 My offline games",
   "lg.import": "Import .lgstore",
   "lg.backup": "⬇ Back up all",
-  "lg.restore": "⬆ Restore"
+  "lg.restore": "⬆ Restore",
+
+  // al certification levels
+  "al.requirements": "Requirements",
+  "al.benefits": "What you get",
+  "al.apply": "🏅 Apply for this level",
+  "al.allLevels": "See all levels: ",
+  "al.certRules": "Certification Rules",
+  "al.applyCert": "Apply",
+
+  // au creator page
+  "au.avatarFail": "Avatar failed to load",
+  "au.unregistered": "This author hasn't set up their profile yet.",
+  "au.contrib": "Top Contributors",
+  "au.games": "🎮 Games by this Author",
+  "au.notFound": "Author or games not found."
 };
