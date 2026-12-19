@@ -21,6 +21,20 @@
     var seq = 0;
     var pending = Object.create(null);
 
+    // S35：调试开关。默认关；置位后 SDK 事件/回话在控制台打详细日志。
+    var debug = false;
+    try { debug = localStorage.getItem('lelele_sdk_debug') === '1'; } catch (e) {}
+    function setDebug(on) {
+        debug = !!on;
+        try { localStorage.setItem('lelele_sdk_debug', debug ? '1' : '0'); } catch (e) {}
+    }
+    function debugLog() {
+        if (debug && typeof console !== 'undefined' && console.log) {
+            var args = Array.prototype.slice.call(arguments);
+            console.log.apply(console, ['[LeleleSDK]'].concat(args));
+        }
+    }
+
     function inPlatform() { return window.parent !== window; }
     function post(msg) { if (inPlatform()) { try { window.parent.postMessage(msg, '*'); } catch (e) {} } }
 
@@ -30,6 +44,7 @@
             if (!inPlatform()) { resolve(fallback); return; }
             var id = 'r' + (++seq);
             pending[id] = { resolve: resolve, fallback: fallback };
+            debugLog('request', action, payload || {});
             post({ type: 'lelele:sdk:req', id: id, action: action, payload: payload || {} });
             setTimeout(function () {
                 var p = pending[id];
@@ -59,6 +74,7 @@
             var cb = pending[d.id];
             if (cb) { delete pending[d.id]; cb.resolve(d.data); }
         } else if (d.type === 'lelele:event') {
+            debugLog('host-event', d.event, d.data || null);
             if (d.event) emit(d.event, d.data || null);
         }
     });
@@ -189,6 +205,62 @@
         });
     }
 
+    // ---------- F3：本地最高分 / 成就（纯前端 localStorage，预留全站榜接口） ----------
+    // 游戏 id 由宿主回话给出；取不到时落到 'default' 桶。不上传后端、不做跨设备同步。
+    function gameBucket() {
+        return request('shareInfo', {}, null).then(function (info) {
+            return (info && info.id) ? String(info.id) : 'default';
+        });
+    }
+
+    // 记录最高分：返回 { score: 历史最高, submitted: 本次分数, isNewBest: 是否破纪录 }。
+    function recordHighscore(score) {
+        var n = Number(score);
+        if (!isFinite(n) || n < 0) { warn('score 必须是非负数字', score); return Promise.resolve(null); }
+        return gameBucket().then(function (key) {
+            var k = 'lelele_best_' + key;
+            var prev = 0;
+            try { prev = Number(localStorage.getItem(k)) || 0; } catch (e) {}
+            var sub = Math.floor(n);
+            var best = Math.max(prev, sub);
+            var isNew = sub > prev;
+            try { localStorage.setItem(k, String(best)); } catch (e) {}
+            return { score: best, submitted: sub, isNewBest: isNew };
+        });
+    }
+
+    // 读取本机历史最高分（无记录返回 0）。
+    function getHighscore() {
+        return gameBucket().then(function (key) {
+            var v = 0;
+            try { v = Number(localStorage.getItem('lelele_best_' + key)) || 0; } catch (e) {}
+            return v;
+        });
+    }
+
+    // 解锁成就：key 为成就标识（≤40 字符）；已解锁返回 false，新解锁返回 true。
+    function unlockAchievement(aKey) {
+        var k = (typeof aKey === 'string' && aKey.trim()) ? aKey.trim().slice(0, 40) : '';
+        if (!k) { warn('achievement key 不能为空', aKey); return Promise.resolve(false); }
+        return gameBucket().then(function (gkey) {
+            var listKey = 'lelele_achieve_' + gkey;
+            var list = [];
+            try { list = JSON.parse(localStorage.getItem(listKey) || '[]'); } catch (e) {}
+            if (list.indexOf(k) >= 0) return false;
+            list.push(k);
+            try { localStorage.setItem(listKey, JSON.stringify(list.slice(0, 50))); } catch (e) {}
+            return true;
+        });
+    }
+
+    // 读取本机已解锁成就 key 列表。
+    function getAchievements() {
+        return gameBucket().then(function (gkey) {
+            try { return JSON.parse(localStorage.getItem('lelele_achieve_' + gkey) || '[]'); } catch (e) { return []; }
+        });
+    }
+
+
     function isInPlatformApi() { return inPlatform(); }
 
     function warn(msg, val) {
@@ -209,8 +281,14 @@
         getShareURL: getShareURL,
         share: share,
         screenshot: screenshot,
+        recordHighscore: recordHighscore,
+        getHighscore: getHighscore,
+        unlockAchievement: unlockAchievement,
+        getAchievements: getAchievements,
         on: on,
         off: off,
+        setDebug: setDebug,
+        getDebug: function () { return debug; },
         version: '1.5.0-frontend'
     };
 })();

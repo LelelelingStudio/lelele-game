@@ -63,7 +63,7 @@
         <a class="doc-back" href="/developer_docs.html">← <span class="zh-inline">返回开发者中心</span><span class="en-inline">Back to Developer Docs</span></a>
 
         <div class="doc-hero">
-            <span class="doc-badge">v1.1</span>
+            <span class="doc-badge">v1.5.0</span>
             <h1><span class="zh-inline">开发者 SDK</span><span class="en-inline">Developer SDK</span></h1>
             <p><span class="zh-inline">引入一个脚本，调用几个函数，你的游戏即可接入评分、成绩分享与游戏跳转。无需后端、无需密钥。</span><span class="en-inline">Add one script, call a few functions, and your game gains ratings, score sharing and game navigation. No backend, no API key.</span></p>
         </div>
@@ -158,8 +158,31 @@
             </div>
 
             <div class="api-card">
+                <div class="api-sig">recordHighscore(score) <span class="api-ret">Promise&lt;Object|null&gt;</span></div>
+                <p class="api-desc"><span class="zh-inline">在本机记录最高分（纯前端本地存储，不上传后端、不跨设备同步）。返回 <code>{ score: 历史最高, submitted: 本次分数, isNewBest: 是否破纪录 }</code>。</span><span class="en-inline">Persist the local highscore on this device (localStorage only; no backend, no cross-device sync). Returns <code>{ score: best, submitted: this score, isNewBest: boolean }</code>.</span></p>
+                <div class="code">LeleleSDK.recordHighscore(1234).then(r =&gt; {<br>&nbsp;&nbsp;if (r.isNewBest) LeleleSDK.toast('新纪录！');<br>});</div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">getHighscore() <span class="api-ret">Promise&lt;number&gt;</span></div>
+                <p class="api-desc"><span class="zh-inline">读取本机历史最高分，无记录返回 0。</span><span class="en-inline">Read the local highscore; 0 if none.</span></p>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">unlockAchievement(key) / getAchievements() <span class="api-ret">Promise&lt;boolean|Array&gt;</span></div>
+                <p class="api-desc"><span class="zh-inline">解锁 / 读取本机成就。<code>key</code> 为成就标识（≤40 字符）；重复解锁返回 <code>false</code>。成就只存在本机，预留后续全站成就接口。</span><span class="en-inline">Unlock / read local achievements. <code>key</code> is an id (≤40 chars); unlocking twice returns <code>false</code>. Stored locally; a future global achievements API is reserved.</span></p>
+                <div class="code">await LeleleSDK.unlockAchievement('first-blood');<br>const list = await LeleleSDK.getAchievements();</div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-sig">setDebug(on) / getDebug() <span class="api-ret">void / boolean</span></div>
+                <p class="api-desc"><span class="zh-inline">开关 SDK 控制台调试日志（写入本地偏好，默认关）。排查消息收发、事件回话时打开。</span><span class="en-inline">Toggle SDK debug console logging (persisted locally, off by default). Turn on when debugging messaging and replies.</span></p>
+                <div class="code">LeleleSDK.setDebug(true);</div>
+            </div>
+
+            <div class="api-card">
                 <div class="api-sig">on(event, cb) / off(event, cb) <span class="api-ret">void</span></div>
-                <p class="api-desc"><span class="zh-inline">监听播放器下发的生命周期事件：<code>pause</code>（切后台）、<code>resume</code>（回前台）、<code>fullscreenchange</code>（全屏切换，附带 <code>{ fullscreen }</code>）。</span><span class="en-inline">Subscribe to player lifecycle events: <code>pause</code> (tab hidden), <code>resume</code> (back to foreground), <code>fullscreenchange</code> (with <code>{ fullscreen }</code>).</span></p>
+                <p class="api-desc"><span class="zh-inline">监听播放器下发的生命周期事件：<code>pause</code>（切后台）、<code>resume</code>（回前台）、<code>fullscreenchange</code>（全屏切换，附带 <code>{ fullscreen }</code>）、<code>mute</code>（静音偏好，附带 <code>{ muted }</code>）。</span><span class="en-inline">Subscribe to player lifecycle events: <code>pause</code> (tab hidden), <code>resume</code> (back to foreground), <code>fullscreenchange</code> (with <code>{ fullscreen }</code>), <code>mute</code> (with <code>{ muted }</code>).</span></p>
                 <div class="code">LeleleSDK.on('pause', () =&gt; pauseGame());<br>LeleleSDK.on('resume', () =&gt; resumeGame());</div>
             </div>
         </section>
