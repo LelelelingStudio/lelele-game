@@ -30,5 +30,17 @@ window.LELELE_I18N_ZH = {
   "share.challenge": "我也来挑战",
   "share.qrCaption": "扫码在手机上打开这款游戏",
   "share.boardTitle": "该游戏全服榜",
-  "share.invalidTitle": "这个分享链接不完整"
+  "share.invalidTitle": "这个分享链接不完整",
+
+  // fav 收藏榜页
+  "fav.title": "游戏收藏榜",
+  "fav.timeRange": "时间范围",
+  "fav.limit": "显示数量",
+  "fav.top": "最受欢迎",
+  "fav.bottom": "冷门收藏",
+  "fav.rank": "排名",
+  "fav.name": "游戏名称",
+  "fav.count": "净收藏数",
+  "fav.share": "占比",
+  "fav.linkPlays": "查看游玩榜"
 };

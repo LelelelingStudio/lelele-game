@@ -28,6 +28,10 @@
     <script src="/boot.js"></script>
     <script src="/loader.js" defer></script>
     <script src="/theme-init.js"></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
 
     <link rel="stylesheet" href="/common.css">
     <link rel="stylesheet" href="/loader.css">
@@ -73,11 +77,10 @@
 <div class="container">
     <div class="header">
         <h1>
-            <span class="zh-inline">⭐ 游戏收藏榜</span>
-            <span class="en-inline">⭐ Favorites Leaderboard</span>
+            ⭐ <span data-i18n="fav.title">游戏收藏榜</span>
         </h1>
         <div class="controls">
-            <label for="timeRange"><span class="zh-inline">时间范围</span><span class="en-inline">Time period</span></label>
+            <label for="timeRange"><span data-i18n="fav.timeRange">时间范围</span></label>
             <select id="timeRange" onchange="syncParamsAndFetch()">
                 <option value="today">今天 / Today</option>
                 <option value="7d">近 7 天 / 7d</option>
@@ -85,7 +88,7 @@
                 <option value="90d">近 90 天 / 90d</option>
                 <option value="12mo">近 12 个月 / 12mo</option>
             </select>
-            <label for="topLimit"><span class="zh-inline">显示数量</span><span class="en-inline">Results</span></label>
+            <label for="topLimit"><span data-i18n="fav.limit">显示数量</span></label>
             <select id="topLimit" onchange="syncParamsAndFetch()">
                 <option value="5">Top 5</option>
                 <option value="10" selected>Top 10</option>
@@ -99,29 +102,29 @@
             <button type="button" id="exportCsvBtn" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(79,70,229,.3);background:rgba(79,70,229,.08);color:#4f46e5;font-weight:700;cursor:pointer;">⬇ CSV</button>
         </div>
     </div>
-    <div id="loading" class="loading"><span class="zh-inline">数据加载中...</span><span class="en-inline">Loading...</span></div>
-    <div id="error" class="error"><span class="zh-inline">加载失败，请检查网络后重试</span><span class="en-inline">Load failed. Please check your network and retry.</span></div>
+    <div id="loading" class="loading"><span data-i18n="common.loading">加载中…</span></div>
+    <div id="error" class="error"><span data-i18n="common.networkError">加载失败，请检查网络后重试</span></div>
     <div class="grid" id="rankContainer" style="display:none;">
-        <div class="card"><h2><span class="zh-inline">🔥 最受欢迎</span><span class="en-inline">🔥 Most Favorited</span></h2><div id="topList"></div></div>
-        <div class="card"><h2><span class="zh-inline">🧊 冷门收藏</span><span class="en-inline">🧊 Under the Radar</span></h2><div id="bottomList"></div></div>
+        <div class="card"><h2>🔥 <span data-i18n="fav.top">最受欢迎</span></h2><div id="topList"></div></div>
+        <div class="card"><h2>🧊 <span data-i18n="fav.bottom">冷门收藏</span></h2><div id="bottomList"></div></div>
     </div>
     <div class="table-container" id="tableContainer" style="display:none;">
         <table>
             <thead>
                 <tr>
-                    <th><span class="zh-inline">排名</span><span class="en-inline">Rank</span></th>
-                    <th data-sort="name" style="cursor:pointer;"><span class="zh-inline">游戏名称 ↕</span><span class="en-inline">Game ↕</span></th>
-                    <th data-sort="count" style="cursor:pointer;"><span class="zh-inline">净收藏数 ↕</span><span class="en-inline">Net Favorites ↕</span></th>
-                    <th><span class="zh-inline">占比</span><span class="en-inline">Share</span></th>
+                    <th><span data-i18n="fav.rank">排名</span></th>
+                    <th data-sort="name" style="cursor:pointer;"><span data-i18n="fav.name">游戏名称</span> ↕</th>
+                    <th data-sort="count" style="cursor:pointer;"><span data-i18n="fav.count">净收藏数</span> ↕</th>
+                    <th><span data-i18n="fav.share">占比</span></th>
                 </tr>
             </thead>
             <tbody id="tableBody"></tbody>
         </table>
     </div>
     <div class="foot">
-        <a id="linkPlay" href="/gamecheck.html">📊 <span class="zh-inline">查看游玩榜</span><span class="en-inline">Plays Leaderboard</span></a>
+        <a id="linkPlay" href="/gamecheck.html">📊 <span data-i18n="fav.linkPlays">查看游玩榜</span></a>
         ·
-        <a id="linkHome" href="/index.html"><span class="zh-inline">返回首页</span><span class="en-inline">Back to Home</span></a>
+        <a id="linkHome" href="/index.html"><span data-i18n="nav.home">返回首页</span></a>
     </div>
 </div>
 <script>
@@ -196,6 +199,7 @@
         });
         syncParamsToUrl();
         updateFooterLinks(lang);
+        window.dispatchEvent(new Event('langChanged'));
         fetchData();
     }
 
