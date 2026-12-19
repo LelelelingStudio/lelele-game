@@ -206,6 +206,8 @@
         }
         .tag.age { background: rgba(16, 185, 129, 0.1); color: #059669; }
         .tag.version { background: rgba(79, 70, 229, 0.1); color: var(--primary); }
+        a.tag { text-decoration: none; transition: filter .15s; }
+        a.tag:hover { filter: brightness(1.06); text-decoration: underline; }
         /* 守则 1.12 要求：含第三方广告的游戏须在详情页标注，见 game.containsAds */
         .tag.ads { background: rgba(245, 158, 11, 0.14); color: #b45309; cursor: help; }
 
@@ -1261,7 +1263,12 @@
             const gameAge = en ? (game.ageRating_en || game.ageRating_zh || game.ageRating) : (game.ageRating_zh || game.ageRating_en || game.ageRating);
             
             let tagsHtml = '';
-            if (gameCat) tagsHtml += `<span class="tag">${escapeHtml(gameCat)}</span>`;
+            if (gameCat) tagsHtml += `<a class="tag" href="tag.html?tag=${encodeURIComponent(gameCat)}">${escapeHtml(gameCat)}</a>`;
+            // S17：题材标签可点击跳到标签聚合页（当前语言取值，去重）
+            const genreList = Array.isArray(game.tags && (en ? game.tags.en : game.tags.zh)) ? (en ? game.tags.en : game.tags.zh) : [];
+            Array.from(new Set(genreList.filter(Boolean))).forEach(tg => {
+                tagsHtml += `<a class="tag" href="tag.html?tag=${encodeURIComponent(tg)}">${escapeHtml(tg)}</a>`;
+            });
             if (gameAge) tagsHtml += `<span class="tag age">${escapeHtml(gameAge)}</span>`;
             if (game.version) tagsHtml += `<span class="tag version">${escapeHtml(game.version)}</span>`;
             // 守则 1.12：含第三方广告须申报并在详情页标注

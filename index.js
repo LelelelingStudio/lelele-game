@@ -618,7 +618,10 @@ window.renderGames = function() {
 
         if (filtered.length === 0) {
             status.style.display = 'block';
-            status.innerHTML = `<span class="zh-inline">没有找到匹配的游戏</span><span class="en-inline">No matching games found</span>`;
+            status.innerHTML = `<span class="zh-inline">没有找到匹配的游戏，看看下面的热门推荐 👇</span><span class="en-inline">No match found — check these popular games 👇</span>`;
+            // M6：空结果兜底，用按热度排好的榜单前 6 款推荐，不让页面变成死胡同
+            const recList = (rankedGames.length ? rankedGames : gameData).slice(0, 6);
+            recList.forEach(item => renderGameCard(item, isEn, true));
             return;
         }
 

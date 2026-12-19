@@ -1515,7 +1515,7 @@
             if (copyBtn) copyBtn.onclick = async () => {
                 const text = play;
                 try { await navigator.clipboard.writeText(text); showToast(getLang() === 'en' ? 'Link copied' : '链接已复制'); }
-                catch (e) { showToast(text); }
+                catch (e) { showToast(getLang() === 'en' ? 'Copy failed — please copy manually' : '复制失败，请手动复制'); }
             };
         }
 
