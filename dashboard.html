@@ -204,21 +204,11 @@
         .card-stats { display: flex; justify-content: center; gap: 14px; margin: 10px 0 6px; font-size: 0.78rem; color: var(--text-muted); }
         .card-stats b { color: var(--text-main); }
         .card-links { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
-        .bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.8rem; }
-        .bar-row .bar-label { width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .bar-track { flex: 1; height: 10px; border-radius: 6px; background: rgba(148,163,184,0.12); overflow: hidden; }
-        .bar-fill { height: 100%; border-radius: 6px; background: var(--primary); }
-        .bar-val { width: 44px; text-align: right; font-weight: 700; }
         .check-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 0.84rem; }
         .check-item .ck-icon { width: 18px; text-align: center; font-weight: 800; }
         .check-item.ok .ck-icon { color: #10b981; }
         .check-item.bad .ck-icon { color: #ef4444; }
         .check-item.bad { color: #ef4444; }
-        .timeline { position: relative; padding-left: 22px; }
-        .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--card-border); }
-        .tl-item { position: relative; padding: 4px 0 14px; font-size: 0.84rem; }
-        .tl-item::before { content: ""; position: absolute; left: -19px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
-        .tl-date { font-size: 0.74rem; color: var(--text-muted); }
         .funnel-num { font-size: 1.7rem; font-weight: 800; }
         .funnel-sub { font-size: 0.78rem; color: var(--text-muted); }
 
@@ -519,16 +509,6 @@
                         <div class="dev-panel" id="panelChecklist">
                             <h3>✅ <span class="zh-inline">配置自查</span><span class="en-inline">Setup Checklist</span></h3>
                             <div id="checklistBody"></div>
-                        </div>
-
-                        <div class="dev-panel" id="panelTraffic">
-                            <h3>🌐 <span class="zh-inline">全站流量分布</span><span class="en-inline">Site Traffic</span></h3>
-                            <div id="trafficBody"></div>
-                        </div>
-
-                        <div class="dev-panel" id="panelStatus">
-                            <h3>🕒 <span class="zh-inline">上架状态时间线</span><span class="en-inline">Status Timeline</span></h3>
-                            <div id="statusBody"></div>
                         </div>
                     </div>
                 </div>
@@ -1476,10 +1456,10 @@
             });
             return m;
         }
-        // 拉取多维度 breakdown（事件/来源/设备/地区），按 range 缓存一次并归一到游戏 id
+        // 拉取事件 breakdown（游玩/收藏），按 range 缓存一次并归一到游戏 id
         async function ensureBreakdown(range) {
             if (dashBreakdown && dashBreakdownRange === range) return dashBreakdown;
-            const url = `${ANALYTICS_BASE}/api/breakdown?site=${SITE_ID}&cmp=1&limit=1000&dim=path,referrer,event,country,device&range=${encodeURIComponent(range)}`;
+            const url = `${ANALYTICS_BASE}/api/breakdown?site=${SITE_ID}&cmp=1&limit=1000&dim=path,event&range=${encodeURIComponent(range)}`;
             const res = await dashFetch(url);
             if (!res.ok) throw new Error('breakdown HTTP ' + res.status);
             const json = await res.json();
@@ -1507,21 +1487,6 @@
             const detail = `${origin}/game.html?id=${encodeURIComponent(game.id)}`;
             const play = `${origin}/play.html?id=${encodeURIComponent(game.id)}`;
             return { detail, play };
-        }
-        function topItems(arr, n) {
-            return (arr || []).slice().sort((a, b) => Number(b.value) - Number(a.value)).slice(0, n);
-        }
-        function barRows(items, max, labelFallback) {
-            if (!items.length) return `<div class="funnel-sub">${t('noData')}</div>`;
-            const mx = max || Math.max.apply(null, items.map(i => Number(i.value) || 0)) || 1;
-            return items.map(i => {
-                const v = Number(i.value) || 0;
-                const w = Math.round(v / mx * 100);
-                const label = escHtml(String(i.name || labelFallback || '—'));
-                return `<div class="bar-row"><span class="bar-label" title="${label}">${label}</span>` +
-                    `<span class="bar-track"><span class="bar-fill" style="width:${w}%"></span></span>` +
-                    `<span class="bar-val">${v}</span></div>`;
-            }).join('');
         }
 
         // 详情 json 缓存（自查清单用）
@@ -1608,45 +1573,11 @@
             }).join('');
         }
 
-        function renderTrafficPanel() {
-            const body = document.getElementById('trafficBody');
-            if (!body || !dashBreakdown) return;
-            const dev = topItems(dashBreakdown.device, 5);
-            const ref = topItems(dashBreakdown.referrer, 5);
-            const ctry = topItems(dashBreakdown.country, 5);
-            const mk = (title, rows, fb) =>
-                `<div style="margin-bottom:12px;"><div class="funnel-sub" style="margin-bottom:6px;">${title}</div>${barRows(rows, 0, fb)}</div>`;
-            body.innerHTML =
-                mk(getLang()==='en'?'Devices':'设备', dev, getLang()==='en'?'Unknown':'未知') +
-                mk(getLang()==='en'?'Referrers':'来源', ref, '—') +
-                mk(getLang()==='en'?'Regions':'地区', ctry, '—');
-        }
-
-        function renderStatusPanel(game, d) {
-            const body = document.getElementById('statusBody');
-            if (!body) return;
-            const version = game.version || d.version || '—';
-            const upd = game.upd || (d.updateLog_zh && d.updateLog_zh[0] && d.updateLog_zh[0].date) || '—';
-            const beta = game.beta || (game.beta_until ? 'trial' : '');
-            const typeMap = { local: '本站游戏', internal: '站内发布', external: '外网游戏', bundle: '打包游戏' };
-            const typeTxt = getLang()==='en' ? (game.type || '—') : (typeMap[game.type] || game.type || '—');
-            const betaTxt = beta ? (getLang()==='en'?'Beta / trial':'公测中') : (getLang()==='en'?'Published':'已上架');
-            body.innerHTML =
-                `<div class="timeline">` +
-                `<div class="tl-item"><div>${betaTxt}</div><div class="tl-date">${escHtml(typeTxt)}</div></div>` +
-                `<div class="tl-item"><div>${getLang()==='en'?'Version':'当前版本'} ${escHtml(String(version))}</div></div>` +
-                `<div class="tl-item"><div class="tl-date">${getLang()==='en'?'Last updated':'最近更新'}: ${escHtml(String(upd))}</div></div>` +
-                `</div>`;
-        }
-
         async function renderDevPanels(game, range) {
             renderLinksPanel(game);
             renderFunnelPanel(game);
             renderPercentilePanel(game);
-            renderTrafficPanel();
             await renderChecklistPanel(game);
-            const d = detailCache[String(game.id)] || {};
-            renderStatusPanel(game, d);
         }
 
         // 线上埋点当前按 id 记录（play-game_<id>），历史上也有按中/英文名记录的；
