@@ -888,7 +888,7 @@ html.dark-mode .lelele-settings-card { background: rgba(30,41,59,0.92); }
         .search-clear.show { display: block; }
 
         .btn-fav-list {
-            background: rgba(255, 255, 255, 0.8); color: var(--text-main); border: 1px solid rgba(148,163,184,0.2);
+            background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border);
             border-radius: 30px; padding: 8px 20px; font-weight: 600; font-size: 14px; cursor: pointer;
             box-shadow: 0 2px 8px rgba(0,0,0,0.03); transition: all 0.2s; white-space: nowrap;
         }
@@ -908,7 +908,7 @@ html.dark-mode .lelele-settings-card { background: rgba(30,41,59,0.92); }
             font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.25s ease; white-space: nowrap; font-family: inherit;
         }
         .category-btn.active { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
-        .category-btn:hover:not(.active) { color: var(--text-main); background: rgba(255, 255, 255, 0.8); }
+        .category-btn:hover:not(.active) { color: var(--text-main); background: var(--card-bg); }
 
         /* ===== 主内容区 ===== */
         .main-content {
@@ -1447,7 +1447,7 @@ html.dark-mode .lelele-settings-card { background: rgba(30,41,59,0.92); }
 
 /* ==================== 4.3.0 新增功能样式 ==================== */
 /* 随机范围下拉 */
-.random-filter { padding: 8px 10px; border-radius: 12px; border: 1px solid rgba(148,163,184,.4); background: rgba(255,255,255,.85); color: var(--text-muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+.random-filter { padding: 8px 10px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
 /* 搜索历史 */
 .search-wrapper { position: relative; }
 .search-history { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60; background: var(--modal-bg); border: 1px solid var(--modal-border); border-radius: 14px; box-shadow: 0 12px 30px rgba(15,23,42,.14); padding: 8px; max-height: 300px; overflow: auto; }
