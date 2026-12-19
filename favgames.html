@@ -100,7 +100,7 @@
         </div>
     </div>
     <div id="loading" class="loading"><span class="zh-inline">数据加载中...</span><span class="en-inline">Loading...</span></div>
-    <div id="error" class="error"><span class="zh-inline">加载失败，请确保后端接口已部署并允许跨域</span><span class="en-inline">Load failed. Please check the analytics backend and CORS.</span></div>
+    <div id="error" class="error"><span class="zh-inline">加载失败，请检查网络后重试</span><span class="en-inline">Load failed. Please check your network and retry.</span></div>
     <div class="grid" id="rankContainer" style="display:none;">
         <div class="card"><h2><span class="zh-inline">🔥 最受欢迎</span><span class="en-inline">🔥 Most Favorited</span></h2><div id="topList"></div></div>
         <div class="card"><h2><span class="zh-inline">🧊 冷门收藏</span><span class="en-inline">🧊 Under the Radar</span></h2><div id="bottomList"></div></div>
@@ -279,7 +279,7 @@
             if (LL) LL.hide('loading'); else document.getElementById('loading').style.display = 'none';
             const noData = err && /no data|empty|暂无/i.test(String(err.message || err));
             const msg = noData ? t('该时间范围暂无数据。', 'No data for this range yet.')
-                : t('网络请求失败，请检查统计后端是否可用或跨域设置。', 'Network error - please check the analytics backend and CORS.');
+                : t('网络请求失败，请稍后重试。', 'Network error, please try again later.');
             const errBox = document.getElementById('error');
             errBox.style.display = 'block';
             if (LL) LL.fail(errBox, { text: msg, onRetry: fetchData, compact: true });
