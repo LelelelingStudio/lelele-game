@@ -1,6 +1,8 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.36 —— 公开文案脱敏：about 页去掉内部文件名/仓库路径/localStorage/CORS 等实现措辞，
+ *   favgames 与 dashboard 失败提示改为不暴露后端/跨域/JSON 文件。改了 about.html / favgames.html / dashboard.html / sw.js。
  * ★ v2.35 —— 播放页宿主侧错误降级上报（M15）：捕获宿主 JS 错误/未处理 Promise/框架件加载失败，
  *   经现有匿名分析打点，不带跨域源码细节；跨域 iframe 内部错误浏览器天然脱敏属正常边界。
  * ★ v2.34 —— 分享卡片离线二维码（自研 qr.js，零依赖）；标签同义归一；法律协议变更缓冲期改为公布后满 5 天生效；
@@ -397,7 +399,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.35';
+const CACHE_NAME = 'lelele-pwa-v2.36';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
