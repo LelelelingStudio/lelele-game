@@ -255,18 +255,22 @@
         .origin-bar .origin-link:hover { text-decoration: underline; }
 
         /* 统一分享弹窗 */
-        .share-modal { border: none; border-radius: 18px; padding: 0; width: min(440px, 92vw); max-height: 90vh; background: var(--card-bg); color: var(--text-main); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
-        .share-modal::backdrop { background: rgba(15,23,42,.55); }
+        .share-modal { margin: auto; border: none; border-radius: 20px; padding: 0; width: min(460px, 92vw); max-height: 90vh; background: var(--card-bg); color: var(--text-main); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+        .share-modal::backdrop { background: rgba(15,23,42,.55); backdrop-filter: blur(4px); }
         .share-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--card-border); }
         .share-modal-head h3 { margin: 0; font-size: 1.1rem; font-weight: 800; }
         .share-modal-close { border: none; background: transparent; font-size: 1.6rem; line-height: 1; color: var(--text-muted); cursor: pointer; padding: 0 4px; }
-        .share-modal-body { padding: 18px 22px 22px; }
+        .share-modal-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 4px; }
         .share-game-name { font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
         .share-link-label { display: block; font-size: .8rem; color: var(--text-muted); margin-bottom: 6px; }
         .share-link-row { display: flex; gap: 8px; }
         .share-link-row input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--card-border); border-radius: 10px; background: rgba(148,163,184,.08); color: var(--text-main); font-size: .82rem; font-family: inherit; }
         .share-copy { padding: 10px 16px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; font-size: .85rem; }
         .share-copy:hover { background: var(--primary-hover); }
+        .share-qr { margin-top: 16px; padding: 16px; border-radius: 16px; background: rgba(148,163,184,.06); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .share-qr__frame { background: #fff; border-radius: 14px; padding: 12px; line-height: 0; }
+        .share-qr__frame svg { height: auto; width: 150px; }
+        .share-qr__cap { font-size: .78rem; color: var(--text-muted); margin: 0; text-align: center; }
         .share-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 18px 0 12px; }
         .share-opt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 4px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-main); text-decoration: none; font-size: 1.2rem; cursor: pointer; transition: transform .18s, background .18s; }
         .share-opt:hover { transform: translateY(-2px); background: rgba(79,70,229,.08); }
@@ -722,6 +726,10 @@
                 <input id="shareLink" type="text" readonly>
                 <button type="button" class="share-copy" onclick="copyShareLink()"><span class="zh-inline">复制</span><span class="en-inline">Copy</span></button>
             </div>
+            <div class="share-qr" id="shareQR" hidden>
+                <div class="share-qr__frame" id="shareQRFrame"></div>
+                <p class="share-qr__cap"><span class="zh-inline">扫码在手机上打开这款游戏</span><span class="en-inline">Scan to open on your phone</span></p>
+            </div>
             <div class="share-options">
                 <a class="share-opt" id="shareX" href="#" target="_blank" rel="noopener noreferrer">𝕏 <span>X / Twitter</span></a>
                 <a class="share-opt" id="shareIG" href="#" target="_blank" rel="noopener noreferrer">📷 <span>Instagram</span></a>
@@ -734,6 +742,7 @@
     </dialog>
 
     <script src="/loader.js" defer></script>
+    <script src="/qr.js"></script>
     <script src="/beta.js" defer></script>
     <script src="/common.js" defer></script>
     <script src="/forum.js" defer></script>
@@ -1034,6 +1043,7 @@
             const linkEl = document.getElementById('shareLink');
             if (nameEl) nameEl.textContent = c.name || (isEn() ? 'Game' : '游戏');
             if (linkEl) linkEl.value = c.url;
+            renderShareQR();
             const encUrl = encodeURIComponent(c.url), encText = encodeURIComponent(c.text);
             const set = (id, href) => { const el = document.getElementById(id); if (el) { if (href) el.href = href; else el.removeAttribute('href'); } };
             set('shareX', 'https://twitter.com/intent/tweet?url=' + encUrl + '&text=' + encText);
@@ -1050,6 +1060,17 @@
             if (!m) return;
             if (typeof m.close === 'function') m.close(); else m.removeAttribute('open');
         };
+        // 离线二维码：编码简短的游戏详情链接（与 share.html 口径一致，长分享参数不入二维码）
+        function renderShareQR() {
+            var panel = document.getElementById('shareQR');
+            var frame = document.getElementById('shareQRFrame');
+            if (!panel || !frame || !window.LeleleQR) return;
+            var shortUrl = window.location.origin + '/game.html?id=' + encodeURIComponent(currentGameId || '');
+            var svg = window.LeleleQR.svg(shortUrl, { level: 'M', scale: 8 });
+            if (!svg) { panel.hidden = true; return; }
+            frame.innerHTML = svg;
+            panel.hidden = false;
+        }
         window.copyShareLink = function() {
             const linkEl = document.getElementById('shareLink');
             if (!linkEl) return;

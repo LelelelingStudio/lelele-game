@@ -33,6 +33,7 @@ window.LELELE_I18N_EN = {
   "share.qrCaption": "Scan to open on your phone",
   "share.boardTitle": "Global top 10",
   "share.invalidTitle": "Incomplete share link",
+  "share.qrToggle": "Show QR code",
 
   // fav favorites leaderboard
   "fav.title": "Favorites Leaderboard",

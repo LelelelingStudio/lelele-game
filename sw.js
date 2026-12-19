@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.44 —— 分享二维码体验：详情页分享弹窗修复居中（全局重置清掉了 dialog margin:auto）并接入离线二维码；分享卡片加「显示二维码」开关，切换带二维码的布局，支持 ?qr=0 隐藏。
  * ★ v2.43 —— i18n Phase B 关于我们页 about.html：新增 about 命名空间 7 个标题/按钮短词；长段落、产品矩阵、视频按钮与动态日志文案保留内联。
  * ★ v2.42 —— i18n Phase B 开发者数据大屏 stats.html：新增 stats 命名空间 10 词；卡片/趋势/接入短标签迁包，说明长文与代码块保留内联。
  * ★ v2.41 —— i18n Phase B 收藏榜 favgames.html：新增 fav 命名空间 10 词；switchLang 派发 langChanged 供核心重刷；选项内双语保留内联。
@@ -407,7 +408,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.43';
+const CACHE_NAME = 'lelele-pwa-v2.44';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
