@@ -44,5 +44,17 @@ window.LELELE_I18N_EN = {
   "fav.name": "Game",
   "fav.count": "Net Favorites",
   "fav.share": "Share",
-  "fav.linkPlays": "Plays Leaderboard"
+  "fav.linkPlays": "Plays Leaderboard",
+
+  // stats developer dashboard
+  "stats.title": "Developer Stats",
+  "stats.docs": "Developer docs",
+  "stats.favLink": "Favorites",
+  "stats.query": "Query",
+  "stats.totalPlays": "Total plays",
+  "stats.totalFavs": "Net favorites",
+  "stats.rankPoints": "Rank points",
+  "stats.rankFormula": "Favorites ×5 + plays",
+  "stats.trend": "Daily trend",
+  "stats.howTo": "Use it in your own project"
 };
