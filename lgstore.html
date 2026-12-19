@@ -7,6 +7,10 @@
     <meta name="description" content="了了了游 · 已存到本地的离线游戏">
     <title>我的离线游戏 · 了了了游</title>
     <script src="/theme-init.js"></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
 
     <link rel="stylesheet" href="/common.css">
     <style>
@@ -59,19 +63,19 @@
 <body>
     <div class="lg-wrap">
         <div class="lg-head">
-            <h1><span class="zh-inline">📦 我的离线游戏</span><span class="en-inline">📦 My offline games</span></h1>
+            <h1><span data-i18n="lg.title">📦 我的离线游戏</span></h1>
             <div class="lg-actions">
                 <button type="button" class="lg-btn primary" id="lgImportBtn">
-                    <span class="zh-inline">导入 .lgstore</span><span class="en-inline">Import .lgstore</span>
+                    <span data-i18n="lg.import">导入 .lgstore</span>
                 </button>
                 <button type="button" class="lg-btn" id="lgBackupBtn">
-                    <span class="zh-inline">⬇ 备份全部</span><span class="en-inline">⬇ Back up all</span>
+                    <span data-i18n="lg.backup">⬇ 备份全部</span>
                 </button>
                 <button type="button" class="lg-btn" id="lgRestoreBtn">
-                    <span class="zh-inline">⬆ 恢复备份</span><span class="en-inline">⬆ Restore</span>
+                    <span data-i18n="lg.restore">⬆ 恢复备份</span>
                 </button>
                 <a class="lg-btn" href="/index.html">
-                    <span class="zh-inline">回首页</span><span class="en-inline">Home</span>
+                    <span data-i18n="nav.home">回首页</span>
                 </a>
             </div>
         </div>
@@ -87,7 +91,7 @@
         <div class="lg-player-bar">
             <span id="lgPlayerName"></span>
             <button type="button" class="lg-player-close" id="lgPlayerClose">
-                <span class="zh-inline">关闭</span><span class="en-inline">Close</span>
+                <span data-i18n="common.close">关闭</span>
             </button>
         </div>
         <iframe id="lgFrame" title="离线游戏" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-orientation-lock"></iframe>

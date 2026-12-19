@@ -172,5 +172,18 @@ window.LELELE_I18N_EN = {
   // submit redirect stub
   "submit.redirecting": "Opening the submission editor…",
   "submit.redirectHint": "If you are not redirected automatically, use the button below.",
-  "submit.openEditor": "✏️ Open the submission editor"
+  "submit.openEditor": "✏️ Open the submission editor",
+
+  // mc my collection
+  "mc.title": "🔖 My collection",
+  "mc.newGroup": "+ New group",
+  "mc.recent": "⏱️ Recently opened",
+  "mc.clear": "Clear",
+  "mc.badges": "🏅 Achievements",
+
+  // lgstore offline games
+  "lg.title": "📦 My offline games",
+  "lg.import": "Import .lgstore",
+  "lg.backup": "⬇ Back up all",
+  "lg.restore": "⬆ Restore"
 };
