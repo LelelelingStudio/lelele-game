@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.32 —— 详情页标签去重：与分类重复的题材标签不再重复出 chip。改了 game.html / sw.js。
  * ★ v2.31 —— 路线图前端小项：空搜索结果给热门推荐兜底、404 页加搜索入口、详情页分类/题材标签
  *   可点跳标签聚合页、dashboard 复制失败给明确提示。改了 index.js / 404.html / game.html / dashboard.html / sw.js。
  * ★ v2.30 —— 下线 dashboard 的全站流量分布面板与上架状态时间线面板（含对应 JS/CSS）。
@@ -390,7 +391,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.31';
+const CACHE_NAME = 'lelele-pwa-v2.32';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
