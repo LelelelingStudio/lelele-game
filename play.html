@@ -309,6 +309,25 @@
     background: #4f46e5; border: 1px solid #6366f1; transform: translate(-50%,-50%); box-shadow: 0 6px 16px rgba(0,0,0,.4); }
   .vc-keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .vc-keys .vc-btn { width: 46px; height: 40px; font-size: 12px; border-radius: 10px; }
+  /* F8 配置中心：按键大小档位（默认 md 即现有尺寸） */
+  .vc-panel.vc-sm .vc-dpad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); }
+  .vc-panel.vc-sm .vc-keys .vc-btn { width: 38px; height: 32px; font-size: 11px; }
+  .vc-panel.vc-lg .vc-dpad { grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(2, 62px); gap: 8px; }
+  .vc-panel.vc-lg .vc-keys .vc-btn { width: 52px; height: 46px; font-size: 14px; border-radius: 12px; }
+  .vc-config { border-top: 1px solid rgba(148,163,184,.22); padding-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .vc-config-toggle {
+    align-self: center; border: 1px solid rgba(148,163,184,.3); background: rgba(148,163,184,.12);
+    color: #cbd5e1; border-radius: 10px; padding: 5px 10px; font: 600 11px/1 inherit; cursor: pointer;
+  }
+  .vc-config-toggle[aria-expanded="true"] { background: #4f46e5; border-color: #6366f1; color: #fff; }
+  .vc-config-body { display: flex; flex-direction: column; gap: 8px; }
+  .vc-cfg-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .vc-cfg-label { font-size: 11px; color: #94a3b8; min-width: 32px; }
+  .vc-key-toggle {
+    border: 1px solid rgba(148,163,184,.3); background: rgba(148,163,184,.12); color: #cbd5e1;
+    border-radius: 8px; padding: 4px 8px; font: 600 11px/1 inherit; cursor: pointer;
+  }
+  .vc-key-toggle.on { background: #4f46e5; border-color: #6366f1; color: #fff; }
   .vc-note { font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center; }
 </style>
 </head>
@@ -352,6 +371,20 @@
       <div id="vcDpad" class="vc-dpad"></div>
       <div id="vcJoy" class="vc-joy" hidden><div class="vc-knob" id="vcKnob"></div></div>
       <div class="vc-keys" id="vcKeys"></div>
+      <div class="vc-config">
+        <button type="button" class="vc-config-toggle" id="vcCfgBtn" aria-expanded="false">⚙️ <span class="zh-inline">按键设置</span><span class="en-inline">Key setup</span></button>
+        <div class="vc-config-body" id="vcCfgBody" hidden>
+          <div class="vc-cfg-row">
+            <span class="vc-cfg-label"><span class="zh-inline">大小</span><span class="en-inline">Size</span></span>
+            <span class="vc-seg" id="vcSizeSeg">
+              <button type="button" data-size="sm"><span class="zh-inline">小</span><span class="en-inline">S</span></button>
+              <button type="button" data-size="md"><span class="zh-inline">中</span><span class="en-inline">M</span></button>
+              <button type="button" data-size="lg"><span class="zh-inline">大</span><span class="en-inline">L</span></button>
+            </span>
+          </div>
+          <div class="vc-cfg-row" id="vcKeyToggles"></div>
+        </div>
+      </div>
       <div class="vc-note"><span class="zh-inline">按住按键操作；跨域游戏可能收不到虚拟按键。</span><span class="en-inline">Hold to play; virtual keys may not reach cross-origin games.</span></div>
     </div>
     <div class="navhint" id="navHint" role="status" aria-live="polite">
@@ -1183,6 +1216,8 @@
     if (!f || !toggle || !panel) return;
     var dpad = $('vcDpad'), joy = $('vcJoy'), knob = $('vcKnob'),
         keysBox = $('vcKeys'), seg = $('vcSeg');
+    var cfgBtn = $('vcCfgBtn'), cfgBody = $('vcCfgBody'),
+        sizeSeg = $('vcSizeSeg'), keyToggles = $('vcKeyToggles');
 
     var VC_KEYS = {
       ArrowUp:    { key:'ArrowUp',    code:'ArrowUp',    keyCode:38, label:'▲' },
@@ -1204,6 +1239,20 @@
     var layoutKey = 'lelele_vc_layout_' + String(gameId || 'default');
     var layout = stored(layoutKey, '') || stored('lelele_vc_layout', '') || 'dpad';
     if (layout !== 'joystick' && layout !== 'dpad') layout = 'dpad';
+
+    // F8：按键大小档位，按本游戏保存、回退全局偏好
+    var sizeKey = 'lelele_vc_size_' + String(gameId || 'default');
+    var size = stored(sizeKey, '') || stored('lelele_vc_size', '') || 'md';
+    if (['sm', 'md', 'lg'].indexOf(size) < 0) size = 'md';
+    // F8：辅助按键显隐（数组）；空串 = 未自定义，走默认组合
+    var keysKey = 'lelele_vc_keys_' + String(gameId || 'default');
+    function readSavedKeys() {
+      var raw = stored(keysKey, '');
+      if (raw === '') return null;
+      try { var arr = JSON.parse(raw); return Array.isArray(arr) ? arr.filter(function (c) { return VC_KEYS[c]; }) : null; }
+      catch (e) { return null; }
+    }
+    var savedKeys = readSavedKeys();
 
     function meta(code) { return VC_KEYS[code] || null; }
 
@@ -1244,6 +1293,47 @@
 
     function defaultExtra() { return ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'Enter']; }
 
+    function currentExtra() {
+      if (declared.keys && declared.keys.length) return declared.keys.filter(function (c) { return VC_KEYS[c]; });
+      if (savedKeys) return savedKeys.slice();
+      return defaultExtra();
+    }
+
+    function applySize(s) {
+      if (['sm', 'md', 'lg'].indexOf(s) < 0) s = 'md';
+      size = s; save(sizeKey, s); save('lelele_vc_size', s);
+      panel.classList.remove('vc-sm', 'vc-md', 'vc-lg');
+      panel.classList.add('vc-' + s);
+      if (sizeSeg) Array.prototype.forEach.call(sizeSeg.querySelectorAll('button'), function (b) {
+        b.classList.toggle('on', b.dataset.size === s);
+      });
+    }
+
+    function renderKeyToggles() {
+      if (!keyToggles) return;
+      var declaredMode = !!(declared.keys && declared.keys.length);
+      var active = currentExtra();
+      keyToggles.innerHTML = '';
+      defaultExtra().forEach(function (code) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'vc-key-toggle' + (active.indexOf(code) >= 0 ? ' on' : '');
+        b.textContent = meta(code).label; b.dataset.k = code;
+        b.disabled = declaredMode;
+        if (!declaredMode) b.addEventListener('click', function () { toggleKey(code); });
+        keyToggles.appendChild(b);
+      });
+    }
+
+    function toggleKey(code) {
+      var base = savedKeys ? savedKeys.slice() : defaultExtra();
+      var i = base.indexOf(code);
+      if (i >= 0) base.splice(i, 1); else base.push(code);
+      savedKeys = base;
+      save(keysKey, JSON.stringify(base));
+      save('lelele_vc_keys', JSON.stringify(base));
+      build();
+    }
+
     function build() {
       dpad.innerHTML = '';
       ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'].forEach(function (code) {
@@ -1251,15 +1341,14 @@
         b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
         b.textContent = meta(code).label; bindBtn(b, code); dpad.appendChild(b);
       });
-      var extra = (declared.keys && declared.keys.length)
-        ? declared.keys.filter(function (c) { return VC_KEYS[c]; })
-        : defaultExtra();
+      var extra = currentExtra();
       keysBox.innerHTML = '';
       extra.forEach(function (code) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
         b.textContent = meta(code).label; bindBtn(b, code); keysBox.appendChild(b);
       });
+      renderKeyToggles();
       applyLayout(layout);
     }
 
@@ -1275,6 +1364,14 @@
     seg.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-layout]'); if (b) applyLayout(b.dataset.layout);
     });
+    if (cfgBtn) cfgBtn.addEventListener('click', function () {
+      var open = cfgBody.hidden; cfgBody.hidden = !open;
+      cfgBtn.setAttribute('aria-expanded', String(open));
+    });
+    if (sizeSeg) sizeSeg.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-size]'); if (b) applySize(b.dataset.size);
+    });
+    applySize(size);
     $('vcClose').addEventListener('click', function () {
       panel.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); releaseAll();
     });
