@@ -328,6 +328,21 @@
     border-radius: 8px; padding: 4px 8px; font: 600 11px/1 inherit; cursor: pointer;
   }
   .vc-key-toggle.on { background: #4f46e5; border-color: #6366f1; color: #fff; }
+  /* 排序编辑态：辅助键变为可拖动/可移动，不响应按压 */
+  .vc-edit-item { display: inline-flex; align-items: center; gap: 4px; }
+  .vc-edit-key {
+    width: 40px; height: 36px; display: flex; align-items: center; justify-content: center;
+    border: 1px dashed rgba(148,163,184,.4); border-radius: 10px; font: 700 12px/1 inherit; color: #e2e8f0;
+    background: rgba(148,163,184,.12);
+  }
+  .vc-edit-key[draggable="true"] { cursor: grab; }
+  .vc-edit-key.dragging { opacity: .45; }
+  .vc-move {
+    border: 1px solid rgba(148,163,184,.3); background: rgba(148,163,184,.12); color: #cbd5e1;
+    border-radius: 8px; width: 24px; height: 28px; font: 700 13px/1 inherit; cursor: pointer;
+  }
+  .vc-move:disabled { opacity: .35; cursor: default; }
+  .vc-edit-hint { font-size: 10px; color: #94a3b8; text-align: center; }
   .vc-note { font-size: 10px; line-height: 1.5; color: #94a3b8; text-align: center; }
 </style>
 </head>
@@ -381,6 +396,10 @@
               <button type="button" data-size="md"><span class="zh-inline">中</span><span class="en-inline">M</span></button>
               <button type="button" data-size="lg"><span class="zh-inline">大</span><span class="en-inline">L</span></button>
             </span>
+          </div>
+          <div class="vc-cfg-row">
+            <span class="vc-cfg-label"><span class="zh-inline">排序</span><span class="en-inline">Order</span></span>
+            <button type="button" class="vc-key-toggle" id="vcEditBtn" aria-pressed="false"><span class="zh-inline">↔ 调整顺序</span><span class="en-inline">↔ Reorder</span></button>
           </div>
           <div class="vc-cfg-row" id="vcKeyToggles"></div>
         </div>
@@ -1217,7 +1236,7 @@
     var dpad = $('vcDpad'), joy = $('vcJoy'), knob = $('vcKnob'),
         keysBox = $('vcKeys'), seg = $('vcSeg');
     var cfgBtn = $('vcCfgBtn'), cfgBody = $('vcCfgBody'),
-        sizeSeg = $('vcSizeSeg'), keyToggles = $('vcKeyToggles');
+        sizeSeg = $('vcSizeSeg'), keyToggles = $('vcKeyToggles'), editBtn = $('vcEditBtn');
 
     var VC_KEYS = {
       ArrowUp:    { key:'ArrowUp',    code:'ArrowUp',    keyCode:38, label:'▲' },
@@ -1253,6 +1272,27 @@
       catch (e) { return null; }
     }
     var savedKeys = readSavedKeys();
+    var editMode = false;
+
+    // 自动识别（启发式）：无 SDK 声明、用户也未自定义时，按分类/标题/标签关键词选默认组合。
+    // 跨域游戏读不到其按键监听，不做内省；此处只给合理默认，用户可在设置里改。
+    function detectDefaultKeys() {
+      var hay = '';
+      if (game) {
+        hay += ' ' + (game.category_zh || '') + ' ' + (game.category_en || '') + ' ' +
+               (game.name_zh || '') + ' ' + (game.name_en || '');
+        var tags = game.tags && (game.tags.zh || []).concat(game.tags.en || []);
+        if (tags && tags.length) hay += ' ' + tags.join(' ');
+      }
+      hay = hay.toLowerCase();
+      if (/射击|shooter|fps|动作|action|战争|war|枪战|gun/.test(hay)) {
+        return ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft'];
+      }
+      if (/跑酷|parkour|冒险|adventure|跳跃|jump|平台|platform/.test(hay)) {
+        return ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'Space'];
+      }
+      return ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'Enter'];
+    }
 
     function meta(code) { return VC_KEYS[code] || null; }
 
@@ -1296,7 +1336,21 @@
     function currentExtra() {
       if (declared.keys && declared.keys.length) return declared.keys.filter(function (c) { return VC_KEYS[c]; });
       if (savedKeys) return savedKeys.slice();
-      return defaultExtra();
+      return detectDefaultKeys();
+    }
+
+    function persistKeys() {
+      save(keysKey, JSON.stringify(savedKeys));
+      save('lelele_vc_keys', JSON.stringify(savedKeys));
+    }
+    function materializeKeys() { if (!savedKeys) savedKeys = currentExtra().slice(); }
+    function moveKey(code, dir) {
+      if (declared.keys && declared.keys.length) return;
+      materializeKeys();
+      var i = savedKeys.indexOf(code); if (i < 0) return;
+      var j = i + dir; if (j < 0 || j >= savedKeys.length) return;
+      savedKeys.splice(j, 0, savedKeys.splice(i, 1)[0]);
+      persistKeys(); build();
     }
 
     function applySize(s) {
@@ -1325,12 +1379,11 @@
     }
 
     function toggleKey(code) {
-      var base = savedKeys ? savedKeys.slice() : defaultExtra();
+      var base = savedKeys ? savedKeys.slice() : detectDefaultKeys();
       var i = base.indexOf(code);
       if (i >= 0) base.splice(i, 1); else base.push(code);
       savedKeys = base;
-      save(keysKey, JSON.stringify(base));
-      save('lelele_vc_keys', JSON.stringify(base));
+      persistKeys();
       build();
     }
 
@@ -1343,10 +1396,33 @@
       });
       var extra = currentExtra();
       keysBox.innerHTML = '';
-      extra.forEach(function (code) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
-        b.textContent = meta(code).label; bindBtn(b, code); keysBox.appendChild(b);
+      var declaredMode = !!(declared.keys && declared.keys.length);
+      if (editBtn) {
+        editBtn.disabled = declaredMode;
+        editBtn.classList.toggle('on', editMode && !declaredMode);
+      }
+      extra.forEach(function (code, idx) {
+        if (editMode && !declaredMode) {
+          var wrap = document.createElement('span');
+          wrap.className = 'vc-edit-item';
+          var left = document.createElement('button');
+          left.type = 'button'; left.className = 'vc-move'; left.textContent = '‹';
+          left.disabled = idx === 0;
+          left.addEventListener('click', function () { moveKey(code, -1); });
+          var key = document.createElement('span');
+          key.className = 'vc-edit-key'; key.draggable = true; key.dataset.k = code;
+          key.textContent = meta(code).label;
+          var right = document.createElement('button');
+          right.type = 'button'; right.className = 'vc-move'; right.textContent = '›';
+          right.disabled = idx === extra.length - 1;
+          right.addEventListener('click', function () { moveKey(code, 1); });
+          wrap.appendChild(left); wrap.appendChild(key); wrap.appendChild(right);
+          keysBox.appendChild(wrap);
+        } else {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'vc-btn'; b.dataset.k = code;
+          b.textContent = meta(code).label; bindBtn(b, code); keysBox.appendChild(b);
+        }
       });
       renderKeyToggles();
       applyLayout(layout);
@@ -1370,6 +1446,34 @@
     });
     if (sizeSeg) sizeSeg.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-size]'); if (b) applySize(b.dataset.size);
+    });
+    if (editBtn) editBtn.addEventListener('click', function () {
+      if (declared.keys && declared.keys.length) return; // SDK 已指定，锁定排序
+      editMode = !editMode; releaseAll(); build();
+    });
+    // HTML5 拖拽排序（桌面端）；触屏端用两侧 ‹ › 移动按钮
+    var dragCode = null;
+    keysBox.addEventListener('dragstart', function (ev) {
+      var k = ev.target.closest('.vc-edit-key'); if (!k) return;
+      dragCode = k.dataset.k; k.classList.add('dragging');
+      try { ev.dataTransfer.effectAllowed = 'move'; } catch (e) {}
+    });
+    keysBox.addEventListener('dragend', function (ev) {
+      var k = ev.target.closest('.vc-edit-key'); if (k) k.classList.remove('dragging');
+      dragCode = null;
+    });
+    keysBox.addEventListener('dragover', function (ev) {
+      if (ev.target.closest('.vc-edit-key')) ev.preventDefault();
+    });
+    keysBox.addEventListener('drop', function (ev) {
+      var k = ev.target.closest('.vc-edit-key'); if (!k || !dragCode) return;
+      ev.preventDefault();
+      var target = k.dataset.k; if (target === dragCode) return;
+      materializeKeys();
+      var from = savedKeys.indexOf(dragCode), to = savedKeys.indexOf(target);
+      if (from < 0 || to < 0) return;
+      savedKeys.splice(from, 1); savedKeys.splice(to, 0, dragCode);
+      persistKeys(); build();
     });
     applySize(size);
     $('vcClose').addEventListener('click', function () {
