@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.54 —— QA 复盘触屏口径 T1-T7：① T1 详情 mobileReady 经同步脚本镜像到主表（对齐 beta 先例），check_data 加一致性告警；② T7/T2 触屏筛选空态给专属双语文案，搜索兜底推荐先过触屏；③ T3 作者搜索在触屏筛选下只留有触屏作品的作者；④ T4 清理永不匹配的 [data-theme="dark"] 死选择器，缺失的暗色对照补成 html.dark-mode；⑤ T5 随机游玩/猜你推荐/周更轮播跟随触屏筛选（继续玩/想玩清单为个人收藏，不跟随）；⑥ T6 语言切换后重渲染各推荐条与周更卡片文案。
  * ★ v2.53 —— M16b 补：类型导航按钮 hover 的浅白叠加迁到 --card-bg，避免暗色下 hover 闪白；排行榜奖牌渐变卡保留原有获奖台设计。
  * ★ v2.52 —— M16b 补：排行榜弹窗行 .rank-modal-row 的浅灰背景/边框迁到 --card-bg/--card-border，暗色自动翻转；前三名奖牌渐变卡与 rank-empty 保留既有设计。
  * ★ v2.51 —— QA 复盘 #66 虚拟控件：① 拖拽排序 drop 索引修正（from<to 时目标下标前移一位，避免 off-by-one）；② 跑酷/冒险类预设不再重复方向键（方向键已由方向面板/摇杆承载，辅助键只留 Space）；③ 按键显隐补全局 lelele_vc_keys 回退，与布局/大小一致；④ 按压/松开同步 aria-pressed；⑤ 布局切换按钮补中英双语。
@@ -417,7 +418,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.53';
+const CACHE_NAME = 'lelele-pwa-v2.54';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
