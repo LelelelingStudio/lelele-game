@@ -23,5 +23,12 @@ window.LELELE_I18N_ZH = {
   "nav.dashboard": "开发者面板",
 
   // footer 页脚
-  "footer.copyright": "© 2026 了了了岭工作室 · 了了了游"
+  "footer.copyright": "© 2026 了了了岭工作室 · 了了了游",
+
+  // share 分享卡页
+  "share.detail": "进入游戏详情",
+  "share.challenge": "我也来挑战",
+  "share.qrCaption": "扫码在手机上打开这款游戏",
+  "share.boardTitle": "该游戏全服榜",
+  "share.invalidTitle": "这个分享链接不完整"
 };
