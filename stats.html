@@ -26,6 +26,10 @@
 <title>开发者数据大屏 · Developer Stats</title>
 <meta name="description" content="了了了游开发者公开统计数据大屏。Public statistics dashboard for Lelele Game developers.">
 <script src="/loader.js" defer></script>
+<script src="/i18n/manifest.js" defer></script>
+<script src="/i18n/zh.js" defer></script>
+<script src="/i18n/en.js" defer></script>
+<script src="/i18n/core.js" defer></script>
 <link rel="stylesheet" href="/common.css">
 <link rel="stylesheet" href="/loader.css">
 <style>
@@ -53,11 +57,11 @@
 <body>
 <div class="wrap">
     <div class="hd">
-        <h1><span class="zh-inline">📊 开发者数据大屏</span><span class="en-inline">📊 Developer Stats</span></h1>
+        <h1>📊 <span data-i18n="stats.title">开发者数据大屏</span></h1>
         <div>
-            <a href="developer_docs.html"><span class="zh-inline">开发者文档</span><span class="en-inline">Developer docs</span></a> ·
+            <a href="developer_docs.html"><span data-i18n="stats.docs">开发者文档</span></a> ·
             <a href="llms.txt">llms.txt</a> ·
-            <a href="favgames.html"><span class="zh-inline">收藏榜</span><span class="en-inline">Favorites</span></a>
+            <a href="favgames.html"><span data-i18n="stats.favLink">收藏榜</span></a>
         </div>
     </div>
     <div class="controls">
@@ -70,20 +74,20 @@
             <option value="90d">近 90 天 / 90d</option>
             <option value="12mo">近 12 月 / 12mo</option>
         </select>
-        <button id="loadBtn" style="padding:9px 18px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer;">🔍 <span class="zh-inline">查询</span><span class="en-inline">Query</span></button>
+        <button id="loadBtn" style="padding:9px 18px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer;">🔍 <span data-i18n="stats.query">查询</span></button>
     </div>
     <div id="msg" class="msg"><span class="zh-inline">输入游戏名或 ID 后点查询。数据来自公开统计 API，无需登录。</span><span class="en-inline">Enter a game name or ID and query. Data comes from the public stats API - no login needed.</span></div>
     <div class="cards" id="cards" style="display:none;">
-        <div class="card"><div class="k"><span class="zh-inline">总游玩</span><span class="en-inline">Total plays</span></div><div class="v" id="vPlay">—</div><div class="d" id="dPlay"></div></div>
-        <div class="card"><div class="k"><span class="zh-inline">净收藏</span><span class="en-inline">Net favorites</span></div><div class="v" id="vFav">—</div><div class="d" id="dFav"></div></div>
-        <div class="card"><div class="k"><span class="zh-inline">排行点</span><span class="en-inline">Rank points</span></div><div class="v" id="vRank">—</div><div class="d"><span class="zh-inline">收藏 ×5 + 游玩</span><span class="en-inline">Favorites ×5 + plays</span></div></div>
+        <div class="card"><div class="k"><span data-i18n="stats.totalPlays">总游玩</span></div><div class="v" id="vPlay">—</div><div class="d" id="dPlay"></div></div>
+        <div class="card"><div class="k"><span data-i18n="stats.totalFavs">净收藏</span></div><div class="v" id="vFav">—</div><div class="d" id="dFav"></div></div>
+        <div class="card"><div class="k"><span data-i18n="stats.rankPoints">排行点</span></div><div class="v" id="vRank">—</div><div class="d"><span data-i18n="stats.rankFormula">收藏 ×5 + 游玩</span></div></div>
     </div>
     <div class="panel" id="trendPanel" style="display:none; margin-bottom:18px;">
-        <h2><span class="zh-inline">每日趋势</span><span class="en-inline">Daily trend</span></h2>
+        <h2><span data-i18n="stats.trend">每日趋势</span></h2>
         <div class="rows" id="trendRows"></div>
     </div>
     <div class="panel" style="background:rgba(79,70,229,.08);">
-        <h2><span class="zh-inline">如何在自己的项目里接入</span><span class="en-inline">Use it in your own project</span></h2>
+        <h2><span data-i18n="stats.howTo">如何在自己的项目里接入</span></h2>
         <p style="font-size:.9rem;line-height:1.7;margin:0;">
             <code>GET https://analytics.leleleling.site/api/public/stats?game=&lt;name-or-id&gt;&amp;range=30d&amp;cmp=1</code><br>
             <span class="zh-inline">无需 API key、无需登录、支持跨域。返回 <code>plays</code> 与 <code>favorites</code> 两组 <code>{series, total, prevTotal}</code>。完整说明见</span>

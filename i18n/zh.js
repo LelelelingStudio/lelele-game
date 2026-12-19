@@ -42,5 +42,17 @@ window.LELELE_I18N_ZH = {
   "fav.name": "游戏名称",
   "fav.count": "净收藏数",
   "fav.share": "占比",
-  "fav.linkPlays": "查看游玩榜"
+  "fav.linkPlays": "查看游玩榜",
+
+  // stats 开发者数据大屏页
+  "stats.title": "开发者数据大屏",
+  "stats.docs": "开发者文档",
+  "stats.favLink": "收藏榜",
+  "stats.query": "查询",
+  "stats.totalPlays": "总游玩",
+  "stats.totalFavs": "净收藏",
+  "stats.rankPoints": "排行点",
+  "stats.rankFormula": "收藏 ×5 + 游玩",
+  "stats.trend": "每日趋势",
+  "stats.howTo": "如何在自己的项目里接入"
 };

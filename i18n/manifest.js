@@ -16,7 +16,7 @@ window.LELELE_I18N_MANIFEST = {
   langs: ['zh', 'en'],
   // 缺译回退顺序：先英语，再中文（q8：其他语言回退英语，英语也缺再落中文）
   fallback: ['en', 'zh'],
-  namespaces: ['brand', 'common', 'nav', 'footer', 'ui', 'share', 'fav'],
+  namespaces: ['brand', 'common', 'nav', 'footer', 'ui', 'share', 'fav', 'stats'],
   packs: {
     zh: ['/i18n/zh.js'],
     en: ['/i18n/en.js']
