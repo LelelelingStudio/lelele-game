@@ -170,5 +170,18 @@ window.LELELE_I18N_ZH = {
   // submit 投稿跳转桩页
   "submit.redirecting": "正在前往投稿编辑器…",
   "submit.redirectHint": "如果页面没有自动跳转，请点击下面的按钮。",
-  "submit.openEditor": "✏️ 打开投稿编辑器"
+  "submit.openEditor": "✏️ 打开投稿编辑器",
+
+  // mc 我的收藏页
+  "mc.title": "🔖 我的收藏",
+  "mc.newGroup": "+ 新建分组",
+  "mc.recent": "⏱️ 最近打开",
+  "mc.clear": "清除",
+  "mc.badges": "🏅 成就徽章",
+
+  // lgstore 离线游戏页
+  "lg.title": "📦 我的离线游戏",
+  "lg.import": "导入 .lgstore",
+  "lg.backup": "⬇ 备份全部",
+  "lg.restore": "⬆ 恢复备份"
 };
