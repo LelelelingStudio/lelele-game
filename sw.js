@@ -1,6 +1,8 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.34 —— 分享卡片离线二维码（自研 qr.js，零依赖）；法律协议变更缓冲期改为公布后满 5 天生效。
+ *   改了 share.html / qr.js / user_agreement.html / privacy.html / terms.html / sw.js。
  * ★ v2.33 —— 第二批小项 + SDK：分类图标补齐、文档版本对齐、SDK 调试开关、dashboard 无数据显示「—」、
  *   进游玩返回保留滚动位置、播放页静音偏好预留位、SDK 新增本地最高分/成就接口与文档。
  * ★ v2.32 —— 详情页标签去重：与分类重复的题材标签不再重复出 chip。改了 game.html / sw.js。
@@ -393,7 +395,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.33';
+const CACHE_NAME = 'lelele-pwa-v2.34';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
@@ -446,6 +448,7 @@ const ASSETS_TO_CACHE = [
     '/forum.js',
     '/lgstore.js',
     '/sharecard.js',
+    '/qr.js',
     '/beta.js',
     '/apple-touch-icon.png',
     '/winter-tree.webp',

@@ -88,6 +88,26 @@
         function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
         function isEn() { return document.documentElement.getAttribute('data-lang') === 'en'; }
         function t(zh, en) { return isEn() ? en : zh; }
+
+        // M7 标签同义归一（与 common.js 同一套概念表；本页未引 common.js，故本地保留一份）
+        var TAG_CONCEPTS = {
+            external: { zh: '外链', en: 'External', aliases: ['外链', '外网游戏', 'external', 'external game'] },
+            internal: { zh: '站内', en: 'Internal', aliases: ['站内游戏', '本站游戏', '站内', 'internal', 'local'] },
+            parkour:  { zh: '跑酷', en: 'Runner', aliases: ['跑酷', 'runner', 'casual / parkour', '休闲 / 跑酷', '休闲/跑酷'] }
+        };
+        var TAG_ALIAS = {};
+        Object.keys(TAG_CONCEPTS).forEach(function (key) {
+            var c = TAG_CONCEPTS[key];
+            TAG_ALIAS[String(c.zh).toLowerCase().trim()] = key;
+            TAG_ALIAS[String(c.en).toLowerCase().trim()] = key;
+            c.aliases.forEach(function (a) { TAG_ALIAS[String(a).toLowerCase().trim()] = key; });
+        });
+        function concept(label) {
+            var raw = String(label == null ? '' : label).trim();
+            var key = TAG_ALIAS[raw.toLowerCase()];
+            if (key) return { key: key, zh: TAG_CONCEPTS[key].zh, en: TAG_CONCEPTS[key].en };
+            return { key: raw.toLowerCase(), zh: raw, en: raw };
+        }
         // 封面：有 cover 显示图（lsfp 解码失败露 emoji，不回退旧图），无则 emoji
         function coverHtml(g) {
             var icon = esc(g.icon || '🎮');
@@ -129,24 +149,30 @@
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (list) {
                 list = Array.isArray(list) ? list : [];
-                // 匹配中英文标签
+                // 匹配中英文标签（同义归一后按概念键比较）
+                var qc = concept(tag);
+                var qLabel = isEn() ? (qc.en || qc.zh) : (qc.zh || qc.en);
                 var matched = list.filter(function (g) {
                     var zh = (g.tags && Array.isArray(g.tags.zh)) ? g.tags.zh : [];
                     var en = (g.tags && Array.isArray(g.tags.en)) ? g.tags.en : [];
-                    return zh.indexOf(tag) >= 0 || en.indexOf(tag) >= 0
+                    var keys = [].concat(zh, en).map(function (x) { return concept(x).key; });
+                    return keys.indexOf(qc.key) >= 0
                         || (g.category_zh === tag) || (g.category_en === tag);
                 });
                 if (!matched.length) {
                     var all = {};
                     list.forEach(function (g) {
-                        [].concat((g.tags && g.tags.zh) || [], (g.tags && g.tags.en) || []).forEach(function (x) { if (!all[x]) all[x] = { zh: x, en: x }; });
+                        [].concat((g.tags && g.tags.zh) || [], (g.tags && g.tags.en) || []).forEach(function (x) {
+                            var c = concept(x);
+                            if (!all[c.key]) all[c.key] = { zh: c.zh, en: c.en };
+                        });
                     });
                     showEmpty(Object.keys(all).map(function (k) { return all[k]; }));
                     return;
                 }
-                document.getElementById('tagEmoji').textContent = guessEmoji(tag);
-                document.getElementById('tagTitle').textContent = tag;
-                document.getElementById('tagDesc').textContent = t('专注于「' + tag + '」标签的全部游戏，挑一款开始玩吧。', 'All games tagged "' + tag + '". Pick one and play.');
+                document.getElementById('tagEmoji').textContent = guessEmoji(qLabel);
+                document.getElementById('tagTitle').textContent = qLabel;
+                document.getElementById('tagDesc').textContent = t('专注于「' + qLabel + '」标签的全部游戏，挑一款开始玩吧。', 'All games tagged "' + qLabel + '". Pick one and play.');
                 document.getElementById('tagCount').textContent = t(matched.length + ' 款游戏', matched.length + ' games');
                 hero.hidden = false; empty.hidden = true;
                 var catLabel = function (g) { return esc(isEn() ? (g.category_en || '') : (g.category_zh || '')); };
