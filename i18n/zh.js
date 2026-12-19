@@ -31,6 +31,7 @@ window.LELELE_I18N_ZH = {
   "share.qrCaption": "扫码在手机上打开这款游戏",
   "share.boardTitle": "该游戏全服榜",
   "share.invalidTitle": "这个分享链接不完整",
+  "share.qrToggle": "显示二维码",
 
   // fav 收藏榜页
   "fav.title": "游戏收藏榜",

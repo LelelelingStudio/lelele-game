@@ -98,6 +98,8 @@
         .sh-btn--primary { background: linear-gradient(135deg, #4f46e5, #0071e3); color: #fff; border-color: transparent; box-shadow: 0 12px 26px rgba(79,70,229,.28); }
         .sh-btn--primary:hover { transform: translateY(-2px); }
         .sh-note { font-size: .78rem; color: var(--text-muted, #64748b); margin: 10px 2px 0; line-height: 1.6; }
+        .sh-qr-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 14px 2px 0; font-size: .84rem; color: var(--text-muted, #64748b); cursor: pointer; user-select: none; }
+        .sh-qr-toggle input { width: 16px; height: 16px; accent-color: var(--primary, #4f46e5); margin: 0; }
 
         /* 游戏信息条 */
         .sh-info { margin-top: 20px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--card-border, #e2e8f0); background: var(--card-bg, #fff); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .86rem; color: var(--text-muted, #64748b); }
@@ -156,6 +158,10 @@
                 <a class="sh-btn sh-btn--primary" id="shPlay">🎮 <span data-i18n="share.detail">进入游戏详情</span></a>
                 <button type="button" class="sh-btn" id="shSecondary">🔁 <span data-i18n="share.challenge">我也来挑战</span></button>
             </div>
+            <label class="sh-qr-toggle">
+                <input type="checkbox" id="shQrToggle">
+                <span>🧩 <span data-i18n="share.qrToggle">显示二维码</span></span>
+            </label>
             <p class="sh-note"><span class="zh-inline">成绩由玩家自报，未经官方记录校验。</span><span class="en-inline">Scores are self-reported and not verified by the platform.</span></p>
 
             <div class="sh-info" id="shInfo"></div>
@@ -246,7 +252,22 @@
             var svg = window.LeleleQR.svg(shortUrl, { level: 'M', scale: 8 });
             if (!svg) return;
             frame.innerHTML = svg;
-            panel.hidden = false;
+        })();
+
+        // 二维码可选布局：URL ?qr=0 隐藏，默认显示；勾选切换带二维码的卡片布局
+        (function setupQrToggle() {
+            var panel = $('shQR');
+            var toggle = $('shQrToggle');
+            var body = $('shBody');
+            if (!toggle) return;
+            function apply() {
+                var on = toggle.checked;
+                if (panel) panel.hidden = !on;
+                if (body) body.classList.toggle('has-qr', on);
+            }
+            toggle.checked = (p.get('qr') !== '0');
+            toggle.addEventListener('change', apply);
+            apply();
         })();
 
         function renderGame(g) {
