@@ -861,7 +861,7 @@ html.dark-mode .lelele-settings-card { background: rgba(30,41,59,0.92); }
         .type-btn[data-type="local"].active { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30); }
         .type-btn[data-type="external"].active { background: linear-gradient(135deg, #0891b2, #06b6d4); color: #fff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.28); }
         .type-btn.touch-toggle.active { background: linear-gradient(135deg, #0071e3, #2997ff); color: #fff; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.30); }
-        .type-btn:hover:not(.active) { color: var(--text-main); background: rgba(255, 255, 255, 0.5); }
+        .type-btn:hover:not(.active) { color: var(--text-main); background: var(--card-bg); }
 
         /* 搜索与收藏 */
         .controls-inline {
