@@ -207,5 +207,9 @@ window.LELELE_I18N_ZH = {
   "gk.plays": "访问次数",
   "gk.error": "加载失败，请确保后端接口已部署并允许跨域",
   "gk.linkFav": "查看收藏榜",
-  "gk.templates": "协议模板中心"
+  "gk.templates": "协议模板中心",
+
+  // ap 认证申请页
+  "ap.title": "了了了游 · 开发者官方认证申请",
+  "ap.allDocs": "所有页面文档"
 };

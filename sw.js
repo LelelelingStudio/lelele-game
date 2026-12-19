@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.65 —— i18n Phase B 批次 E：apply-certification.html（返回首页/申请标题/规则与协议页脚/版权/全部文档）短标签迁入字典；含链接的申请说明段按 q6 保留双语内联。
  * ★ v2.64 —— i18n Phase B 批次 D：gamecheck.html 游玩榜（标题/时间范围/数量/热门/冷门/表头/收藏榜入口/页脚协议与模板）短标签迁入字典；下拉选项双语与 JS 动态计数/报错文案保留内联。
  * ★ v2.63 —— i18n Phase B 批次 C：authorlevel.html（晋升要求/权益/申请等级/等级链接与规则页脚）、author.html（返回/品牌/头像失败/未注册提示/贡献榜/TA 的游戏/未找到）短标签迁入字典；作者页 JS 动态计数与收藏数文案保留内联。
  * ★ v2.62 —— i18n Phase B 批次 B：mycollection.html（我的收藏/新建分组/最近打开/清除/成就徽章）、lgstore.html（离线游戏/导入/备份/恢复/关闭）短标签迁入字典；两页本地说明段落与 JS 动态文案保留内联。checkurl 倒计时按钮被 JS 直接读取内联节点，按规则保留原体系未迁。
@@ -428,7 +429,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.64';
+const CACHE_NAME = 'lelele-pwa-v2.65';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

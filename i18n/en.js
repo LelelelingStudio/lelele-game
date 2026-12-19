@@ -209,5 +209,9 @@ window.LELELE_I18N_EN = {
   "gk.plays": "Plays",
   "gk.error": "Load failed. Please check the analytics backend and CORS.",
   "gk.linkFav": "Favorites Leaderboard",
-  "gk.templates": "Legal Templates"
+  "gk.templates": "Legal Templates",
+
+  // ap certification application
+  "ap.title": "Lelelegame · Official Developer Certification Application",
+  "ap.allDocs": "All Documentation"
 };
