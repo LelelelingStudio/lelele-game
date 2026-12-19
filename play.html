@@ -625,6 +625,40 @@
       else if (window.umami && typeof window.umami.track === 'function') window.umami.track('star-' + rating + '-game-' + gameId);
     } catch (e) {}
   }
+
+  // M15 宿主侧错误降级：捕获宿主自身 JS 错误、未处理 Promise 拒绝、游戏框架件加载失败，
+  // 经现有匿名分析打点（不带跨域路径/源码细节，不落后端）。
+  // 边界：跨域 iframe 内部报错被浏览器天然脱敏为 "Script error"，拿不到细节属正常安全边界，不做绕过。
+  (function installHostErrorCapture() {
+    var sent = 0, MAX_SENT = 5;
+    var seen = {};
+    function report(kind, detail) {
+      if (sent >= MAX_SENT) return;
+      try {
+        var msg = String(detail == null ? '' : detail).replace(/\s+/g, ' ').slice(0, 60);
+        var key = kind + '|' + msg;
+        if (seen[key]) return;
+        seen[key] = 1;
+        var label = 'play_err_' + kind + '_game-' + (gameId || '?');
+        var data = { kind: kind, msg: msg };
+        if (typeof window.edgemetry === 'function') window.edgemetry(label, data);
+        else if (window.umami && typeof window.umami.track === 'function') window.umami.track(label, data);
+        sent++;
+      } catch (e) {}
+    }
+    // 捕获阶段：能同时拿到宿主脚本错误与 iframe 标签自身的加载/资源错误
+    window.addEventListener('error', function (e) {
+      var t = e && e.target;
+      if (t && t !== window && t.tagName === 'IFRAME') { report('frame-load', 'iframe-tag-error'); return; }
+      report('host-js', (e && e.message) || (e && e.type) || 'error');
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      var r = e && e.reason;
+      report('host-promise', (r && (r.message || String(r))) || 'rejection');
+    });
+    var frame = $('gameFrame');
+    if (frame) frame.addEventListener('error', function () { report('frame-load', 'frame-onerror'); });
+  })();
   // 轻量相似度（Jaccard tags + 同分类 + 同作者），从主目录里挑一款；category 可限定分类
   var _catalogCache = null;
   function pickSimilar(category) {
