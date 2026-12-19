@@ -56,5 +56,14 @@ window.LELELE_I18N_EN = {
   "stats.rankPoints": "Rank points",
   "stats.rankFormula": "Favorites ×5 + plays",
   "stats.trend": "Daily trend",
-  "stats.howTo": "Use it in your own project"
+  "stats.howTo": "Use it in your own project",
+
+  // about page
+  "about.tagline": "Discover the charm of indie games",
+  "about.aboutTitle": "About lelele Game",
+  "about.videoTitle": "Promo Video",
+  "about.devTitle": "To Indie Developers",
+  "about.applyBtn": "Apply for Certification",
+  "about.studioTitle": "About leleleling Studio",
+  "about.changelogTitle": "Changelog"
 };
