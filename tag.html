@@ -25,6 +25,10 @@
     <script src="/loader.js" defer></script>
     <script src="/lsfp-adapter.js" defer></script>
     <script src="/theme-init.js"></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
 
     <link rel="stylesheet" href="/common.css">
     <link rel="stylesheet" href="/loader.css">
@@ -62,7 +66,7 @@
 </head>
 <body>
     <div class="tag-wrap">
-        <a class="tag-back" href="/index.html">← <span class="zh-inline">返回游戏库</span><span class="en-inline">Back to games</span></a>
+        <a class="tag-back" href="/index.html">← <span data-i18n="tag.back">返回游戏库</span></a>
 
         <div id="tagHero" class="tag-hero" hidden>
             <div class="tag-emoji" id="tagEmoji">🏷️</div>
@@ -75,10 +79,10 @@
 
         <div id="tagEmpty" class="tag-empty" hidden>
             <div class="tag-empty-icon">🔍</div>
-            <h2><span class="zh-inline">这里还没有游戏</span><span class="en-inline">No games here yet</span></h2>
-            <p><span class="zh-inline">这个标签暂时没有收录游戏，换个标签试试？</span><span class="en-inline">No games under this tag yet. Try another one?</span></p>
+            <h2><span data-i18n="tag.emptyTitle">这里还没有游戏</span></h2>
+            <p><span data-i18n="tag.emptyDesc">这个标签暂时没有收录游戏，换个标签试试？</span></p>
             <div class="tag-chips" id="tagSuggest"></div>
-            <a class="tag-home-btn" href="/index.html">🏠 <span class="zh-inline">返回首页</span><span class="en-inline">Back home</span></a>
+            <a class="tag-home-btn" href="/index.html">🏠 <span data-i18n="nav.home">返回首页</span></a>
         </div>
     </div>
 

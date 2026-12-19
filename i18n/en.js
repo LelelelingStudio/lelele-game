@@ -162,5 +162,15 @@ window.LELELE_I18N_EN = {
   "about.devTitle": "To Indie Developers",
   "about.applyBtn": "Apply for Certification",
   "about.studioTitle": "About leleleling Studio",
-  "about.changelogTitle": "Changelog"
+  "about.changelogTitle": "Changelog",
+
+  // tag tag explorer
+  "tag.back": "Back to games",
+  "tag.emptyTitle": "No games here yet",
+  "tag.emptyDesc": "No games under this tag yet. Try another one?",
+
+  // submit redirect stub
+  "submit.redirecting": "Opening the submission editor…",
+  "submit.redirectHint": "If you are not redirected automatically, use the button below.",
+  "submit.openEditor": "✏️ Open the submission editor"
 };

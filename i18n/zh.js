@@ -160,5 +160,15 @@ window.LELELE_I18N_ZH = {
   "about.devTitle": "致独立开发者",
   "about.applyBtn": "申请官方认证",
   "about.studioTitle": "关于「了了了岭工作室」",
-  "about.changelogTitle": "更新日志"
+  "about.changelogTitle": "更新日志",
+
+  // tag 标签专题页
+  "tag.back": "返回游戏库",
+  "tag.emptyTitle": "这里还没有游戏",
+  "tag.emptyDesc": "这个标签暂时没有收录游戏，换个标签试试？",
+
+  // submit 投稿跳转桩页
+  "submit.redirecting": "正在前往投稿编辑器…",
+  "submit.redirectHint": "如果页面没有自动跳转，请点击下面的按钮。",
+  "submit.openEditor": "✏️ 打开投稿编辑器"
 };
