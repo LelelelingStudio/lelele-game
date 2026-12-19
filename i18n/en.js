@@ -1,0 +1,29 @@
+/* ==========================================================================
+ * lelele-game i18n English pack (global)
+ * Keys grouped by namespace prefix: brand. / common. / nav. / footer. / ui.
+ * Long legal/rules text stays out of the dictionary (q6); game titles/descriptions
+ * remain bilingual fields in the data JSON (q10).
+ * Phase A seeds only shared framework strings; page-private words are added
+ * page by page during migration.
+ * ========================================================================== */
+window.LELELE_I18N_EN = {
+  // brand
+  "brand.name": "lelele Game",
+
+  // common
+  "common.close": "Close",
+  "common.favorites": "Favorites",
+  "common.play": "Play",
+  "common.retry": "Retry",
+  "common.loading": "Loading…",
+  "common.networkError": "Load failed. Please check your network and retry.",
+
+  // nav
+  "nav.home": "Back home",
+  "nav.search": "Search",
+  "nav.submit": "Submit a game",
+  "nav.dashboard": "Dashboard",
+
+  // footer
+  "footer.copyright": "© 2026 Leleleling Studio · lelele Game"
+};
