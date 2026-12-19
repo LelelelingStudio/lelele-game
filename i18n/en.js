@@ -32,5 +32,17 @@ window.LELELE_I18N_EN = {
   "share.challenge": "Challenge too",
   "share.qrCaption": "Scan to open on your phone",
   "share.boardTitle": "Global top 10",
-  "share.invalidTitle": "Incomplete share link"
+  "share.invalidTitle": "Incomplete share link",
+
+  // fav favorites leaderboard
+  "fav.title": "Favorites Leaderboard",
+  "fav.timeRange": "Time period",
+  "fav.limit": "Results",
+  "fav.top": "Most Favorited",
+  "fav.bottom": "Under the Radar",
+  "fav.rank": "Rank",
+  "fav.name": "Game",
+  "fav.count": "Net Favorites",
+  "fav.share": "Share",
+  "fav.linkPlays": "Plays Leaderboard"
 };
