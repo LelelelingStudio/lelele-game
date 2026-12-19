@@ -1267,6 +1267,7 @@
             // S17：题材标签可点击跳到标签聚合页（当前语言取值，去重）
             const genreList = Array.isArray(game.tags && (en ? game.tags.en : game.tags.zh)) ? (en ? game.tags.en : game.tags.zh) : [];
             Array.from(new Set(genreList.filter(Boolean))).forEach(tg => {
+                if (gameCat && tg === gameCat) return; // 与分类重复的标签不再重复出 chip
                 tagsHtml += `<a class="tag" href="tag.html?tag=${encodeURIComponent(tg)}">${escapeHtml(tg)}</a>`;
             });
             if (gameAge) tagsHtml += `<span class="tag age">${escapeHtml(gameAge)}</span>`;
