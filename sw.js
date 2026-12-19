@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.53 —— M16b 补：类型导航按钮 hover 的浅白叠加迁到 --card-bg，避免暗色下 hover 闪白；排行榜奖牌渐变卡保留原有获奖台设计。
  * ★ v2.52 —— M16b 补：排行榜弹窗行 .rank-modal-row 的浅灰背景/边框迁到 --card-bg/--card-border，暗色自动翻转；前三名奖牌渐变卡与 rank-empty 保留既有设计。
  * ★ v2.51 —— QA 复盘 #66 虚拟控件：① 拖拽排序 drop 索引修正（from<to 时目标下标前移一位，避免 off-by-one）；② 跑酷/冒险类预设不再重复方向键（方向键已由方向面板/摇杆承载，辅助键只留 Space）；③ 按键显隐补全局 lelele_vc_keys 回退，与布局/大小一致；④ 按压/松开同步 aria-pressed；⑤ 布局切换按钮补中英双语。
  * ★ v2.50 —— M16b 补充：btn-fav-list 基底、分类按钮 hover、随机范围下拉三处无暗色覆盖的半透明白表面背景/边框迁到 --card-bg/--card-border，避免暗色下hover 闪白。
@@ -416,7 +417,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.52';
+const CACHE_NAME = 'lelele-pwa-v2.53';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
