@@ -37,6 +37,10 @@
     <!-- 统计代码 -->
     <script src="/boot.js"></script>
     <script src="/loader.js" defer></script>
+    <script src="/i18n/manifest.js" defer></script>
+    <script src="/i18n/zh.js" defer></script>
+    <script src="/i18n/en.js" defer></script>
+    <script src="/i18n/core.js" defer></script>
     
     <style>
         /* ===== 多语言控制 ===== */
@@ -460,7 +464,7 @@
     <!-- 顶部导航 -->
     <div class="top-bar">
         <a href="/index.html" class="back-btn" id="backBtn">
-            ← <span class="zh-inline">返回首页</span><span class="en-inline">Back to Home</span>
+            ← <span data-i18n="nav.home">返回首页</span>
         </a>
         
         <!-- 顶部 Logo + 兜底 -->
@@ -487,8 +491,7 @@
                 <span class="hero-emoji" style="display:none;">🎮</span>
             </div>
             <h1>
-                <span class="zh-inline">发现独立游戏的魅力</span>
-                <span class="en-inline">Discover the charm of indie games</span>
+                <span data-i18n="about.tagline">发现独立游戏的魅力</span>
             </h1>
             <p>
                 <span class="zh-inline">一个由热爱驱动的游戏聚合导航站。我们致力于为玩家寻找好玩的游戏，也为独立创作者提供一个被看见的舞台。</span>
@@ -499,8 +502,7 @@
         <!-- 关于了了了游 -->
         <div class="section">
             <div class="section-title">
-                <span class="zh-inline">🌟 关于「了了了游」</span>
-                <span class="en-inline">🌟 About lelele Game</span>
+                🌟 <span data-i18n="about.aboutTitle">关于「了了了游」</span>
             </div>
             <div class="zh-text">
                 <p>「了了了游」是由了了了岭工作室倾力打造的独立游戏聚合与分发平台。作为一个充满热情的初创项目，我们目睹了太多优秀的独立游戏因为缺乏宣发资源、不懂营销而被迫沉寂。为了打破这种信息壁垒，我们搭建了这个纯净、高效的导航站，旨在让那些藏在角落的创意宝藏重新焕发光彩。</p>
@@ -529,8 +531,7 @@
         <!-- 视频介绍：YouTube 优先，8 秒无 load 响应自动切国内可直连的 mp4（https） -->
         <div class="section" id="introVideo">
             <div class="section-title">
-                <span class="zh-inline">🎬 宣传视频</span>
-                <span class="en-inline">🎬 Promo Video</span>
+                🎬 <span data-i18n="about.videoTitle">宣传视频</span>
             </div>
             <div class="video-wrap">
                 <iframe id="youtubeFrame" hidden
@@ -555,8 +556,7 @@
         <!-- 给开发者的承诺 -->
         <div class="section">
             <div class="section-title">
-                <span class="zh-inline">🤝 致独立开发者</span>
-                <span class="en-inline">🤝 To Indie Developers</span>
+                🤝 <span data-i18n="about.devTitle">致独立开发者</span>
             </div>
             <div class="zh-text">
                 <p>我们深知，独立开发是一条孤独且艰难的路。每一个像素、每一行代码都凝聚着创作者的心血。因此，在「了了了游」，我们将开发者的权益永远放在首位，并郑重向您承诺：</p>
@@ -581,7 +581,7 @@
             </div>
             <div class="dev-cta" style="margin-top:16px;">
                 <a class="btn btn-primary" href="apply-certification.html" style="display:inline-block;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:700;">
-                    <span class="zh-inline">🏅 申请官方认证</span><span class="en-inline">🏅 Apply for Certification</span>
+                    🏅 <span data-i18n="about.applyBtn">申请官方认证</span>
                 </a>
             </div>
         </div>
@@ -589,8 +589,7 @@
         <!-- 关于工作室 -->
         <div class="section">
             <div class="section-title">
-                <span class="zh-inline">🏢 关于「了了了岭工作室」</span>
-                <span class="en-inline">🏢 About leleleling Studio</span>
+                🏢 <span data-i18n="about.studioTitle">关于「了了了岭工作室」</span>
             </div>
             <div class="zh-text">
                 <p>「了了了岭工作室」成立于 <strong>2026 年 1 月 26 日</strong>，由一位 14 岁的独立开发者创办。我们坚持“极简即最强”的核心理念——用最少的资源，做最实用的工具。在技术路线上，我们所有的项目都基于纯原生 Web 技术（HTML/CSS/JavaScript），不依赖任何第三方框架或库。</p>
@@ -627,8 +626,7 @@
         <!-- 更新日志 (Changelog) -->
         <div class="section" id="changelog">
             <div class="section-title">
-                <span class="zh-inline">📝 更新日志</span>
-                <span class="en-inline">📝 Changelog</span>
+                📝 <span data-i18n="about.changelogTitle">更新日志</span>
             </div>
             <div class="changelog-box">
                 <div class="changelog-sidebar" id="changelogList" data-loader data-loader-compact="1">

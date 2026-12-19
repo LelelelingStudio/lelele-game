@@ -54,5 +54,14 @@ window.LELELE_I18N_ZH = {
   "stats.rankPoints": "排行点",
   "stats.rankFormula": "收藏 ×5 + 游玩",
   "stats.trend": "每日趋势",
-  "stats.howTo": "如何在自己的项目里接入"
+  "stats.howTo": "如何在自己的项目里接入",
+
+  // about 关于我们页
+  "about.tagline": "发现独立游戏的魅力",
+  "about.aboutTitle": "关于「了了了游」",
+  "about.videoTitle": "宣传视频",
+  "about.devTitle": "致独立开发者",
+  "about.applyBtn": "申请官方认证",
+  "about.studioTitle": "关于「了了了岭工作室」",
+  "about.changelogTitle": "更新日志"
 };
