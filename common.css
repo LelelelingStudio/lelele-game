@@ -860,6 +860,7 @@ html.dark-mode .lelele-settings-card { background: rgba(30,41,59,0.92); }
         .type-btn[data-type="all"].active { background: linear-gradient(135deg, #334155, #475569); color: #fff; box-shadow: 0 4px 12px rgba(51, 65, 85, 0.28); }
         .type-btn[data-type="local"].active { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30); }
         .type-btn[data-type="external"].active { background: linear-gradient(135deg, #0891b2, #06b6d4); color: #fff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.28); }
+        .type-btn.touch-toggle.active { background: linear-gradient(135deg, #0071e3, #2997ff); color: #fff; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.30); }
         .type-btn:hover:not(.active) { color: #1e293b; background: rgba(255, 255, 255, 0.5); }
 
         /* 搜索与收藏 */
@@ -1727,6 +1728,16 @@ html.dark-mode .lelele-clean-text span { color: #94a3b8; opacity: 1; }
 .trial-badge.update-beta {
   background: rgba(56, 152, 255, .94);
   color: #fff;
+}
+/* 触屏可玩角标：蓝色系，与公测/更新测试区分 */
+.trial-badge.touch-badge {
+  background: rgba(0, 113, 227, .92);
+  color: #fff;
+}
+html.dark-mode .trial-badge.touch-badge,
+[data-theme="dark"] .trial-badge.touch-badge {
+  background: rgba(41, 151, 255, .92);
+  color: #06192e;
 }
 .trial-banner {
   display: flex;
