@@ -1158,7 +1158,6 @@
     "author": "4",
     "url": "https://arcane-survivors.pages.leleleling.site/",
     "cover": "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
-    "coverFallback": true,
     "version": "v1.1.0",
     "tags": {
       "zh": [
@@ -1187,7 +1186,6 @@
     "author": "3",
     "url": "https://mall-monopoly-3d.pages.leleleling.site/",
     "cover": "https://gamepic.surge.sh/mall-monopoly-3d-shot.lsfp",
-    "coverFallback": true,
     "version": "v1.0.0",
     "tags": {
       "zh": [
@@ -1216,7 +1214,6 @@
     "author": "5",
     "url": "https://avalanche-escape.pages.leleleling.site/",
     "cover": "https://gamepic.surge.sh/avalanche-escape-cover.lsfp",
-    "coverFallback": true,
     "version": "v1.0.0",
     "tags": {
       "zh": [

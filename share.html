@@ -31,7 +31,6 @@
     </script>
     <script src="/boot.js"></script>
     <script src="/theme-init.js"></script>
-    <script src="/lsfp-adapter.js" defer></script>
     <script src="/qr.js"></script>
     <script src="/i18n/manifest.js" defer></script>
     <script src="/i18n/zh.js" defer></script>
@@ -49,14 +48,13 @@
             aspect-ratio: auto;
             display: flex; flex-direction: column; justify-content: space-between;
             gap: 14px;
+            min-height: clamp(320px, 64vw, 420px);
+            box-sizing: border-box;
             padding: clamp(16px, 4.5vw, 34px); box-shadow: 0 22px 50px rgba(15, 23, 42, .28); isolation: isolate;
         }
-        /* 封面/截图作为背景图：cover 铺满居中，暗色遮罩保证文字可读；图未就绪时透出下方渐变 */
-        .sh-hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center 35%; }
         .sh-hero::before {
             content: ""; position: absolute; inset: 0; z-index: -1;
             background:
-                linear-gradient(160deg, rgba(10,15,30,.55), rgba(10,15,30,.78) 55%, rgba(10,15,30,.85)),
                 radial-gradient(60% 70% at 92% 10%, rgba(255,255,255,.18), transparent 60%),
                 radial-gradient(50% 60% at 6% 92%, rgba(255,255,255,.12), transparent 60%);
         }
@@ -82,7 +80,7 @@
         .sh-chip--beta { background: rgba(245,158,11,.34); }
         .sh-score-block { margin-top: auto; padding-top: 6px; }
         .sh-kicker { font-size: clamp(11px, 2.6vw, 13px); opacity: .82; margin-bottom: 2px; }
-        .sh-score { font-size: clamp(40px, 13vw, 96px); font-weight: 900; line-height: 1; letter-spacing: -.02em; text-shadow: 0 3px 10px rgba(0,0,0,.55), 0 6px 24px rgba(0,0,0,.4); font-variant-numeric: tabular-nums; }
+        .sh-score { font-size: clamp(40px, 13vw, 96px); font-weight: 900; line-height: 1; letter-spacing: -.02em; text-shadow: 0 6px 24px rgba(0,0,0,.18); font-variant-numeric: tabular-nums; }
         .sh-player { font-size: clamp(13px, 3vw, 16px); font-weight: 700; opacity: .94; margin-top: 6px; }
         .sh-hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; flex-wrap: nowrap; }
         @media (min-width: 720px) { .sh-hero { aspect-ratio: 1200 / 630; } }
@@ -140,7 +138,6 @@
 
         <div id="shBody" hidden>
             <div class="sh-hero" id="shHero">
-                <div class="sh-hero__bg" id="shHeroBg"></div>
                 <div class="sh-hero-top">
                     <div class="sh-icon" id="shIcon"><span class="sh-icon-emoji">🎮</span></div>
                     <div class="sh-names">
@@ -218,23 +215,6 @@
         var th = THEMES[Number(id) % THEMES.length];
         $('shHero').style.background = 'linear-gradient(135deg,' + th[0] + ',' + th[1] + ')';
 
-        // 封面/截图背景：LSFP 走适配层解码，失败回退静态旧图，再不行保留渐变兜底
-        function setHeroBg(url, fallback) {
-            var bg = $('shHeroBg');
-            if (!bg || !url) return;
-            var hint = fallback || '';
-            if (typeof window.LeleleLsfp !== 'undefined' && window.LeleleLsfp.resolve) {
-                window.LeleleLsfp.resolve(url, hint).then(function (finalUrl) {
-                    var u = String(finalUrl || '');
-                    if (/^(blob:|data:)/i.test(u) || /^https?:\/\//i.test(u)) {
-                        bg.style.backgroundImage = 'url(' + JSON.stringify(u) + ')';
-                    }
-                }).catch(function () {});
-            } else if (/^https?:\/\//i.test(url)) {
-                bg.style.backgroundImage = 'url(' + JSON.stringify(url) + ')';
-            }
-        }
-
         if (hasScore) {
             setText('shScore', Math.floor(score).toLocaleString());
             setText('shPlayer', player);
@@ -295,21 +275,6 @@
         function renderGame(g) {
             var name = isEn() ? (g.name_en || g.name_zh) : (g.name_zh || g.name_en);
             setText('shGameName', name || gameNameParam || (isEn() ? 'A game on LeleleGame' : '了了了游的一款游戏'));
-
-            // 背景图优先级：banner / cover / 首张截图；主表无封面时再拉详情 JSON 补截图
-            var bgSrc = g.banner || g.cover || (Array.isArray(g.screenshots) && g.screenshots[0]) || '';
-            if (bgSrc) {
-                setHeroBg(bgSrc, window.LeleleLsfp && window.LeleleLsfp.fallbackOf ? window.LeleleLsfp.fallbackOf(bgSrc) : '');
-            } else {
-                fetch('/game/data/' + encodeURIComponent(id) + '.json', { cache: 'force-cache' })
-                    .then(function (r) { return r.ok ? r.json() : null; })
-                    .then(function (d) {
-                        if (!d) return;
-                        var dSrc = d.banner || d.cover || (Array.isArray(d.screenshots) && d.screenshots[0]) || '';
-                        if (dSrc) setHeroBg(dSrc, window.LeleleLsfp && window.LeleleLsfp.fallbackOf ? window.LeleleLsfp.fallbackOf(dSrc) : '');
-                    })
-                    .catch(function () {});
-            }
 
             var beta = false;
             if (g && g.trial && g.trial.status === 'trial') {
