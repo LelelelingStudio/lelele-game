@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.69 —— 分享卡 share.html 补接 lsfp-adapter：原来该页未引适配层，封面/截图从不解码，大图只透出渐变加 emoji 小框（图被图标框挡住的观感）。现把封面/截图作为 hero 背景（暗色遮罩保文字可读），LSFP 解码失败回退静态旧图；id 51/52/53 补 coverFallback 兜底。改了 share.html / main_game_data.json / sw.js。
  * ★ v2.68 —— M19/M20：删除空作者 id=12（LelelelingStudio2），9 个第三方原作作者（Unept/Gabriele Cirulli/wwwtyro/Paper Minecraft 社区/Ellison Leão/zouariste/Team Snowman/牛さん/BMQB, Inc）登记为作者表 id 15–23 并同步主表与详情 JSON；清理 8 张零引用旧 PNG/截图入废纸篓。
  * ★ v2.67 —— i18n Phase B 批次 G：devs.html 开发者入驻（标题/三步标题/步骤按钮/区块标题/认证入口/页脚导航）短标签迁入字典；带 strong/code 的说明段落与注意点列表按 q6 保留双语内联。
  * ★ v2.66 —— i18n Phase B 批次 F：profile.html 个人中心（返回/加载态/游玩数据/统计标签/后台入口/退出/最近打开/清除/收藏空态/重置密码表单）短标签迁入字典；开发者徽章、JS 动态提示与占位符保留内联。
@@ -432,7 +433,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.68';
+const CACHE_NAME = 'lelele-pwa-v2.69';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
