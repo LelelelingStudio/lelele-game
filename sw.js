@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.71 —— 回退 v2.69/v2.70 的背景图方案：分享卡恢复原纯渐变设计（不铺游戏截图、移除 lsfp-adapter 引入与封面背景逻辑、撤销 51/52/53 的 coverFallback）。真正修复底部分数被裁：hero 补 min-height 下限（clamp 320px/64vw/420px）+ box-sizing，卡片矮也能完整放下分数/玩家名/品牌条。改了 share.html / main_game_data.json / sw.js。
  * ★ v2.70 —— 分享卡遮罩加深：v2.69 背景图上的大分数（1,064）压在游戏亮画面上被吃掉下半截，顶部→底部渐变压到 .55/.78/.85，保证分数与玩家名在浅背景上仍清晰；文字阴影同步加强。改了 share.html / sw.js。
  * ★ v2.69 —— 分享卡 share.html 补接 lsfp-adapter：原来该页未引适配层，封面/截图从不解码，大图只透出渐变加 emoji 小框（图被图标框挡住的观感）。现把封面/截图作为 hero 背景（暗色遮罩保文字可读），LSFP 解码失败回退静态旧图；id 51/52/53 补 coverFallback 兜底。改了 share.html / main_game_data.json / sw.js。
  * ★ v2.68 —— M19/M20：删除空作者 id=12（LelelelingStudio2），9 个第三方原作作者（Unept/Gabriele Cirulli/wwwtyro/Paper Minecraft 社区/Ellison Leão/zouariste/Team Snowman/牛さん/BMQB, Inc）登记为作者表 id 15–23 并同步主表与详情 JSON；清理 8 张零引用旧 PNG/截图入废纸篓。
@@ -434,7 +435,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.70';
+const CACHE_NAME = 'lelele-pwa-v2.71';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
