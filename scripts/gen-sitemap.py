@@ -36,6 +36,9 @@ STATIC_PAGES = [
     ('/developer_docs.html', '开发者文档', 'Developer docs', '0.7', 'monthly'),
     ('/sdk-docs.html', '开发者 SDK 文档', 'Developer SDK docs', '0.7', 'monthly'),
     ('/tag.html', '标签专题', 'Tag explorer', '0.6', 'weekly'),
+    ('/collections/casual.html', '摸鱼解压休闲合集', 'Casual collection', '0.6', 'weekly'),
+    ('/collections/puzzle.html', '益智动脑合集', 'Puzzle collection', '0.6', 'weekly'),
+    ('/collections/action.html', '动作冒险生存合集', 'Action collection', '0.6', 'weekly'),
     ('/about.html', '关于我们', 'About', '0.7', 'monthly'),
     ('/game_rules.html', '游戏守则（当前版）', 'Game Rules (current)', '0.7', 'monthly'),
     ('/game_rules4-0-0.html', '游戏守则 4.0.0 留存', 'Game Rules 4.0.0 (archive)', '0.4', 'yearly'),
@@ -175,6 +178,9 @@ def main():
                                abs_url(f'/game.html?id={gid}')))
         rows_detail.append(row(f'Game {gid}: {g["name_en"]}',
                                abs_url(f'/game.html?id={gid}&lang=en')))
+        # 静态快照页（中英），供爬虫抓取可读文本
+        entries.append((abs_url(f'/zh/g/{gid}.html'), '0.6', 'weekly'))
+        entries.append((abs_url(f'/en/g/{gid}.html'), '0.6', 'weekly'))
 
     for a in sorted(authors, key=lambda x: x['id']):
         aid = a['id']
@@ -185,6 +191,14 @@ def main():
                                abs_url(f'/author.html?id={aid}&lang=en')))
 
     seen = {e[0] for e in entries}
+    # 合集英文页为独立静态文件（-en.html），不走 ?lang=en
+    for slug, zh, en in [("casual", "摸鱼解压休闲合集", "Casual collection"),
+                          ("puzzle", "益智动脑合集", "Puzzle collection"),
+                          ("action", "动作冒险生存合集", "Action collection")]:
+        loc = abs_url(f"/collections/{slug}-en.html")
+        if loc not in seen:
+            entries.append((loc, '0.6', 'weekly'))
+            rows_lang.append(row(f'{en} (English)', loc))
     for path in LANG_EN_PAGES:
         loc = abs_url(path + ('&' if '?' in path else '?') + 'lang=en')
         if loc in seen:

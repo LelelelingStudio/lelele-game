@@ -87,6 +87,16 @@ h1{margin:0 0 6px;font-size:1.6rem;line-height:1.3;font-weight:800}
 .notice p:last-child{margin:0}
 .src{font-size:.86rem;color:var(--muted)}
 .src b{color:var(--ink);font-weight:600}
+.howto{margin:16px 0 0;padding:14px 16px;background:#f8fafc;border-left:3px solid var(--brand);border-radius:0 12px 12px 0}
+.howto b{font-size:.95rem;color:var(--ink)}
+.howto-list{margin:8px 0 0;padding-left:18px;color:#334155;font-size:.92rem;line-height:1.7}
+.howto-list li{margin-bottom:4px}
+.related{margin-top:18px}
+.related b{font-size:.95rem;color:var(--ink)}
+.rel{margin:10px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rel li{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.relink{font-weight:600;color:var(--ink)}
+.relcat{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
 .crawler{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:.78rem;color:#8a8fa3;line-height:1.6}
 .crawler p{margin:0 0 8px}
 .foot{text-align:center;font-size:.78rem;color:#9aa0b4;margin-top:26px}
@@ -152,7 +162,7 @@ def credit_block(gid, d, author):
     return ("作者信息待补充。", "Author information pending.")
 
 
-def build_page(gid, d, author, lang):
+def build_page(gid, d, author, lang, related=None):
     zh = lang == "zh"
     name = d.get("name_zh" if zh else "name_en") or d.get("name_en") or d.get("name_zh") or f"Game {gid}"
     name_alt = d.get("name_en" if zh else "name_zh") or ""
@@ -180,9 +190,23 @@ def build_page(gid, d, author, lang):
 
     title = f"{name}" + (f" {name_alt}" if name_alt else "") + (" · 了了了游 Lelele Game" if zh else " · Lelele Game")
 
-    paras = "".join(
-        f"<p>{esc(p.strip())}</p>" for p in re.split(r"\n\s*\n", desc) if p.strip()
-    )
+    # 描述分段：玩法简介 vs 操作指南（含操作动词的句子归到操作区）
+    ctrl_re = re.compile(
+        r"点击|点按|按键|方向键|空格|鼠标|右键|左键|按住|拖动|滑动|触屏|WASD|方向|蓄力|释放|移动|跳跃|发射|按下|摇杆|滚轮|平移视角|换道|滑铲"
+        r"|press|tap|hold|click|arrow|space|mouse|right.?click|left.?click|drag|swipe|joystick|scroll|jump|fire|shoot|release|charge|run|slide",
+        re.I)
+    intro_parts, ctrl_parts = [], []
+    for para in re.split(r"\n\s*\n", desc):
+        para = para.strip()
+        if not para:
+            continue
+        for sent in re.split(r"(?<=[。！？\n])", para):
+            sent = sent.strip()
+            if not sent:
+                continue
+            (ctrl_parts if ctrl_re.search(sent) else intro_parts).append(sent)
+    intro_html = "".join(f"<p>{esc(s)}</p>" for s in intro_parts) or f"<p>{esc(desc)}</p>"
+    ctrl_html = "".join(f"<li>{esc(s)}</li>" for s in ctrl_parts)
 
     tags = [f'<span class="tag">{esc(cat)}</span>' if cat else ""]
     if ver:
@@ -236,6 +260,31 @@ client-side and contains no readable text without JavaScript.</p>
 <p>Both URLs describe the same game. This snapshot was generated on {TODAY} from the site's own game data.</p>
 </section>'''
 
+    # 同类推荐：同分类优先，补齐 4 个
+    rel_items = []
+    for rg in (related or []):
+        if rg["id"] == gid:
+            continue
+        rname = rg.get("name_zh" if zh else "name_en") or rg.get("name_en") or rg.get("name_zh") or ""
+        rsnap = f"/zh/g/{rg['id']}.html" if zh else f"/en/g/{rg['id']}.html"
+        rcat = rg.get("category_zh" if zh else "category_en") or ""
+        rel_items.append(
+            f'<li><a class="relink" href="{esc(rsnap)}">{esc(rname)}</a>'
+            f'<span class="relcat">{esc(rcat)}</span></li>')
+        if len(rel_items) >= 4:
+            break
+    rel_html = ""
+    if rel_items:
+        rel_html = (
+            f'<article class="card related"><b>{"同类推荐" if zh else "Similar games"}</b>'
+            f'<ul class="rel">{"".join(rel_items)}</ul></article>')
+
+    ctrl_block = ""
+    if ctrl_html:
+        ctrl_block = (
+            f'<section class="howto"><b>{"操作指南" if zh else "How to play"}</b>'
+            f'<ul class="howto-list">{ctrl_html}</ul></section>')
+
     return f'''<!DOCTYPE html>
 <html lang="{'zh-CN' if zh else 'en'}">
 <head>
@@ -275,9 +324,12 @@ client-side and contains no readable text without JavaScript.</p>
     {f'<p class="sub">{esc(name_alt)}</p>' if name_alt else ''}
     {f'<img class="cover" src="{esc(cover)}" alt="{esc(name)}" loading="lazy">' if cover else ''}
     <div class="meta">{tags}</div>
-    <div class="desc">{paras}</div>
+    <div class="desc">{intro_html}</div>
+    {ctrl_block}
     <a class="play" href="{play_url}">{'开始游戏' if zh else 'Play now'} →</a>
   </article>
+
+  {rel_html}
 
   <article class="card src">
     <b>{'来源与许可' if zh else 'Source &amp; licence'}</b><br>
@@ -300,11 +352,20 @@ def main():
     for dd in out_dirs:
         os.makedirs(dd, exist_ok=True)
 
+    # 同类推荐：按分类归组，供详情页内链
+    by_cat = {}
+    for gid, d, author in games:
+        by_cat.setdefault(d.get("category_zh") or "", []).append(
+            {"id": gid, "name_zh": d.get("name_zh"), "name_en": d.get("name_en"),
+             "category_zh": d.get("category_zh"), "category_en": d.get("category_en")})
+
     written = 0
     for gid, d, author in games:
+        cat = d.get("category_zh") or ""
+        related = by_cat.get(cat, [])
         for lang in ("zh", "en"):
             p = os.path.join(ROOT, lang, "g", f"{gid}.html")
-            content = build_page(gid, d, author, lang)
+            content = build_page(gid, d, author, lang, related=related)
             if check:
                 old = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
                 if old != content:

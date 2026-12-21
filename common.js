@@ -943,7 +943,9 @@ function leleleOnReady(fn) {
         
         const lang = getLang();
         const suffix = lang === 'en' ? '?lang=en' : '';
-        
+        // 合集页英文为独立静态文件（-en.html），其余页面走 ?lang=en
+        const col = (slug) => MAIN_SITE_URL + `/collections/${slug}${lang === 'en' ? '-en' : ''}.html`;
+
         const footer = document.createElement('footer');
         footer.className = 'common-footer';
         footer.innerHTML = `
@@ -953,7 +955,9 @@ function leleleOnReady(fn) {
             <a href="${MAIN_SITE_URL}/privacy.html${suffix}">${lang === 'zh' ? '隐私政策' : 'Privacy'}</a> ｜
             <a href="${MAIN_SITE_URL}/terms.html${suffix}">${lang === 'zh' ? '服务条款' : 'Terms'}</a> ｜
             <a href="${MAIN_SITE_URL}/copyright.html${suffix}">${lang === 'zh' ? '版权投诉' : 'Copyright'}</a> ｜
-            <a href="https://pages.leleleling.site/?ref=lelele-game" target="_blank" rel="noopener">${lang === 'zh' ? '作品想发到网上？试试 LelelePages' : 'Put your page online with LelelePages'}</a>
+            <a href="${col('casual')}">${lang === 'zh' ? '休闲合集' : 'Casual'}</a> ｜
+            <a href="${col('puzzle')}">${lang === 'zh' ? '益智合集' : 'Puzzle'}</a> ｜
+            <a href="${col('action')}">${lang === 'zh' ? '动作合集' : 'Action'}</a> ｜            <a href="https://pages.leleleling.site/?ref=lelele-game" target="_blank" rel="noopener">${lang === 'zh' ? '作品想发到网上？试试 LelelePages' : 'Put your page online with LelelePages'}</a>
         `;
         
         const oldFooter = document.querySelector('footer:not(.common-footer)');
