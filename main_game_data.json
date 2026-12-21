@@ -1,1234 +1,1232 @@
 [
-  {
-    "id": 1,
-    "name_zh": "爱种地的农民",
-    "name_en": "Happy Farmer",
-    "icon": "🌾",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "1",
-    "url": "https://happyfarmer.game.leleleling.site",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    },
-    "cover": "https://happyfarmer.game.leleleling.site/happyfarmer.lsfp",
-    "coverFallback": true,
-    "upd": "2026-11-22"
+ {
+  "id": 1,
+  "name_zh": "爱种地的农民",
+  "name_en": "Happy Farmer",
+  "icon": "🌾",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "1",
+  "url": "https://happyfarmer.game.leleleling.site",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
   },
-  {
-    "id": 2,
-    "name_zh": "爱种地的农民快速版",
-    "name_en": "Happy Farmer (Fast)",
-    "icon": "🚜",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "1",
-    "url": "/game/old_happyfarmer/index.html",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    },
-    "cover": "https://happyfarmer.game.leleleling.site/happyfarmer.lsfp",
-    "coverFallback": true
+  "cover": "https://happyfarmer.game.leleleling.site/happyfarmer.lsfp",
+  "coverFallback": true,
+  "upd": "2026-11-22"
+ },
+ {
+  "id": 2,
+  "name_zh": "爱种地的农民快速版",
+  "name_en": "Happy Farmer (Fast)",
+  "icon": "🚜",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "1",
+  "url": "/game/old_happyfarmer/index.html",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
   },
-  {
-    "id": 3,
-    "name_zh": "3D射击",
-    "name_en": "3D Shooter",
-    "icon": "🔫",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "local",
-    "author": "1",
-    "url": "/game/3Dshooting/index.html",
-    "tags": {
-      "zh": [
-        "射击",
-        "本站游戏",
-        "12+"
-      ],
-      "en": [
-        "Shooter",
-        "Local",
-        "12+"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/3dshooter1.lsfp",
-    "coverFallback": true
+  "cover": "https://happyfarmer.game.leleleling.site/happyfarmer.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 3,
+  "name_zh": "3D射击",
+  "name_en": "3D Shooter",
+  "icon": "🔫",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "local",
+  "author": "1",
+  "url": "/game/3Dshooting/index.html",
+  "tags": {
+   "zh": [
+    "射击",
+    "本站游戏",
+    "12+"
+   ],
+   "en": [
+    "Shooter",
+    "Local",
+    "12+"
+   ]
   },
-  {
-    "id": 4,
-    "name_zh": "高级扫雷游戏",
-    "name_en": "bomb-deleting game",
-    "icon": "💣",
-    "category_zh": "益智",
-    "category_en": "Puzzle",
-    "type": "local",
-    "author": "1",
-    "url": "/game/deleting_bombs/index.html",
-    "tags": {
-      "zh": [
-        "益智",
-        "本站游戏"
-      ],
-      "en": [
-        "Puzzle",
-        "Local"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/minesweeper1.lsfp",
-    "coverFallback": true
+  "cover": "https://gamepic.surge.sh/3dshooter1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 4,
+  "name_zh": "高级扫雷游戏",
+  "name_en": "bomb-deleting game",
+  "icon": "💣",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "local",
+  "author": "1",
+  "url": "/game/deleting_bombs/index.html",
+  "tags": {
+   "zh": [
+    "益智",
+    "本站游戏"
+   ],
+   "en": [
+    "Puzzle",
+    "Local"
+   ]
   },
-  {
-    "id": 5,
-    "name_zh": "爱玉米的农民",
-    "name_en": "Happy Corn Farmer",
-    "icon": "🌽",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "1",
-    "url": "/game/happycorn/index.html",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/happycornfarmer1.lsfp",
-    "coverFallback": true
+  "cover": "https://gamepic.surge.sh/minesweeper1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 5,
+  "name_zh": "爱玉米的农民",
+  "name_en": "Happy Corn Farmer",
+  "icon": "🌽",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "1",
+  "url": "/game/happycorn/index.html",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
   },
-  {
-    "id": 6,
-    "name_zh": "等级吃吃吃",
-    "name_en": "Level Eater",
-    "icon": "🎮",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "local",
-    "author": "1",
-    "url": "/game/leveleating/index.html",
-    "tags": {
-      "zh": [
-        "冒险",
-        "本站游戏"
-      ],
-      "en": [
-        "Adventure",
-        "Local"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/leveleateateat1.lsfp",
-    "coverFallback": true
+  "cover": "https://gamepic.surge.sh/happycornfarmer1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 6,
+  "name_zh": "等级吃吃吃",
+  "name_en": "Level Eater",
+  "icon": "🎮",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "local",
+  "author": "1",
+  "url": "/game/leveleating/index.html",
+  "tags": {
+   "zh": [
+    "冒险",
+    "本站游戏"
+   ],
+   "en": [
+    "Adventure",
+    "Local"
+   ]
   },
-  {
-    "id": 7,
-    "name_zh": "点击按钮小游戏",
-    "name_en": "Point The Button",
-    "icon": "🔘",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "2",
-    "url": "/game/others/2026_7_7/point_the_button/index.html",
-    "cover": "https://gamepic.surge.sh/clickbutton1.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    }
-  },
-  {
-    "id": 8,
-    "name_zh": "点击香蕉小游戏",
-    "name_en": "Popping Banana",
-    "icon": "🍌",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "1",
-    "url": "/game/popping_banana/index.html",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/clickbanana1.lsfp",
-    "coverFallback": true
-  },
-  {
-    "id": 9,
-    "name_zh": "太空射击",
-    "name_en": "Space Shooter",
-    "icon": "🚀",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "local",
-    "author": "1",
-    "url": "/game/space_shooting/index.html",
-    "tags": {
-      "zh": [
-        "射击",
-        "本站游戏",
-        "12+"
-      ],
-      "en": [
-        "Shooter",
-        "Local",
-        "12+"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/spaceshooting1.lsfp",
-    "coverFallback": true
-  },
-  {
-    "id": 10,
-    "name_zh": "宇宙进化",
-    "name_en": "Universal Evolution",
-    "icon": "🪐",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "local",
-    "author": "1",
-    "url": "/game/universal_evolution/index.html",
-    "tags": {
-      "zh": [
-        "冒险",
-        "本站游戏"
-      ],
-      "en": [
-        "Adventure",
-        "Local"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/universalevolution1.lsfp",
-    "coverFallback": true
-  },
-  {
-    "id": 11,
-    "name_zh": "吃星球小作战",
-    "name_en": "Eat Planet",
-    "icon": "🌍",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "1",
-    "url": "/game/eat_planet/index.html",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/planeteater1.lsfp",
-    "coverFallback": true
-  },
-  {
-    "id": 12,
-    "name_zh": "levil-evil",
-    "name_en": "levil-evil",
-    "icon": "😈",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "local",
-    "author": "3",
-    "url": "https://levil-evil.lelelegame.surge.sh/",
-    "cover": "https://gamepic.surge.sh/levil-offline-title.lsfp",
-    "version": "v2.1.0",
-    "tags": {
-      "zh": [
-        "冒险",
-        "本站游戏"
-      ],
-      "en": [
-        "Adventure",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-08"
-  },
-  {
-    "id": 14,
-    "name_zh": "钢铁军团",
-    "name_en": "Iron Legion",
-    "icon": "⚔️",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "external",
-    "author": "4",
-    "url": "https://jonathanxu-games.netlify.app/games/army-war-3d.html",
-    "cover": "https://gamepic.surge.sh/ironlegion2.lsfp",
-    "tags": {
-      "zh": [
-        "射击",
-        "外网游戏",
-        "12+"
-      ],
-      "en": [
-        "Shooter",
-        "External",
-        "12+"
-      ]
-    }
-  },
-  {
-    "id": 15,
-    "name_zh": "星种",
-    "name_en": "Starseed",
-    "icon": "🌌",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "local",
-    "author": "1",
-    "url": "https://starseed-3fgwyvi5.manus.game/",
-    "tags": {
-      "zh": [
-        "冒险",
-        "本站游戏"
-      ],
-      "en": [
-        "Adventure",
-        "Local"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/starseed1.lsfp",
-    "coverFallback": true
-  },
-  {
-    "id": 16,
-    "name_zh": "MC点击游戏",
-    "name_en": "MC Clicker Game",
-    "icon": "👋",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "5",
-    "url": "/game/MCpointygame/index.html",
-    "cover": "https://gamepic.surge.sh/screenshot-mcpointygame.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    }
-  },
-  {
-    "id": 17,
-    "name_zh": "Sword Masters",
-    "name_en": "Sword Masters",
-    "icon": "⚔️",
-    "category_zh": "动作",
-    "category_en": "Action",
-    "type": "external",
-    "author": "6",
-    "url": "https://swordmasters.io",
-    "cover": "https://gamepic.surge.sh/swordmasters1.lsfp",
-    "tags": {
-      "zh": [
-        "动作",
-        "外网游戏"
-      ],
-      "en": [
-        "Action",
-        "External"
-      ]
-    }
-  },
-  {
-    "id": 18,
-    "name_zh": "田野成长记",
-    "name_en": "Field Chronicle 3.0",
-    "icon": "🌾",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "external",
-    "author": "7",
-    "url": "https://farmrise-nkwhymwt.manus.game",
-    "cover": "https://gamepic.surge.sh/farmygrowingscreenshotandbanner.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "外网游戏",
-        "6+"
-      ],
-      "en": [
-        "Casual",
-        "External",
-        "6+"
-      ]
-    }
-  },
-  {
-    "id": 19,
-    "name_zh": "江湖行",
-    "name_en": "Jianghu Journey",
-    "icon": "🥷",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "external",
-    "author": "5",
-    "url": "https://archive.lelelegame.surge.sh/",
-    "cover": "https://gamepic.surge.sh/Archivebannerandscreenshot.lsfp",
-    "tags": {
-      "zh": [
-        "冒险",
-        "外网游戏",
-        "12+"
-      ],
-      "en": [
-        "Adventure",
-        "External",
-        "12+"
-      ]
-    }
-  },
-  {
-    "id": 20,
-    "name_zh": "雪原篝火",
-    "name_en": "Snowfield Embers",
-    "icon": "❄️",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "local",
-    "author": "5",
-    "url": "https://snowfield-embers.lelelegame.surge.sh/",
-    "cover": "https://gamepic.surge.sh/menu.lsfp",
-    "tags": {
-      "zh": [
-        "冒险",
-        "本站游戏",
-        "12+"
-      ],
-      "en": [
-        "Adventure",
-        "Local",
-        "12+"
-      ]
-    }
-  },
-  {
-    "id": 21,
-    "name_zh": "小小酒店",
-    "name_en": "Cozy Stay",
-    "icon": "🏨",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "external",
-    "author": "7",
-    "url": "https://cozystay-8pt7va63.manus.game/",
-    "cover": "https://gamepic.surge.sh/minihotel1bannerandscreenshot.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "外网游戏",
-        "6+"
-      ],
-      "en": [
-        "Casual",
-        "External",
-        "6+"
-      ]
-    }
-  },
-  {
-    "id": 22,
-    "name_zh": "一尘不染 · 上门保洁",
-    "name_en": "Spotless · Home Cleaning Service",
-    "icon": "🧹",
-    "category_zh": "模拟经营",
-    "category_en": "Simulation",
-    "type": "external",
-    "author": "3",
-    "url": "https://upclean.pages.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/upclean1.lsfp",
-    "tags": {
-      "zh": [
-        "模拟经营",
-        "外网游戏",
-        "6+"
-      ],
-      "en": [
-        "Simulation",
-        "External",
-        "6+"
-      ]
-    }
-  },
-  {
-    "id": 23,
-    "name_zh": "等级恶魔",
-    "name_en": "Level Devil",
-    "icon": "😈",
-    "category_zh": "动作",
-    "category_en": "Action",
-    "type": "external",
-    "author": "15",
-    "url": "https://playleveldevil.com/play/",
-    "cover": "https://gamepic.surge.sh/leveldevil1.lsfp",
-    "tags": {
-      "zh": [
-        "动作",
-        "外网游戏",
-        "12+"
-      ],
-      "en": [
-        "Action",
-        "External",
-        "12+"
-      ]
-    }
-  },
-  {
-    "id": 24,
-    "name_zh": "科学大冒险",
-    "name_en": "Science Quest",
-    "icon": "🔬",
-    "category_zh": "益智",
-    "category_en": "Puzzle",
-    "type": "external",
-    "author": "4",
-    "url": "https://jonathanxu-games.netlify.app/games/science-quest/",
-    "cover": "https://gamepic.surge.sh/sciencequest2.lsfp",
-    "tags": {
-      "zh": [
-        "益智",
-        "外网游戏",
-        "6+"
-      ],
-      "en": [
-        "Puzzle",
-        "External",
-        "6+"
-      ]
-    }
-  },
-  {
-    "id": 25,
-    "name_zh": "双人大富翁",
-    "name_en": "Two-player Monopoly",
-    "icon": "💰",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "external",
-    "author": "8",
-    "url": "https://ramp-monopoly.netlify.app",
-    "cover": "https://gamepic.surge.sh/ramp-monopoly-1.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "外网游戏",
-        "6+"
-      ],
-      "en": [
-        "Casual",
-        "External",
-        "6+"
-      ]
-    },
-    "upd": "2026-11-04"
-  },
-  {
-    "id": 26,
-    "name_zh": "了了了游小跑酷",
-    "name_en": "LeleleGameminiparkour",
-    "icon": "🏃‍♂️",
-    "category_zh": "休闲 / 跑酷",
-    "category_en": "Casual / Parkour",
-    "type": "internal",
-    "author": "1",
-    "url": "https://miniparkour.lelelegame.surge.sh/",
-    "tags": {
-      "zh": [
-        "休闲",
-        "站内游戏",
-        "6+"
-      ],
-      "en": [
-        "Casual",
-        "Internal",
-        "6+"
-      ]
-    },
-    "cover": "https://gamepic.surge.sh/lelelegamesmallparkour1.lsfp",
-    "coverFallback": true,
-    "upd": "2026-11-04"
-  },
-  {
-    "id": 27,
-    "name_zh": "荒野生存",
-    "name_en": "Wilds Survival",
-    "icon": "🔥",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "external",
-    "author": "4",
-    "url": "https://wilds-survival.pages.dev/",
-    "tags": {
-      "zh": [
-        "冒险",
-        "外网游戏",
-        "12+"
-      ],
-      "en": [
-        "Adventure",
-        "External",
-        "12+"
-      ]
-    },
-    "cover": "https://game.leleleling.site/game/wilds/cover.webp",
-    "upd": "2026-12-03"
-  },
-  {
-    "id": 28,
-    "name_zh": "堡垒突围",
-    "name_en": "Fortress Breakout",
-    "icon": "🏰",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "external",
-    "author": "4",
-    "url": "https://fortress-gqznmnck.manus.game",
-    "cover": "https://gamepic.surge.sh/fortress2.lsfp",
-    "tags": {
-      "zh": [
-        "射击",
-        "外网游戏",
-        "12+"
-      ],
-      "en": [
-        "Shooter",
-        "External",
-        "12+"
-      ]
-    },
-    "upd": "2026-11-09"
-  },
-  {
-    "id": 29,
-    "name_zh": "老六小游戏",
-    "name_en": "Sneaky Little Game",
-    "icon": "😠",
-    "category_zh": "动作",
-    "category_en": "Action",
-    "type": "local",
-    "author": "9",
-    "url": "https://mr6sgamebyjoy-games.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/mr6sgamebyjoy-games1.lsfp",
-    "tags": {
-      "zh": [
-        "动作",
-        "本站游戏"
-      ],
-      "en": [
-        "Action",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-11"
-  },
-  {
-    "id": 30,
-    "name_zh": "枪火突围3D",
-    "name_en": "Gunfire Breakout 3D",
-    "icon": "🖤",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "local",
-    "author": "3",
-    "url": "https://gunfire3d-games.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/QQ_1794450303347.lsfp",
-    "tags": {
-      "zh": [
-        "射击",
-        "本站游戏",
-        "12+"
-      ],
-      "en": [
-        "Shooter",
-        "Local",
-        "12+"
-      ]
-    },
-    "upd": "2026-12-03"
-  },
-  {
-    "id": 31,
-    "name_zh": "Explore the Realm",
-    "name_en": "Explore the Realm",
-    "icon": "🗺️",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "internal",
-    "author": "10",
-    "url": "https://explore-the-realm-games.leleleling.site",
-    "cover": "https://gamepic.surge.sh/Screenshot2026-11-13at16.45.02.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "站内游戏"
-      ],
-      "en": [
-        "Casual",
-        "Internal"
-      ]
-    }
-  },
-  {
-    "id": 32,
-    "name_zh": "集装箱特区",
-    "name_en": "3D Warehouse District",
-    "icon": "🔫",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "internal",
-    "author": "10",
-    "url": "https://warehousedistrict-pages.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/zombieapolocase1.lsfp",
-    "previousNames": [
-      "打僵尸"
-    ]
-  },
-  {
-    "id": 33,
-    "name_zh": "2048",
-    "name_en": "2048",
-    "icon": "🔢",
-    "category_zh": "益智",
-    "category_en": "Puzzle",
-    "type": "local",
-    "author": "16",
-    "url": "/game/g2048/index.html",
-    "cover": "https://gamepic.surge.sh/g2048shot1.lsfp",
-    "tags": {
-      "zh": [
-        "益智",
-        "本站游戏"
-      ],
-      "en": [
-        "Puzzle",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 34,
-    "name_zh": "迷宫冒险",
-    "name_en": "Astray",
-    "icon": "🌀",
-    "category_zh": "冒险",
-    "category_en": "Adventure",
-    "type": "local",
-    "author": "17",
-    "url": "/game/astray/index.html",
-    "cover": "https://gamepic.surge.sh/astray1.lsfp",
-    "tags": {
-      "zh": [
-        "冒险",
-        "本站游戏"
-      ],
-      "en": [
-        "Adventure",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 35,
-    "name_zh": "纸片我的世界",
-    "name_en": "Paper Minecraft",
-    "icon": "⛏️",
-    "category_zh": "模拟经营",
-    "category_en": "Simulation",
-    "type": "local",
-    "author": "18",
-    "url": "/game/papermc/index.html",
-    "cover": "https://gamepic.surge.sh/papermc1.lsfp",
-    "tags": {
-      "zh": [
-        "模拟经营",
-        "本站游戏"
-      ],
-      "en": [
-        "Simulation",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 36,
-    "name_zh": "笨拙小鸟",
-    "name_en": "Clumsy Bird",
-    "icon": "🐦",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "19",
-    "url": "/game/clumsybird/index.html",
-    "cover": "https://gamepic.surge.sh/clumsybird1.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 37,
-    "name_zh": "新冠跑酷",
-    "name_en": "Corona Runner",
-    "icon": "🦠",
-    "category_zh": "休闲 / 跑酷",
-    "category_en": "Casual / Parkour",
-    "type": "local",
-    "author": "20",
-    "url": "/game/coronarunner/index.html",
-    "cover": "https://gamepic.surge.sh/coronarunner1.lsfp",
-    "tags": {
-      "zh": [
-        "休闲 / 跑酷",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual / Parkour",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 38,
-    "name_zh": "六边形消除",
-    "name_en": "Hextris",
-    "icon": "⬡",
-    "category_zh": "益智",
-    "category_en": "Puzzle",
-    "type": "local",
-    "author": "21",
-    "url": "/game/hextris/index.html",
-    "cover": "https://gamepic.surge.sh/hextris1.lsfp",
-    "tags": {
-      "zh": [
-        "益智",
-        "本站游戏"
-      ],
-      "en": [
-        "Puzzle",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 39,
-    "name_zh": "小恐龙跑酷",
-    "name_en": "T-Rex Runner",
-    "icon": "🦖",
-    "category_zh": "休闲 / 跑酷",
-    "category_en": "Casual / Parkour",
-    "type": "local",
-    "author": "22",
-    "url": "/game/trexrunner/index.html",
-    "cover": "https://gamepic.surge.sh/trexrunner1.lsfp",
-    "tags": {
-      "zh": [
-        "休闲 / 跑酷",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual / Parkour",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 40,
-    "name_zh": "搭塔游戏",
-    "name_en": "Tower Building Game",
-    "icon": "🏗️",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "23",
-    "url": "/game/towerminecraft/index.html",
-    "cover": "https://gamepic.surge.sh/towerminecraft1.lsfp",
-    "tags": {
-      "zh": [
-        "休闲",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-19"
-  },
-  {
-    "id": 41,
-    "name_zh": "了了了游汉化 SaltLine FPS游戏",
-    "name_en": "Chinese version SaltLine by LeleleGame",
-    "icon": "🔫",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "local",
-    "author": "1",
-    "url": "https://shooty1.surge.sh",
-    "cover": "https://gamepic.surge.sh/lelelegamechinesesaltline1.lsfp",
-    "coverFallback": true
-  },
-  {
-    "id": 42,
-    "name_zh": "SaltLine",
-    "name_en": "SaltLine",
-    "icon": "🔫",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "external",
-    "author": "1",
-    "url": "https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp",
-    "cover": "https://gamepic.surge.sh/ninisaltline1.lsfp"
-  },
-  {
-    "id": 43,
-    "name_zh": "数独",
-    "name_en": "Sudoku",
-    "icon": "🔢",
-    "category_zh": "益智",
-    "category_en": "Puzzle",
-    "type": "local",
-    "author": "1",
-    "url": "https://sudoku.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/sudoku1.lsfp",
-    "tags": {
-      "zh": [
-        "益智",
-        "数独",
-        "本站游戏"
-      ],
-      "en": [
-        "Puzzle",
-        "Sudoku",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-24"
-  },
-  {
-    "id": 44,
-    "name_zh": "国际象棋",
-    "name_en": "Chess",
-    "icon": "♟️",
-    "category_zh": "益智",
-    "category_en": "Puzzle",
-    "type": "local",
-    "author": "1",
-    "url": "https://chess.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/chess1.lsfp",
-    "tags": {
-      "zh": [
-        "益智",
-        "棋类",
-        "本站游戏"
-      ],
-      "en": [
-        "Puzzle",
-        "Chess",
-        "Local"
-      ]
-    },
-    "upd": "2026-11-24"
-  },
-  {
-    "id": 45,
-    "name_zh": "方格生存",
-    "name_en": "Square Survival",
-    "icon": "■",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "local",
-    "author": "3",
-    "url": "/game/square_survival/index.html",
-    "cover": "https://gamepic.surge.sh/squaresurvival1.lsfp",
-    "version": "v1.1.0",
-    "tags": {
-      "zh": [
-        "休闲",
-        "生存",
-        "本站游戏"
-      ],
-      "en": [
-        "Casual",
-        "Survival",
-        "Local"
-      ]
-    },
-    "upd": "2026-12-14"
-  },
-  {
-    "id": 46,
-    "name_zh": "孤星破暗",
-    "name_en": "Star Against the Dark",
-    "icon": "⭐",
-    "category_zh": "射击",
-    "category_en": "Shooter",
-    "type": "external",
-    "author": "11",
-    "url": "https://antgames.ai/play/star-against-the-dark/",
-    "tags": {
-      "zh": [
-        "射击",
-        "肉鸽",
-        "外链"
-      ],
-      "en": [
-        "Shooter",
-        "Roguelite",
-        "External"
-      ]
-    },
-    "cover": "https://game.leleleling.site/game/antgames/star-against-the-dark.webp",
-    "upd": "2026-12-03",
-    "beta": 1,
-    "beta_until": "2026-12-05"
-  },
-  {
-    "id": 47,
-    "name_zh": "流星锤打稻草人",
-    "name_en": "Scarecrow Smasher",
-    "icon": "⛓️",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "external",
-    "author": "11",
-    "url": "https://antgames.ai/play/scarecrow-smasher/",
-    "tags": {
-      "zh": [
-        "休闲",
-        "动作",
-        "外链"
-      ],
-      "en": [
-        "Casual",
-        "Action",
-        "External"
-      ]
-    },
-    "cover": "https://game.leleleling.site/game/antgames/scarecrow-smasher.webp",
-    "upd": "2026-12-03",
-    "beta": 1,
-    "beta_until": "2026-12-05"
-  },
-  {
-    "id": 48,
-    "name_zh": "桥梁压力测试",
-    "name_en": "Bridge Stress Test",
-    "icon": "🌉",
-    "category_zh": "益智",
-    "category_en": "Puzzle",
-    "type": "external",
-    "author": "11",
-    "url": "https://antgames.ai/play/bridge-stress-test/",
-    "tags": {
-      "zh": [
-        "益智",
-        "物理",
-        "外链"
-      ],
-      "en": [
-        "Puzzle",
-        "Physics",
-        "External"
-      ]
-    },
-    "cover": "https://game.leleleling.site/game/antgames/bridge-stress-test.webp",
-    "upd": "2026-12-03",
-    "beta": 1,
-    "beta_until": "2026-12-05"
-  },
-  {
-    "id": 49,
-    "name_zh": "战舰工坊",
-    "name_en": "Warship Workshop",
-    "icon": "🚀",
-    "category_zh": "模拟经营",
-    "category_en": "Simulation",
-    "type": "external",
-    "author": "11",
-    "url": "https://antgames.ai/play/warship-workshop/#play",
-    "tags": {
-      "zh": [
-        "模拟经营",
-        "建造",
-        "外链"
-      ],
-      "en": [
-        "Simulation",
-        "Building",
-        "External"
-      ]
-    },
-    "cover": "https://game.leleleling.site/game/antgames/warship-workshop.webp",
-    "upd": "2026-12-03",
-    "beta": 1,
-    "beta_until": "2026-12-05"
-  },
-  {
-    "id": 50,
-    "name_zh": "星轨要塞",
-    "name_en": "APOGEE KEEP",
-    "icon": "🛰️",
-    "category_zh": "策略",
-    "category_en": "Strategy",
-    "type": "external",
-    "author": "11",
-    "url": "https://antgames.ai/zh/play/apogee-keep/",
-    "tags": {
-      "zh": [
-        "塔防",
-        "肉鸽",
-        "3D",
-        "外链"
-      ],
-      "en": [
-        "Tower Defense",
-        "Roguelite",
-        "3D",
-        "External"
-      ]
-    },
-    "cover": "https://game.leleleling.site/game/antgames/apogee-keep.webp",
-    "upd": "2026-12-05",
-    "beta": 1,
-    "beta_until": "2026-12-07"
-  },
-  {
-    "id": 51,
-    "name_zh": "秘法幸存者",
-    "name_en": "Arcane Survivors",
-    "icon": "⚡",
-    "category_zh": "动作",
-    "category_en": "Action",
-    "type": "internal",
-    "author": "4",
-    "url": "https://arcane-survivors.pages.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
-    "version": "v1.1.0",
-    "tags": {
-      "zh": [
-        "动作",
-        "生存",
-        "肉鸽"
-      ],
-      "en": [
-        "Action",
-        "Survival",
-        "Roguelike"
-      ]
-    },
-    "upd": "2026-12-17",
-    "beta": 1,
-    "beta_until": "2026-12-19"
-  },
-  {
-    "id": 52,
-    "name_zh": "商场大富翁3D",
-    "name_en": "Mall Monopoly 3D",
-    "icon": "💴",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "internal",
-    "author": "3",
-    "url": "https://mall-monopoly-3d.pages.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/mall-monopoly-3d-shot.lsfp",
-    "version": "v1.0.0",
-    "tags": {
-      "zh": [
-        "休闲",
-        "益智",
-        "经济"
-      ],
-      "en": [
-        "Casual",
-        "Puzzle",
-        "Economy"
-      ]
-    },
-    "upd": "2026-12-18",
-    "beta": 1,
-    "beta_until": "2026-12-21"
-  },
-  {
-    "id": 53,
-    "name_zh": "逃离雪崩",
-    "name_en": "Avalanche Escape",
-    "icon": "🎿",
-    "category_zh": "休闲",
-    "category_en": "Casual",
-    "type": "internal",
-    "author": "5",
-    "url": "https://avalanche-escape.pages.leleleling.site/",
-    "cover": "https://gamepic.surge.sh/avalanche-escape-cover.lsfp",
-    "version": "v1.0.0",
-    "tags": {
-      "zh": [
-        "滑雪",
-        "跑酷",
-        "生存"
-      ],
-      "en": [
-        "Skiing",
-        "Runner",
-        "Survival"
-      ]
-    },
-    "upd": "2026-12-18",
-    "beta": 1,
-    "beta_until": "2026-12-21"
+  "cover": "https://gamepic.surge.sh/leveleateateat1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 7,
+  "name_zh": "点击按钮小游戏",
+  "name_en": "Point The Button",
+  "icon": "🔘",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "2",
+  "url": "/game/others/2026_7_7/point_the_button/index.html",
+  "cover": "https://gamepic.surge.sh/clickbutton1.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
   }
+ },
+ {
+  "id": 8,
+  "name_zh": "点击香蕉小游戏",
+  "name_en": "Popping Banana",
+  "icon": "🍌",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "1",
+  "url": "/game/popping_banana/index.html",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
+  },
+  "cover": "https://gamepic.surge.sh/clickbanana1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 9,
+  "name_zh": "太空射击",
+  "name_en": "Space Shooter",
+  "icon": "🚀",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "local",
+  "author": "1",
+  "url": "/game/space_shooting/index.html",
+  "tags": {
+   "zh": [
+    "射击",
+    "本站游戏",
+    "12+"
+   ],
+   "en": [
+    "Shooter",
+    "Local",
+    "12+"
+   ]
+  },
+  "cover": "https://gamepic.surge.sh/spaceshooting1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 10,
+  "name_zh": "宇宙进化",
+  "name_en": "Universal Evolution",
+  "icon": "🪐",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "local",
+  "author": "1",
+  "url": "/game/universal_evolution/index.html",
+  "tags": {
+   "zh": [
+    "冒险",
+    "本站游戏"
+   ],
+   "en": [
+    "Adventure",
+    "Local"
+   ]
+  },
+  "cover": "https://gamepic.surge.sh/universalevolution1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 11,
+  "name_zh": "吃星球小作战",
+  "name_en": "Eat Planet",
+  "icon": "🌍",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "1",
+  "url": "/game/eat_planet/index.html",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
+  },
+  "cover": "https://gamepic.surge.sh/planeteater1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 12,
+  "name_zh": "levil-evil",
+  "name_en": "levil-evil",
+  "icon": "😈",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "local",
+  "author": "3",
+  "url": "https://levil-evil.lelelegame.surge.sh/",
+  "cover": "https://gamepic.surge.sh/levil-offline-title.lsfp",
+  "version": "v2.1.0",
+  "tags": {
+   "zh": [
+    "冒险",
+    "本站游戏"
+   ],
+   "en": [
+    "Adventure",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-08"
+ },
+ {
+  "id": 14,
+  "name_zh": "钢铁军团",
+  "name_en": "Iron Legion",
+  "icon": "⚔️",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "external",
+  "author": "4",
+  "url": "https://jonathanxu-games.netlify.app/games/army-war-3d.html",
+  "cover": "https://gamepic.surge.sh/ironlegion2.lsfp",
+  "tags": {
+   "zh": [
+    "射击",
+    "外网游戏",
+    "12+"
+   ],
+   "en": [
+    "Shooter",
+    "External",
+    "12+"
+   ]
+  }
+ },
+ {
+  "id": 15,
+  "name_zh": "星种",
+  "name_en": "Starseed",
+  "icon": "🌌",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "local",
+  "author": "1",
+  "url": "https://starseed-3fgwyvi5.manus.game/",
+  "tags": {
+   "zh": [
+    "冒险",
+    "本站游戏"
+   ],
+   "en": [
+    "Adventure",
+    "Local"
+   ]
+  },
+  "cover": "https://gamepic.surge.sh/starseed1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 16,
+  "name_zh": "MC点击游戏",
+  "name_en": "MC Clicker Game",
+  "icon": "👋",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "5",
+  "url": "/game/MCpointygame/index.html",
+  "cover": "https://gamepic.surge.sh/screenshot-mcpointygame.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
+  }
+ },
+ {
+  "id": 17,
+  "name_zh": "Sword Masters",
+  "name_en": "Sword Masters",
+  "icon": "⚔️",
+  "category_zh": "动作",
+  "category_en": "Action",
+  "type": "external",
+  "author": "6",
+  "url": "https://swordmasters.io",
+  "cover": "https://gamepic.surge.sh/swordmasters1.lsfp",
+  "tags": {
+   "zh": [
+    "动作",
+    "外网游戏"
+   ],
+   "en": [
+    "Action",
+    "External"
+   ]
+  }
+ },
+ {
+  "id": 18,
+  "name_zh": "田野成长记",
+  "name_en": "Field Chronicle 3.0",
+  "icon": "🌾",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "external",
+  "author": "7",
+  "url": "https://farmrise-nkwhymwt.manus.game",
+  "cover": "https://gamepic.surge.sh/farmygrowingscreenshotandbanner.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "外网游戏",
+    "6+"
+   ],
+   "en": [
+    "Casual",
+    "External",
+    "6+"
+   ]
+  }
+ },
+ {
+  "id": 19,
+  "name_zh": "江湖行",
+  "name_en": "Jianghu Journey",
+  "icon": "🥷",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "external",
+  "author": "5",
+  "url": "https://archive.lelelegame.surge.sh/",
+  "cover": "https://gamepic.surge.sh/Archivebannerandscreenshot.lsfp",
+  "tags": {
+   "zh": [
+    "冒险",
+    "外网游戏",
+    "12+"
+   ],
+   "en": [
+    "Adventure",
+    "External",
+    "12+"
+   ]
+  }
+ },
+ {
+  "id": 20,
+  "name_zh": "雪原篝火",
+  "name_en": "Snowfield Embers",
+  "icon": "❄️",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "local",
+  "author": "5",
+  "url": "https://snowfield-embers.lelelegame.surge.sh/",
+  "cover": "https://gamepic.surge.sh/menu.lsfp",
+  "tags": {
+   "zh": [
+    "冒险",
+    "本站游戏",
+    "12+"
+   ],
+   "en": [
+    "Adventure",
+    "Local",
+    "12+"
+   ]
+  }
+ },
+ {
+  "id": 21,
+  "name_zh": "小小酒店",
+  "name_en": "Cozy Stay",
+  "icon": "🏨",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "external",
+  "author": "7",
+  "url": "https://cozystay-8pt7va63.manus.game/",
+  "cover": "https://gamepic.surge.sh/minihotel1bannerandscreenshot.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "外网游戏",
+    "6+"
+   ],
+   "en": [
+    "Casual",
+    "External",
+    "6+"
+   ]
+  }
+ },
+ {
+  "id": 22,
+  "name_zh": "一尘不染 · 上门保洁",
+  "name_en": "Spotless · Home Cleaning Service",
+  "icon": "🧹",
+  "category_zh": "模拟经营",
+  "category_en": "Simulation",
+  "type": "external",
+  "author": "3",
+  "url": "https://upclean.pages.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/upclean1.lsfp",
+  "tags": {
+   "zh": [
+    "模拟经营",
+    "外网游戏",
+    "6+"
+   ],
+   "en": [
+    "Simulation",
+    "External",
+    "6+"
+   ]
+  }
+ },
+ {
+  "id": 23,
+  "name_zh": "等级恶魔",
+  "name_en": "Level Devil",
+  "icon": "😈",
+  "category_zh": "动作",
+  "category_en": "Action",
+  "type": "external",
+  "author": "15",
+  "url": "https://playleveldevil.com/play/",
+  "cover": "https://gamepic.surge.sh/leveldevil1.lsfp",
+  "tags": {
+   "zh": [
+    "动作",
+    "外网游戏",
+    "12+"
+   ],
+   "en": [
+    "Action",
+    "External",
+    "12+"
+   ]
+  }
+ },
+ {
+  "id": 24,
+  "name_zh": "科学大冒险",
+  "name_en": "Science Quest",
+  "icon": "🔬",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "external",
+  "author": "4",
+  "url": "https://jonathanxu-games.netlify.app/games/science-quest/",
+  "cover": "https://gamepic.surge.sh/sciencequest2.lsfp",
+  "tags": {
+   "zh": [
+    "益智",
+    "外网游戏",
+    "6+"
+   ],
+   "en": [
+    "Puzzle",
+    "External",
+    "6+"
+   ]
+  }
+ },
+ {
+  "id": 25,
+  "name_zh": "双人大富翁",
+  "name_en": "Two-player Monopoly",
+  "icon": "💰",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "external",
+  "author": "8",
+  "url": "https://ramp-monopoly.netlify.app",
+  "cover": "https://gamepic.surge.sh/ramp-monopoly-1.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "外网游戏",
+    "6+"
+   ],
+   "en": [
+    "Casual",
+    "External",
+    "6+"
+   ]
+  },
+  "upd": "2026-11-04"
+ },
+ {
+  "id": 26,
+  "name_zh": "了了了游小跑酷",
+  "name_en": "LeleleGameminiparkour",
+  "icon": "🏃‍♂️",
+  "category_zh": "休闲 / 跑酷",
+  "category_en": "Casual / Parkour",
+  "type": "internal",
+  "author": "1",
+  "url": "https://miniparkour.lelelegame.surge.sh/",
+  "tags": {
+   "zh": [
+    "休闲",
+    "站内游戏",
+    "6+"
+   ],
+   "en": [
+    "Casual",
+    "Internal",
+    "6+"
+   ]
+  },
+  "cover": "https://gamepic.surge.sh/lelelegamesmallparkour1.lsfp",
+  "coverFallback": true,
+  "upd": "2026-11-04"
+ },
+ {
+  "id": 27,
+  "name_zh": "荒野生存",
+  "name_en": "Wilds Survival",
+  "icon": "🔥",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "external",
+  "author": "4",
+  "url": "https://wilds-survival.pages.dev/",
+  "tags": {
+   "zh": [
+    "冒险",
+    "外网游戏",
+    "12+"
+   ],
+   "en": [
+    "Adventure",
+    "External",
+    "12+"
+   ]
+  },
+  "cover": "https://game.leleleling.site/game/wilds/cover.webp",
+  "upd": "2026-12-03"
+ },
+ {
+  "id": 28,
+  "name_zh": "堡垒突围",
+  "name_en": "Fortress Breakout",
+  "icon": "🏰",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "external",
+  "author": "4",
+  "url": "https://fortress-gqznmnck.manus.game",
+  "cover": "https://gamepic.surge.sh/fortress2.lsfp",
+  "tags": {
+   "zh": [
+    "射击",
+    "外网游戏",
+    "12+"
+   ],
+   "en": [
+    "Shooter",
+    "External",
+    "12+"
+   ]
+  },
+  "upd": "2026-11-09"
+ },
+ {
+  "id": 29,
+  "name_zh": "老六小游戏",
+  "name_en": "Sneaky Little Game",
+  "icon": "😠",
+  "category_zh": "动作",
+  "category_en": "Action",
+  "type": "local",
+  "author": "9",
+  "url": "https://mr6sgamebyjoy-games.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/mr6sgamebyjoy-games1.lsfp",
+  "tags": {
+   "zh": [
+    "动作",
+    "本站游戏"
+   ],
+   "en": [
+    "Action",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-11"
+ },
+ {
+  "id": 30,
+  "name_zh": "枪火突围3D",
+  "name_en": "Gunfire Breakout 3D",
+  "icon": "🖤",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "local",
+  "author": "3",
+  "url": "https://gunfire3d-games.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/QQ_1794450303347.lsfp",
+  "tags": {
+   "zh": [
+    "射击",
+    "本站游戏",
+    "12+"
+   ],
+   "en": [
+    "Shooter",
+    "Local",
+    "12+"
+   ]
+  },
+  "upd": "2026-12-03"
+ },
+ {
+  "id": 31,
+  "name_zh": "Explore the Realm",
+  "name_en": "Explore the Realm",
+  "icon": "🗺️",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "internal",
+  "author": "10",
+  "url": "https://explore-the-realm-games.leleleling.site",
+  "cover": "https://gamepic.surge.sh/Screenshot2026-11-13at16.45.02.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "站内游戏"
+   ],
+   "en": [
+    "Casual",
+    "Internal"
+   ]
+  }
+ },
+ {
+  "id": 32,
+  "name_zh": "集装箱特区",
+  "name_en": "3D Warehouse District",
+  "icon": "🔫",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "internal",
+  "author": "10",
+  "url": "https://warehousedistrict-pages.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/zombieapolocase1.lsfp",
+  "previousNames": [
+   "打僵尸"
+  ]
+ },
+ {
+  "id": 33,
+  "name_zh": "2048",
+  "name_en": "2048",
+  "icon": "🔢",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "local",
+  "author": "16",
+  "url": "/game/g2048/index.html",
+  "cover": "https://gamepic.surge.sh/g2048shot1.lsfp",
+  "tags": {
+   "zh": [
+    "益智",
+    "本站游戏"
+   ],
+   "en": [
+    "Puzzle",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 34,
+  "name_zh": "迷宫冒险",
+  "name_en": "Astray",
+  "icon": "🌀",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "local",
+  "author": "17",
+  "url": "/game/astray/index.html",
+  "cover": "https://gamepic.surge.sh/astray1.lsfp",
+  "tags": {
+   "zh": [
+    "冒险",
+    "本站游戏"
+   ],
+   "en": [
+    "Adventure",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 35,
+  "name_zh": "纸片我的世界",
+  "name_en": "Paper Minecraft",
+  "icon": "⛏️",
+  "category_zh": "模拟经营",
+  "category_en": "Simulation",
+  "type": "local",
+  "author": "18",
+  "url": "/game/papermc/index.html",
+  "cover": "https://gamepic.surge.sh/papermc1.lsfp",
+  "tags": {
+   "zh": [
+    "模拟经营",
+    "本站游戏"
+   ],
+   "en": [
+    "Simulation",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 36,
+  "name_zh": "笨拙小鸟",
+  "name_en": "Clumsy Bird",
+  "icon": "🐦",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "19",
+  "url": "/game/clumsybird/index.html",
+  "cover": "https://gamepic.surge.sh/clumsybird1.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 37,
+  "name_zh": "新冠跑酷",
+  "name_en": "Corona Runner",
+  "icon": "🦠",
+  "category_zh": "休闲 / 跑酷",
+  "category_en": "Casual / Parkour",
+  "type": "local",
+  "author": "20",
+  "url": "/game/coronarunner/index.html",
+  "cover": "https://gamepic.surge.sh/coronarunner1.lsfp",
+  "tags": {
+   "zh": [
+    "休闲 / 跑酷",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual / Parkour",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 38,
+  "name_zh": "六边形消除",
+  "name_en": "Hextris",
+  "icon": "⬡",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "local",
+  "author": "21",
+  "url": "/game/hextris/index.html",
+  "cover": "https://gamepic.surge.sh/hextris1.lsfp",
+  "tags": {
+   "zh": [
+    "益智",
+    "本站游戏"
+   ],
+   "en": [
+    "Puzzle",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 39,
+  "name_zh": "小恐龙跑酷",
+  "name_en": "T-Rex Runner",
+  "icon": "🦖",
+  "category_zh": "休闲 / 跑酷",
+  "category_en": "Casual / Parkour",
+  "type": "local",
+  "author": "22",
+  "url": "/game/trexrunner/index.html",
+  "cover": "https://gamepic.surge.sh/trexrunner1.lsfp",
+  "tags": {
+   "zh": [
+    "休闲 / 跑酷",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual / Parkour",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 40,
+  "name_zh": "搭塔游戏",
+  "name_en": "Tower Building Game",
+  "icon": "🏗️",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "23",
+  "url": "/game/towerminecraft/index.html",
+  "cover": "https://gamepic.surge.sh/towerminecraft1.lsfp",
+  "tags": {
+   "zh": [
+    "休闲",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-19"
+ },
+ {
+  "id": 41,
+  "name_zh": "了了了游汉化 SaltLine FPS游戏",
+  "name_en": "Chinese version SaltLine by LeleleGame",
+  "icon": "🔫",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "local",
+  "author": "1",
+  "url": "https://shooty1.surge.sh",
+  "cover": "https://gamepic.surge.sh/lelelegamechinesesaltline1.lsfp",
+  "coverFallback": true
+ },
+ {
+  "id": 42,
+  "name_zh": "SaltLine",
+  "name_en": "SaltLine",
+  "icon": "🔫",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "external",
+  "author": "1",
+  "url": "https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp",
+  "cover": "https://gamepic.surge.sh/ninisaltline1.lsfp"
+ },
+ {
+  "id": 43,
+  "name_zh": "数独",
+  "name_en": "Sudoku",
+  "icon": "🔢",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "local",
+  "author": "1",
+  "url": "https://sudoku.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/sudoku1.lsfp",
+  "tags": {
+   "zh": [
+    "益智",
+    "数独",
+    "本站游戏"
+   ],
+   "en": [
+    "Puzzle",
+    "Sudoku",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-24"
+ },
+ {
+  "id": 44,
+  "name_zh": "国际象棋",
+  "name_en": "Chess",
+  "icon": "♟️",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "local",
+  "author": "1",
+  "url": "https://chess.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/chess1.lsfp",
+  "tags": {
+   "zh": [
+    "益智",
+    "棋类",
+    "本站游戏"
+   ],
+   "en": [
+    "Puzzle",
+    "Chess",
+    "Local"
+   ]
+  },
+  "upd": "2026-11-24"
+ },
+ {
+  "id": 45,
+  "name_zh": "方格生存",
+  "name_en": "Square Survival",
+  "icon": "■",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "local",
+  "author": "3",
+  "url": "/game/square_survival/index.html",
+  "cover": "https://gamepic.surge.sh/squaresurvival1.lsfp",
+  "version": "v1.1.0",
+  "tags": {
+   "zh": [
+    "休闲",
+    "生存",
+    "本站游戏"
+   ],
+   "en": [
+    "Casual",
+    "Survival",
+    "Local"
+   ]
+  },
+  "upd": "2026-12-14"
+ },
+ {
+  "id": 46,
+  "name_zh": "孤星破暗",
+  "name_en": "Star Against the Dark",
+  "icon": "⭐",
+  "category_zh": "射击",
+  "category_en": "Shooter",
+  "type": "external",
+  "author": "11",
+  "url": "https://antgames.ai/play/star-against-the-dark/",
+  "tags": {
+   "zh": [
+    "射击",
+    "肉鸽",
+    "外链"
+   ],
+   "en": [
+    "Shooter",
+    "Roguelite",
+    "External"
+   ]
+  },
+  "cover": "https://game.leleleling.site/game/antgames/star-against-the-dark.webp",
+  "upd": "2026-12-03",
+  "beta": 1,
+  "beta_until": "2026-12-05"
+ },
+ {
+  "id": 47,
+  "name_zh": "流星锤打稻草人",
+  "name_en": "Scarecrow Smasher",
+  "icon": "⛓️",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "external",
+  "author": "11",
+  "url": "https://antgames.ai/play/scarecrow-smasher/",
+  "tags": {
+   "zh": [
+    "休闲",
+    "动作",
+    "外链"
+   ],
+   "en": [
+    "Casual",
+    "Action",
+    "External"
+   ]
+  },
+  "cover": "https://game.leleleling.site/game/antgames/scarecrow-smasher.webp",
+  "upd": "2026-12-03",
+  "beta": 1,
+  "beta_until": "2026-12-05"
+ },
+ {
+  "id": 48,
+  "name_zh": "桥梁压力测试",
+  "name_en": "Bridge Stress Test",
+  "icon": "🌉",
+  "category_zh": "益智",
+  "category_en": "Puzzle",
+  "type": "external",
+  "author": "11",
+  "url": "https://antgames.ai/play/bridge-stress-test/",
+  "tags": {
+   "zh": [
+    "益智",
+    "物理",
+    "外链"
+   ],
+   "en": [
+    "Puzzle",
+    "Physics",
+    "External"
+   ]
+  },
+  "cover": "https://game.leleleling.site/game/antgames/bridge-stress-test.webp",
+  "upd": "2026-12-03",
+  "beta": 1,
+  "beta_until": "2026-12-05"
+ },
+ {
+  "id": 49,
+  "name_zh": "战舰工坊",
+  "name_en": "Warship Workshop",
+  "icon": "🚀",
+  "category_zh": "模拟经营",
+  "category_en": "Simulation",
+  "type": "external",
+  "author": "11",
+  "url": "https://antgames.ai/play/warship-workshop/#play",
+  "tags": {
+   "zh": [
+    "模拟经营",
+    "建造",
+    "外链"
+   ],
+   "en": [
+    "Simulation",
+    "Building",
+    "External"
+   ]
+  },
+  "cover": "https://game.leleleling.site/game/antgames/warship-workshop.webp",
+  "upd": "2026-12-03",
+  "beta": 1,
+  "beta_until": "2026-12-05"
+ },
+ {
+  "id": 50,
+  "name_zh": "星轨要塞",
+  "name_en": "APOGEE KEEP",
+  "icon": "🛰️",
+  "category_zh": "策略",
+  "category_en": "Strategy",
+  "type": "external",
+  "author": "11",
+  "url": "https://antgames.ai/zh/play/apogee-keep/",
+  "tags": {
+   "zh": [
+    "塔防",
+    "肉鸽",
+    "3D",
+    "外链"
+   ],
+   "en": [
+    "Tower Defense",
+    "Roguelite",
+    "3D",
+    "External"
+   ]
+  },
+  "cover": "https://game.leleleling.site/game/antgames/apogee-keep.webp",
+  "upd": "2026-12-05",
+  "beta": 1,
+  "beta_until": "2026-12-07"
+ },
+ {
+  "id": 51,
+  "name_zh": "秘法幸存者",
+  "name_en": "Arcane Survivors",
+  "icon": "⚡",
+  "category_zh": "动作",
+  "category_en": "Action",
+  "type": "internal",
+  "author": "4",
+  "url": "https://arcane-survivors.pages.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
+  "version": "v1.2.0",
+  "tags": {
+   "zh": [
+    "动作",
+    "生存",
+    "肉鸽"
+   ],
+   "en": [
+    "Action",
+    "Survival",
+    "Roguelike"
+   ]
+  },
+  "upd": "2026-12-21"
+ },
+ {
+  "id": 52,
+  "name_zh": "商场大富翁3D",
+  "name_en": "Mall Monopoly 3D",
+  "icon": "💴",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "internal",
+  "author": "3",
+  "url": "https://mall-monopoly-3d.pages.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/mall-monopoly-3d-shot.lsfp",
+  "version": "v1.0.0",
+  "tags": {
+   "zh": [
+    "休闲",
+    "益智",
+    "经济"
+   ],
+   "en": [
+    "Casual",
+    "Puzzle",
+    "Economy"
+   ]
+  },
+  "upd": "2026-12-18",
+  "beta": 1,
+  "beta_until": "2026-12-21"
+ },
+ {
+  "id": 53,
+  "name_zh": "逃离雪崩",
+  "name_en": "Avalanche Escape",
+  "icon": "🎿",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "internal",
+  "author": "5",
+  "url": "https://avalanche-escape.pages.leleleling.site/",
+  "cover": "https://gamepic.surge.sh/avalanche-escape-cover.lsfp",
+  "version": "v1.0.0",
+  "tags": {
+   "zh": [
+    "滑雪",
+    "跑酷",
+    "生存"
+   ],
+   "en": [
+    "Skiing",
+    "Runner",
+    "Survival"
+   ]
+  },
+  "upd": "2026-12-18",
+  "beta": 1,
+  "beta_until": "2026-12-21"
+ }
 ]
