@@ -9,16 +9,13 @@
   "type": "internal",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "author": "4",
   "url": "https://arcane-survivors.pages.leleleling.site/",
   "trial": {
-    "status": "trial",
+    "status": "expired",
     "start": "2026-12-16",
     "until": "2026-12-19"
-  },
-  "beta": {
-    "percent": 100
   },
   "banner": "https://gamepic.surge.sh/arcane-survivors-cover.lsfp",
   "screenshots": [
@@ -29,6 +26,11 @@
   "description_zh": "选择一位秘法法师，在秘境场地里抵挡一波波魔物。普攻自动施放，1~4 或点按法术栏释放技能，右下角秘法重炮按住蓄力、松开炮击；存活到黎明即通关。\n\n肉鸽生存：升级三选一强化，击败 Boss 解锁新的场地与难度。",
   "description_en": "Pick an arcane caster and hold off waves of monsters across the stages. Basic attacks fire automatically; press 1–4 or tap a spell to cast it; hold the rune cannon to charge and release to fire. Survive until dawn to clear the run.\n\nRoguelike survival: level up with three-choice upgrades; defeat bosses to unlock new stages and difficulties.",
   "updateLog_zh": [
+    {
+      "version": "v1.2.0",
+      "date": "2026-12-21",
+      "content": "新增每日挑战（固定种子、同日同题比分数）、成就殿堂（7 项成就解锁新法师与法术）、四位法师专属天赋树；接入平台成绩上报、最高分记录、成绩分享与触屏控件声明。"
+    },
     {
       "version": "v1.1.0",
       "date": "2026-12-17",
@@ -41,6 +43,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.2.0",
+      "date": "2026-12-21",
+      "content": "Adds Daily Challenge (fixed seed, same rules for everyone on the same day), an achievement hall (7 achievements unlocking a new hero and spells), and per-hero talent trees; integrated with platform score reporting, high-score record, score sharing, and touch controls."
+    },
     {
       "version": "v1.1.0",
       "date": "2026-12-17",
