@@ -290,6 +290,8 @@ client-side and contains no readable text without JavaScript.</p>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc_short)}">
 <link rel="canonical" href="{SITE}/game.html?id={gid}{'' if zh else '&amp;lang=en'}">
