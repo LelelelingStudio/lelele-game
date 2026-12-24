@@ -81,8 +81,6 @@ function loadGame() {
         try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
         return; // 损坏存档回退新档，不白屏
     }
-    // marketPrices、merchant 为一次性随机值，读档时保留初始化默认，不强制恢复
-    const SKIP_RESTORE = ['marketPrices', 'merchant'];
     // 标量字段直接覆盖
     const scalars = ['gold', 'level', 'exp', 'expToNextLevel', 'day', 'ownedPlots', 'totalPlots',
         'selectedCrop', 'storageCapacity', 'storageUsed', 'season', 'weather', 'nextWeather',
@@ -126,9 +124,20 @@ function loadGame() {
             if (typeof sv.daysLeft === 'number') gameState.mallItems[id].daysLeft = sv.daysLeft;
         }
     }
+    // merchant 逐项合并，缺字段回退初始化默认（present/nextVisit/daysRemaining/priceMultiplier）
+    if (saved.merchant && typeof saved.merchant === 'object') {
+        for (const f in gameState.merchant) {
+            if (saved.merchant[f] !== undefined) gameState.merchant[f] = saved.merchant[f];
+        }
+    }
+    // marketPrices 按品名合并价格，存档缺价格的品种回退初始化随机价
+    if (saved.marketPrices && typeof saved.marketPrices === 'object') {
+        for (const name in saved.marketPrices) {
+            if (typeof saved.marketPrices[name] === 'number') gameState.marketPrices[name] = saved.marketPrices[name];
+        }
+    }
     // 纯数据数组直接恢复
     ['processingItems', 'completedItems', 'auctionListings'].forEach(key => {
-        if (SKIP_RESTORE.includes(key)) return;
         if (Array.isArray(saved[key])) gameState[key] = saved[key];
     });
 }
@@ -483,6 +492,15 @@ function renderInventory() {
                 <div><div class="inventory-name">${crop ? crop.icon : (product ? product.icon : '📦')} ${name}</div><div class="inventory-value">单价: ${value}金币</div></div>
                 <div style="text-align:right;"><div class="inventory-amount">${item.count}个</div><div>价值: ${value * item.count}金币</div></div>
             `;
+            // 消耗品（超级肥料）在仓库内提供使用入口；其他库存条目不出现按钮
+            const consumable = mallItems.find(mi => mi.name === name && mi.consumable);
+            if (consumable) {
+                const useBtn = document.createElement('button');
+                useBtn.className = 'btn-small inv-use-btn';
+                useBtn.textContent = '🧪 使用';
+                useBtn.onclick = () => useFertilizerFromInventory();
+                div.appendChild(useBtn);
+            }
             container.appendChild(div);
         }
     }
@@ -776,6 +794,25 @@ function useFertilizer(plotId) {
     addLog(`🧪 使用超级肥料，${crop.name}立刻成熟！`, 'success');
     showNotification(`🧪 ${crop.name}已成熟，可以收获啦！`, 'success');
     renderGame();
+}
+
+// 仓库内使用超级肥料：作用于第一块已种植、未成熟且未生病的地块，复用地块施肥逻辑
+function useFertilizerFromInventory() {
+    const fert = gameState.inventory["超级肥料"];
+    if (!fert || fert.count <= 0) {
+        addLog("没有超级肥料了。", 'warning');
+        return;
+    }
+    const plot = gameState.plots.find(p => {
+        if (!p.planted || p.sick) return false;
+        const crop = allCrops.find(c => c.id === p.crop);
+        return crop && p.growthStage < crop.growthTime;
+    });
+    if (!plot) {
+        addLog("当前没有可施肥的未成熟作物。", 'warning');
+        return;
+    }
+    useFertilizer(plot.id);
 }
 
 function harvestCrop(plotId) {
@@ -1301,6 +1338,16 @@ function updateButtons() {
     else upgradeStorageBtn.disabled = true;
 }
 
+// 清空存档：二次确认后移除本地存档并重载为新档
+function clearSaveAndRestart() {
+    const first = confirm("确定要清空存档吗？金币、等级、作物、道具等全部进度将丢失，且无法恢复！");
+    if (!first) return;
+    const second = confirm("再次确认：真的要清空存档并重新开始新游戏吗？");
+    if (!second) return;
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    window.location.reload();
+}
+
 function setupEventListeners() {
     document.getElementById('next-day-btn').onclick = nextDay;
     document.getElementById('buy-land-btn').onclick = tryBuyLand;
@@ -1316,6 +1363,7 @@ function setupEventListeners() {
     document.getElementById('sell-to-merchant-btn').onclick = sellToMerchant;
     document.getElementById('list-auction-btn').onclick = listAuctionItem;
     document.getElementById('clear-log-btn').onclick = () => { document.getElementById('log').innerHTML = ''; addLog("日志已清空。"); };
+    document.getElementById('clear-save-btn').onclick = clearSaveAndRestart;
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.onclick = () => {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));

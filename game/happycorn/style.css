@@ -630,3 +630,12 @@ button, .plot, .crop-item, .inventory-item, .market-item, .merchant-item, .skin-
     border-radius: 12px;
     cursor: pointer;
 }
+
+/* 仓库内超级肥料使用按钮 */
+.inv-use-btn {
+    background: linear-gradient(135deg, #7e57c2, #5e35b1);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+}

@@ -7,7 +7,7 @@
   "category_en": "Shooter",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "author": "1",
   "url": "/game/space_shooting/index.html",
   "banner": "/game/space_shooting/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "操作说明补充触屏方向键与开火按钮提示。"
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",
@@ -34,6 +39,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "Added touch controls hint to the instructions."
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",

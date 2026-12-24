@@ -343,6 +343,32 @@
       margin: 1rem 0;
       font-size: 1.2rem;
     }
+    /* 双人对战触屏按压板 */
+    .duo-pads {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .duo-pad {
+      flex: 1;
+      min-height: 64px;
+      border: 1px solid #b3954a;
+      background: #2f251c;
+      color: #ffda85;
+      border-radius: 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .duo-pad.active {
+      background: #c49a2c;
+      color: #1e1408;
+      border-color: #ffda85;
+    }
   </style>
 </head>
 
@@ -465,10 +491,30 @@
       saveGame();
     }
 
+    // 站内通知弹层：复用 .modal-overlay/.modal-box，单按钮关闭
+    function showNotice(title, text) {
+      const overlay = document.createElement('div');
+      overlay.className = 'modal-overlay';
+      const box = document.createElement('div');
+      box.className = 'modal-box';
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const p = document.createElement('p');
+      p.textContent = text;
+      const btn = document.createElement('button');
+      btn.textContent = '确定';
+      box.appendChild(h2);
+      box.appendChild(p);
+      box.appendChild(btn);
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+      btn.addEventListener('click', () => overlay.remove());
+    }
+
     // 破产检查
     function checkBankruptcy() {
       if (game.bananaCoins < 0) {
-        alert('💸 你破产了！所有数据将被重置。');
+        showNotice('💸 破产了！', '💸 你破产了！所有数据将被重置。');
         resetGame();
         updateUI();
         renderAll();
@@ -552,7 +598,7 @@
         const offlineBananas = Math.floor(getBPS() * elapsed);
         if (offlineBananas > 0) {
           game.bananas += offlineBananas;
-          alert(`⏳ 离线 ${Math.floor(elapsed)} 秒，自动收获了 ${offlineBananas} 🍌`);
+          showNotice('⏳ 离线收获', `⏳ 离线 ${Math.floor(elapsed)} 秒，自动收获了 ${offlineBananas} 🍌`);
         }
       }
     }
@@ -657,7 +703,7 @@
       // 修复：先检查是否已集齐，集齐时不扣费，避免"扣180退50净亏130"
       const pool = SKIN_LIST.filter(s => !game.ownedSkins.includes(s.id));
       if (pool.length === 0) {
-        alert('你已经集齐所有皮肤！');
+        showNotice('🎨 皮肤', '你已经集齐所有皮肤！');
         return;
       }
       if (!trySpend(180)) return;
@@ -667,7 +713,7 @@
       updateBananaEmoji();
       renderAll();
       saveGame();
-      alert(`获得新皮肤：${randomSkin.name} ${randomSkin.emoji}`);
+      showNotice('🎁 获得皮肤', `获得新皮肤：${randomSkin.name} ${randomSkin.emoji}`);
     };
     window.equipRandomSkin = function() {
       if (game.ownedSkins.length === 0) return;
@@ -703,7 +749,7 @@
       const rewardBC = Math.floor(Math.random() * 8) + 3;
       game.bananaCoins += rewardBC;
       game.bananas += Math.floor(Math.random() * 500 + 200);
-      alert(`🍀 幸运饼干：获得 ${rewardBC} 香蕉币和一些香蕉！`);
+      showNotice('🍀 幸运饼干', `🍀 幸运饼干：获得 ${rewardBC} 香蕉币和一些香蕉！`);
       updateUI();
       checkBankruptcy();
       saveGame();
@@ -756,7 +802,7 @@
       updateUI();
       renderAll();
       saveGame();
-      alert(`🌟 转生成功！获得 ${earnedPC} 黄金香蕉币。`);
+      showNotice('🌟 转生成功', `🌟 转生成功！获得 ${earnedPC} 黄金香蕉币。`);
     };
     window.buyPerm = function(key, cost) {
       if (game.prestigeCoins < cost) return;
@@ -824,7 +870,7 @@
         updateUI();
         saveGame();
         overlay.remove();
-        alert(`⏰ 时间到！你点击了 ${clicks} 次，获得 ${reward} 香蕉币！`);
+        showNotice('⏰ 时间到', `⏰ 时间到！你点击了 ${clicks} 次，获得 ${reward} 香蕉币！`);
       }
 
       bananaEl.addEventListener('click', () => {
@@ -842,7 +888,7 @@
       // 修复：防重入
       if (document.querySelector('.modal-overlay')) return;
       if (game.bananaCoins < 20) {
-        alert('至少需要20香蕉币才能发起双人对战（每人10币）！');
+        showNotice('👥 双人对战', '至少需要20香蕉币才能发起双人对战（每人10币）！');
         return;
       }
       const overlay = document.createElement('div');
@@ -857,8 +903,12 @@
           <h2>👥 双人对战</h2>
           <p>各下注10香蕉币 | 倒计时 <span id="duoTimer">10</span> 秒</p>
           <div class="race-stats">
-            <div><strong>玩家A (按 A)</strong><br><span id="clicksA">0</span></div>
-            <div><strong>玩家B (按 L)</strong><br><span id="clicksB">0</span></div>
+            <div><strong>玩家A 点击按压</strong><br><span id="clicksA">0</span></div>
+            <div><strong>玩家B 点击按压</strong><br><span id="clicksB">0</span></div>
+          </div>
+          <div class="duo-pads">
+            <button type="button" id="padA" class="duo-pad">👆 玩家A</button>
+            <button type="button" id="padB" class="duo-pad">👆 玩家B</button>
           </div>
           <button id="closeDuoBtn" class="close-btn">提前结束</button>
         </div>
@@ -868,6 +918,39 @@
       const timerEl = document.getElementById('duoTimer');
       const clicksAEl = document.getElementById('clicksA');
       const clicksBEl = document.getElementById('clicksB');
+      const padA = document.getElementById('padA');
+      const padB = document.getElementById('padB');
+
+      // 触屏按压板：按下计数 +1，松手/移出/中断复位；两板互不影响，可同时按
+      function pressA(e) {
+        e.preventDefault();
+        clicksA++;
+        clicksAEl.textContent = clicksA;
+        padA.classList.add('active');
+      }
+      function releaseA(e) {
+        if (e) e.preventDefault();
+        padA.classList.remove('active');
+      }
+      padA.addEventListener('pointerdown', pressA);
+      padA.addEventListener('pointerup', releaseA);
+      padA.addEventListener('pointerleave', releaseA);
+      padA.addEventListener('pointercancel', releaseA);
+
+      function pressB(e) {
+        e.preventDefault();
+        clicksB++;
+        clicksBEl.textContent = clicksB;
+        padB.classList.add('active');
+      }
+      function releaseB(e) {
+        if (e) e.preventDefault();
+        padB.classList.remove('active');
+      }
+      padB.addEventListener('pointerdown', pressB);
+      padB.addEventListener('pointerup', releaseB);
+      padB.addEventListener('pointerleave', releaseB);
+      padB.addEventListener('pointercancel', releaseB);
 
       function handleKey(e) {
         if (e.key === 'a' || e.key === 'A') {
@@ -909,7 +992,7 @@
         checkBankruptcy();
         saveGame();
         overlay.remove();
-        alert(`⚔️ 对战结束！A: ${clicksA}次, B: ${clicksB}次。你获得了 ${rewardA} 香蕉币。`);
+        showNotice('⚔️ 对战结束', `⚔️ 对战结束！A: ${clicksA}次, B: ${clicksB}次。你获得了 ${rewardA} 香蕉币。`);
       }
 
       document.getElementById('closeDuoBtn').addEventListener('click', () => {
