@@ -119,7 +119,7 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - Stats dashboard: https://game.leleleling.site/stats.html
 
 <!-- GEO:CATALOGUE:START · 由 tools/build_game_pages.py 生成，勿手改 -->
-## Game catalogue — 52 games
+## Game catalogue — 53 games
 
 - [Browse all games](https://game.leleleling.site/): filter by category and tag
 - [Submit a game](https://game.leleleling.site/dev/new.html): free, no contract
@@ -176,6 +176,7 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - [Arcane Survivors · 秘法幸存者](https://game.leleleling.site/en/g/51.html): Pick an arcane caster and hold off waves of monsters across the stages. Basic attacks fire automatically; pres
 - [Mall Monopoly 3D · 商场大富翁3D](https://game.leleleling.site/en/g/52.html): A first-person 3D mall Monopoly: stroll through a neon-lit multi-level mall, roll the dice, buy stores, upgrad
 - [Avalanche Escape · 逃离雪崩](https://game.leleleling.site/en/g/53.html): An endless snowboard runner in the browser: after takeoff you ride down the slope automatically, with the aval
+- [Hallway Echoes · 走廊余影](https://game.leleleling.site/en/g/54.html): Survive a shifting pixel-art hallway where every warning gives you a moment to react. Dodge floor fissures and
 
 ## Static snapshot pages (for crawlers that do not run JavaScript)
 
