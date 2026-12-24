@@ -7,7 +7,7 @@
   "category_en": "Casual",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "author": "1",
   "url": "/game/popping_banana/index.html",
   "banner": "/game/popping_banana/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "双人对战补触屏按压板；原生提示弹窗改为站内弹层。"
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",
@@ -34,6 +39,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "Added touch pads for the two-player race; replaced native alerts with in-site notice modals."
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",

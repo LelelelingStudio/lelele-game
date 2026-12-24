@@ -574,36 +574,90 @@ class Game {
         }
         
         // 加速按钮事件
+        // 跟踪本轮按下的指针 / 触摸点 id，避免多指或其他控件松开时误复位
+        let boostPointerId = null;
+        let boostTouchId = null;
+
+        const activateBoost = () => {
+            this.boostActive = true;
+            this.player.boost = true;
+        };
+
+        const deactivateBoost = () => {
+            boostPointerId = null;
+            boostTouchId = null;
+            this.boostActive = false;
+            this.player.boost = false;
+        };
+
         const boostBtn = document.getElementById('boost-btn');
         if (boostBtn) {
+            boostBtn.addEventListener('pointerdown', (e) => {
+                if (this.controlMode !== 'touch') return;
+                e.preventDefault();
+                if (boostPointerId !== null) return; // 本轮已按下，忽略多指
+                boostPointerId = e.pointerId;
+                activateBoost();
+            });
+
             boostBtn.addEventListener('touchstart', (e) => {
                 if (this.controlMode !== 'touch') return;
                 e.preventDefault();
-                this.boostActive = true;
-                this.player.boost = true;
+                if (boostTouchId !== null) return; // 本轮已按下，忽略多指
+                boostTouchId = e.changedTouches[0].identifier;
+                activateBoost();
             });
-            
-            boostBtn.addEventListener('mousedown', (e) => {
+
+            // 按钮自身松开 / 取消 / 滑出按钮
+            const releaseBoost = (e) => {
                 if (this.controlMode !== 'touch') return;
-                e.preventDefault();
-                this.boostActive = true;
-                this.player.boost = true;
+                if (boostPointerId !== null && e.pointerId !== undefined && e.pointerId !== boostPointerId) return;
+                if (boostTouchId !== null && e.changedTouches) {
+                    const ids = Array.from(e.changedTouches).map((t) => t.identifier);
+                    if (!ids.includes(boostTouchId)) return;
+                }
+                deactivateBoost();
+            };
+            boostBtn.addEventListener('pointerup', releaseBoost);
+            boostBtn.addEventListener('pointercancel', releaseBoost);
+            boostBtn.addEventListener('pointerleave', releaseBoost);
+            boostBtn.addEventListener('touchend', releaseBoost);
+            boostBtn.addEventListener('touchcancel', releaseBoost);
+
+            // document 级兜底：按在按钮上滑出后在任意位置松开，也必须取消加速
+            document.addEventListener('pointerup', (e) => {
+                if (this.controlMode !== 'touch') return;
+                if (boostPointerId !== null && e.pointerId === boostPointerId) deactivateBoost();
             });
-            
-            boostBtn.addEventListener('touchend', (e) => {
+
+            document.addEventListener('pointercancel', (e) => {
                 if (this.controlMode !== 'touch') return;
-                e.preventDefault();
-                this.boostActive = false;
-                this.player.boost = false;
+                if (boostPointerId !== null && e.pointerId === boostPointerId) deactivateBoost();
             });
-            
-            boostBtn.addEventListener('mouseup', (e) => {
+
+            document.addEventListener('touchend', (e) => {
                 if (this.controlMode !== 'touch') return;
-                e.preventDefault();
-                this.boostActive = false;
-                this.player.boost = false;
+                if (boostTouchId !== null) {
+                    const ids = Array.from(e.changedTouches).map((t) => t.identifier);
+                    if (ids.includes(boostTouchId)) deactivateBoost();
+                }
+            });
+
+            document.addEventListener('touchcancel', (e) => {
+                if (this.controlMode !== 'touch') return;
+                if (boostTouchId !== null) {
+                    const ids = Array.from(e.changedTouches).map((t) => t.identifier);
+                    if (ids.includes(boostTouchId)) deactivateBoost();
+                }
             });
         }
+
+        // 窗口失焦 / 页面隐藏时复位加速状态，避免切后台后卡加速
+        const resetBoostOnHide = () => deactivateBoost();
+        window.addEventListener('blur', resetBoostOnHide);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) resetBoostOnHide();
+        });
         
         // 控制模式切换
         const keyboardControlBtn = document.getElementById('keyboard-control');

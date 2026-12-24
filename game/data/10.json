@@ -7,7 +7,7 @@
   "category_en": "Adventure",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "author": "1",
   "url": "/game/universal_evolution/index.html",
   "banner": "/game/universal_evolution/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "修复加速按钮滑出后松开不取消加速的问题；窗口失焦/切后台时复位加速状态。"
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",
@@ -34,6 +39,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "Fixed boost not releasing when the pointer is released outside the button; boost resets on blur or tab hide."
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",

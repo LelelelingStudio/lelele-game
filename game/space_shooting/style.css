@@ -328,3 +328,13 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+.touch-hint {
+    display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .touch-hint {
+        display: flex;
+    }
+}

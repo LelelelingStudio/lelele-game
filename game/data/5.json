@@ -7,7 +7,7 @@
   "category_en": "Casual",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "author": "1",
   "url": "/game/happycorn/index.html",
   "banner": "/game/happycorn/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "读档时恢复商人到访与市场行情；仓库内补超级肥料使用入口；新增清空存档按钮。"
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",
@@ -34,6 +39,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.3",
+      "date": "2026-12-24",
+      "content": "Restored merchant visit and market prices on load; added an inventory entry for super fertilizer; added a clear-save button."
+    },
     {
       "version": "v1.0.2",
       "date": "2026-12-24",

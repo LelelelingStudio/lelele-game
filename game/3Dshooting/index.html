@@ -16,7 +16,7 @@
   window.forceGamePage = true;
 </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>3D射击 · 十一合一 · 完全版</title>
     <style>
 .site-logo-container {
@@ -101,6 +101,60 @@
         }
         .inventory-panel h4 { margin: 0 0 5px 0; font-size: 14px; color: #ffaa00; }
         .inventory-panel div { margin: 2px 0; }
+        /* 触屏虚拟控件：默认隐藏，触屏且平台外才由脚本加 .visible 显示 */
+        #touch-controls {
+            display: none;
+            position: absolute; inset: 0;
+            z-index: 160;
+            pointer-events: none;
+        }
+        #touch-controls.visible { display: block; }
+        #touch-dpad {
+            position: absolute; left: 18px; bottom: 28px;
+            display: grid;
+            grid-template-columns: repeat(3, 48px);
+            grid-template-rows: repeat(2, 48px);
+            gap: 6px;
+            pointer-events: auto;
+        }
+        .t-dpad-btn {
+            min-width: 44px; min-height: 44px;
+            background: rgba(30,40,50,0.8);
+            border: 1px solid #3a4a5a;
+            border-radius: 12px;
+            color: #ffaa00;
+            font-size: 18px;
+            cursor: pointer;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .t-dpad-btn.on { background: rgba(255,170,0,0.25); border-color: #ffaa00; }
+        .t-dpad-btn[data-touch="w"] { grid-column: 2; grid-row: 1; }
+        .t-dpad-btn[data-touch="a"] { grid-column: 1; grid-row: 2; }
+        .t-dpad-btn[data-touch="s"] { grid-column: 2; grid-row: 2; }
+        .t-dpad-btn[data-touch="d"] { grid-column: 3; grid-row: 2; }
+        #touch-look {
+            position: absolute; right: 0; top: 0; bottom: 0; width: 55%;
+            pointer-events: auto;
+            touch-action: none;
+        }
+        #touch-fire {
+            position: absolute; right: 26px; bottom: 36px;
+            width: 68px; height: 68px; border-radius: 50%;
+            background: rgba(30,40,50,0.85);
+            border: 2px solid #ffaa00;
+            color: #ffaa00;
+            font-size: 26px;
+            z-index: 170;
+            pointer-events: auto;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #touch-fire.on { background: rgba(255,170,0,0.3); }
     </style>
 </head>
 
@@ -145,6 +199,17 @@
         <p>ESC 解锁鼠标</p>
     </div>
     <div id="victory-message">🏆 胜利！ 🏆</div>
+
+    <div id="touch-controls">
+        <div id="touch-dpad">
+            <button type="button" class="t-dpad-btn" data-touch="w" aria-label="前进">▲</button>
+            <button type="button" class="t-dpad-btn" data-touch="a" aria-label="左移">◀</button>
+            <button type="button" class="t-dpad-btn" data-touch="s" aria-label="后退">▼</button>
+            <button type="button" class="t-dpad-btn" data-touch="d" aria-label="右移">▶</button>
+        </div>
+        <div id="touch-look" aria-label="拖拽视角"></div>
+        <button type="button" id="touch-fire" aria-label="开火">🔥</button>
+    </div>
 
     <script src="/lelele-sdk.js"></script>
     <script type="importmap">
@@ -206,6 +271,10 @@
 
         const keyState = { w: false, a: false, s: false, d: false, space: false };
         const controls = new PointerLockControls(camera, document.body);
+        // 触屏虚拟控件：仅触屏设备且不在平台内启用；平台内由宿主虚拟按键承载，桌面端不出现
+        const touchMode = ('ontouchstart' in window || navigator.maxTouchPoints > 0)
+            && !(window.LeleleSDK && window.LeleleSDK.isInPlatform && window.LeleleSDK.isInPlatform());
+        const touchControlsEl = document.getElementById('touch-controls');
         const instructionsDiv = document.getElementById('instructions');
 
         controls.addEventListener('lock', () => instructionsDiv.classList.add('hidden'));
@@ -267,6 +336,94 @@
         document.addEventListener('mousedown', (e) => {
             if (e.button === 0 && controls.isLocked) shootBullet();
         });
+
+        // --- 触屏输入层：方向键/视角拖拽/开火，与键盘路径读写同一个 keyState ---
+        if (touchMode && touchControlsEl) {
+            const touchEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+            const halfPI = Math.PI / 2;
+            let lookPointerId = null;
+            let lookLastX = 0;
+            let lookLastY = 0;
+
+            const rotateLook = (dx, dy) => {
+                touchEuler.setFromQuaternion(camera.quaternion);
+                touchEuler.y -= dx * 0.002;
+                touchEuler.x -= dy * 0.002;
+                touchEuler.x = Math.max(-halfPI, Math.min(halfPI, touchEuler.x));
+                camera.quaternion.setFromEuler(touchEuler);
+            };
+
+            // 方向键：按下置位、松手复位
+            touchControlsEl.querySelectorAll('.t-dpad-btn').forEach((btn) => {
+                const key = btn.dataset.touch;
+                const press = (e) => {
+                    e.preventDefault();
+                    keyState[key] = true;
+                    btn.classList.add('on');
+                };
+                const release = (e) => {
+                    e.preventDefault();
+                    keyState[key] = false;
+                    btn.classList.remove('on');
+                };
+                btn.addEventListener('pointerdown', press);
+                btn.addEventListener('pointerup', release);
+                btn.addEventListener('pointerleave', release);
+                btn.addEventListener('pointercancel', release);
+            });
+
+            // 视角拖拽区：单指按 pointerId 跟踪，delta 直接旋转 yaw/pitch
+            const lookZone = document.getElementById('touch-look');
+            lookZone.addEventListener('pointerdown', (e) => {
+                if (lookPointerId !== null) return;
+                lookPointerId = e.pointerId;
+                lookLastX = e.clientX;
+                lookLastY = e.clientY;
+                try { lookZone.setPointerCapture(e.pointerId); } catch (_) {}
+                e.preventDefault();
+            });
+            lookZone.addEventListener('pointermove', (e) => {
+                if (e.pointerId !== lookPointerId) return;
+                rotateLook(e.clientX - lookLastX, e.clientY - lookLastY);
+                lookLastX = e.clientX;
+                lookLastY = e.clientY;
+                e.preventDefault();
+            });
+            const endLook = (e) => {
+                if (e.pointerId !== lookPointerId) return;
+                lookPointerId = null;
+            };
+            lookZone.addEventListener('pointerup', endLook);
+            lookZone.addEventListener('pointercancel', endLook);
+            lookZone.addEventListener('pointerleave', endLook);
+            lookZone.addEventListener('pointerout', endLook);
+
+            // 开火按钮：按下触发现有 shootBullet()（space 键为跳跃，不复用该状态）
+            const fireBtn = document.getElementById('touch-fire');
+            const fireDown = (e) => {
+                e.preventDefault();
+                fireBtn.classList.add('on');
+                if (currentUpdate) shootBullet();
+            };
+            const fireUp = (e) => {
+                e.preventDefault();
+                fireBtn.classList.remove('on');
+            };
+            fireBtn.addEventListener('pointerdown', fireDown);
+            fireBtn.addEventListener('pointerup', fireUp);
+            fireBtn.addEventListener('pointerleave', fireUp);
+            fireBtn.addEventListener('pointercancel', fireUp);
+
+            // 失焦 / pointercancel / 离开控件时复位全部触屏状态，避免按键卡住
+            const resetTouchState = () => {
+                keyState.w = keyState.a = keyState.s = keyState.d = keyState.space = false;
+                touchControlsEl.querySelectorAll('.t-dpad-btn').forEach((b) => b.classList.remove('on'));
+                fireBtn.classList.remove('on');
+                lookPointerId = null;
+            };
+            window.addEventListener('blur', resetTouchState);
+            document.addEventListener('pointercancel', resetTouchState);
+        }
 
         // 分数与血量
         let score = 0;
@@ -2228,6 +2385,10 @@
             currentUpdate = version.init();
             currentVersion = ver;
             lastKillTime = performance.now() / 1000;
+            if (touchMode) {
+                touchControlsEl.classList.add('visible');
+                instructionsDiv.classList.add('hidden');
+            }
             renderer.domElement.click();
         }
 
@@ -2235,6 +2396,7 @@
             lobbyDiv.classList.remove('hidden');
             backBtn.style.display = 'none';
             hud.style.display = 'none';
+            if (touchMode) touchControlsEl.classList.remove('visible');
             controls.unlock();
             if (currentVersion) {
                 const old = localStorage.getItem(`v${currentVersion}_score`) || 0;
@@ -2313,7 +2475,7 @@
             requestAnimationFrame(animate);
             const delta = Math.min(clock.getDelta(), 0.1);
             const elapsedTime = performance.now() / 300;
-            if (controls.isLocked && currentUpdate) {
+            if (currentUpdate && (controls.isLocked || touchMode)) {
                 const moveDir = new THREE.Vector3(0,0,0);
                 const forward = camera.getWorldDirection(new THREE.Vector3());
                 forward.y = 0; forward.normalize();
