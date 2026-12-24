@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.75 —— 新增 SDK Lab 联调自检台 sdk-lab.html（线上链接 / 本地 HTML 载入，静态扫描 SDK 引用与调用，监听 postMessage 上报事件，生成检测报告）；sdk-docs 快速开始挂入口。加入预缓存清单。改了 sdk-lab.html / sdk-docs.html / sw.js。
  * ★ v2.74 —— 安全头仓库层兜底：全站静态页与派生快照/合集页补 Referrer-Policy（strict-origin-when-cross-origin）与 X-Content-Type-Options: nosniff 的 meta 兜底；完整 CSP / HSTS / X-Frame-Options 等真实响应头留待迁 Cloudflare 后在边缘配置。改了各根 *.html / build_game_pages.py / build_collections.py / 派生快照与合集页 / sw.js。
  * ★ v2.73 —— 首页 SEO/GEO：title/description/keywords 补「免下载/免登录/手机电脑即玩」关键词，og/twitter 描述数量更新为 50+；favicon 补 192/512 PNG 声明；页脚挂三个专题合集入口（中英独立文件）。改了 index.html / common.js / sw.js。
  * ★ v2.72 —— 秘法幸存者（id 51）v1.2.0 上架：目录版本号 v1.2.0、公测 trial 置 expired（前端不再显公测角标）、中英更新日志前置 v1.2.0 条目，重建 52 对中英快照页与 sitemap；升 CACHE_NAME 清旧快照缓存。改了 main_game_data.json / game/data/51.json / zh|en/g/*.html / sitemap.xml / sw.js。
@@ -438,7 +439,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.74';
+const CACHE_NAME = 'lelele-pwa-v2.75';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
@@ -462,6 +463,7 @@ const ASSETS_TO_CACHE = [
     '/submit.html',
     '/authorlevel.html',
     '/gamecheck.html',
+    '/sdk-lab.html',
     '/stats.html',
     '/favgames.html',
     '/sitemap.html',

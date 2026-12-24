@@ -35,6 +35,7 @@ STATIC_PAGES = [
     ('/docs.html', '站点导航', 'Site navigation', '0.7', 'monthly'),
     ('/developer_docs.html', '开发者文档', 'Developer docs', '0.7', 'monthly'),
     ('/sdk-docs.html', '开发者 SDK 文档', 'Developer SDK docs', '0.7', 'monthly'),
+    ('/sdk-lab.html', 'SDK Lab 联调自检台', 'SDK Lab self-check', '0.6', 'monthly'),
     ('/tag.html', '标签专题', 'Tag explorer', '0.6', 'weekly'),
     ('/collections/casual.html', '摸鱼解压休闲合集', 'Casual collection', '0.6', 'weekly'),
     ('/collections/puzzle.html', '益智动脑合集', 'Puzzle collection', '0.6', 'weekly'),
@@ -59,7 +60,7 @@ STATIC_PAGES = [
 LANG_EN_PAGES = [
     '/', '/game.html', '/play.html', '/favgames.html', '/gamecheck.html',
     '/stats.html', '/author.html', '/authorlevel.html', '/apply-certification.html',
-    '/docs.html', '/developer_docs.html', '/sdk-docs.html', '/tag.html', '/about.html', '/game_rules.html',
+    '/docs.html', '/developer_docs.html', '/sdk-docs.html', '/sdk-lab.html', '/tag.html', '/about.html', '/game_rules.html',
     '/user_agreement.html', '/legal_templates.html', '/generic_eula.html',
     '/generic_privacy.html', '/generic_tos.html', '/game_rules4-0-1.html',
     '/game_rules4-0-2.html', '/privacy.html', '/terms.html', '/copyright.html',

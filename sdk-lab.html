@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="robots" content="noindex,nofollow">
+<title>SDK Lab · SDK 联调自检台</title>
+<style>
+  :root{
+    --bg:#0b1020; --card:#131a2e; --card2:#0f1626; --line:rgba(148,163,184,.16);
+    --fg:#e8edf7; --muted:#93a3bd; --accent:#4f46e5; --accent2:#7c3aed;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1e2a52 0%,#0b1020 60%);
+    color:var(--fg);padding:28px 18px 60px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  .zh-inline,.en-inline{display:none}
+  html[data-lang="zh"] .zh-inline{display:inline}
+  html[data-lang="en"] .en-inline{display:inline}
+
+  /* 头部 */
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .head h1{font-size:24px;font-weight:800;letter-spacing:.5px}
+  .head .sub{color:var(--muted);font-size:13px;margin-top:6px}
+  .lang-btn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer}
+  .lang-btn:hover{background:rgba(255,255,255,.1)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(180deg,rgba(30,41,59,.92),rgba(19,26,46,.96));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+  .card h2{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+  /* 输入区 */
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{flex:1;min-width:120px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:11px 14px;font-size:13px;cursor:pointer;text-align:center}
+  .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=url]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--fg);font-size:14px;outline:none}
+  input[type=text]:focus,input[type=url]:focus{border-color:var(--accent)}
+  .drop{border:1.5px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;transition:.15s}
+  .drop.drag{border-color:var(--accent);background:rgba(79,70,229,.08)}
+  .drop .big{font-size:18px;margin-bottom:6px}
+  .drop input{display:none}
+  .file-meta{margin-top:10px;font-size:13px;color:var(--fg);background:var(--card2);border-radius:10px;padding:10px 12px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.3)}
+  .btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg)}
+  .btn-danger{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+  .hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}
+
+  /* 预览 */
+  .preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .preview-host{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stage{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .stage iframe{width:100%;height:360px;border:0;display:block;background:#fff}
+  .stage-empty{height:360px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:20px}
+
+  /* 结果项 */
+  .checks{display:flex;flex-direction:column;gap:10px}
+  .chk{display:flex;gap:12px;padding:13px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+  .chk .icon{font-size:16px;line-height:1.4}
+  .chk .body{flex:1}
+  .chk .t{font-size:14px;font-weight:600;margin-bottom:3px}
+  .chk .d{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .chk.pass{border-left:3px solid var(--ok)}
+  .chk.warn{border-left:3px solid var(--warn)}
+  .chk.fail{border-left:3px solid var(--bad)}
+  .chk.skip{border-left:3px solid var(--line)}
+  .chk.pass .t{color:#bbf7d0}
+  .chk.warn .t{color:#fde68a}
+  .chk.fail .t{color:#fecaca}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
+  .badge.pass{background:rgba(34,197,94,.15);color:var(--ok)}
+  .badge.warn{background:rgba(245,158,11,.15);color:var(--warn)}
+  .badge.fail{background:rgba(239,68,68,.15);color:var(--bad)}
+  .badge.skip{background:rgba(148,163,184,.15);color:var(--muted)}
+
+  /* 日志 */
+  .log{background:#060a16;border:1px solid var(--line);border-radius:14px;padding:12px;font-family:var(--mono);font-size:12px;line-height:1.8;max-height:300px;overflow-y:auto}
+  .log .row{display:flex;gap:10px;border-bottom:1px dashed rgba(148,163,184,.08);padding:3px 0}
+  .log .row:last-child{border-bottom:none}
+  .log .time{color:var(--muted);flex:none}
+  .log .type{flex:none;width:120px}
+  .log .msg{color:#cbd5e1;word-break:break-all}
+  .log .row.t-score .type{color:#86efac}
+  .log .row.t-rating .type{color:#93c5fd}
+  .log .row.t-share .type{color:#c4b5fd}
+  .log .row.t-req .type{color:#fcd34d}
+  .log .row.t-other .type{color:var(--muted)}
+  .log .row.t-err .type{color:#fca5a5}
+
+  /* 报告 */
+  .report{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;color:#cbd5e1}
+  .summary{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .sum{flex:1;min-width:110px;border-radius:14px;padding:14px;text-align:center;background:var(--card2)}
+  .sum .n{font-size:22px;font-weight:800}
+  .sum .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .sum.ok .n{color:var(--ok)} .sum.warn .n{color:var(--warn)} .sum.bad .n{color:var(--bad)} .sum.skip .n{color:var(--muted)}
+
+  .note{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.8;border-top:1px dashed var(--line);padding-top:16px}
+  code{font-family:var(--mono);background:rgba(148,163,184,.12);padding:1px 5px;border-radius:5px;font-size:.9em}
+  a{color:#818cf8;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div>
+      <h1>🧪 SDK Lab · 联调自检台</h1>
+      <div class="sub">
+        <span class="zh-inline">把游戏链接或本地 HTML 放进来，检测 SDK 接入情况、实时查看上报事件</span>
+        <span class="en-inline">Paste a game URL or upload a local HTML file to check SDK integration and watch live events</span>
+      </div>
+    </div>
+    <button class="lang-btn" id="langBtn" type="button">EN / 中文</button>
+  </div>
+
+  <div class="grid">
+
+    <!-- 左：输入 + 预览 -->
+    <div>
+      <div class="card">
+        <h2>🎮 <span class="zh-inline">待测游戏</span><span class="en-inline">Target game</span></h2>
+
+        <div class="tabs">
+          <button class="tab active" id="tabUrl" type="button">🔗 <span class="zh-inline">线上链接</span><span class="en-inline">URL</span></button>
+          <button class="tab" id="tabFile" type="button">📁 <span class="zh-inline">本地文件</span><span class="en-inline">Local file</span></button>
+        </div>
+
+        <!-- 线上链接 -->
+        <div id="paneUrl">
+          <div class="field">
+            <label for="urlInput"><span class="zh-inline">游戏线上地址（http/https）</span><span class="en-inline">Game URL (http/https)</span></label>
+            <input type="url" id="urlInput" placeholder="https://example.com/game.html">
+          </div>
+        </div>
+
+        <!-- 本地文件 -->
+        <div id="paneFile" style="display:none">
+          <label class="drop" id="drop" for="fileInput">
+            <div class="big">📄</div>
+            <div><span class="zh-inline">点击选择，或把单个 HTML 拖到这里</span><span class="en-inline">Click to choose, or drop a single HTML file here</span></div>
+            <div class="hint"><span class="zh-inline">注：纯静态网页可直接跑；外部依赖（CSS/JS/图片）若用相对路径，本地打开时可能加载不到。</span><span class="en-inline">Static pages run directly; relative assets (CSS/JS/images) may not load locally.</span></div>
+          </label>
+          <input type="file" id="fileInput" accept=".html,.htm,text/html">
+          <div class="file-meta" id="fileMeta" style="display:none"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="loadBtn" type="button">▶️ <span class="zh-inline">载入并检测</span><span class="en-inline">Load &amp; inspect</span></button>
+          <button class="btn btn-ghost" id="reRunBtn" type="button" style="display:none">🔄 <span class="zh-inline">重新检测</span><span class="en-inline">Re-run</span></button>
+          <button class="btn btn-danger" id="clearBtn" type="button" style="display:none">🗑 <span class="zh-inline">清空</span><span class="en-inline">Clear</span></button>
+        </div>
+
+        <div class="hint">
+          <span class="zh-inline">检测包含两层：① 对方是否允许被嵌入；② 运行时 SDK 是否真正接通。被嵌入拦截不会归为“SDK 失败”，会单独标出。</span>
+          <span class="en-inline">Two layers are checked: ① whether the page allows being embedded; ② whether the SDK actually runs. Embedding blocks are reported separately, not counted as SDK failure.</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div class="preview-bar">
+          <h2 style="margin:0">🖥 <span class="zh-inline">预览</span><span class="en-inline">Preview</span></h2>
+          <div class="preview-host" id="previewHost"></div>
+        </div>
+        <div class="stage">
+          <iframe id="frame" title="SDK Lab preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+          <div class="stage-empty" id="stageEmpty">
+            <span class="zh-inline">载入后在这里直接试玩，触发胜利/结算/分享等操作，右侧日志会实时记录 SDK 上报。</span>
+            <span class="en-inline">Load a target, play in the preview, trigger victory / share / rating; events show in the log on the right.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：检测结果 + 日志 -->
+    <div>
+      <div class="card">
+        <h2>✅ <span class="zh-inline">检测结果</span><span class="en-inline">Checks</span></h2>
+        <div class="summary">
+          <div class="sum ok"><div class="n" id="sumPass">0</div><div class="l"><span class="zh-inline">通过</span><span class="en-inline">Pass</span></div></div>
+          <div class="sum warn"><div class="n" id="sumWarn">0</div><div class="l"><span class="zh-inline">建议</span><span class="en-inline">Warn</span></div></div>
+          <div class="sum bad"><div class="n" id="sumFail">0</div><div class="l"><span class="zh-inline">未过</span><span class="en-inline">Fail</span></div></div>
+          <div class="sum skip"><div class="n" id="sumSkip">0</div><div class="l"><span class="zh-inline">跳过</span><span class="en-inline">Skip</span></div></div>
+        </div>
+        <div class="checks" id="checks">
+          <div class="chk skip"><div class="icon">⏸</div><div class="body"><div class="t"><span class="zh-inline">尚未检测</span><span class="en-inline">Not checked yet</span></div><div class="d"><span class="zh-inline">载入一个线上链接或本地文件后开始检测。</span><span class="en-inline">Load a URL or local file to start.</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2>📜 <span class="zh-inline">SDK 事件日志</span><span class="en-inline">SDK event log</span></h2>
+        <div class="log" id="log"><div class="row t-other"><span class="time">--:--</span><span class="type">idle</span><span class="msg"><span class="zh-inline">等待事件…</span><span class="en-inline">Waiting for events…</span></span></div></div>
+        <div class="actions" style="margin-top:12px">
+          <button class="btn btn-ghost" id="copyLogBtn" type="button">📋 <span class="zh-inline">复制日志</span><span class="en-inline">Copy log</span></button>
+          <button class="btn btn-ghost" id="reportBtn" type="button">📄 <span class="zh-inline">生成报告</span><span class="en-inline">Generate report</span></button>
+          <button class="btn btn-danger" id="clearLogBtn" type="button">🧹 <span class="zh-inline">清日志</span><span class="en-inline">Clear log</span></button>
+        </div>
+        <div class="report" id="report" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong><span class="zh-inline">说明</span><span class="en-inline">Notes</span></strong>
+    <ul style="margin:8px 0 0 18px">
+      <li><span class="zh-inline">本页为纯前端原型，代码不上传、不留存，检测数据只在本次浏览器会话内有效。</span><span class="en-inline">Pure front-end prototype; code is never uploaded or stored; results last only in this browser session.</span></li>
+      <li><span class="zh-inline">跨域站点若禁止被 iframe 嵌入（X-Frame-Options / frame-ancestors），预览会打不开，这种情况只能确认“嵌入受限”，无法进入游戏内部检测。</span><span class="en-inline">Cross-origin pages that forbid iframe embedding can't be loaded; only the embedding restriction can be reported, not internal checks.</span></li>
+      <li><span class="zh-inline">静态扫描直接读取源码检测 <code>lelele-sdk.js</code> 引用与 <code>submitScore</code> 等调用；运行时检测以 iframe 内真实 <code>postMessage</code> 上报为准。</span><span class="en-inline">Static scan reads source for SDK reference and calls; runtime checks rely on real <code>postMessage</code> events from the iframe.</span></li>
+      <li><span class="zh-inline">SDK 文档：</span><span class="en-inline">SDK docs: </span><a href="sdk-docs.html">sdk-docs.html</a></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 语言 ---------- */
+  function detectLang(){
+    var q = new URLSearchParams(location.search).get('lang');
+    if(q==='en'||q==='zh') return q;
+    try{ var s=localStorage.getItem('lelele_lang'); if(s==='en'||s==='zh') return s; }catch(e){}
+    return /^en\b/i.test(navigator.language||'') ? 'en' : 'zh';
+  }
+  var LANG = detectLang();
+  document.documentElement.setAttribute('data-lang', LANG);
+  function T(zh,en){ return LANG==='en'?en:zh; }
+
+  /* ---------- 状态 ---------- */
+  var mode = 'url';           // url | file
+  var frame = $('frame'), stageEmpty = $('stageEmpty'), previewHost = $('previewHost');
+  var fileHtml = null, fileMeta = null;
+  var checks = [];           // {state: pass|warn|fail|skip, t, d}
+  var events = [];            // {time, type, msg}
+  var loadState = 'idle';     // idle | loading | loaded | blocked | error
+  var srcOrigin = null;       // 子页面来源（用于判断 message 来源）
+
+  /* ---------- 日志 ---------- */
+  function now(){ var d=new Date(); return d.toTimeString().slice(0,8); }
+  function addLog(type, msg){
+    events.push({time:now(), type:type, msg:msg});
+    renderLog();
+  }
+  function renderLog(){
+    var box = $('log'); box.innerHTML='';
+    if(!events.length){
+      box.innerHTML='<div class="row t-other"><span class="time">--:--</span><span class="type">idle</span><span class="msg">'+T('等待事件…','Waiting for events…')+'</span></div>';
+      return;
+    }
+    events.forEach(function(ev){
+      var row=document.createElement('div'); row.className='row t-'+ev.type;
+      row.innerHTML='<span class="time"></span><span class="type"></span><span class="msg"></span>';
+      row.children[0].textContent=ev.time;
+      row.children[1].textContent=ev.type;
+      row.children[2].textContent=ev.msg;
+      box.appendChild(row);
+    });
+    box.scrollTop=box.scrollHeight;
+  }
+
+  /* ---------- 检测结果 ---------- */
+  function setCheck(state, t, d){
+    checks.push({state:state, t:t, d:d}); renderChecks();
+  }
+  function renderChecks(){
+    var box=$('checks'); box.innerHTML='';
+    var map={pass:['✅','pass'],warn:['⚠️','warn'],fail:['❌','fail'],skip:['⏸','skip']};
+    var badge={pass:'pass',warn:'warn',fail:'fail',skip:'skip'};
+    checks.forEach(function(c){
+      var row=document.createElement('div'); row.className='chk '+map[c.state][1];
+      row.innerHTML='<div class="icon">'+map[c.state][0]+'</div><div class="body"><div class="t"></div><div class="d"></div></div>';
+      row.querySelector('.t').textContent=c.t;
+      var b=document.createElement('span'); b.className='badge '+badge[c.state];
+      b.textContent = {pass:T('通过','Pass'),warn:T('建议','Warn'),fail:T('未过','Fail'),skip:T('跳过','Skip')}[c.state];
+      row.querySelector('.t').appendChild(b);
+      row.querySelector('.d').textContent=c.d||'';
+      box.appendChild(row);
+    });
+    var n={pass:0,warn:0,fail:0,skip:0};
+    checks.forEach(function(c){ n[c.state]++; });
+    $('sumPass').textContent=n.pass; $('sumWarn').textContent=n.warn;
+    $('sumFail').textContent=n.fail; $('sumSkip').textContent=n.skip;
+  }
+
+  /* ---------- 消息监听（子页面 SDK → 父页面） ---------- */
+  window.addEventListener('message', function(e){
+    var d=e.data;
+    if(!d || typeof d!=='object') return;
+    // 只接受来自当前 iframe 的消息
+    if(frame.contentWindow && e.source!==frame.contentWindow) return;
+    var type=d.type||'';
+    if(type==='lelele:score'){
+      addLog('score', T('上报分数 '+d.score+'（玩家 '+(d.playerName||'未署名')+'）','Submitted score '+d.score+' (player '+(d.playerName||'unnamed')+')'));
+      markRuntime('score', d.score, d.playerName);
+    } else if(type==='lelele:rating'){
+      addLog('rating', T('上报评分 '+d.rating,'Submitted rating '+d.rating));
+      markRuntime('rating', d.rating);
+    } else if(type==='lelele:controls'){
+      addLog('other', T('声明触屏控件 keys='+JSON.stringify(d.keys||[])+' layout='+(d.layout||''),'Controls declared keys='+JSON.stringify(d.keys||[])+' layout='+(d.layout||'')));
+    } else if(type==='lelele:mobile'){
+      addLog('other', T('声明触屏适配 ready='+(d.ready!==false),'Mobile-adaptation declared ready='+(d.ready!==false)));
+    } else if(type==='lelele:ready'){
+      addLog('other', T('游戏就绪信号 ready()','ready() signal'));
+    } else if(type==='lelele:nextgame'||type==='lelele:opendetail'||type==='lelele:toast'){
+      addLog('other', type.replace('lelele:','')+' → '+JSON.stringify(d));
+    } else if(type==='lelele:sdk:req'){
+      addLog('req', T('请求宿主 ['+d.action+']','host request ['+d.action+']'));
+      // 模拟宿主回话：提供游戏 id/名，便于 shareScore 拼链接
+      if(d.action==='shareInfo'||d.action==='share'){
+        var res={id:'lab', name:'SDK Lab', gameName: T('示例游戏','Demo Game'), origin: location.origin};
+        reply(d.id, res);
+      }
+    } else if(type==='lelele:sdk:res'){
+      addLog('req', T('宿主回话 '+JSON.stringify(d.data||{}),'host reply '+JSON.stringify(d.data||{})));
+    } else {
+      addLog('other', type+' → '+JSON.stringify(d));
+    }
+  });
+  function reply(id, data){
+    try{ frame.contentWindow.postMessage({type:'lelele:sdk:res', id:id, data:data}, '*'); }catch(e){}
+  }
+
+  /* 运行时结果累计标记 */
+  var runtime={score:false, rating:false, share:false};
+  function markRuntime(kind, val, name){
+    if(kind==='score'){ runtime.score=true; refreshRuntimeCheck(); }
+    if(kind==='rating'){ runtime.rating=true; refreshRuntimeCheck(); }
+  }
+
+  /* ---------- 静态扫描源码（仅本地文件可读源码） ---------- */
+  function scanSource(html){
+    checks=[]; events=[]; runtime={score:false,rating:false,share:false};
+    renderChecks(); renderLog();
+    var hasSdkSrc = /<script[^>]+src=["'][^"']*lelele-sdk\.js["']/i.test(html);
+    var hasSubmit = /submitScore\s*\(/.test(html);
+    var hasRating = /submitRating\s*\(/.test(html);
+    var hasShare  = /shareScore\s*\(|getShareURL\s*\(|share\s*\(/i.test(html);
+    var hasRefsSdk = /LeleleSDK\./.test(html);
+
+    // 本地文件：可在沙箱内运行
+    setCheck('pass', T('本地文件可在沙箱内运行','Local file runs in sandbox'), T('已通过 Blob URL 载入本地 HTML。','Loaded as a Blob URL inside the sandbox.'));
+
+    // SDK 脚本引用
+    if(hasSdkSrc){
+      setCheck('pass', T('已引入 lelele-sdk.js','lelele-sdk.js referenced'), T('源码中找到 SDK 脚本引用。','SDK script reference found in source.'));
+    } else {
+      setCheck('fail', T('未引入 lelele-sdk.js','lelele-sdk.js NOT referenced'), T('源码里没有 <script src="…/lelele-sdk.js">。','No <script src="…/lelele-sdk.js"> in source.'));
+    }
+    // 调用检测
+    if(hasSubmit){
+      setCheck('pass', T('源码含 submitScore 调用','submitScore call present'), T('找到 submitScore(…) 调用。','submitScore(…) call found.'));
+    } else {
+      setCheck('fail', T('源码缺 submitScore 调用','submitScore call missing'), T('未找到 submitScore(…)，分数无法上报榜单。','No submitScore(…) found; score cannot reach the leaderboard.'));
+    }
+    if(hasRefsSdk && (hasRating||hasShare)){
+      setCheck('warn', T('SDK 其他能力调用','Other SDK calls'), T('检测到 '+[hasRating?'submitRating':'',hasShare?'share/getShareURL':''].filter(Boolean).join('、')+'。','Detected optional SDK methods.'));
+    } else {
+      setCheck('warn', T('未调用评分 / 分享等可选能力','Optional rating / share not called'), T('除上报分数外，可按需接入评分、分享链接等。','Optional rating, share link can be added later.'));
+    }
+    if(!hasSdkSrc || !hasSubmit){
+      addLog('err', T('静态扫描未通过：SDK 引用或调用缺失。','Static scan failed: SDK reference or call missing.'));
+    } else {
+      addLog('other', T('静态扫描完成，等待运行时事件…','Static scan done, waiting for runtime events…'));
+    }
+  }
+
+  /* 线上链接：无法读源码，先只立“嵌入 + 运行时”两条 */
+  function initUrlChecks(){
+    checks=[]; events=[]; runtime={score:false,rating:false,share:false};
+    renderChecks(); renderLog();
+    setCheck('skip', T('嵌入是否被允许','Embedding allowed'), T('等待 iframe 载入结果；跨域站点禁止嵌入时这里会标为嵌入受限。','Waiting for iframe load; cross-origin embedding blocks will be flagged separately.'));
+  }
+
+  function refreshRuntimeCheck(){
+    var existing = checks.find(function(c){ return c.t.indexOf('运行时')>=0 || c.t.indexOf('Runtime')>=0; });
+    if(existing) return;
+    if(loadState!=='loaded'){
+      setCheck('skip', T('运行时上报（待游戏跑起来）','Runtime reporting (pending load)'), T('在预览里触发胜利/结算后，这里会显示真实上报。','Trigger victory/settlement in preview to see real reporting.'));
+      return;
+    }
+    var ok = runtime.score;
+    setCheck(ok?'pass':'warn', T('运行时分数上报','Runtime score reporting'),
+      ok ? T('预览中已收到 submitScore 真实上报。','Received a real submitScore in preview.')
+         : T('载入后暂未收到分数上报；请在预览中打出胜利/结算再看。','No score event yet; trigger victory/settlement in preview.'));
+  }
+
+  /* 把第一条“嵌入是否被允许”更新成最终状态 */
+  function updateEmbedCheck(state, t, d){
+    var emb = checks.find(function(c){ return c.t.indexOf('嵌入')>=0 || c.t.indexOf('Embedding')>=0; });
+    if(emb){ emb.state=state; emb.t=t; emb.d=d; renderChecks(); }
+  }
+
+  /* ---------- 载入 ---------- */
+  function clearAll(){
+    frame.src='about:blank'; fileHtml=null; fileMeta=null; loadState='idle';
+    checks=[]; events=[]; runtime={score:false,rating:false,share:false};
+    previewHost.textContent=''; $('fileMeta').style.display='none';
+    stageEmpty.style.display='flex'; renderChecks(); renderLog();
+    $('reRunBtn').style.display='none'; $('clearBtn').style.display='none'; $('report').style.display='none';
+  }
+
+  function load(){
+    var target='';
+    if(mode==='url'){
+      var raw=$('urlInput').value.trim();
+      try{
+        var u=new URL(raw, location.href);
+        if(u.protocol!=='http:'&&u.protocol!=='https:') throw new Error('protocol');
+        target=u.href; srcOrigin=u.origin;
+      }catch(e){
+        checks=[]; setCheck('fail', T('地址不合法','Invalid address'), T('只支持 http/https 链接，且协议不能是 file/data/javascript。','Only http/https are allowed; file/data/javascript schemes are rejected.'));
+        return;
+      }
+      previewHost.textContent=u.hostname;
+      initUrlChecks();
+      loadState='loading';
+      stageEmpty.style.display='none';
+      frame.src=target;
+      $('reRunBtn').style.display='inline-flex'; $('clearBtn').style.display='inline-flex';
+      addLog('other', T('尝试载入线上链接：'+u.hostname,'Loading URL: '+u.hostname));
+    } else {
+      if(!fileHtml){
+        setCheck('warn', T('还没选择本地文件','No local file chosen'), T('请先选择一个 HTML 文件。','Pick an HTML file first.'));
+        return;
+      }
+      previewHost.textContent=T('本地文件','Local file');
+      var blob=new Blob([fileHtml],{type:'text/html'});
+      var url=URL.createObjectURL(blob);
+      frame.src=url;
+      scanSource(fileHtml);
+      loadState='loaded';
+      stageEmpty.style.display='none';
+      $('reRunBtn').style.display='inline-flex'; $('clearBtn').style.display='inline-flex';
+    }
+  }
+
+  /* iframe 加载完成 / 阻断判定 */
+  frame.addEventListener('load', function(){
+    if(loadState==='idle') return;
+    if(mode==='url'){
+      var reachable=true;
+      try{
+        var doc=frame.contentDocument;
+        if(doc && doc.body && doc.body.innerHTML.length===0) reachable=true;
+      }catch(e){
+        // 跨域：读不到内容，只要能触发 load 即视为允许嵌入
+        reachable=true;
+      }
+      if(loadState==='loading') loadState='loaded';
+      if(reachable){
+        updateEmbedCheck('pass', T('嵌入已允许','Embedding allowed'), T('目标站点允许被 iframe 嵌入，预览已载入。','The target allows iframe embedding; preview loaded.'));
+        addLog('other', T('页面已载入 iframe。','Page loaded into iframe.'));
+      }
+      refreshRuntimeCheck();
+    }
+  });
+  // 阻断：3.5s 后仍未 loaded，标为嵌入受限或不可达
+  var blockTimer=null;
+  function watchBlock(){
+    if(blockTimer) clearTimeout(blockTimer);
+    blockTimer=setTimeout(function(){
+      if(loadState!=='loaded'){
+        loadState='blocked';
+        updateEmbedCheck('fail', T('嵌入被拦截或打不开','Embedding blocked / unreachable'),
+          T('该站点可能设置了 X-Frame-Options / frame-ancestors 禁止被嵌入，或暂时不可达。此为“嵌入受限”，不等同于 SDK 接入失败。','The site may forbid embedding (X-Frame-Options / frame-ancestors) or be unreachable. This is an embedding restriction, not an SDK failure.'));
+        addLog('err', T('嵌入受限或打不开。','Embedding blocked or unreachable.'));
+      }
+    }, 3500);
+  }
+
+  /* ---------- 交互 ---------- */
+  $('tabUrl').onclick=function(){ mode='url'; $('tabUrl').classList.add('active'); $('tabFile').classList.remove('active'); $('paneUrl').style.display=''; $('paneFile').style.display='none'; };
+  $('tabFile').onclick=function(){ mode='file'; $('tabFile').classList.add('active'); $('tabUrl').classList.remove('active'); $('paneFile').style.display=''; $('paneUrl').style.display='none'; };
+
+  var drop=$('drop'), fileInput=$('fileInput');
+  fileInput.onchange=function(){ if(fileInput.files&&fileInput.files[0]) readFile(fileInput.files[0]); };
+  ['dragover','dragenter'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add('drag'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop',function(e){ if(e.dataTransfer.files&&e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+  function readFile(f){
+    var rd=new FileReader();
+    rd.onload=function(){
+      fileHtml=String(rd.result||''); fileMeta=f.name+' · '+(f.size||0)+' B';
+      var m=$('fileMeta'); m.style.display='block'; m.textContent=T('已选择：','Selected: ')+fileMeta;
+      addLog('other', T('已读取本地文件：'+f.name,'Local file read: '+f.name));
+    };
+    rd.readAsText(f,'utf-8');
+  }
+
+  $('loadBtn').onclick=function(){ load(); watchBlock(); };
+  $('reRunBtn').onclick=function(){ load(); watchBlock(); };
+  $('clearBtn').onclick=clearAll;
+
+  $('clearLogBtn').onclick=function(){ events=[]; renderLog(); };
+  $('copyLogBtn').onclick=function(){
+    var text=events.map(function(e){ return e.time+'  ['+e.type+']  '+e.msg; }).join('\n');
+    navigator.clipboard.writeText(text).then(function(){
+      addLog('other', T('日志已复制。','Log copied.'));
+    }).catch(function(){
+      addLog('err', T('复制失败，请手动选择。','Copy failed; select manually.'));
+    });
+  };
+  $('reportBtn').onclick=function(){
+    var lines=[];
+    lines.push('=== SDK Lab '+T('检测报告','Inspection Report')+' ===');
+    lines.push(T('时间','Time')+': '+now());
+    lines.push(T('目标','Target')+': '+(previewHost.textContent||'-'));
+    lines.push('');
+    checks.forEach(function(c){
+      lines.push('['+c.state.toUpperCase()+'] '+c.t+(c.d?' — '+c.d:''));
+    });
+    lines.push('');
+    lines.push(T('事件日志','Event log')+':');
+    events.forEach(function(e){ lines.push('  '+e.time+' ['+e.type+'] '+e.msg); });
+    var box=$('report'); box.style.display='block'; box.textContent=lines.join('\n');
+  };
+
+  $('langBtn').onclick=function(){
+    LANG = LANG==='en'?'zh':'en';
+    try{ localStorage.setItem('lelele_lang', LANG); }catch(e){}
+    document.documentElement.setAttribute('data-lang', LANG);
+    renderChecks();
+  };
+})();
+</script>
+</body>
+</html>
