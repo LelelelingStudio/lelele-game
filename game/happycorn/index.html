@@ -168,7 +168,14 @@
         </div>
     </div>
 
+    <script src="/lelele-sdk.js"></script>
     <script src="game.js"></script>
+    <script>
+      // 平台 SDK：通知宿主资源就绪（平台外静默空操作；本作纯点触，无按键声明）
+      window.addEventListener('load', function () {
+        if (window.LeleleSDK) LeleleSDK.ready();
+      });
+    </script>
 <!-- 全站统一组件：脚本 -->
 <script src="https://game.leleleling.site/common.js" defer></script>
 

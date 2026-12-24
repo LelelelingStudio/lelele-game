@@ -7,7 +7,7 @@
   "category_en": "Shooter",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "author": "1",
   "url": "/game/space_shooting/index.html",
   "banner": "/game/space_shooting/banner.png",
@@ -18,12 +18,22 @@
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
     {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "修复：暂停后继续游戏画面永久冻结的问题；清理开发工具残留标题；接入平台 SDK（按键声明、就绪通知、分数与本机最高分上报）。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-10-19",
       "content": "游戏首发上线！"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "Fix: resolved the permanent freeze after resuming from pause; removed leftover dev-tool titles; integrated the platform SDK (controls declaration, ready signal, score and highscore reporting)."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-10-19",

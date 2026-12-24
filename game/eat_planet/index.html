@@ -133,11 +133,13 @@
     </div>
     <button class="btn-restart" id="restartBtn">🔄 再来一局</button>
 
+    <script src="/lelele-sdk.js"></script>
+
     <script type="importmap">
         {
             "imports": {
-                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+                "three": "./vendor/three.module.js",
+                "three/addons/": "./vendor/"
             }
         }
     </script>
@@ -179,6 +181,12 @@
             shiftHeld = false;
             updateUI();
         });
+
+        // 平台 SDK：声明触屏虚拟按键并通知宿主资源就绪（平台外静默空操作）
+        if (window.LeleleSDK) {
+            LeleleSDK.setControls({ keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ShiftLeft', 'KeyB', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'], layout: 'joystick', title: '飞行' });
+            LeleleSDK.ready();
+        }
 
         // 灯光
         scene.add(new THREE.AmbientLight(0x222244));
@@ -442,9 +450,16 @@
             if (!player.alive) return;
             player.alive = false;
             gameRunning = false;
+            // 死亡后退出指针锁：否则系统光标被隐藏，无法点击「再来一局」
+            if (controls.isLocked) controls.unlock();
             document.getElementById('gameOverPanel').classList.add('show');
             document.getElementById('restartBtn').classList.add('show');
             document.getElementById('finalLevel').textContent = player.level;
+            // 上报等级与本机最高分（平台外静默空操作）
+            if (window.LeleleSDK) {
+                LeleleSDK.submitScore(player.level);
+                LeleleSDK.recordHighscore(player.level);
+            }
             updateUI();
         }
 

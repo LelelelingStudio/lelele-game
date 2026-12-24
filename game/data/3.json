@@ -7,7 +7,7 @@
   "category_en": "Shooter",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "author": "1",
   "url": "/game/3Dshooting/index.html",
   "banner": "/game/3Dshooting/banner.png",
@@ -18,12 +18,22 @@
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
     {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "修复：three.js 引擎与控制器改为站内自托管，消除外部 CDN 加载失败导致进不去关卡；移除失效的用户系统挂件与 404 样式/脚本；接入平台 SDK（按键声明、就绪通知、分数与本机最高分上报）。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-10-19",
       "content": "游戏首发上线！"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "Fix: Three.js engine and controls are now self-hosted locally to avoid failing to load levels when the external CDN is unreachable; removed the dead user-widget and 404 styles/scripts; integrated the platform SDK (controls declaration, ready signal, score and highscore reporting)."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-10-19",

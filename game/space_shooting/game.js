@@ -130,8 +130,14 @@ const Game = {
     
     // 游戏主循环
     gameLoop() {
-        if (!this.gameRunning || this.gamePaused) return;
-        
+        if (!this.gameRunning) return;
+
+        // 暂停时仍保持循环续帧，仅跳过更新与绘制，避免恢复后画面永久冻结
+        if (this.gamePaused) {
+            requestAnimationFrame(() => this.gameLoop());
+            return;
+        }
+
         // 清空画布
         this.ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -459,7 +465,13 @@ const Game = {
     // 游戏结束
     gameOver() {
         this.gameRunning = false;
-        
+
+        // 上报分数与本机最高分（平台外静默空操作）
+        if (window.LeleleSDK) {
+            LeleleSDK.submitScore(this.score);
+            LeleleSDK.recordHighscore(this.score);
+        }
+
         // 绘制游戏结束文字
         this.ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -498,7 +510,7 @@ const Game = {
         this.ctx.fillStyle = '#4a9eff';
         this.ctx.font = 'bold 28px Arial';
         this.ctx.textAlign = 'center';
-        this.ctx.fillText('VScode太空射击游戏', this.canvas.width/2, this.canvas.height/2 - 30);
+        this.ctx.fillText('太空射击', this.canvas.width/2, this.canvas.height/2 - 30);
         
         this.ctx.fillStyle = '#a3d5ff';
         this.ctx.font = '18px Arial';
@@ -512,4 +524,10 @@ const Game = {
 // 页面加载完成后初始化游戏
 window.addEventListener('load', () => {
     Game.init();
+
+    // 平台 SDK：声明触屏虚拟按键并通知宿主资源就绪（平台外静默空操作）
+    if (window.LeleleSDK) {
+        LeleleSDK.setControls({ keys: ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'Space'], layout: 'dpad', title: '移动/射击' });
+        LeleleSDK.ready();
+    }
 });

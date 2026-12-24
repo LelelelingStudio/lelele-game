@@ -858,13 +858,15 @@ function updateMerchant() {
 
 function updateItemDurations() {
     for (let id in gameState.mallItems) {
-        let item = gameState.mallItems[id];
-        if (!item.permanent && !item.consumable && item.daysLeft > 0) {
-            item.daysLeft--;
-            if (item.daysLeft <= 0) {
-                const mallItem = mallItems.find(i => i.id == id);
-                gameState.activeEffects[mallItem.effect] = false;
-                addLog(`${mallItem.name}效果已结束。`, 'warning');
+        const state = gameState.mallItems[id];
+        const catalog = mallItems.find(i => i.id == id);
+        // 永久/消耗品不参与倒计时；永久与消耗标志在道具目录上，状态副本里只有 daysLeft
+        if (!catalog || catalog.permanent || catalog.consumable) continue;
+        if (state.daysLeft > 0) {
+            state.daysLeft--;
+            if (state.daysLeft <= 0) {
+                gameState.activeEffects[catalog.effect] = false;
+                addLog(`${catalog.name}效果已结束。`, 'warning');
             }
         }
     }
@@ -946,6 +948,24 @@ function buyMallItem(itemId) {
     if (!gameState.inventory[item.name]) gameState.inventory[item.name] = { count: 0, selected: false, mallItem: true, itemData: item };
     gameState.inventory[item.name].count++;
     updateStorageUsage();
+
+    const state = gameState.mallItems[itemId];
+    state.purchased = true;
+    if (item.consumable) {
+        // 消耗品入库存，使用入口待后续补
+    } else if (item.permanent) {
+        // 永久道具：直接激活对应效果（种子复制器按 multiplier 双倍）
+        if (item.effect === 'seedMultiplier') {
+            gameState.activeEffects.seedMultiplier = item.multiplier || 2;
+        } else {
+            gameState.activeEffects[item.effect] = true;
+        }
+    } else {
+        // 限时道具：记录剩余天数并激活效果
+        state.daysLeft = item.duration;
+        gameState.activeEffects[item.effect] = true;
+    }
+
     addLog(`购买了${item.name}！`, 'success');
     renderGame();
     closeMall();
