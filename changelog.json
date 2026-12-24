@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.8",
+    "date": "2026-12-24",
+    "content_zh": "新游戏上架：走廊余影（id 54，Hallway Echoes），作者 limoonhaha。像素风轻度惊悚生存躲避游戏，由工作室通过 LelelePages 托管部署，已接入平台 SDK 上报本局积分与成绩分享。",
+    "content_en": "New game: Hallway Echoes (id 54), by limoonhaha. A pixel-art mild-horror survival dodger hosted by the studio on LelelePages; the platform SDK score submission and score sharing have been integrated."
+  },
+  {
     "version": "4.11.7",
     "date": "2026-12-16",
     "content_zh": "新游戏上架：秘法幸存者（id 51，Arcane Survivors），作者 Jonathan。肉鸽生存动作游戏，由工作室通过 LelelePages 托管部署，已接入平台 SDK 上报本局积分。",

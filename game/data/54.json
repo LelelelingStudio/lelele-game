@@ -1,0 +1,67 @@
+{
+  "id": 54,
+  "name_zh": "走廊余影",
+  "name_en": "Hallway Echoes",
+  "icon": "🕯️",
+  "category_zh": "冒险",
+  "category_en": "Adventure",
+  "type": "internal",
+  "ageRating_zh": "12+",
+  "ageRating_en": "12+",
+  "version": "v1.0.0",
+  "author": "24",
+  "url": "https://hallway-echoes.pages.leleleling.site/",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-24",
+    "until": "2026-12-27"
+  },
+  "beta": {
+    "percent": 100
+  },
+  "banner": "https://gamepic.surge.sh/hallway-echoes-banner.lsfp",
+  "screenshots": [
+    "https://gamepic.surge.sh/hallway-echoes-shot.lsfp"
+  ],
+  "videos": [],
+  "description_zh": "灯光渐暗，走廊不断改变方向。左右移动躲开地面裂缝与游荡阴影，收集补给，撑过越来越危险的夜班。危险会提前预警，开局有短暂防护。选择值夜搭档，挑战最长生存时间与回声分数。支持中英双语、键盘与触屏操作，无血腥画面或突然惊吓。",
+  "description_en": "Survive a shifting pixel-art hallway where every warning gives you a moment to react. Dodge floor fissures and wandering shadows, collect supplies, and see how long you can last. Choose a night-shift partner, use protective items, and chase your best Echo score. Supports English and Chinese, keyboard and touch controls. No gore or jump scares.",
+  "updateLog_zh": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "content": "首发上线（公测期 3 天，之后全员开放），由了了了岭工作室通过 LelelePages 托管部署；游戏已接入平台 SDK（成绩上报与成绩分享）。"
+    }
+  ],
+  "updateLog_en": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "content": "Initial release (3-day public trial, then open to everyone), hosted and deployed by Leleleling Studio on LelelePages; the game integrates the platform SDK (score submission and score sharing)."
+    }
+  ],
+  "summary": "在不断变化的像素走廊里闪避裂缝与游荡阴影，收集补给，撑过越来越危险的夜班。",
+  "summary_en": "Dodge fissures and wandering shadows in a shifting pixel hallway, collect supplies, and survive an increasingly dangerous night shift.",
+  "authorName": "limoonhaha",
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "tags": {
+    "zh": [
+      "像素",
+      "生存",
+      "轻度惊悚",
+      "躲避",
+      "双语"
+    ],
+    "en": [
+      "Pixel",
+      "Survival",
+      "Mild Horror",
+      "Dodge",
+      "Bilingual"
+    ]
+  }
+}
