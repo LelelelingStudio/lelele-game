@@ -218,6 +218,8 @@ body {
     justify-content: space-between;
     align-items: center;
     display: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .joystick-container {
@@ -236,6 +238,9 @@ body {
     justify-content: center;
     border: 2px solid rgba(76, 201, 240, 0.5);
     box-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .joystick-thumb {
@@ -274,6 +279,9 @@ body {
     gap: 10px;
     box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
     transition: all 0.3s;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .action-btn:hover {

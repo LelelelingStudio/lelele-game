@@ -34,40 +34,6 @@
         #lobby.hidden { opacity: 0; pointer-events: none; }
         #lobby h1 { font-size: 48px; margin-bottom: 10px; text-shadow: 0 0 20px #ffaa00; letter-spacing: 4px; }
         #lobby p { font-size: 18px; color: #aaa; margin-bottom: 40px; }
-        .admin-panel {
-            margin-bottom: 20px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            background: rgba(0,0,0,0.6);
-            padding: 10px 20px;
-            border-radius: 30px;
-            backdrop-filter: blur(4px);
-        }
-        .admin-panel input {
-            padding: 8px 15px;
-            border-radius: 20px;
-            border: 1px solid #ffaa00;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            font-size: 14px;
-            outline: none;
-        }
-        .admin-panel button {
-            padding: 8px 20px;
-            border-radius: 20px;
-            border: none;
-            background: #ffaa00;
-            color: #1a2a3a;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .admin-panel button:hover { background: #ffcc44; }
-        .admin-panel .status {
-            font-size: 12px;
-            color: #8bc34a;
-        }
         .version-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 20px; max-width: 1200px; width: 100%;
@@ -148,11 +114,6 @@
     <div id="lobby">
         <h1>🔫 射击游戏博物馆</h1>
         <p>完成前一版本并达到500分解锁下一版本</p>
-        <div class="admin-panel">
-            <input type="password" id="adminPassword" placeholder="管理员密码" autocomplete="off">
-            <button id="unlockAllBtn">🔓 解锁所有版本</button>
-            <span class="status" id="adminStatus"></span>
-        </div>
         <div class="version-grid" id="version-grid"></div>
     </div>
 
@@ -251,7 +212,7 @@
         controls.addEventListener('unlock', () => instructionsDiv.classList.remove('hidden'));
         renderer.domElement.addEventListener('click', () => controls.lock());
 
-        // 修复：忽略输入框内的按键，避免管理员密码框无法输入 W/A/S/D/空格
+        // 忽略输入框内的按键，避免焦点落在输入控件时误触发游戏操作
         function isTypingTarget(el) {
             if (!el) return false;
             const tag = el.tagName;
@@ -345,8 +306,6 @@
         let obstacles = [];
         let droppedItems = [];
         let bossList = [];
-
-        let adminUnlocked = false;
 
         // --- 辅助函数 ---
         function sphereAABBCollision(sphereCenter, sphereRadius, boxMin, boxMax) {
@@ -2219,9 +2178,6 @@
         const grid = document.getElementById('version-grid');
         const backBtn = document.getElementById('back-to-lobby');
         const hud = document.getElementById('hud');
-        const adminPasswordInput = document.getElementById('adminPassword');
-        const unlockAllBtn = document.getElementById('unlockAllBtn');
-        const adminStatusSpan = document.getElementById('adminStatus');
 
         function updateLobby() {
             grid.innerHTML = '';
@@ -2232,9 +2188,7 @@
                 card.className = 'version-card';
                 const highScore = localStorage.getItem(`v${i}_score`) || 0;
                 let unlocked = i === 1;
-                if (adminUnlocked) {
-                    unlocked = true;
-                } else if (i > 1) {
+                if (i > 1) {
                     const prevScore = localStorage.getItem(`v${i-1}_score`) || 0;
                     if (prevScore >= 500) unlocked = true;
                 }
@@ -2295,28 +2249,6 @@
             currentVersion = null;
             currentUpdate = null;
             updateLobby();
-        });
-
-        unlockAllBtn.addEventListener('click', () => {
-            const pwd = adminPasswordInput.value;
-            if (pwd === "leleleling") {
-                adminUnlocked = true;
-                adminStatusSpan.textContent = "✅ 管理员模式已激活，所有版本已解锁！";
-                adminStatusSpan.style.color = "#8bc34a";
-                updateLobby();
-            } else {
-                adminStatusSpan.textContent = "❌ 密码错误";
-                adminStatusSpan.style.color = "#ff8888";
-                setTimeout(() => { adminStatusSpan.textContent = ""; }, 2000);
-            }
-        });
-
-        // 修复：管理员密码框按回车直接触发解锁
-        adminPasswordInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                unlockAllBtn.click();
-            }
         });
 
         updateLobby();

@@ -311,17 +311,17 @@
   "icon": "🌌",
   "category_zh": "冒险",
   "category_en": "Adventure",
-  "type": "local",
+  "type": "external",
   "author": "1",
   "url": "https://starseed-3fgwyvi5.manus.game/",
   "tags": {
    "zh": [
     "冒险",
-    "本站游戏"
+    "外网游戏"
    ],
    "en": [
     "Adventure",
-    "Local"
+    "External"
    ]
   },
   "cover": "https://gamepic.surge.sh/starseed1.lsfp",

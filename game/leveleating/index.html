@@ -39,17 +39,20 @@
             background: rgba(20,20,40,0.7); color: #ffd740; cursor: pointer;
             letter-spacing: 2px; box-shadow: 0 0 15px rgba(255,200,0,0.25);
             transition: all 0.3s; text-align: center;
+            touch-action: manipulation;
         }
         .menu-btn:hover { background: rgba(255,215,0,0.15); box-shadow: 0 0 30px rgba(255,200,0,0.6); }
         .nick-input {
             background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.5);
             border-radius: 8px; padding: 8px 12px; color: #ffd740; font-size: 16px;
             width: 160px; text-align: center;
+            touch-action: manipulation; user-select: text; -webkit-user-select: text;
         }
         .scheme-option, .time-option {
             background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.2);
             border-radius: 10px; padding: 6px 14px; color: #ccc; cursor: pointer;
             transition: all 0.2s; font-weight: bold;
+            touch-action: manipulation;
         }
         .scheme-option input, .time-option input { display: none; }
         .scheme-option:has(input:checked), .time-option:has(input:checked) {
@@ -607,6 +610,7 @@
                 gameMode = mode; players = [new Player(0, p1Scheme, p1Name)];
                 if (mode.startsWith('dual')) players.push(new Player(1, p2Scheme, p2Name));
                 npcs = []; particles = []; floatingTexts = []; items = []; keys = {};
+                touchActive = false; touchId = null; touchDX = 0; touchDY = 0;
                 gameTime = 0; shake = 0; npcAccum = 0; dualPkPhase = 'playing'; mergeTimer = 0;
                 pkEndTime = timeLimit > 0 ? timeLimit : Infinity;
                 for (let i = 0; i < CONFIG.NPC_COUNT; i++) npcs.push(spawnNpcAround(players[0]));
@@ -620,7 +624,19 @@
             window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
             canvas.addEventListener('touchstart', e => { e.preventDefault(); initAudio(); if (!gameMode?.startsWith('dual') && touchId === null) { const t = e.touches[0]; touchStartX = t.clientX; touchStartY = t.clientY; touchId = t.identifier; touchActive = true; } }, { passive: false });
             canvas.addEventListener('touchmove', e => { e.preventDefault(); if (touchId !== null) { for (let i = 0; i < e.touches.length; i++) { if (e.touches[i].identifier === touchId) { const dx = e.touches[i].clientX - touchStartX, dy = e.touches[i].clientY - touchStartY; const d = Math.sqrt(dx * dx + dy * dy); if (d > TOUCH_DEAD) { const n = Math.min(d, 80) / d; touchDX = dx * n / 80; touchDY = dy * n / 80; } else { touchDX = 0; touchDY = 0; } break; } } } }, { passive: false });
-            canvas.addEventListener('touchend', () => { touchActive = false; touchId = null; touchDX = 0; touchDY = 0; });
+            // 松手/触屏取消：仅当本次抬起或中断的是拖拽手指时才清空状态，避免另一根手指打断当前拖拽
+            function clearTouch(e) {
+                if (touchId !== null && e && e.changedTouches && e.changedTouches.length > 0) {
+                    let mine = false;
+                    for (let i = 0; i < e.changedTouches.length; i++) {
+                        if (e.changedTouches[i].identifier === touchId) { mine = true; break; }
+                    }
+                    if (!mine) return;
+                }
+                touchActive = false; touchId = null; touchDX = 0; touchDY = 0;
+            }
+            canvas.addEventListener('touchend', clearTouch);
+            canvas.addEventListener('touchcancel', clearTouch);
             canvas.addEventListener('click', () => initAudio());
 
             const menuMain = document.getElementById('menu-main');
@@ -678,7 +694,7 @@
             document.getElementById('btn-pk').addEventListener('click', () => showSetup('dual-pk'));
             document.getElementById('btn-coop').addEventListener('click', () => showSetup('dual-coop'));
             document.getElementById('btn-back-choice').addEventListener('click', () => { menuDualChoice.classList.add('hidden'); menuMain.classList.remove('hidden'); });
-            window.addEventListener('blur', () => { keys = {}; touchActive = false; });
+            window.addEventListener('blur', () => { keys = {}; touchActive = false; touchId = null; touchDX = 0; touchDY = 0; });
 
             // 平台 SDK：声明触屏虚拟按键并通知宿主资源就绪（平台外静默空操作）
             window.addEventListener('load', () => {
