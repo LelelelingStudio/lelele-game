@@ -482,14 +482,29 @@ class Game {
         const joystickThumb = document.getElementById('joystick-thumb');
         
         if (joystickBase && joystickThumb) {
-            let joystickRect = joystickBase.getBoundingClientRect();
-            const joystickCenterX = joystickRect.left + joystickRect.width / 2;
-            const joystickCenterY = joystickRect.top + joystickRect.height / 2;
-            const maxDistance = joystickRect.width / 2 - joystickThumb.offsetWidth / 2;
-            
+            // 触控控件初始为隐藏状态，此时 getBoundingClientRect() 返回 0，
+            // 中心坐标与最大拖动距离必须在控件显示后 / 切模式 / 窗口缩放时重算，
+            // 否则摇杆按下后坐标会整体偏移
+            let joystickCenterX = 0;
+            let joystickCenterY = 0;
+            let maxDistance = 0;
+
+            const recalcJoystickMetrics = () => {
+                const joystickRect = joystickBase.getBoundingClientRect();
+                joystickCenterX = joystickRect.left + joystickRect.width / 2;
+                joystickCenterY = joystickRect.top + joystickRect.height / 2;
+                maxDistance = joystickRect.width / 2 - joystickThumb.offsetWidth / 2;
+            };
+
+            // 暴露给切模式时重算
+            this.recalcJoystickMetrics = recalcJoystickMetrics;
+
             const updateJoystickPosition = (clientX, clientY) => {
                 if (!this.touchJoystick.active) return;
-                
+
+                // 兜底：指标尚未重算（隐藏状态下读取为 0）时先重算一次
+                if (maxDistance <= 0) recalcJoystickMetrics();
+
                 const dx = clientX - joystickCenterX;
                 const dy = clientY - joystickCenterY;
                 const distance = Math.sqrt(dx * dx + dy * dy);
@@ -511,6 +526,7 @@ class Game {
             joystickBase.addEventListener('touchstart', (e) => {
                 if (this.controlMode !== 'touch') return;
                 e.preventDefault();
+                recalcJoystickMetrics();
                 this.touchJoystick.active = true;
                 updateJoystickPosition(e.touches[0].clientX, e.touches[0].clientY);
             });
@@ -518,6 +534,7 @@ class Game {
             joystickBase.addEventListener('mousedown', (e) => {
                 if (this.controlMode !== 'touch') return;
                 e.preventDefault();
+                recalcJoystickMetrics();
                 this.touchJoystick.active = true;
                 updateJoystickPosition(e.clientX, e.clientY);
             });
@@ -551,6 +568,9 @@ class Game {
                 this.touchJoystick.dy = 0;
                 joystickThumb.style.transform = 'translate(0, 0)';
             });
+
+            // 窗口缩放后重新计算摇杆中心与拖动半径
+            window.addEventListener('resize', recalcJoystickMetrics);
         }
         
         // 加速按钮事件
@@ -643,6 +663,8 @@ class Game {
             keyboardInstructions.style.display = 'none';
             touchInstructions.style.display = 'block';
             touchControls.style.display = 'flex';
+            // 控件刚由隐藏变为显示，重算摇杆中心与拖动半径
+            if (this.recalcJoystickMetrics) this.recalcJoystickMetrics();
         }
     }
     

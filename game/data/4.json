@@ -7,7 +7,7 @@
   "category_en": "Puzzle",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "author": "1",
   "url": "/game/deleting_bombs/index.html",
   "banner": "/game/2048_1/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "扫雷「用时越短越好」换算为平台正分（难度基础分 − 本局用时秒数，越快分越高）并接入分数上报；补触屏短按揭开、长按插旗/问号切换。"
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",
@@ -29,6 +34,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "Converted the minesweeper clear time into a positive platform score (difficulty base minus elapsed seconds; faster scores higher) and hooked up score reporting; added touch tap-to-reveal and long-press flag/question-mark toggle."
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",

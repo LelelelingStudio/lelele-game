@@ -40,6 +40,99 @@ const gameState = {
     lastTheftDay: 0
 };
 
+// ==================== 本地存档 ====================
+const SAVE_KEY = 'lelele-happycorn-save-v1';
+// 允许持久化的纯数据字段；DOM 元素、函数、目录引用一律不入库
+const SAVE_FIELDS = [
+    'gold', 'level', 'exp', 'expToNextLevel', 'day', 'ownedPlots', 'totalPlots',
+    'selectedCrop', 'inventory', 'storageCapacity', 'storageUsed', 'plots',
+    'season', 'weather', 'nextWeather', 'activeEffects', 'mallItems',
+    'processingItems', 'completedItems', 'nextDayCooldown', 'eventFrequency',
+    'merchant', 'auctionListings', 'marketPrices', 'unlockedCornVarieties',
+    'unlockedOtherCrops', 'unlockedSkins', 'currentSkin', 'theftProbability', 'lastTheftDay'
+];
+
+function saveGame() {
+    try {
+        const data = {};
+        SAVE_FIELDS.forEach(key => { data[key] = gameState[key]; });
+        // 库存条目不保存目录引用 itemData（纯目录数据，需要时按名称查目录）
+        const inventory = {};
+        for (const [name, item] of Object.entries(gameState.inventory)) {
+            const entry = { ...item };
+            delete entry.itemData;
+            inventory[name] = entry;
+        }
+        data.inventory = inventory;
+        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    } catch (e) {
+        // 存储不可用（如隐私模式）时静默忽略，不影响游戏
+    }
+}
+
+function loadGame() {
+    let saved = null;
+    try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        saved = JSON.parse(raw);
+        if (!saved || typeof saved !== 'object') throw new Error('存档格式损坏');
+    } catch (e) {
+        try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+        return; // 损坏存档回退新档，不白屏
+    }
+    // marketPrices、merchant 为一次性随机值，读档时保留初始化默认，不强制恢复
+    const SKIP_RESTORE = ['marketPrices', 'merchant'];
+    // 标量字段直接覆盖
+    const scalars = ['gold', 'level', 'exp', 'expToNextLevel', 'day', 'ownedPlots', 'totalPlots',
+        'selectedCrop', 'storageCapacity', 'storageUsed', 'season', 'weather', 'nextWeather',
+        'eventFrequency', 'unlockedCornVarieties', 'unlockedOtherCrops', 'currentSkin',
+        'theftProbability', 'lastTheftDay'];
+    scalars.forEach(key => { if (saved[key] !== undefined) gameState[key] = saved[key]; });
+    if (Array.isArray(saved.unlockedSkins)) gameState.unlockedSkins = saved.unlockedSkins;
+    // activeEffects 逐项合并，缺的效果走默认
+    if (saved.activeEffects && typeof saved.activeEffects === 'object') {
+        for (const key in gameState.activeEffects) {
+            if (saved.activeEffects[key] !== undefined) gameState.activeEffects[key] = saved.activeEffects[key];
+        }
+    }
+    // inventory 逐项合并，保留 count/selected 等结构字段
+    if (saved.inventory && typeof saved.inventory === 'object') {
+        for (const name in saved.inventory) {
+            const sv = saved.inventory[name];
+            if (!sv || typeof sv !== 'object') continue;
+            if (!gameState.inventory[name]) gameState.inventory[name] = { count: 0, selected: false };
+            const cur = gameState.inventory[name];
+            if (typeof sv.count === 'number') cur.count = sv.count;
+            if (typeof sv.selected === 'boolean') cur.selected = sv.selected;
+            if (sv.mallItem !== undefined) cur.mallItem = sv.mallItem;
+        }
+    }
+    // plots 按索引逐项合并，不丢字段
+    if (Array.isArray(saved.plots)) {
+        saved.plots.forEach((sp, i) => {
+            const plot = gameState.plots[i];
+            if (!plot || !sp || typeof sp !== 'object') return;
+            ['owned', 'planted', 'crop', 'growthStage', 'growthProgress', 'watered', 'sick', 'coveredByRocks']
+                .forEach(f => { if (sp[f] !== undefined) plot[f] = sp[f]; });
+        });
+    }
+    // mallItems 状态合并
+    if (saved.mallItems && typeof saved.mallItems === 'object') {
+        for (const id in saved.mallItems) {
+            if (!gameState.mallItems[id]) gameState.mallItems[id] = { purchased: false, daysLeft: 0 };
+            const sv = saved.mallItems[id];
+            if (typeof sv.purchased === 'boolean') gameState.mallItems[id].purchased = sv.purchased;
+            if (typeof sv.daysLeft === 'number') gameState.mallItems[id].daysLeft = sv.daysLeft;
+        }
+    }
+    // 纯数据数组直接恢复
+    ['processingItems', 'completedItems', 'auctionListings'].forEach(key => {
+        if (SKIP_RESTORE.includes(key)) return;
+        if (Array.isArray(saved[key])) gameState[key] = saved[key];
+    });
+}
+
 // 季节与天气（补全）
 const seasons = ["春季", "夏季", "秋季", "冬季"];
 const weatherTypes = ["晴朗", "多云", "小雨", "大雨", "暴风雨"];
@@ -151,8 +244,13 @@ function initGame() {
     initNotification();
     updateWeather();
     applySkin('default');
+    loadGame(); // 读取本地存档覆盖默认状态；存档损坏则回退新档
+    updateStorageUsage();
     renderGame();
     setupEventListeners();
+    // 每 10 秒自动存档；关闭/刷新页面前再存一次
+    setInterval(saveGame, 10000);
+    window.addEventListener('beforeunload', saveGame);
     addLog("🌽 欢迎来到玉米工厂大亨·品种纪元！种植不同玉米品种，解锁新作物！", "success");
 }
 
@@ -291,6 +389,7 @@ function renderGame() {
     renderMerchantPanel();
     renderAuction();
     updateButtons();
+    saveGame(); // 关键状态变化后（买入/卖出/种植/收获/加工/使用道具/结束一天等）统一存档
 }
 
 function renderFarmland() {
@@ -319,7 +418,18 @@ function renderFarmland() {
             const crop = allCrops.find(c => c.id === plot.crop);
             const stageIdx = Math.min(Math.floor(plot.growthStage / (crop.growthTime / 3)), 2);
             const icon = crop.stages ? crop.stages[stageIdx] : crop.icon;
+            const mature = plot.growthStage >= crop.growthTime;
+            const fert = gameState.inventory["超级肥料"];
+            const hasFertilizer = fert && fert.count > 0;
             div.innerHTML = `<div class="plot-icon">${icon}</div><div class="plot-info">${crop.name}</div><div class="crop-stage">${plot.growthStage}/${crop.growthTime}</div>${plot.watered ? '<div class="water-indicator"><i class="fas fa-tint"></i></div>' : ''}`;
+            // 未成熟且库存有超级肥料时，提供使用肥料入口；空地/已成熟不出现
+            if (!mature && hasFertilizer) {
+                const fertBtn = document.createElement('button');
+                fertBtn.className = 'fert-btn';
+                fertBtn.textContent = '🧪 肥料';
+                fertBtn.onclick = (e) => { e.stopPropagation(); useFertilizer(plot.id); };
+                div.appendChild(fertBtn);
+            }
             div.onclick = () => tryHarvest(plot.id);
         } else {
             div.classList.add('owned');
@@ -641,6 +751,31 @@ function tryHarvest(plotId) {
     } else {
         addLog(`${crop.name}还没成熟！还需要${crop.growthTime - plot.growthStage}天。`, 'warning');
     }
+}
+
+function useFertilizer(plotId) {
+    const plot = gameState.plots[plotId];
+    if (!plot || !plot.planted) return;
+    const crop = allCrops.find(c => c.id === plot.crop);
+    if (!crop) return;
+    if (plot.growthStage >= crop.growthTime) {
+        addLog("作物已经成熟，无需施肥。", 'warning');
+        return;
+    }
+    const fert = gameState.inventory["超级肥料"];
+    if (!fert || fert.count <= 0) {
+        addLog("没有超级肥料了。", 'warning');
+        return;
+    }
+    fert.count--;
+    if (fert.count === 0) delete gameState.inventory["超级肥料"];
+    // 直接催熟：成长进度与阶段拉满；不改作物售价与成长公式
+    plot.growthProgress = crop.growthTime;
+    plot.growthStage = crop.growthTime;
+    updateStorageUsage();
+    addLog(`🧪 使用超级肥料，${crop.name}立刻成熟！`, 'success');
+    showNotification(`🧪 ${crop.name}已成熟，可以收获啦！`, 'success');
+    renderGame();
 }
 
 function harvestCrop(plotId) {

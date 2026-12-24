@@ -610,3 +610,23 @@ header h1 {
     .farmland { grid-template-columns: repeat(3,1fr); }
     .stats-bar { flex-wrap: wrap; justify-content: center; }
 }
+
+/* 触屏：禁止双击缩放与点击高亮，保证点触即时响应 */
+button, .plot, .crop-item, .inventory-item, .market-item, .merchant-item, .skin-item, .filter-btn, .trade-tab, .factory-tab {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 超级肥料按钮（未成熟地块上的催熟入口） */
+.fert-btn {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    background: linear-gradient(135deg, #7e57c2, #5e35b1);
+    border: none;
+    color: white;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+}

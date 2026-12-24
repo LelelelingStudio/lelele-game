@@ -13,6 +13,7 @@ const Game = {
     gameRunning: false,
     gamePaused: false,
     keys: {},
+    fireTimer: null,
     
     // 初始化游戏
     init() {
@@ -70,6 +71,77 @@ const Game = {
         document.getElementById('resetBtn').addEventListener('click', () => {
             this.resetGame();
         });
+
+        // 触屏虚拟按键（独立触屏环境兜底，平台内由宿主虚拟按键承载）
+        this.setupTouchControls();
+    },
+
+    // 绑定触屏虚拟按键：方向键复用键盘同一套 this.keys 状态，松手复位
+    setupTouchControls() {
+        const controls = document.getElementById('touchControls');
+        if (!controls) return;
+
+        // 仅触屏设备显示；平台内宿主已提供方向键/摇杆，避免出现两套控件
+        const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+        const inPlatform = !!(window.LeleleSDK && window.LeleleSDK.isInPlatform && window.LeleleSDK.isInPlatform());
+        if (!isTouch || inPlatform) return;
+
+        // 方向按钮：按下置位、松手复位，与键盘路径读写同一个 keys 对象
+        controls.querySelectorAll('.t-dpad-btn').forEach((btn) => {
+            const key = btn.dataset.touch;
+            const press = (e) => {
+                e.preventDefault();
+                this.keys[key] = true;
+                btn.classList.add('on');
+            };
+            const release = (e) => {
+                e.preventDefault();
+                this.keys[key] = false;
+                btn.classList.remove('on');
+            };
+            btn.addEventListener('pointerdown', press);
+            btn.addEventListener('pointerup', release);
+            btn.addEventListener('pointerleave', release);
+            btn.addEventListener('pointercancel', release);
+        });
+
+        // 开火按钮：按下即射，按住定时连发，对齐键盘长按空格的手感
+        const fireBtn = document.getElementById('touchFire');
+        const fire = () => {
+            if (this.gameRunning && !this.gamePaused) this.shootLaser();
+        };
+        const fireDown = (e) => {
+            e.preventDefault();
+            fire();
+            this.fireTimer = setInterval(fire, 160);
+            fireBtn.classList.add('on');
+        };
+        const fireUp = (e) => {
+            e.preventDefault();
+            if (this.fireTimer) {
+                clearInterval(this.fireTimer);
+                this.fireTimer = null;
+            }
+            fireBtn.classList.remove('on');
+        };
+        fireBtn.addEventListener('pointerdown', fireDown);
+        fireBtn.addEventListener('pointerup', fireUp);
+        fireBtn.addEventListener('pointerleave', fireUp);
+        fireBtn.addEventListener('pointercancel', fireUp);
+
+        // 窗口失焦时复位触屏按键与连发计时，避免按键卡住
+        window.addEventListener('blur', () => {
+            this.keys['ArrowLeft'] = false;
+            this.keys['ArrowRight'] = false;
+            this.keys['ArrowUp'] = false;
+            this.keys['ArrowDown'] = false;
+            if (this.fireTimer) {
+                clearInterval(this.fireTimer);
+                this.fireTimer = null;
+            }
+        });
+
+        controls.classList.add('visible');
     },
     
     // 开始游戏

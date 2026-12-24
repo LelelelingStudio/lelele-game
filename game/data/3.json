@@ -7,7 +7,7 @@
   "category_en": "Shooter",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "author": "1",
   "url": "/game/3Dshooting/index.html",
   "banner": "/game/3Dshooting/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "移除前端明文密码调试后门（一键解锁全部版本）；版本解锁仅保留「上一版本 500 分」规则。"
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",
@@ -29,6 +34,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "Removed the frontend plaintext-password debug backdoor that unlocked all versions; version unlock now only follows the previous-version 500-point rule."
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",

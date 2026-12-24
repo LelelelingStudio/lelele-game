@@ -7,7 +7,7 @@
   "category_en": "Casual",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "author": "1",
   "url": "/game/popping_banana/index.html",
   "banner": "/game/popping_banana/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "触屏点触优化（禁用双击缩放、统一可点尺寸）；清理零引用孤儿素材 nner.png。"
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",
@@ -29,6 +34,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "Optimized touch tapping (double-tap zoom disabled, consistent tap size); removed the unreferenced orphan asset nner.png."
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",

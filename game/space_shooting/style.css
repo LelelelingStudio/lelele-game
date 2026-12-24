@@ -132,6 +132,57 @@ h1 {
     border: 3px solid #4a9eff;
     box-shadow: 0 0 25px rgba(74, 158, 255, 0.5);
     display: block;
+    touch-action: none;
+}
+
+/* 触屏虚拟按键：默认隐藏，由 game.js 在触屏环境加 .visible 显示 */
+.touch-controls {
+    display: none;
+    width: 100%;
+    max-width: 800px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.touch-controls.visible {
+    display: flex;
+}
+
+.touch-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 54px);
+    grid-template-rows: repeat(2, 54px);
+    gap: 6px;
+}
+
+.t-btn {
+    background: rgba(0, 30, 70, 0.7);
+    border: 1px solid #3a7bd5;
+    border-radius: 10px;
+    color: #a3d5ff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.t-btn.on {
+    background: rgba(74, 158, 255, 0.3);
+    border-color: #4a9eff;
+}
+
+.t-dpad-btn[data-touch="ArrowUp"] { grid-column: 2; grid-row: 1; }
+.t-dpad-btn[data-touch="ArrowLeft"] { grid-column: 1; grid-row: 2; }
+.t-dpad-btn[data-touch="ArrowDown"] { grid-column: 2; grid-row: 2; }
+.t-dpad-btn[data-touch="ArrowRight"] { grid-column: 3; grid-row: 2; }
+
+.t-fire {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    font-size: 1.5rem;
 }
 
 .instructions {

@@ -8,7 +8,7 @@
   window.forceGamePage = true;
 </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
     <title>高级扫雷 - 多难度版</title>
     <style>
         :root {
@@ -319,6 +319,8 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
+            /* 触屏：禁止双击缩放/浏览器默认手势，交给格子上的 touch 事件处理 */
+            touch-action: manipulation;
         }
 
         #game-board {
@@ -915,8 +917,17 @@
                     cell.style.fontSize = `${Math.max(12, cellSize - 10)}px`;
                     
                     cell.addEventListener('click', handleCellClick);
-                    cell.addEventListener('contextmenu', handleCellRightClick);
+                    // 右键菜单：触屏长按时已由 touch 流程处理，这里跳过避免重复插旗/问号
+                    cell.addEventListener('contextmenu', (e) => {
+                        if (cell._touchLongPressed) return;
+                        handleCellRightClick(e);
+                    });
                     cell.addEventListener('mousedown', handleCellMouseDown);
+                    // 触屏：短按揭开，长按插旗/问号切换
+                    cell.addEventListener('touchstart', handleCellTouchStart, { passive: false });
+                    cell.addEventListener('touchmove', handleCellTouchMove, { passive: false });
+                    cell.addEventListener('touchend', handleCellTouchEnd);
+                    cell.addEventListener('touchcancel', handleCellTouchCancel);
                     
                     gameBoardEl.appendChild(cell);
                 }
@@ -1050,6 +1061,72 @@
             }
             
             updateUI();
+        }
+
+        // ========== 触屏操作（最小适配：短按揭开，长按插旗/问号切换） ==========
+        const TOUCH_LONG_PRESS_MS = 300; // 长按阈值（毫秒）：按住满 300ms 未抬起触发插旗/问号
+        const TOUCH_MOVE_PX = 10;        // 手指移动超过该距离视为滑动，取消长按与揭开
+
+        function handleCellTouchStart(event) {
+            const cell = event.currentTarget;
+            const touch = event.touches[0];
+            cell._touchState = {
+                startTime: Date.now(),
+                startX: touch.clientX,
+                startY: touch.clientY,
+                longPressed: false,
+                moved: false,
+                timer: null
+            };
+            // 长按定时器：到点仍未抬起/未明显移动，则复用右键逻辑插旗/问号切换
+            cell._touchState.timer = setTimeout(() => {
+                if (!cell._touchState || cell._touchState.moved) return;
+                cell._touchState.longPressed = true;
+                cell._touchLongPressed = true;
+                handleCellRightClick({ currentTarget: cell, preventDefault() {} });
+                // 长按标记保留一小段时间，用于压制移动端紧随其后的 contextmenu 重复触发
+                setTimeout(() => { cell._touchLongPressed = false; }, 600);
+            }, TOUCH_LONG_PRESS_MS);
+        }
+
+        function handleCellTouchMove(event) {
+            const cell = event.currentTarget;
+            const state = cell._touchState;
+            if (!state || state.longPressed) return;
+            const touch = event.touches[0];
+            const dx = touch.clientX - state.startX;
+            const dy = touch.clientY - state.startY;
+            if (Math.sqrt(dx * dx + dy * dy) > TOUCH_MOVE_PX) {
+                state.moved = true;
+                clearTimeout(state.timer);
+            }
+        }
+
+        function handleCellTouchEnd(event) {
+            const cell = event.currentTarget;
+            const state = cell._touchState;
+            if (!state) return;
+            clearTimeout(state.timer);
+            event.preventDefault(); // 阻止合成 click，避免短按被二次揭开、长按重复插旗
+            if (state.longPressed) {
+                // 长按已触发插旗/问号，抬起时不再揭开
+                cell._touchState = null;
+                return;
+            }
+            // 短按（<300ms 且未明显移动）：复用左键逻辑揭开
+            if (!state.moved && Date.now() - state.startTime < TOUCH_LONG_PRESS_MS) {
+                handleCellClick({ currentTarget: cell, preventDefault() {} });
+            }
+            cell._touchState = null;
+        }
+
+        // 触屏被中断（系统接管/来电等）：只清理状态，不触发揭开或插旗
+        function handleCellTouchCancel(event) {
+            const cell = event.currentTarget;
+            if (cell._touchState) {
+                clearTimeout(cell._touchState.timer);
+                cell._touchState = null;
+            }
         }
 
         // ========== 处理鼠标按下（用于双键点击） ==========
@@ -1219,7 +1296,21 @@
                     : `你踩到了地雷！游戏结束。`),
                 isWin
             );
-            
+
+            // 分数口径换算：平台要求「分越高越好」，把原本「用时越短越好」的口径换算成正分。
+            // 基础分按难度递增：easy=100、medium=200、hard=300、expert=400、custom=150；
+            // 得分 = max(0, 基础分 - 本局用时秒数)：越快分越高、难度越高基础分越高，负分兜底为 0。
+            // 失败（isWin=false）记 0 分，不上报。
+            if (isWin) {
+                const baseScore = { easy: 100, medium: 200, hard: 300, expert: 400, custom: 150 };
+                const score = Math.max(0, (baseScore[gameConfig.currentDifficulty] || 150) - gameConfig.elapsedSeconds);
+                if (window.LeleleSDK) {
+                    LeleleSDK.submitScore(score);
+                    LeleleSDK.recordHighscore(score);
+                }
+                (window.leleleLog || function(){})(`本局得分：${score}（基础分${baseScore[gameConfig.currentDifficulty] || 150}，用时${gameConfig.elapsedSeconds}秒）`);
+            }
+
             (window.leleleLog || function(){})(`游戏${isWin ? '胜利' : '失败'}，用时${gameConfig.elapsedSeconds}秒`);
         }
 

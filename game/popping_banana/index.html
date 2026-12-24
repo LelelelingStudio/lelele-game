@@ -8,13 +8,14 @@
   window.forceGamePage = true;
 </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
   <title>🍌 香蕉大亨 · 了了了游</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
     body {
       background: linear-gradient(145deg, #1e1a1f 0%, #2d2133 100%);
@@ -25,6 +26,20 @@
       align-items: center;
       padding: 1.5rem;
       color: #f5e7d3;
+      /* 触屏：允许滚动、禁用双击缩放与触摸延迟 */
+      touch-action: manipulation;
+    }
+    /* 触屏：所有可点元素禁用双击缩放，保证点击响应不延迟 */
+    button, a, .banana-container, .big-banana, .tab-btn {
+      touch-action: manipulation;
+    }
+    /* 触屏：按钮/链接最小可点尺寸，避免手指按不准 */
+    button, a.return-link, .tab-btn {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .game-wrapper {
       max-width: 1100px;

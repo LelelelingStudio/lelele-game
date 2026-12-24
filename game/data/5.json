@@ -7,7 +7,7 @@
   "category_en": "Casual",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "author": "1",
   "url": "/game/happycorn/index.html",
   "banner": "/game/happycorn/banner.png",
@@ -17,6 +17,11 @@
   "description_zh": "暂无详细简介，作者正在努力编写中。你可以直接点击上方按钮开始游戏体验。",
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "补本地存档（进度、道具、分数持久化，刷新不丢）；超级肥料可在未成熟地块使用，立即催熟；补触屏点触适配。"
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",
@@ -29,6 +34,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.2",
+      "date": "2026-12-24",
+      "content": "Added local save (progress, items and score persist across refreshes); super fertilizer can be used on unripe plots to mature instantly; added touch tap support."
+    },
     {
       "version": "v1.0.1",
       "date": "2026-12-24",
