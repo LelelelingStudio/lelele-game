@@ -7,7 +7,7 @@
   "category_en": "Puzzle",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "author": "1",
   "url": "/game/deleting_bombs/index.html",
   "banner": "/game/2048_1/banner.png",
@@ -18,12 +18,22 @@
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
     {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "隐藏尚未实现的「无标记/六边形」两个模式按钮以免误导；接入平台 SDK（就绪通知）。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-10-19",
       "content": "游戏首发上线！"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "Hid the unimplemented no-flag and hexagon mode buttons to avoid confusion; integrated the platform SDK (ready signal)."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-10-19",

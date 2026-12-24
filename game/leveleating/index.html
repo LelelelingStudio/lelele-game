@@ -96,6 +96,7 @@
     <div id="combo-pop"></div>
     <div class="hint-text" id="hint-text">移动吃球！</div>
 
+    <script src="/lelele-sdk.js"></script>
     <script>
         (function() {
             const canvas = document.getElementById('gameCanvas');
@@ -575,6 +576,12 @@
                 // 修复：单人模式死亡后自动返回菜单，避免画面冻结无提示
                 if (gameMode === 'single' && players.length > 0 && !players[0].alive) {
                     gameRunning = false;
+                    // 上报最终等级与本机最高分（平台外静默空操作）
+                    const finalLevel = players[0].level;
+                    if (window.LeleleSDK) {
+                        LeleleSDK.recordHighscore(finalLevel);
+                        LeleleSDK.submitScore(finalLevel);
+                    }
                     spawnFloat(players[0].x, players[0].y, '💀 游戏结束', '#ff4444');
                     setTimeout(() => {
                         document.getElementById('menu-main').classList.remove('hidden');
@@ -672,6 +679,14 @@
             document.getElementById('btn-coop').addEventListener('click', () => showSetup('dual-coop'));
             document.getElementById('btn-back-choice').addEventListener('click', () => { menuDualChoice.classList.add('hidden'); menuMain.classList.remove('hidden'); });
             window.addEventListener('blur', () => { keys = {}; touchActive = false; });
+
+            // 平台 SDK：声明触屏虚拟按键并通知宿主资源就绪（平台外静默空操作）
+            window.addEventListener('load', () => {
+                if (window.LeleleSDK) {
+                    LeleleSDK.setControls({ keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'], layout: 'dpad', title: '移动' });
+                    LeleleSDK.ready();
+                }
+            });
         })();
     </script>
 <!-- 全站统一组件：脚本 -->

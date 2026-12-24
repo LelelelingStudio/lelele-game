@@ -7,7 +7,7 @@
   "category_en": "Adventure",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "author": "1",
   "url": "/game/leveleating/index.html",
   "banner": "/game/leveleating/banner.png",
@@ -18,12 +18,22 @@
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
     {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "接入平台 SDK（按键声明、就绪通知、最终等级与本机最高分上报）。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-10-19",
       "content": "游戏首发上线！"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "Integrated the platform SDK (controls declaration, ready signal, final level and highscore reporting)."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-10-19",

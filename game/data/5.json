@@ -7,7 +7,7 @@
   "category_en": "Casual",
   "ageRating_zh": "全年龄",
   "ageRating_en": "All Ages",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "author": "1",
   "url": "/game/happycorn/index.html",
   "banner": "/game/happycorn/banner.png",
@@ -18,12 +18,22 @@
   "description_en": "No detailed description yet. Click the Play button above to experience the game.",
   "updateLog_zh": [
     {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "修复：种子复制器购买后双倍种子生效；限时道具剩余天数结算逻辑修正；接入平台 SDK（就绪通知）。"
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-10-19",
       "content": "游戏首发上线！"
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.0.1",
+      "date": "2026-12-24",
+      "content": "Fix: the seed multiplier now applies after purchase; fixed the timed-item duration countdown; integrated the platform SDK (ready signal)."
+    },
     {
       "version": "v1.0.0",
       "date": "2026-10-19",

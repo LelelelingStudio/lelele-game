@@ -22,6 +22,14 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // 设置默认控制模式为键盘
     game.setControlMode('keyboard');
+
+    // 平台 SDK：声明触屏虚拟按键并通知宿主资源就绪（平台外静默空操作）
+    window.addEventListener('load', () => {
+        if (window.LeleleSDK) {
+            LeleleSDK.setControls({ keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'], layout: 'joystick', title: '移动/加速' });
+            LeleleSDK.ready();
+        }
+    });
     
     // 添加重新开始按钮事件
     const resetBtn = document.getElementById('reset-btn');

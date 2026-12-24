@@ -382,6 +382,7 @@
   </div>
 </div>
 
+<script src="/lelele-sdk.js"></script>
 <script>
   (function() {
     // ---------- 数据定义 ----------
@@ -798,7 +799,13 @@
         ended = true;
         const reward = Math.floor(clicks / 5);
         game.bananaCoins += reward;
-        if (clicks > game.bestSoloScore) game.bestSoloScore = clicks;
+        const isNewBest = clicks > game.bestSoloScore;
+        if (isNewBest) game.bestSoloScore = clicks;
+        // 上报点击次数与本机最高分（平台外静默空操作）
+        if (window.LeleleSDK) {
+          LeleleSDK.recordHighscore(clicks);
+          if (isNewBest) LeleleSDK.submitScore(clicks);
+        }
         updateUI();
         saveGame();
         overlay.remove();
@@ -964,6 +971,12 @@
     renderAll();
     saveGame();
     if (!hasSaveBeforeLoad) showTutorial();
+
+    // 平台 SDK：声明触屏虚拟按键并通知宿主资源就绪（平台外静默空操作）
+    if (window.LeleleSDK) {
+      LeleleSDK.setControls({ keys: ['Space', 'KeyA', 'KeyL'], layout: 'dpad', title: '点击/对战' });
+      LeleleSDK.ready();
+    }
 
     // 定时存档
     setInterval(saveGame, 30000);

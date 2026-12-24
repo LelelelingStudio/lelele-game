@@ -692,14 +692,15 @@
                                 <div style="font-size: 12px; opacity: 0.7;">5分钟内完成</div>
                             </div>
                         </button>
-                        <button class="mode-btn" data-mode="noflag">
+                        <!-- 无标记/六边形两种模式尚未实现，先隐藏避免误导；待后续补玩法后再放出 -->
+                        <button class="mode-btn" data-mode="noflag" style="display:none;">
                             <div class="mode-icon">🚫</div>
                             <div>
                                 <div>无标记模式</div>
                                 <div style="font-size: 12px; opacity: 0.7;">不能使用标记</div>
                             </div>
                         </button>
-                        <button class="mode-btn" data-mode="hexagon">
+                        <button class="mode-btn" data-mode="hexagon" style="display:none;">
                             <div class="mode-icon">⬢</div>
                             <div>
                                 <div>六边形网格</div>
@@ -796,6 +797,7 @@
         </section>
     </div>
 
+    <script src="/lelele-sdk.js"></script>
     <script>
         // ========== 游戏配置 ==========
         const gameConfig = {
@@ -1441,6 +1443,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             initGame();
             setupEventListeners();
+            // 平台 SDK：通知宿主资源就绪（平台外静默空操作；本作纯鼠标点触，无按键声明）
+            if (window.LeleleSDK) LeleleSDK.ready();
             (window.leleleLog || function(){})('高级扫雷游戏已加载完成！');
         });
     </script>

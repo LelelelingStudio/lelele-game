@@ -611,7 +611,12 @@ class Game {
         
         if (continueBtn) {
             continueBtn.addEventListener('click', () => {
-                this.continueGame();
+                // 暂停态 → 继续；结束态 → 重开（避免死亡后按钮误绑继续导致软锁）
+                if (this.gameOver) {
+                    this.restartGame();
+                } else {
+                    this.continueGame();
+                }
             });
         }
     }
@@ -654,19 +659,31 @@ class Game {
     
     restartGame() {
         this.player = new CelestialBody(
-            this.width / 2, 
-            this.height / 2, 
+            this.width / 2,
+            this.height / 2,
             1, // 从宇宙尘埃开始
             true
         );
-        
+
         this.celestialBodies = [];
         this.fragments = [];
         this.score = 0;
         this.gameOver = false;
-        
+        this.gameRunning = true;
+
         this.generateInitialBodies();
         this.updateUI();
+
+        // 复位弹层与按钮状态：隐藏结束遮罩，恢复「继续游戏」按钮文案
+        const overlay = document.getElementById('game-overlay');
+        const startBtn = document.getElementById('start-btn');
+        const continueBtn = document.getElementById('continue-btn');
+        if (overlay) overlay.style.display = 'none';
+        if (startBtn) startBtn.style.display = 'none';
+        if (continueBtn) {
+            continueBtn.style.display = 'block';
+            continueBtn.textContent = '继续游戏';
+        }
     }
     
     updatePlayerControls() {
@@ -780,7 +797,7 @@ class Game {
         
         // 检查升级
         if (this.player.experience >= 1) {
-            this.player.level++;
+            this.player.level = Math.min(this.player.level + 1, LEVELS.length);
             this.player.experience = 0;
             
             // 更新玩家属性
@@ -872,8 +889,14 @@ class Game {
         startBtn.style.display = 'none';
         continueBtn.style.display = 'block';
         continueBtn.textContent = "重新开始";
-        
+
         overlay.style.display = 'flex';
+
+        // 结束时上报分数与本机最高分（平台外静默空操作）
+        if (window.LeleleSDK) {
+            LeleleSDK.submitScore(this.score);
+            LeleleSDK.recordHighscore(this.score);
+        }
     }
     
     updateUI() {
@@ -980,7 +1003,7 @@ class Game {
                 
                 // 检查升级
                 if (this.player.experience >= 1) {
-                    this.player.level++;
+                    this.player.level = Math.min(this.player.level + 1, LEVELS.length);
                     this.player.experience = 0;
                     
                     // 更新玩家属性

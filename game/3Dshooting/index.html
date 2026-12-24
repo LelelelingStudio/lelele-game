@@ -8,7 +8,7 @@
 <!-- 苹果设备兼容 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="https://game.leleleling.site/LOGO.svg">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <!-- 全站统一组件：样式 -->
 <link rel="stylesheet" href="https://game.leleleling.site/common.css">
 <!-- 强制标记为游戏页，让公告弹窗 15 秒自动消失 -->
@@ -136,21 +136,15 @@
         .inventory-panel h4 { margin: 0 0 5px 0; font-size: 14px; color: #ffaa00; }
         .inventory-panel div { margin: 2px 0; }
     </style>
-<!-- 了了了岭用户系统-样式与SDK（绝对路径） -->
-<link rel="stylesheet" href="https://game.leleleling.site/common-user.css">
-
 </head>
 
 <body>
 <div class="site-logo-container">
-    <img src="https://game.leleleling.site/LOGO.svg" 
-         onerror="this.onerror=null; this.src='https://leleleling.surge.sh/LOGO.svg';" 
-         alt="Logo" 
+    <img src="/lelelegame.svg"
+         onerror="this.onerror=null; this.src='https://leleleling.surge.sh/LOGO.svg';"
+         alt="Logo"
          style="height: 40px; width: 40px; border-radius: 50%; margin: 10px;">
 </div>
-<!-- 了了了岭用户系统-顶部挂件 -->
-<div id="userWidget" style="position:fixed;top:15px;right:20px;z-index:9999;"></div>
-
     <div id="lobby">
         <h1>🔫 射击游戏博物馆</h1>
         <p>完成前一版本并达到500分解锁下一版本</p>
@@ -191,8 +185,9 @@
     </div>
     <div id="victory-message">🏆 胜利！ 🏆</div>
 
+    <script src="/lelele-sdk.js"></script>
     <script type="importmap">
-        { "imports": { "three": "https://unpkg.com/three@0.128.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/" } }
+        { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }
     </script>
 
     <script type="module">
@@ -2290,6 +2285,11 @@
             if (currentVersion) {
                 const old = localStorage.getItem(`v${currentVersion}_score`) || 0;
                 if (score > old) localStorage.setItem(`v${currentVersion}_score`, score);
+                // 上报分数与本机最高分（平台外静默空操作）
+                if (window.LeleleSDK) {
+                    LeleleSDK.recordHighscore(score);
+                    LeleleSDK.submitScore(score);
+                }
             }
             clearScene();
             currentVersion = null;
@@ -2434,14 +2434,18 @@
         }
         animate();
 
+        // 平台 SDK：声明触屏虚拟按键并通知宿主资源就绪（平台外静默空操作）
+        if (window.LeleleSDK) {
+            LeleleSDK.setControls({ keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space'], layout: 'dpad', title: '移动/跳跃' });
+            LeleleSDK.ready();
+        }
+
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
     </script>
-<!-- 了了了岭用户系统-核心逻辑（绝对路径） -->
-<script src="https://game.leleleling.site/common-user.js"></script>
 <!-- 全站统一组件：脚本 -->
 <script src="https://game.leleleling.site/common.js" defer></script>
 
