@@ -8,7 +8,7 @@
   "type": "internal",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "author": "24",
   "url": "https://hallway-echoes.pages.leleleling.site/",
   "trial": {
@@ -24,9 +24,14 @@
     "https://gamepic.surge.sh/hallway-echoes-shot.lsfp"
   ],
   "videos": [],
-  "description_zh": "灯光渐暗，走廊不断改变方向。左右移动躲开地面裂缝与游荡阴影，收集补给，撑过越来越危险的夜班。危险会提前预警，开局有短暂防护。选择值夜搭档，挑战最长生存时间与回声分数。支持中英双语、键盘与触屏操作，无血腥画面或突然惊吓。",
-  "description_en": "Survive a shifting pixel-art hallway where every warning gives you a moment to react. Dodge floor fissures and wandering shadows, collect supplies, and see how long you can last. Choose a night-shift partner, use protective items, and chase your best Echo score. Supports English and Chinese, keyboard and touch controls. No gore or jump scares.",
+  "description_zh": "无限走廊三车道跑酷：左右切换道路，跳过路障、蹲下滑过横杆，躲开迎面而来的黑雾。躲过的黑雾会变成身后的追兵，跑越久速度越快、障碍越密。支持中英双语、键盘与触屏操作，无血腥画面或突然惊吓。",
+  "description_en": "An endless three-lane runner: switch lanes, leap barriers, slide under beams, and dodge incoming black fog. Every fog you evade becomes a pursuer behind you; the longer you run, the faster and denser it gets. Supports English and Chinese, keyboard and touch controls. No gore or jump scares.",
   "updateLog_zh": [
+    {
+      "version": "v1.1.0",
+      "date": "2026-12-25",
+      "content": "玩法整体翻新为三车道跑酷：换道、跳跃、滑铲，躲避黑雾追兵；操作说明与规则文案同步更新，平台 SDK 成绩上报保持不变。"
+    },
     {
       "version": "v1.0.0",
       "date": "2026-12-24",
@@ -35,13 +40,18 @@
   ],
   "updateLog_en": [
     {
+      "version": "v1.1.0",
+      "date": "2026-12-25",
+      "content": "Gameplay rebuilt as a three-lane runner: switch lanes, jump, and slide to dodge the black fog pursuer; controls and rule text updated, platform SDK score submission unchanged."
+    },
+    {
       "version": "v1.0.0",
       "date": "2026-12-24",
       "content": "Initial release (3-day public trial, then open to everyone), hosted and deployed by Leleleling Studio on LelelePages; the game integrates the platform SDK (score submission and score sharing)."
     }
   ],
-  "summary": "在不断变化的像素走廊里闪避裂缝与游荡阴影，收集补给，撑过越来越危险的夜班。",
-  "summary_en": "Dodge fissures and wandering shadows in a shifting pixel hallway, collect supplies, and survive an increasingly dangerous night shift.",
+  "summary": "无限走廊三车道跑酷：换道、起跳、滑铲，躲开黑雾追兵，跑得越久越快。",
+  "summary_en": "Endless three-lane runner: switch lanes, jump, slide, and outrun the black fog — the longer you run, the faster it gets.",
   "authorName": "limoonhaha",
   "legal_urls": {
     "eula": "",
@@ -50,17 +60,17 @@
   },
   "tags": {
     "zh": [
-      "像素",
-      "生存",
-      "轻度惊悚",
+      "跑酷",
       "躲避",
+      "轻度惊悚",
+      "反应",
       "双语"
     ],
     "en": [
-      "Pixel",
-      "Survival",
-      "Mild Horror",
+      "Runner",
       "Dodge",
+      "Mild Horror",
+      "Reaction",
       "Bilingual"
     ]
   }
