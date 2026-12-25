@@ -1240,24 +1240,24 @@
   "author": "24",
   "url": "https://hallway-echoes.pages.leleleling.site/",
   "cover": "https://gamepic.surge.sh/hallway-echoes-cover.lsfp",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "tags": {
    "zh": [
-    "像素",
-    "生存",
-    "轻度惊悚",
+    "跑酷",
     "躲避",
+    "轻度惊悚",
+    "反应",
     "双语"
    ],
    "en": [
-    "Pixel",
-    "Survival",
-    "Mild Horror",
+    "Runner",
     "Dodge",
+    "Mild Horror",
+    "Reaction",
     "Bilingual"
    ]
   },
-  "upd": "2026-12-24",
+  "upd": "2026-12-25",
   "beta": 1,
   "beta_until": "2026-12-27"
  }
