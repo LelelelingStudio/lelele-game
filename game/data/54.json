@@ -8,7 +8,7 @@
   "type": "internal",
   "ageRating_zh": "12+",
   "ageRating_en": "12+",
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "author": "24",
   "url": "https://hallway-echoes.pages.leleleling.site/",
   "trial": {
@@ -28,6 +28,11 @@
   "description_en": "An endless three-lane runner: switch lanes, leap barriers, slide under beams, and dodge incoming black fog. Every fog you evade becomes a pursuer behind you; the longer you run, the faster and denser it gets. Supports English and Chinese, keyboard and touch controls. No gore or jump scares.",
   "updateLog_zh": [
     {
+      "version": "v1.2.0",
+      "date": "2026-12-25",
+      "content": "新增 3 款可选择的角色皮肤（值夜人 / 维修员 / 访客）与平滑 3D 视角，扩展东翼、旧病区、档案室、封锁、出口等多段场景；操作方式与 SDK 成绩上报保持不变。"
+    },
+    {
       "version": "v1.1.0",
       "date": "2026-12-25",
       "content": "玩法整体翻新为三车道跑酷：换道、跳跃、滑铲，躲避黑雾追兵；操作说明与规则文案同步更新，平台 SDK 成绩上报保持不变。"
@@ -39,6 +44,11 @@
     }
   ],
   "updateLog_en": [
+    {
+      "version": "v1.2.0",
+      "date": "2026-12-25",
+      "content": "Added 3 selectable character skins (Night Watch, Caretaker, The Visitor) and a smoother 3D view, with multi-stage areas across the East Wing, Old Ward, Archive, Lockdown, and Exit; controls and SDK score submission remain unchanged."
+    },
     {
       "version": "v1.1.0",
       "date": "2026-12-25",
