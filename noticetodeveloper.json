@@ -1,6 +1,6 @@
 {
-  "version": 19,
-  "updatedAt": "2026-12-03T20:40:00+08:00",
+  "version": 20,
+  "updatedAt": "2026-12-26T20:00:00+08:00",
   "_readme": {
     "说明": "本文件是「开发者定向告示」数据源，由 notice.js 读取。JSON 标准不支持 // 注释，所以字段说明都写在 _readme 里，程序会忽略它。",
     "文件结构": "{ version, updatedAt, _readme, notices: [告示对象, ...] }。真正生效的只有 notices 数组。",
@@ -31,6 +31,36 @@
     "新增告示": "在 notices 数组末尾追加对象，复制现有示例改字段即可，注意 id 不要重复。"
   },
   "notices": [
+    {
+      "id": "notice-2026-12-26-lgpkg-only",
+      "enabled": true,
+      "author": "all",
+      "priority": 600,
+      "startAt": "2026-12-26T20:00:00+08:00",
+      "endAt": "2027-01-15T23:59:59+08:00",
+      "title_zh": "📦 投稿流程升级：以后统一导出 .lgpkg 投稿包（12 月 29 日生效）",
+      "title_en": "📦 Submission flow upgrade: submit via a single .lgpkg package (effective Dec 29)",
+      "body_zh": "各位开发者注意：投稿和更新流程有调整，**2026 年 12 月 29 日**起按新规执行，此前 3 天缓冲期内旧方式仍可提交。\n\n新流程一句话：在编辑器里把信息、素材、代码/链接整理好，导出一个 .lgpkg 投稿包，再到表单上传这个包。\n\n① 新建游戏：打开 /dev/new.html；更新游戏：打开 /dev/update.html。\n② 开头先选「代码提交 / 外链提交」：外链只填网址，包里不放源码；代码提交把 HTML/JS/CSS 等文件一起打包。\n③ 名称、图标、封面、横幅、截图、简介、标签、适龄分级、更新日志都在编辑器里填好，左侧实时预览。\n④ 导出前可在 SDK Lab 用链接或本地 HTML 自测：新游戏请先测过再导出，更新游戏建议先测。\n⑤ 导出 .lgpkg 后，在投稿表单第一项上传即可；表单只收 .lgpkg 和补充说明，不再单独采集名称、封面、截图、作者等信息。\n\n注意：.zip / .rar / .7z 等源码压缩包不再受理，若已打包成压缩包，请回到编辑器重新导出 .lgpkg。身份以登录账号与包内记录为准，无需再手填作者名/作者 ID。\n\n守则 5.3.3 与开发者文档已同步更新，有疑问可发邮件到 team@game.leleleling.site。",
+      "body_en": "Hi developers: the submission and update flow has changed. **From December 29, 2026** the new rules apply; the old way still works during the 3-day grace period.\n\nIn short: prepare everything in the editor, export one .lgpkg package, then upload it to the form.\n\n① New game: open /dev/new.html. Update: open /dev/update.html.\n② Choose \"Code submission / External link\" at the start: an external submission only takes a URL, with no source code in the package; a code submission bundles your HTML/JS/CSS files.\n③ Fill in name, icon, cover, banner, screenshots, description, tags, age rating and update log in the editor; the left side previews live.\n④ Before exporting, test in the SDK Lab via link or local HTML: new games should be tested first; updates are recommended to be tested too.\n⑤ After exporting the .lgpkg, upload it to the first item of the submission form. The form accepts only the .lgpkg and a note; it no longer collects name, cover, screenshots or author details separately.\n\nNote: source archives such as .zip / .rar / .7z are no longer accepted. If you already packed an archive, go back to the editor and export a .lgpkg instead. Identity is based on your logged-in account and the record inside the package; you no longer need to fill in author name / ID manually.\n\nRules 5.3.3 and the developer docs have been updated. Questions: email team@game.leleleling.site.",
+      "buttons": [
+        {
+          "text_zh": "新建游戏",
+          "text_en": "New game",
+          "url": "/dev/new.html",
+          "style": "primary",
+          "target": "_self"
+        },
+        {
+          "text_zh": "更新游戏",
+          "text_en": "Update game",
+          "url": "/dev/update.html",
+          "style": "ghost",
+          "target": "_self"
+        }
+      ],
+      "dismissible": true,
+      "oncePerUser": true
+    },
     {
       "id": "notice-2026-12-03-wilds-survival-v203",
       "enabled": true,

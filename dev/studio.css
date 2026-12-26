@@ -238,6 +238,10 @@ body.dev-page #devListRoot {
 .dev-row { display: flex; gap: 10px; }
 .dev-row > * { flex: 1 1 0; min-width: 0; }
 
+.dev-radio-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.dev-radio { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+.dev-radio input { accent-color: #4f46e5; }
+
 .dev-emoji-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .dev-emoji-row button {
     width: 30px; height: 30px; font-size: 16px;

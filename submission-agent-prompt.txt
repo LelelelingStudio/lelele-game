@@ -1,0 +1,161 @@
+============================================================
+了了了游 · 投稿辅助 Prompt（发给你自己的 AI agent 使用）
+Lelele Game · Submission Assistant Prompt (for your own AI agent)
+============================================================
+
+使用方法 / How to use:
+把下面整段提示复制发给你的 AI agent，先在【本次类型】处选好是新游戏投稿还是
+更新，再让 agent 对照清单帮你逐项准备材料、自查问题。
+
+Copy the whole prompt below to your AI agent. First pick the submission type,
+then ask the agent to help you prepare materials and run the checklist against
+the requirements.
+
+------------------------------------------------------------
+一、中文版
+------------------------------------------------------------
+
+【本次任务】
+我要在了了了游平台提交游戏，请你对照下面的清单帮我准备材料并做提交前自查。
+（先勾一项）
+[ ] 新游戏投稿：一款还没收录过的游戏，版本号从 v1.0.0 起。
+[ ] 更新游戏：已收录游戏发新版本，游戏名：________，新版本号：________。
+
+【需要准备的材料】
+新游戏投稿：
+- 游戏名称（中文名、英文名）
+- 图标 / 封面（1:1 方形）
+- 横幅（16:9）
+- 1–8 张实机截图
+- 分类、适龄分级
+- 版本号（新建从 v1.0.0 起）
+- 简介（玩法与操作说明）
+- 提交方式二选一：代码提交（HTML / JS / CSS / 素材文件，直接选入编辑器打包）
+  或外链提交（可公开访问的 HTTPS 地址，包内不放源码）
+
+更新游戏：
+- 新版本号（格式 v主版本.次版本.修订号，如 v1.2.0）
+- 一条与版本号对应的更新日志
+- 变更后的代码或素材（仅改展示信息则可不选代码文件）
+- 需要同步修改的展示信息（图标、封面、名称、简介、分类、截图等）
+
+【格式与规格要求】
+- 封面 / 图标：1:1 方形，建议 512×512，最大 1024×1024，不超过 2 MB；
+  支持 PNG / JPG / WebP / LSFP。
+- 横幅：16:9。
+- 截图：1–8 张实机画面；不要带标题排版的宣传图，不要带页眉页脚的拼接图；
+  图标要能独立辨识，不要用被裁断的横幅局部当图标。
+- 投稿包：在编辑器内整理好代码与素材后导出 .lgpkg 单文件，不超过 10 MB；
+  纯静态、可直接在浏览器打开；不要提交需要构建的 React / Vue / Angular 源码工程。
+- 不接受 .zip / .rar / .7z 等源码压缩包，也不要把压缩包改名为 .lgpkg；
+  外链提交只填网址，包内不放源码。
+- 外链：必须是 HTTPS，地址稳定，手机可正常访问。
+- SDK：如果游戏有分数、排行体验，在一局结束时调用平台的分数上报接口
+  （submitScore）。接入不需要后端，也不需要密钥。
+
+【提交前自查项】
+1. 游戏在浏览器里能直接打开、正常游玩，控制台没有报错。
+2. 封面、横幅、截图齐全，尺寸和大小都符合上面的规格。
+3. 更新时：版本号和更新日志一一对应；说清本次是游戏本体更新还是仅改展示信息。
+4. 素材为原创，或已获得合法授权并注明来源。
+5. 角色名、世界观、剧情设定没有套用第三方商业作品。
+6. 页面若含第三方广告、统计或追踪脚本，已经如实准备好声明。
+7. 需要分数上报的游戏，已经在结算流程里接入 SDK 分数上报。
+8. 已在编辑器内选择提交方式（代码 / 外链）；代码提交至少选了一个代码文件，
+   外链提交填了可访问的 HTTPS 地址。
+9. 已在 SDK Lab 用链接或本地 HTML 自测：游戏能打开、能游玩、分数上报正常、
+   无控制台报错。新游戏必须先测；更新游戏建议先测。SDK Lab 只在本地浏览器检测，
+   不上传或留存代码。
+
+【常见驳回原因，请重点规避】
+- 角色名、设定、形象撞了第三方商业作品的 IP。
+- 素材不是原创、也没有授权来源。
+- 封面或截图缺失、不合规。
+- 有排行榜/分数体验，但没有接入 SDK 分数上报。
+- 提交的是需要打包构建的源码工程，浏览器无法直接打开。
+- 上传了 zip/rar/7z 压缩包，而不是在编辑器内导出 .lgpkg。
+
+【请你帮我做的事】
+- 按上面清单逐项核对我提供的材料，列出缺项和不合规项。
+- 帮我写游戏简介、更新日志草稿（按上面的版本号规则）。
+- 指出任何不符合规格的素材，以及需要我自己补充授权证明的地方。
+- 材料齐备后，提醒我去平台编辑器导出 .lgpkg，再上传到投稿表单第一项。
+
+------------------------------------------------------------
+二、English version
+------------------------------------------------------------
+
+[Task]
+I am submitting a game to the Lelele Game platform. Please help me prepare the
+materials and run a pre-submission self-check against the checklist below.
+(Choose one)
+[ ] New submission: a game not listed yet; start at version v1.0.0.
+[ ] Update: a listed game gets a new version. Game name: ________,
+    new version: ________.
+
+[Materials to prepare]
+For a new submission:
+- Game name (Chinese and English)
+- Icon / cover (1:1 square)
+- Banner (16:9)
+- 1–8 real in-game screenshots
+- Category and age rating
+- Version (start at v1.0.0)
+- Description (how to play and controls)
+- Submission type, one of: Code submission (select HTML / JS / CSS / asset files
+  into the editor package) or External link (a public HTTPS URL; no source code
+  is included in the package)
+
+For an update:
+- New version number (format vMajor.Minor.Patch, e.g. v1.2.0)
+- One changelog entry matching that version
+- Updated code or assets (omit code files for a display-only change)
+- Display info to update (icon, cover, name, description, category, screenshots)
+
+[Format and specs]
+- Icon / cover: 1:1 square, 512×512 recommended, max 1024×1024, ≤2 MB;
+  PNG / JPG / WebP / LSFP accepted.
+- Banner: 16:9.
+- Screenshots: 1–8 real in-game captures; no key art with title typography,
+  no collages with headers/footers. The icon must stand alone; do not use a
+  cropped banner fragment as the icon.
+- Package: organize code and assets in the editor, then export a single .lgpkg
+  file, ≤10 MB; static and opens directly in a browser; do not submit React / Vue /
+  Angular source projects that require a build step.
+- Source archives such as .zip / .rar / .7z are not accepted, and renaming an
+  archive to .lgpkg will fail; external submissions only take the URL and hold
+  no source code.
+- External link: must use HTTPS, have a stable URL, and work on mobile.
+- SDK: if the game has scores or leaderboards, call the platform score
+  reporting API (submitScore) when a round ends. No backend and no key needed.
+
+[Pre-submission self-check]
+1. The game opens and plays normally in a browser with no console errors.
+2. Cover, banner, and screenshots are present and meet the size specs above.
+3. For updates: version number matches the changelog entry; state whether this
+   is a core content update or only a display change.
+4. Assets are original or properly licensed and credited.
+5. Characters, world, and plot do not reuse third-party commercial works.
+6. Any third-party ads, analytics, or tracking scripts are ready to be declared.
+7. Score reporting is wired into the round-end flow where applicable.
+8. Submission type is chosen in the editor (code / external); code submission
+   selects at least one code file, external submission fills an accessible HTTPS URL.
+9. Tested in the SDK Lab via link or local HTML: the game opens and plays, score
+   reporting works, and there are no console errors. New games must be tested first;
+   updates are recommended to be tested too. The Lab only checks in your local browser
+   and does not upload or store your code.
+
+[Common rejection reasons — avoid these]
+- Characters, settings, or visuals clash with third-party commercial IP.
+- Assets are neither original nor licensed.
+- Cover or screenshots are missing or non-compliant.
+- Leaderboard/score gameplay without SDK score reporting.
+- Submitting a source project that needs a build step and cannot open directly.
+- Uploading a zip/rar/7z archive instead of exporting a .lgpkg from the editor.
+
+[What to help me with]
+- Check my materials against the list above and flag missing or non-compliant items.
+- Draft the game description and changelog (following the version rules above).
+- Point out any non-compliant assets and where I need to provide proof of license.
+- Once everything is ready, remind me to export the .lgpkg from the platform
+  editor and upload it as the first item of the submission form.
