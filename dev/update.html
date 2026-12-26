@@ -123,10 +123,10 @@
             document.getElementById('choiceTitle').textContent =
                 nm + (id ? ' · ID ' + id : '');
             document.getElementById('choiceSub').textContent = t(
-                '选一条路：想在可视化编辑器里改详情、再导出投稿包；或者不改详情，直接去投稿表单手填。',
-                'Pick a path: edit the details in the visual editor and export a package, or skip straight to the submission form.');
-            document.getElementById('choiceEditLabel').textContent = t('可视化编辑详情（导出投稿包）', 'Edit details (export package)');
-            document.getElementById('choiceFormLabel').textContent = t('直接投稿（不改详情，手填表单）', 'Go straight to the form (no edits)');
+                '选一条路：在可视化编辑器里改好详情并导出 .lgpkg 投稿包；已经导出过包的话，也可以直接去投稿表单上传。',
+                'Pick a path: edit the details in the visual editor and export an .lgpkg package, or go straight to the form if you already have a package.');
+            document.getElementById('choiceEditLabel').textContent = t('可视化编辑并导出投稿包', 'Edit & export package');
+            document.getElementById('choiceFormLabel').textContent = t('直接上传已有投稿包', 'Upload an existing package');
             document.getElementById('choiceBackLabel').textContent = t('返回列表', 'Back to list');
             document.getElementById('choiceEdit').href = '/dev/update.html?id=' + encodeURIComponent(id);
             var _f = document.getElementById('choiceForm');
@@ -143,13 +143,13 @@
             var f = document.getElementById('choiceForm');
             var url = f.getAttribute('data-url') || f.href;
             if (!url || url === '#' || url.indexOf('tally.so') === -1) return false;
-            var isEn = (window.lelele_lang === 'en');
+            var isEn = document.documentElement.getAttribute('data-lang') === 'en';
             document.getElementById('formHeadTitle').textContent = t('投稿 / 更新游戏', 'Submit / Update game');
             document.getElementById('formOpenTab').href = url;
             document.getElementById('formOpenTabLabel').textContent = t('新标签打开', 'Open in new tab');
             document.getElementById('formHint').textContent = isEn
-                ? 'Tip: upload the .lgpkg exported above if you have it — it already carries all metadata, so the fields below can be left blank. A .zip is still accepted.'
-                : '提示：优先上传刚才导出的 .lgpkg 包，包内已包含全部信息，表单里其余字段可以留空；.zip 上传选项仍然保留。';
+                ? 'Tip: upload the .lgpkg exported from the editor — it already carries all metadata, so no other fields are needed. From Dec 29, 2026, source archives such as .zip / .rar / .7z will no longer be accepted; the old way still works during the grace period, but .lgpkg is recommended.'
+                : '提示：请上传从编辑器导出的 .lgpkg 包，包内已包含全部信息，无需再填其他字段。2026 年 12 月 29 日起将不再受理 .zip / .rar / .7z 等源码压缩包；缓冲期内旧方式仍可使用，但建议现在就改用 .lgpkg。';
             document.getElementById('formBody').innerHTML =
                 '<iframe src="' + url + '" title="Tally form" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>';
             document.getElementById('formModal').hidden = false;
@@ -267,8 +267,8 @@
                         root.innerHTML = '<div class="dev-game-list">' +
                             '<a class="dev-btn ghost" style="margin-bottom:14px;display:inline-block;" href="/">← ' + t('返回首页', 'Back to site') + '</a>' +
                             '<h1>' + t('我的游戏', 'My games') + '</h1>' +
-                            '<p class="sub">' + t('选一款游戏，再决定是可视化改详情并导出投稿包，还是直接去表单手填。编辑器只在本地预览，不会直接改动线上数据。',
-                                'Pick a game, then either edit its details visually and export a package, or go straight to the submission form. Nothing touches live data.') + '</p>' +
+                            '<p class="sub">' + t('选一款游戏，在可视化编辑器里改详情并导出 .lgpkg 投稿包；已有导出包也可直接去表单上传。编辑器只在本地预览，不会直接改动线上数据。',
+                                'Pick a game, edit its details visually and export an .lgpkg package, or upload an existing package via the form. Nothing touches live data.') + '</p>' +
                             '<div class="dev-game-grid">' + cards + '</div>' +
                             '<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">' +
                             '<a class="dev-btn" href="/dev/new.html">🆕 ' + t('新建游戏', 'New game') + '</a>' +
