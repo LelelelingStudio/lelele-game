@@ -23,12 +23,6 @@
         { zh: '16+', en: '16+' },
         { zh: '18+', en: '18+' }
     ];
-    var TYPES = [
-        { v: 'local', zh: '本站托管', en: 'Hosted here' },
-        { v: 'internal', zh: '站内子站', en: 'Platform sub-site' },
-        { v: 'external', zh: '外链', en: 'External link' }
-    ];
-    var TYPE_ORDER = ['local', 'internal', 'external'];
     var MAX_BYTES = 10 * 1024 * 1024;
     var MAX_SHOTS = 8;
 
@@ -89,6 +83,7 @@
             images: { cover: '', banner: '', screenshots: [] },
             legal: { eula: '', privacy: '', terms: '' },
             updateLog: [],
+            code: [],
             dirty: {},
             devId: null,
             authorName: '',
@@ -129,7 +124,10 @@
         var ageOpts = AGES.map(function (a) {
             return '<option value="' + esc(a.en) + '">' + esc(en ? a.en : a.zh) + '</option>';
         }).join('');
-        var typeOpts = TYPES.map(function (t) {
+        var typeOpts = [
+            { v: 'local', zh: '代码提交（本站托管）', en: 'Code (hosted here)' },
+            { v: 'external', zh: '外链提交（自有网址）', en: 'External link' }
+        ].map(function (t) {
             return '<option value="' + t.v + '">' + esc(en ? t.en : t.zh) + '</option>';
         }).join('');
 
@@ -189,15 +187,16 @@
             '<div class="hint">' + T('每个不超过 8 个字，会显示在卡片与详情页。', 'Up to 8 characters each; shown on the card and detail page.') + '</div></div>';
 
         if (state.mode === 'new') {
-            h += '<div class="dev-row">';
-            h += '<div class="dev-field" data-f="type"><label>' + T('存储形态', 'Storage tier') + ' <span class="req">*</span></label>' +
-                '<select id="f-type">' + typeOpts + '</select>' +
-                '<div class="hint">' + T('本站托管 / 站内子站 / 外链，只能自上而下调整。', 'Hosted here / sub-site / external; changes are downward only.') + '</div></div>';
-            h += '<div class="dev-field" data-f="url"><label>' + T('游戏链接', 'Game link') + '</label>' +
+            h += '<div class="dev-field" data-f="type"><label>' + T('提交方式', 'Submission type') + ' <span class="req">*</span></label>' +
+                '<div class="dev-radio-row" id="f-type-radio">' +
+                '<label class="dev-radio"><input type="radio" name="f-type" value="local" id="f-type-local"> <span>' + T('代码提交（本站托管）', 'Code submission (hosted here)') + '</span></label>' +
+                '<label class="dev-radio"><input type="radio" name="f-type" value="external" id="f-type-external"> <span>' + T('外链提交（自有网址）', 'External link (your own URL)') + '</span></label>' +
+                '</div>' +
+                '<div class="hint">' + T('代码提交：把游戏代码打进投稿包；外链提交：只填外网网址，包里不放源码。', 'Code: package your game code in the package; External: only fill in the URL, no source code in the package.') + '</div></div>';
+            h += '<div class="dev-field" data-f="url" id="wrap-url" hidden><label>' + T('游戏链接', 'Game link') + '</label>' +
                 '<input type="url" id="f-url" placeholder="https://...">' +
-                '<div class="hint">' + T('外链必填；代码提交留空。', 'Required for external links; leave empty for code submissions.') + '</div></div>';
-            h += '</div>';
-            h += '<div class="lp-type-note">' + T(
+                '<div class="hint">' + T('外链必填；须为 https 可公开访问、允许被嵌入。', 'Required for external links; must be a public https URL that allows embedding.') + '</div></div>';
+            h += '<div class="lp-type-note" id="wrap-type-note">' + T(
                 '<strong>外链是什么意思：</strong>玩家在「了了了游」的游戏页里直接打开你的网址，代码不在我们服务器上。准备走外链的话，建议先用 LelelePages 部署——HTTPS 现成、手机能玩、地址不会变，审核时不用为「页面打不开」返工；内容、存档与版本更新仍由你自己维护。',
                 '<strong>What "external" means:</strong> players open your URL inside the game page; the code is not on our servers. If you go external, deploying on LelelePages is the low-friction route — HTTPS included, mobile friendly, stable URL, so review rarely stalls on an unreachable page. You remain responsible for content, saves and updates.'
             ) + '</div>';
@@ -207,7 +206,7 @@
                 '<option value="keep">' + T('保持不变', 'Keep unchanged') + '</option>' +
                 typeOpts +
                 '</select>' +
-                '<div class="hint">' + T('只允许向下调整（本站托管 → 站内子站 → 外链）。向上调整会显著降低通过率，通常按重新投稿处理。', 'Downward only (hosted here → sub-site → external). Upward changes sharply reduce approval odds and are usually treated as a fresh submission.') + '</div></div>';
+                '<div class="hint">' + T('只允许向下调整（本站托管 → 外链）。向上调整会显著降低通过率，通常按重新投稿处理。', 'Downward only (hosted here → external). Upward changes sharply reduce approval odds and are usually treated as a fresh submission.') + '</div></div>';
         }
         h += '</section>';
 
@@ -239,12 +238,13 @@
         h += '</section>';
 
         // 代码包
-        h += '<section class="dev-section" data-sec="code">';
-        h += '<h2><span class="dot"></span>' + T('代码包', 'Code package') + '</h2>';
-        h += '<div class="dev-field" data-f="code"><label>' + T('代码文件（.zip / .rar，选填）', 'Code archive (.zip / .rar, optional)') + '</label>' +
-            '<label class="dev-upload">' + T('点击选择代码包', 'Click to choose an archive') +
-            '<input type="file" id="f-code" accept=".zip,.rar,.7z"></label>' +
-            '<div class="hint" id="code-info">' + T('放进投稿包一起导出；超过 10 MB 会提示改用邮件。', 'Bundled into the package on export; over 10 MB you will be asked to email it.') + '</div></div>';
+        h += '<section class="dev-section" data-sec="code" id="sec-code">';
+        h += '<h2><span class="dot"></span>' + T('代码文件', 'Code files') + '</h2>';
+        h += '<div class="dev-field" data-f="code"><label>' + T('游戏代码（HTML / JS / CSS / 素材等）', 'Game code (HTML / JS / CSS / assets)') + '</label>' +
+            '<label class="dev-upload">' + T('点击选择代码文件，或直接选择游戏文件夹内的文件', 'Click to choose code files, or files from the game folder') +
+            '<input type="file" id="f-code" accept=".html,.js,.css,.json,.png,.jpg,.jpeg,.webp,.svg,.gif,.mp3,.wav,.ogg" multiple></label>' +
+            '<div class="hint" id="code-info">' + T('这些文件会一起打进投稿包；单个投稿包不超过 10 MB。外链提交不需要上传代码。', 'These files are bundled into the package; the package must stay under 10 MB. External submissions do not need code files.') + '</div></div>';
+        h += '<div class="hint" style="margin-top:8px;">' + T('不接受 .zip / .rar / .7z 等源码压缩包；请在本编辑器内整理好代码与素材后导出 .lgpkg。', 'Source archives (.zip / .rar / .7z) are not accepted; organize code and assets here, then export a .lgpkg.') + '</div>';
         h += '</section>';
 
         // 法律协议
@@ -324,7 +324,14 @@
             document.getElementById('cnt-en').textContent = this.value.length;
         });
         on('f-url', 'input', function () { sync('url', this.value.trim()); });
-        on('f-type', 'change', function () { sync('type', this.value); });
+        // 提交方式联动：代码 / 外链
+        var typeRadios = document.querySelectorAll('input[name="f-type"]');
+        typeRadios.forEach(function (r) {
+            r.addEventListener('change', function () {
+                sync('type', this.value);
+                syncTypeVisibility();
+            });
+        });
 
         on('f-eula', 'input', function () { state.legal.eula = this.value.trim(); state.dirty.legal = true; saveDraft(); });
         on('f-privacy-url', 'input', function () { state.legal.privacy = this.value.trim(); state.dirty.legal = true; saveDraft(); });
@@ -373,11 +380,27 @@
             });
         });
         on('f-code', 'change', function () {
-            var f = this.files && this.files[0];
-            if (!f) return;
-            state.code = f;
-            document.getElementById('code-info').textContent =
-                T('已选择：', 'Selected: ') + f.name + ' · ' + (f.size / 1024 / 1024).toFixed(2) + ' MB';
+            var files = Array.prototype.slice.call(this.files || []);
+            if (!files.length) return;
+            var blocked = files.filter(function (f) {
+                return /\.(zip|rar|7z|tar|gz|bz2)$/i.test(f.name);
+            });
+            if (blocked.length) {
+                modal(T('不接受源码压缩包', 'Source archives are not accepted'),
+                    '<p>' + esc(T('检测到压缩包：', 'Detected archive: ') + blocked.map(function (f) { return f.name; }).join(', ')) + '</p>' +
+                    '<p>' + T('请把游戏的 HTML / JS / CSS / 素材等文件直接选择后打包，不要上传 .zip / .rar / .7z。', 'Select the game HTML / JS / CSS / asset files directly for packaging; do not upload .zip / .rar / .7z.') + '</p>',
+                    '<div class="dev-modal-foot"><button type="button" class="dev-btn primary" data-close="1">' + T('知道了', 'Got it') + '</button></div>');
+                this.value = '';
+                state.code = [];
+                var ci = document.getElementById('code-info');
+                if (ci) ci.textContent = T('未选择代码文件', 'No code files selected');
+                state.dirty.code = true; saveDraft();
+                return;
+            }
+            state.code = files;
+            var total = files.reduce(function (s, f) { return s + f.size; }, 0);
+            var ci2 = document.getElementById('code-info');
+            if (ci2) ci2.textContent = T('已选择 ', files.length + T(' 个文件', ' file(s)')) + ' · ' + (total / 1024 / 1024).toFixed(2) + ' MB';
             state.dirty.code = true; saveDraft();
         });
 
@@ -402,8 +425,24 @@
         });
     }
 
-    function renderThumbs() {
-        function one(sel, url, key) {
+    /* 按提交方式显隐 URL / 代码区 */
+    function syncTypeVisibility() {
+        var isExternal = state.type === 'external';
+        var wrapUrl = document.getElementById('wrap-url');
+        var wrapNote = document.getElementById('wrap-type-note');
+        var secCode = document.getElementById('sec-code');
+        if (wrapUrl) wrapUrl.hidden = !isExternal;
+        if (wrapNote) wrapNote.hidden = !isExternal;
+        if (secCode) secCode.hidden = isExternal;
+        typeRadiosSetChecked();
+    }
+
+    function typeRadiosSetChecked() {
+        var radios = document.querySelectorAll('input[name="f-type"]');
+        radios.forEach(function (r) { r.checked = (r.value === state.type); });
+    }
+
+    function renderThumbs() {        function one(sel, url, key) {
             var box = document.querySelector(sel);
             if (!box) return;
             box.innerHTML = url ? '<div class="dev-thumb"><img src="' + esc(url) + '" alt=""><button type="button" data-del="' + key + '">×</button></div>' : '';
@@ -588,13 +627,14 @@
     }
 
     /* ---------------- 校验 ---------------- */
+    // errs：硬性问题，不补齐不能导出；warns：软提示，列出来让作者自行决定，可继续导出。
     function validate() {
-        var errs = [];
+        var errs = [], warns = [];
         function need(cond, msg, field) {
             if (!cond) errs.push({ msg: msg, field: field });
         }
-        // 只拦「没有它页面就没法看」的字段；英文名/英文简介/截图/外链在更新场景常常拿不到，
-// 一律非必填，缺了由详情页回退中文或封面兜底，别把作者卡死在导出那一步。
+        // 只拦「没有它页面就没法看」的字段；英文名/英文简介在更新场景常常拿不到，
+        // 一律非必填，缺了由详情页回退中文兜底，别把作者卡死在导出那一步。
         need(state.name_zh.trim(), T('中文名称必填', 'Chinese name is required'), 'name_zh');
         need(state.icon.trim(), T('图标必填（一个 emoji）', 'Icon is required (one emoji)'), 'icon');
         need(/^v?\d+\.\d+\.\d+$/i.test(state.version.trim()), T('版本号格式应为 v1.0.0', 'Version should look like v1.0.0'), 'version');
@@ -604,8 +644,48 @@
         }
         if (state.mode === 'new' && state.type === 'external') {
             need(/^https:\/\//i.test(state.url), T('外链游戏的游戏链接必填且须为 https', 'External games need an https link'), 'url');
+        } else if (state.mode === 'new' && state.type !== 'external') {
+            // 代码提交：至少要有一个代码文件
+            var codeFiles = Array.isArray(state.code) ? state.code : (state.code ? [state.code] : []);
+            need(codeFiles.length, T('代码提交请至少选择一个代码文件（HTML / JS / CSS 等）', 'Code submissions: choose at least one code file (HTML / JS / CSS, etc.)'), 'code');
         }
-        return errs;
+
+        // 软提示：截图数量
+        var shots = state.images.screenshots || [];
+        if (shots.length < 1) {
+            warns.push({ msg: T('还没有游戏截图，建议补 1–8 张实机画面，详情页会更有吸引力。', 'No screenshots yet — 1–8 real screenshots make the detail page look better.') });
+        }
+        // 软提示：重复图片（封面/截图之间、截图互相之间）
+        var dup = findDuplicateImages();
+        if (dup.length) {
+            warns.push({ msg: T('检测到重复图片：', 'Duplicate images detected: ') + dup.join('、') });
+        }
+        return { errs: errs, warns: warns };
+    }
+
+    // 用 dataURL 前缀 + 字节长度做轻量去重；同一张图重复选择会命中。
+    function imageFingerprint(u) {
+        if (!u || u.slice(0, 5) !== 'data:') return null;
+        var m = /^data:([^;]+);base64,(.*)$/.exec(u);
+        if (!m) return null;
+        return m[1] + '|' + m[2].length;
+    }
+
+    function findDuplicateImages() {
+        var bags = [];
+        if (state.images.cover) bags.push([T('封面', 'Cover'), state.images.cover]);
+        if (state.images.banner) bags.push([T('横幅', 'Banner'), state.images.banner]);
+        state.images.screenshots.forEach(function (u, i) {
+            bags.push([T('截图 ', 'Screenshot ') + (i + 1), u]);
+        });
+        var seen = {}, dup = [];
+        bags.forEach(function (b) {
+            var fp = imageFingerprint(b[1]);
+            if (!fp) return;
+            if (seen[fp]) dup.push(seen[fp] + ' ↔ ' + b[0]);
+            else seen[fp] = b[0];
+        });
+        return dup;
     }
 
     function markInvalid(errs) {
@@ -624,7 +704,8 @@
     }
 
     function doExport() {
-        var errs = validate();
+        var result = validate();
+        var errs = result.errs, warns = result.warns;
         if (errs.length) {
             markInvalid(errs);
             modal(T('还不能导出', 'Not ready to export'),
@@ -633,6 +714,25 @@
             return;
         }
 
+        // 软提示：有建议项时先确认，作者可选择继续导出。
+        function proceed() { packExport(); }
+        if (warns.length) {
+            modal(T('还有一些建议项', 'Suggestions before export'),
+                '<ul class="dev-modal-list">' + warns.map(function (w) { return '<li>' + esc(w.msg) + '</li>'; }).join('') + '</ul>' +
+                '<p>' + T('这些不影响导出，您可以选择继续。', 'These do not block export; you can continue.') + '</p>',
+                '<div class="dev-modal-foot">' +
+                '<button type="button" class="dev-btn" data-close="1">' + T('先去补充', 'Go back') + '</button>' +
+                '<button type="button" class="dev-btn primary" id="btn-export-anyway">' + T('仍然导出', 'Export anyway') + '</button></div>')
+                .then(function () {
+                    var b = document.getElementById('btn-export-anyway');
+                    if (b) b.addEventListener('click', proceed);
+                });
+            return;
+        }
+        proceed();
+    }
+
+    function packExport() {
         var btn = document.getElementById('btn-export');
         btn.disabled = true;
         btn.textContent = T('打包中…', 'Packing…');
@@ -657,11 +757,21 @@
             addImage('files/screenshots/' + String(i + 1).padStart(2, '0') + '.webp', u, 2000);
         });
 
+        // 代码文件（多文件）；外链提交不打包源码
+        var codeFiles = Array.isArray(state.code) ? state.code : (state.code ? [state.code] : []);
         var codeMeta = null;
-        if (state.code) {
-            jobs.push(state.code.arrayBuffer().then(function (ab) {
-                files.push({ path: 'code/' + state.code.name, mime: state.code.type || 'application/octet-stream', data: new Uint8Array(ab) });
-                codeMeta = { name: state.code.name, size: state.code.size };
+        if (state.type !== 'external' && codeFiles.length) {
+            var usedNames = {};
+            jobs.push(Promise.all(codeFiles.map(function (f, idx) {
+                return f.arrayBuffer().then(function (ab) {
+                    var base = f.name || ('file-' + (idx + 1));
+                    var safe = base.replace(/[\\/]/g, '_');
+                    if (usedNames[safe]) safe = (idx + 1) + '-' + safe;
+                    usedNames[safe] = true;
+                    files.push({ path: 'code/' + safe, mime: f.type || 'application/octet-stream', data: new Uint8Array(ab) });
+                });
+            })).then(function () {
+                codeMeta = { count: codeFiles.length, totalSize: codeFiles.reduce(function (s, f) { return s + f.size; }, 0) };
             }));
         }
 
@@ -735,8 +845,8 @@
                 '<p>' + esc(name) + '</p>' +
                 '<p>' + T('体积 ', 'Size ') + (pkg.size / 1024 / 1024).toFixed(2) + ' MB' +
                 (pkg.compressed ? T('（已压缩）', ' (compressed)') : '') + '</p>' +
-                '<p>' + T('下一步：打开投稿表单，在第 1 页「新建游戏包上传（.lgpkg）」把刚导出的文件传上去，其余字段按提示填写即可。',
-                          'Next: open the submission form and upload this file in the "Upload New Game Package (.lgpkg)" field on page 1; fill in the rest as prompted.') + '</p>' +
+                '<p>' + T('下一步：打开投稿表单，把刚导出的 .lgpkg 文件上传到第一项即可；其余信息已在包内。',
+                          'Next: open the submission form and upload this .lgpkg file to the first item; the rest of the information is already in the package.') + '</p>' +
                 '<div class="dev-modal-foot">' +
                 '<a class="dev-btn" href="' + submitFormUrl + '" target="_blank" rel="noopener noreferrer">' +
                 T('去投稿表单', 'Open submission form') + '</a>' +
@@ -782,7 +892,7 @@
         });
         if (m.code) {
             lines.push('');
-            lines.push('Code archive: code/' + m.code.name + ' (' + (m.code.size / 1024 / 1024).toFixed(2) + ' MB)');
+            lines.push('Code files: ' + m.code.count + ' (' + (m.code.totalSize / 1024 / 1024).toFixed(2) + ' MB)');
         }
         return lines.join('\n');
     }
@@ -852,7 +962,7 @@
             state.tags = meta.tags || [];
             state.description_zh = meta.description_zh || '';
             state.description_en = meta.description_en || '';
-            state.type = meta.type || state.type;
+            state.type = (meta.type === 'external') ? 'external' : 'local';
             state.url = meta.url || '';
             state.legal = meta.legal_urls || state.legal;
             state.updateLog = (m.updateLog || []).map(function (l) {
@@ -923,6 +1033,8 @@
         v('f-desc-en', state.description_en);
         v('f-url', state.url);
         if (document.getElementById('f-type')) v('f-type', state.type);
+        typeRadiosSetChecked();
+        syncTypeVisibility();
         if (document.getElementById('f-eula')) v('f-eula', state.legal.eula || '');
         if (document.getElementById('f-privacy-url')) v('f-privacy-url', state.legal.privacy || '');
         if (document.getElementById('f-terms')) v('f-terms', state.legal.terms || '');
@@ -982,7 +1094,7 @@
 
     function hydrateFromGame(g) {
         state.id = g.id;
-        state.type = g.type || 'local';
+        state.type = (g.type === 'external') ? 'external' : 'local';
         state.name_zh = g.name_zh || '';
         state.name_en = g.name_en || '';
         state.icon = g.icon || '';
