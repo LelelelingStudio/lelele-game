@@ -270,6 +270,8 @@
         h += '<span class="dev-top-spacer"></span>';
         h += '<button type="button" class="dev-btn ghost" id="btn-reset">' + T('重置', 'Reset') + '</button>';
         h += '<button type="button" class="dev-btn" id="btn-import">📥 ' + T('导入 .lgpkg', 'Import .lgpkg') + '</button>';
+        // SDK Lab 自测：新游强制（导出前需确认已测），更新游戏显眼但不强制。
+        h += '<a class="dev-btn" id="btn-lab" href="/sdk-lab.html" target="_blank" rel="noopener noreferrer" title="' + T('在 SDK Lab 用链接或本地 HTML 自测 SDK 接入与运行情况', 'Test SDK integration and playability in the SDK Lab via link or local HTML') + '">🧪 ' + T('SDK Lab 自测', 'SDK Lab test') + (state.mode === 'new' ? ' *' : '') + '</a>';
         h += '<button type="button" class="dev-btn primary" id="btn-export">📦 ' + T('导出投稿包', 'Export package') + '</button>';
         h += '</div>';
 
@@ -729,6 +731,22 @@
                 });
             return;
         }
+        // 新游戏强制：导出前确认已在 SDK Lab 自测；更新游戏只做显眼提示，不拦。
+        if (state.mode === 'new') {
+            modal(T('发布前请先在 SDK Lab 自测', 'Test in the SDK Lab before exporting'),
+                '<p>' + T('新游戏导出前，请先打开 <a href="/sdk-lab.html" target="_blank" rel="noopener">SDK Lab</a>，用线上链接或本地 HTML 跑一遍，确认 SDK 分数上报正常、游戏能正常打开游玩，没有控制台报错。',
+                          'Before exporting a new game, open the <a href="/sdk-lab.html" target="_blank" rel="noopener">SDK Lab</a> and run it via link or local HTML: confirm score reporting works, the game opens and plays, and there are no console errors.') + '</p>' +
+                '<p>' + T('Lab 只在你自己的浏览器里检测，不会上传或留存代码。', 'The Lab only checks in your own browser; it does not upload or store your code.') + '</p>',
+                '<div class="dev-modal-foot">' +
+                '<a class="dev-btn" href="/sdk-lab.html" target="_blank" rel="noopener noreferrer">🧪 ' + T('打开 SDK Lab', 'Open SDK Lab') + '</a>' +
+                '<button type="button" class="dev-btn" data-close="1">' + T('再想想', 'Not yet') + '</button>' +
+                '<button type="button" class="dev-btn primary" id="btn-lab-confirmed">' + T('我已测过，继续导出', 'I tested it, continue') + '</button></div>')
+                .then(function () {
+                    var b = document.getElementById('btn-lab-confirmed');
+                    if (b) b.addEventListener('click', proceed);
+                });
+            return;
+        }
         proceed();
     }
 
@@ -850,6 +868,7 @@
                 '<div class="dev-modal-foot">' +
                 '<a class="dev-btn" href="' + submitFormUrl + '" target="_blank" rel="noopener noreferrer">' +
                 T('去投稿表单', 'Open submission form') + '</a>' +
+                '<a class="dev-btn" href="/sdk-lab.html" target="_blank" rel="noopener noreferrer">🧪 ' + T('SDK Lab 自测', 'SDK Lab test') + '</a>' +
                 '<a class="dev-btn" href="/game_rules.html#submission-forms">' +
                 T('看投稿要求', 'See requirements') + '</a>' +
                 '<button type="button" class="dev-btn primary" data-close="1">' + T('好', 'OK') + '</button>' +
@@ -1176,6 +1195,7 @@
             '<span class="dev-top-spacer"></span>' +
             '<a class="dev-btn ghost" href="' + (mode === 'new' ? '/dev/update.html' : '/dev/new.html') + '">' +
             (mode === 'new' ? '🔄 ' + T('想更新已有游戏？', 'Updating an existing game?') : '➕ ' + T('想新建游戏？', 'Creating a new game?')) + '</a>' +
+            '<a class="dev-btn ghost" href="/dev-guide.html" target="_blank" rel="noopener" title="' + T('投稿/更新流程一步步引导', 'Step-by-step submission & update guide') + '">❓ ' + T('不会弄？流程引导', 'How to do it · Guide') + '</a>' +
             '<a class="dev-btn ghost" href="/game_rules.html#developers" target="_blank" rel="noopener">📜 ' + T('开发者指南', 'Developer guide') + '</a>' +
             '</div>' +
             (state.devId ? '' :

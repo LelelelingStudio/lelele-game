@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        (function () {
+            try {
+                var m = /[?&]lang=(en|zh)\b/.exec(location.search);
+                var saved = localStorage.getItem('lelele_lang');
+                var lang = (m && m[1]) || saved || 'zh';
+                document.documentElement.setAttribute('data-lang', lang);
+                document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+                if (localStorage.getItem('lelele_theme') === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="了了了游开发者投稿与更新游戏流程引导：账号认证、新游戏投稿、更新游戏、SDK 与素材要求。">
+    <title>投稿与更新流程引导 · 了了了游开发者</title>
+    <link rel="icon" href="/lelelegame.svg" type="image/svg+xml">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --accent: #7c3aed;
+            --bg: #f4f7fc;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --card-border: rgba(148, 163, 184, 0.18);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --soft: rgba(79, 70, 229, 0.08);
+            --soft-border: rgba(79, 70, 229, 0.16);
+            --ok: #059669;
+            --ok-soft: rgba(5, 150, 105, 0.1);
+            --warn: #d97706;
+            --warn-soft: rgba(217, 119, 6, 0.1);
+            --shadow: 0 14px 40px rgba(15, 23, 42, 0.06), 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+        html.dark-mode {
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.9);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --soft: rgba(79, 70, 229, 0.18);
+            --soft-border: rgba(129, 140, 248, 0.28);
+            --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.75;
+            min-height: 100vh;
+            padding: 0 1.25rem 3rem;
+        }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ===== 语言切换惯例 ===== */
+        .zh-text, .en-text { display: none; }
+        html[data-lang="zh"] .zh-text { display: block; }
+        html[data-lang="zh"] .zh-inline { display: inline; }
+        html[data-lang="en"] .en-text { display: block; }
+        html[data-lang="en"] .en-inline { display: inline; }
+        html[data-lang="zh"] .en-text, html[data-lang="zh"] .en-inline { display: none; }
+        html[data-lang="en"] .zh-text, html[data-lang="en"] .zh-inline { display: none; }
+
+        .wrap { max-width: 1000px; margin: 0 auto; }
+
+        /* ===== 顶栏 ===== */
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px;
+            padding: 1rem 0 0.4rem;
+        }
+        .back-home {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.9rem; font-weight: 600; color: var(--primary);
+            padding: 0.4rem 1rem; border-radius: 30px;
+            background: var(--soft); border: 1px solid var(--soft-border);
+        }
+        .lang-switch {
+            display: inline-flex; background: rgba(148, 163, 184, 0.15);
+            border-radius: 30px; padding: 3px; border: none;
+        }
+        .lang-btn {
+            padding: 6px 16px; border: none; border-radius: 24px;
+            background: transparent; font-size: 0.85rem; font-weight: 600;
+            color: var(--text-muted); cursor: pointer; font-family: inherit;
+            transition: all 0.2s; outline: none;
+        }
+        .lang-btn.active {
+            background: var(--primary); color: #fff !important;
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+        }
+        .lang-btn:hover:not(.active) { color: var(--text-main); }
+
+        /* ===== Hero ===== */
+        .hero { padding: 2rem 0 1.5rem; }
+        .hero h1 {
+            font-size: 2rem; font-weight: 800; letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--primary) 85%);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p.sub { margin-top: 0.6rem; color: var(--text-muted); font-size: 1rem; max-width: 640px; }
+
+        /* ===== 入口卡片 ===== */
+        .entry-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+            margin: 1.4rem 0 2.2rem;
+        }
+        .entry-card {
+            display: block; background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 20px; padding: 1.2rem 1.1rem; box-shadow: var(--shadow);
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .entry-card:hover { transform: translateY(-3px); text-decoration: none; }
+        .entry-card .icon { font-size: 1.6rem; }
+        .entry-card h2 { font-size: 1.02rem; margin: 0.5rem 0 0.25rem; color: var(--text-main); }
+        .entry-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* ===== 区块通用 ===== */
+        section.block {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 28px; padding: 2rem 2.2rem; margin-bottom: 1.8rem;
+            box-shadow: var(--shadow);
+        }
+        section.block > h2 {
+            font-size: 1.45rem; font-weight: 800; margin-bottom: 0.3rem;
+        }
+        section.block > .block-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.4rem; }
+        .agent-prompt-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .block-tag {
+            display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--primary);
+            background: var(--soft); border: 1px solid var(--soft-border);
+            border-radius: 20px; padding: 0.15rem 0.8rem; margin-bottom: 0.7rem;
+        }
+
+        /* ===== 向导 ===== */
+        .wizard {
+            border: 1px solid var(--soft-border); border-radius: 22px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.04));
+            padding: 1.6rem 1.6rem 1.4rem;
+        }
+        .wizard-progress {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 1.3rem;
+        }
+        .wizard-dot {
+            flex: 1; height: 6px; border-radius: 6px; background: rgba(148, 163, 184, 0.25);
+            transition: background 0.25s;
+        }
+        .wizard-dot.done { background: var(--primary); }
+        .wizard-dot.active { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+        .wizard-stage { min-height: 190px; }
+        .wizard-panel { display: none; animation: fadeIn 0.3s ease; }
+        .wizard-panel.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .wizard-step-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 12px;
+            background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+        .wizard-panel h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .wizard-panel p { color: var(--text-main); font-size: 0.95rem; max-width: 620px; }
+        .wizard-target {
+            display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.8rem;
+            font-size: 0.85rem; font-weight: 600; color: var(--primary);
+            background: #fff; border: 1px solid var(--soft-border); border-radius: 12px;
+            padding: 0.35rem 0.9rem;
+        }
+        html.dark-mode .wizard-target { background: #1e293b; }
+        .wizard-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; margin-top: 1.2rem; flex-wrap: wrap;
+        }
+        .wizard-nav .hint { font-size: 0.82rem; color: var(--text-muted); }
+        .wizard-opt {
+            display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem;
+            color: var(--text-main); cursor: pointer; user-select: none;
+        }
+        .wizard-opt input { accent-color: var(--primary); width: 16px; height: 16px; }
+        .wizard-btns { display: flex; gap: 10px; }
+        .btn {
+            border: none; cursor: pointer; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+            border-radius: 30px; padding: 0.55rem 1.3rem; transition: all 0.2s;
+        }
+        .btn.primary { background: var(--primary); color: #fff; }
+        .btn.primary:hover { background: var(--primary-hover); }
+        .btn.ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--card-border); }
+        .btn.ghost:hover { color: var(--text-main); }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* ===== 步骤列表 ===== */
+        ol.steps { list-style: none; display: grid; gap: 16px; }
+        li.step {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 18px; padding: 1.2rem 1.3rem;
+        }
+        .step-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem; }
+        .step-no {
+            flex: 0 0 auto; width: 28px; height: 28px; border-radius: 10px;
+            background: var(--soft); color: var(--primary); font-weight: 700;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 0.88rem;
+        }
+        .step-head h3 { font-size: 1.02rem; }
+        .step p { font-size: 0.92rem; margin: 0.25rem 0; }
+        .step .label { font-weight: 700; color: var(--primary); }
+        .step ul.check {
+            margin: 0.5rem 0 0 1.1rem; font-size: 0.88rem; color: var(--text-muted);
+        }
+        .step ul.check li { margin: 0.2rem 0; }
+        .step ul.check li::marker { color: var(--primary); }
+
+        /* ===== 规格表 ===== */
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.6rem; }
+        .spec-table th, .spec-table td {
+            text-align: left; padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--card-border);
+            vertical-align: top;
+        }
+        .spec-table th { color: var(--text-muted); font-weight: 600; font-size: 0.82rem; }
+        .spec-table td:first-child { font-weight: 700; white-space: nowrap; }
+
+        .tips {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 1.2rem;
+        }
+        .tip {
+            border-radius: 16px; padding: 1rem 1.1rem; font-size: 0.88rem;
+            background: var(--warn-soft); border: 1px solid rgba(217, 119, 6, 0.25);
+        }
+        .tip.ok { background: var(--ok-soft); border-color: rgba(5, 150, 105, 0.25); }
+        .tip strong { display: block; margin-bottom: 0.25rem; }
+
+        /* ===== Mock 线框 ===== */
+        .mock {
+            margin: 1rem 0 0.4rem; border: 1px dashed var(--soft-border); border-radius: 16px;
+            background: rgba(255, 255, 255, 0.55); padding: 1rem; max-width: 460px;
+        }
+        html.dark-mode .mock { background: rgba(15, 23, 42, 0.4); }
+        .mock-bar { display: flex; gap: 6px; margin-bottom: 0.9rem; }
+        .mock-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(148, 163, 184, 0.4); }
+        .mock-field {
+            height: 14px; border-radius: 8px; background: rgba(148, 163, 184, 0.25); margin-bottom: 10px;
+        }
+        .mock-field.short { width: 55%; }
+        .mock-upload {
+            border: 1.5px dashed var(--soft-border); border-radius: 12px; padding: 1.2rem;
+            text-align: center; color: var(--text-muted); font-size: 0.82rem; margin: 0.6rem 0;
+        }
+        .mock-row { display: flex; gap: 10px; margin-top: 0.8rem; }
+        .mock-btn {
+            font-size: 0.82rem; border-radius: 20px; padding: 0.4rem 1rem;
+            border: 1px solid var(--card-border); color: var(--text-muted); background: transparent;
+        }
+        .mock-btn.primary { background: var(--primary); color: #fff; border-color: transparent; }
+        .shot-ph {
+            border: 1.5px dashed var(--card-border); border-radius: 14px; padding: 1.4rem 1rem;
+            text-align: center; color: var(--text-muted); font-size: 0.82rem; margin-top: 0.8rem;
+            background: repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(148,163,184,0.08) 12px, rgba(148,163,184,0.08) 24px);
+        }
+        .note-inline { font-size: 0.82rem; color: var(--text-muted); }
+
+        footer.foot {
+            max-width: 1000px; margin: 1.5rem auto 0; color: var(--text-muted);
+            font-size: 0.82rem; text-align: center;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 900px) {
+            .entry-grid { grid-template-columns: repeat(2, 1fr); }
+            .tips { grid-template-columns: 1fr; }
+            section.block { padding: 1.4rem 1.2rem; border-radius: 22px; }
+        }
+        @media (max-width: 560px) {
+            .entry-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.55rem; }
+            .wizard-stage { min-height: 230px; }
+            .spec-table th:nth-child(2), .spec-table td:nth-child(2) { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar">
+            <a class="back-home" href="/index.html">
+                <span class="zh-inline">← 返回首页</span>
+                <span class="en-inline">← Back to Home</span>
+            </a>
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button class="lang-btn" data-lang-btn="zh" onclick="setLang('zh')">中文</button>
+                <button class="lang-btn" data-lang-btn="en" onclick="setLang('en')">English</button>
+            </div>
+        </div>
+
+        <header class="hero">
+            <h1>
+                <span class="zh-inline">投稿与更新游戏 · 流程引导</span>
+                <span class="en-inline">Submit &amp; Update Games · Guide</span>
+            </h1>
+            <p class="sub">
+                <span class="zh-inline">面向开发者的四条操作链路：账号与认证、新游戏投稿、更新游戏、SDK 与素材要求。按页面提示逐步操作即可，每一步都写清了点哪里、填什么、提交前自查什么。</span>
+                <span class="en-inline">Four developer paths: account &amp; certification, new submission, game update, SDK &amp; asset requirements. Each step says where to click, what to fill in, and what to check before submitting.</span>
+            </p>
+        </header>
+
+        <!-- 顶部入口导航 -->
+        <nav class="entry-grid" aria-label="链路入口">
+            <a class="entry-card" href="#flow-account">
+                <div class="icon">🔐</div>
+                <h2><span class="zh-inline">账号与认证</span><span class="en-inline">Account &amp; Certification</span></h2>
+                <p><span class="zh-inline">注册登录开发者账号，完成创作者认证并绑定作者身份。</span><span class="en-inline">Sign in, complete creator certification, and bind your author identity.</span></p>
+            </a>
+            <a class="entry-card" href="#flow-new">
+                <div class="icon">🆕</div>
+                <h2><span class="zh-inline">新游戏投稿</span><span class="en-inline">New Submission</span></h2>
+                <p><span class="zh-inline">从准备材料、填写编辑器到提交并等待审核。</span><span class="en-inline">From preparing materials to filling the editor and submitting.</span></p>
+            </a>
+            <a class="entry-card" href="#flow-update">
+                <div class="icon">🔄</div>
+                <h2><span class="zh-inline">更新游戏</span><span class="en-inline">Game Update</span></h2>
+                <p><span class="zh-inline">为已收录的游戏提交新版本与更新日志。</span><span class="en-inline">Publish a new version and changelog for a listed game.</span></p>
+            </a>
+            <a class="entry-card" href="#flow-sdk">
+                <div class="icon">🧩</div>
+                <h2><span class="zh-inline">SDK 与素材要求</span><span class="en-inline">SDK &amp; Assets</span></h2>
+                <p><span class="zh-inline">分数上报接入、封面/横幅/截图规格与投稿包限制。</span><span class="en-inline">Score reporting, cover/banner/screenshot specs, package limits.</span></p>
+            </a>
+        </nav>
+
+        <!-- 动画向导 -->
+        <section class="block" id="wizard">
+            <span class="block-tag">
+                <span class="zh-inline">快速向导</span>
+                <span class="en-inline">Quick wizard</span>
+            </span>
+            <div class="wizard">
+                <div class="wizard-progress" id="wizardProgress" aria-label="进度"></div>
+                <div class="wizard-stage" id="wizardStage"></div>
+                <div class="wizard-nav">
+                    <label class="wizard-opt">
+                        <input type="checkbox" id="wizardHasAccount" onchange="wizardToggleAccount(this.checked)">
+                        <span class="zh-inline">我已经有开发者账号、已完成认证</span>
+                        <span class="en-inline">I already have a developer account and am certified</span>
+                    </label>
+                    <span class="hint" id="wizardHint">
+                        <span class="zh-inline">跟着下一步走完一遍，再回到对应链路看细节。</span>
+                        <span class="en-inline">Follow Next through the flow, then revisit the relevant section for details.</span>
+                    </span>
+                    <div class="wizard-btns">
+                        <button class="btn ghost" id="wizardSkip" onclick="wizardSkip()">
+                            <span class="zh-inline">我已了解，跳过向导</span><span class="en-inline">I know this, skip</span>
+                        </button>
+                        <button class="btn ghost" id="wizardBack" onclick="wizardPrev()">
+                            <span class="zh-inline">上一步</span><span class="en-inline">Back</span>
+                        </button>
+                        <button class="btn primary" id="wizardNext" onclick="wizardNext()">
+                            <span class="zh-inline">下一步</span><span class="en-inline">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 链路一：账号与认证 -->
+        <section class="block" id="flow-account">
+            <span class="block-tag">
+                <span class="zh-inline">链路一 · 3 步</span>
+                <span class="en-inline">Path 1 · 3 steps</span>
+            </span>
+            <h2>
+                <span class="zh-inline">账号与认证</span>
+                <span class="en-inline">Account &amp; Certification</span>
+            </h2>
+            <p class="block-sub">
+                <span class="zh-inline">投稿前先有一个已认证的开发者身份。</span>
+                <span class="en-inline">You need a certified developer identity before submitting.</span>
+            </p>
+            <ol class="steps">
+                <li class="step">
+                    <div class="step-head"><span class="step-no">1</span><h3>
+                        <span class="zh-inline">登录开发者账号</span>
+                        <span class="en-inline">Sign in to your developer account</span>
+                    </h3></div>
+                    <p><span class="label zh-inline">打开页面：</span><span class="label en-inline">Open:</span> <a href="/login.html">/login.html</a></p>
+                    <p>
+                        <span class="zh-inline">注册新账号，或用已有账号登录；按页面提示完成登录流程。</span>
+                        <span class="en-inline">Register a new account or sign in with an existing one; follow the prompts on the page.</span>
+                    </p>
+                    <ul class="check">
+                        <li><span class="zh-inline">登录后能正常回到站内页面，没有被卡在登录页。</span><span class="en-inline">You land back on the site after signing in, not stuck on the login page.</span></li>
+                    </ul>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">2</span><h3>
+                        <span class="zh-inline">提交开发者认证</span>
+                        <span class="en-inline">Apply for developer certification</span>
+                    </h3></div>
+                    <p><span class="label zh-inline">打开页面：</span><span class="label en-inline">Open:</span> <a href="/apply-certification.html">/apply-certification.html</a></p>
+                    <p>
+                        <span class="zh-inline">填写作者昵称、简介等公开资料，先阅读认证规则，确认无误后提交申请。</span>
+                        <span class="en-inline">Fill in your public profile: author nickname, bio, and so on. Read the certification rules first, then submit.</span>
+                    </p>
+                    <ul class="check">
+                        <li><span class="zh-inline">昵称与简介不与第三方商业作品的角色名、设定重合。</span><span class="en-inline">The nickname and bio do not clash with characters or settings of third-party commercial works.</span></li>
+                        <li><span class="zh-inline">资料方向与你准备提交的游戏内容一致。</span><span class="en-inline">The profile matches the kind of games you plan to submit.</span></li>
+                    </ul>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">3</span><h3>
+                        <span class="zh-inline">确认作者身份已绑定</span>
+                        <span class="en-inline">Confirm your author identity is bound</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">认证通过后，当前账号即绑定作者身份；回到新游戏或更新编辑器时即可看到作者信息，作者 ID 可在作者资料中查看。</span>
+                        <span class="en-inline">Once approved, the account is bound to your author identity. The editor then shows your author info, and your author ID appears on your author profile.</span>
+                    </p>
+                    <ul class="check">
+                        <li><span class="zh-inline">进入新建编辑器不再提示"还没有开发者身份"。</span><span class="en-inline">The new-game editor no longer says you have no developer profile yet.</span></li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 链路二：新游戏投稿 -->
+        <section class="block" id="flow-new">
+            <span class="block-tag">
+                <span class="zh-inline">链路二 · 6 步</span>
+                <span class="en-inline">Path 2 · 6 steps</span>
+            </span>
+            <h2>
+                <span class="zh-inline">新游戏投稿</span>
+                <span class="en-inline">New Game Submission</span>
+            </h2>
+            <p class="block-sub">
+                <span class="zh-inline">第一次把一款游戏提交到平台并等待审核。</span>
+                <span class="en-inline">Submit a game to the platform for the first time and wait for review.</span>
+            </p>
+            <ol class="steps">
+                <li class="step">
+                    <div class="step-head"><span class="step-no">1</span><h3>
+                        <span class="zh-inline">准备投稿材料</span>
+                        <span class="en-inline">Prepare submission materials</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">逐项备齐：游戏名称、图标/封面、横幅、1–8 张实机截图、分类、适龄分级、版本号（新建从 v1.0.0 起）、简介，以及可运行的代码包或外链地址。</span>
+                        <span class="en-inline">Prepare: game name, icon/cover, banner, 1–8 real screenshots, category, age rating, version (start at v1.0.0), description, and a runnable code package or external link.</span>
+                    </p>
+                    <ul class="check">
+                        <li><span class="zh-inline">素材齐全，且规格符合下方"SDK 与素材要求"一节。</span><span class="en-inline">Assets are complete and meet the SDK &amp; asset requirements below.</span></li>
+                    </ul>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">2</span><h3>
+                        <span class="zh-inline">打开新建编辑器并选择提交方式</span>
+                        <span class="en-inline">Open the new-game editor and pick a submission type</span>
+                    </h3></div>
+                    <p><span class="label zh-inline">打开页面：</span><span class="label en-inline">Open:</span> <a href="/dev/new.html">/dev/new.html</a></p>
+                    <p>
+                        <span class="zh-inline">开头先选「代码提交 / 外链提交」：代码提交把 HTML / JS / CSS / 素材文件一起打进包；外链提交只填可公开访问的网址，包内不放源码。随后逐项填写名称、图标、分类、标签、适龄分级、简介、截图；编辑器一侧填写、另一侧实时预览。</span>
+                        <span class="en-inline">First choose "Code submission / External link": code submissions bundle HTML / JS / CSS / asset files; external submissions only take a public URL and include no source code. Then fill in name, icon, category, tags, age rating, description, screenshots; the editor shows a live preview as you type.</span>
+                    </p>
+                    <div class="mock" aria-hidden="true">
+                        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+                        <div class="mock-field"></div>
+                        <div class="mock-field short"></div>
+                        <div class="mock-upload">
+                            <span class="zh-inline">上传区示意：封面 / 横幅 / 截图 / 代码文件（外链提交为网址）</span>
+                            <span class="en-inline">Upload area mock: cover / banner / screenshots / code files (or URL for external)</span>
+                        </div>
+                        <div class="mock-row"><span class="mock-btn primary">
+                            <span class="zh-inline">预览</span><span class="en-inline">Preview</span>
+                        </span><span class="mock-btn">
+                            <span class="zh-inline">导出投稿包</span><span class="en-inline">Export package</span>
+                        </span></div>
+                    </div>
+                    <div class="shot-ph">
+                        <span class="zh-inline">真实截图占位：编辑器预览与投稿表单页截图（上线前由真实截图替换）</span>
+                        <span class="en-inline">Screenshot placeholder: editor preview and submission form (replaced with real screenshots before launch)</span>
+                    </div>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">3</span><h3>
+                        <span class="zh-inline">接入平台 SDK（需要分数上报时）</span>
+                        <span class="en-inline">Integrate the platform SDK (for score reporting)</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">引入平台 SDK，在一局结束时调用分数上报；详细接口见 <a href="/sdk-docs.html">SDK 文档</a>。接入分数上报不需要后端，也不需要密钥。</span>
+                        <span class="en-inline">Include the platform SDK and report the score when a round ends; see the <a href="/sdk-docs.html">SDK docs</a> for the API. Score reporting needs no backend and no key.</span>
+                    </p>
+                    <ul class="check">
+                        <li><span class="zh-inline">一局结束后分数能正常上报；游戏在本地浏览器里可正常打开试玩。</span><span class="en-inline">The score reports after a round ends, and the game opens and plays normally in a local browser.</span></li>
+                    </ul>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">4</span><h3>
+                        <span class="zh-inline">提交前自查</span>
+                        <span class="en-inline">Self-check before submitting</span>
+                    </h3></div>
+                    <ul class="check">
+                        <li><span class="zh-inline">投稿包不超过 10 MB；纯静态、可直接在浏览器打开。</span><span class="en-inline">Package is under 10 MB; static and opens directly in a browser.</span></li>
+                        <li><span class="zh-inline">不提交需要构建的 React / Vue / Angular 源码工程。</span><span class="en-inline">No React / Vue / Angular source projects that require a build step.</span></li>
+                        <li><span class="zh-inline">素材为原创或已获授权；角色名、设定不撞第三方商业作品 IP。</span><span class="en-inline">Assets are original or licensed; names and settings do not clash with third-party commercial IP.</span></li>
+                        <li><span class="zh-inline">封面与截图齐全；SDK 分数上报已接入。</span><span class="en-inline">Cover and screenshots are present; SDK score reporting is wired up.</span></li>
+                        <li><span class="zh-inline">已在 <a href="/sdk-lab.html">SDK Lab</a> 用链接或本地 HTML 自测：游戏能打开、能游玩、分数上报正常、无报错。新游戏必须先测；更新游戏建议先测。</span><span class="en-inline">Tested in the <a href="/sdk-lab.html">SDK Lab</a> via link or local HTML: the game opens and plays, score reporting works, and there are no errors. New games must be tested first; updates are recommended to be tested too.</span></li>
+                    </ul>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">5</span><h3>
+                        <span class="zh-inline">导出 .lgpkg 并上传到表单</span>
+                        <span class="en-inline">Export the .lgpkg and upload it to the form</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">在编辑器里导出 <code>.lgpkg</code> 单文件投稿包，再打开投稿表单，把包上传到第一项；表单第二项可填补充说明。名称、图标、封面、截图、版本、标签、作者等信息一律以包内清单为准，表单不再单独采集。不接受 <code>.zip</code> / <code>.rar</code> / <code>.7z</code> 等源码压缩包，请在编辑器内整理好代码与素材后导出 <code>.lgpkg</code>。</span>
+                        <span class="en-inline">Export a single <code>.lgpkg</code> package from the editor, then open the submission form and upload it as the first item; the second item is an optional note. Name, icon, cover, screenshots, version, tags, and author details come from the in-package manifest; the form no longer collects them separately. Source archives such as <code>.zip</code> / <code>.rar</code> / <code>.7z</code> are not accepted — organize code and assets in the editor and export a <code>.lgpkg</code>.</span>
+                    </p>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">6</span><h3>
+                        <span class="zh-inline">等待审核结果</span>
+                        <span class="en-inline">Wait for the review result</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">平台在收到投稿后 7 个工作日内完成审核，通过预留的联系方式告知结果；未通过时，按反馈说明修改后重新提交即可。</span>
+                        <span class="en-inline">The platform finishes review within 7 working days of submission and notifies you through the contact you left. If rejected, address the feedback and resubmit.</span>
+                    </p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 链路三：更新游戏 -->
+        <section class="block" id="flow-update">
+            <span class="block-tag">
+                <span class="zh-inline">链路三 · 5 步</span>
+                <span class="en-inline">Path 3 · 5 steps</span>
+            </span>
+            <h2>
+                <span class="zh-inline">更新游戏</span>
+                <span class="en-inline">Update a Listed Game</span>
+            </h2>
+            <p class="block-sub">
+                <span class="zh-inline">为已经收录的游戏提交新版本或更新展示信息。</span>
+                <span class="en-inline">Publish a new version or update display info for a listed game.</span>
+            </p>
+            <ol class="steps">
+                <li class="step">
+                    <div class="step-head"><span class="step-no">1</span><h3>
+                        <span class="zh-inline">打开更新编辑器并选择游戏</span>
+                        <span class="en-inline">Open the update editor and pick a game</span>
+                    </h3></div>
+                    <p><span class="label zh-inline">打开页面：</span><span class="label en-inline">Open:</span> <a href="/dev/update.html">/dev/update.html</a></p>
+                    <p>
+                        <span class="zh-inline">登录后在"我的游戏"列表里，选择要更新的那一款。</span>
+                        <span class="en-inline">After signing in, choose the game from your "My games" list.</span>
+                    </p>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">2</span><h3>
+                        <span class="zh-inline">选择更新路径</span>
+                        <span class="en-inline">Choose an update path</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">在更新编辑器里修改详情并导出 <code>.lgpkg</code>；改动代码或素材就把对应文件一并选入包内，仅改展示信息则更新图标、封面、名称、简介、分类、截图等字段。</span>
+                        <span class="en-inline">Edit details in the update editor and export a <code>.lgpkg</code>; if code or assets changed, select the corresponding files into the package; for display-only changes, update the icon, cover, name, bio, category, and screenshots.</span>
+                    </p>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">3</span><h3>
+                        <span class="zh-inline">修改版本号、更新日志与内容</span>
+                        <span class="en-inline">Bump the version, add changelog, update content</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">载入当前线上信息后再修改代码、素材与展示信息；编辑器只在本地预览，不会直接改动线上数据。版本号使用 <code>v主版本.次版本.修订号</code>（如 <code>v1.2.0</code>）：修问题递增修订号，新增玩法或内容递增次版本号，不兼容的大改递增主版本号；更新日志新增一条并与版本号对应。</span>
+                        <span class="en-inline">Load the current online info before editing code, assets, and display details. The editor previews locally only; it never touches live data. Version format is <code>vMajor.Minor.Patch</code> (e.g. <code>v1.2.0</code>): patch for fixes, minor for new content, major for breaking changes. Add a changelog entry matching the version.</span>
+                    </p>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">4</span><h3>
+                        <span class="zh-inline">更新前自查</span>
+                        <span class="en-inline">Self-check before the update</span>
+                    </h3></div>
+                    <ul class="check">
+                        <li><span class="zh-inline">版本号与更新日志一一对应。</span><span class="en-inline">The version number matches the changelog entry.</span></li>
+                        <li><span class="zh-inline">新素材仍符合封面/横幅/截图规格；投稿包不超过 10 MB。</span><span class="en-inline">New assets still meet the cover/banner/screenshot specs; package is under 10 MB.</span></li>
+                        <li><span class="zh-inline">想清楚本次是游戏本体更新，还是仅修改图标、封面、名称、简介、分类、截图等展示信息——两者上线后的提示标签不同。</span><span class="en-inline">Decide whether this is a core content update or only a display change (icon, cover, name, bio, category, screenshots); the labels shown after launch differ.</span></li>
+                    </ul>
+                </li>
+                <li class="step">
+                    <div class="step-head"><span class="step-no">5</span><h3>
+                        <span class="zh-inline">提交更新并等待结果</span>
+                        <span class="en-inline">Submit the update and wait for results</span>
+                    </h3></div>
+                    <p>
+                        <span class="zh-inline">提交更新包，等待审核结果通知；通过后本次更新才在平台生效。</span>
+                        <span class="en-inline">Submit the update package and wait for review; the update goes live only after approval.</span>
+                    </p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 链路四：SDK 与素材要求 -->
+        <section class="block" id="flow-sdk">
+            <span class="block-tag">
+                <span class="zh-inline">链路四 · 规格与避坑</span>
+                <span class="en-inline">Path 4 · Specs &amp; pitfalls</span>
+            </span>
+            <h2>
+                <span class="zh-inline">SDK 与素材要求</span>
+                <span class="en-inline">SDK &amp; Asset Requirements</span>
+            </h2>
+            <p class="block-sub">
+                <span class="zh-inline">投稿前对照这张表准备材料；下面的避坑项也是常见驳回原因。</span>
+                <span class="en-inline">Check this table while preparing assets; the pitfalls below are common rejection reasons.</span>
+            </p>
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th><span class="zh-inline">项目</span><span class="en-inline">Item</span></th>
+                        <th><span class="zh-inline">要求</span><span class="en-inline">Requirement</span></th>
+                        <th><span class="zh-inline">说明</span><span class="en-inline">Notes</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="zh-inline">SDK 接入</span><span class="en-inline">SDK</span></td>
+                        <td><span class="zh-inline">至少接入分数上报（submitScore）</span><span class="en-inline">At least score reporting (submitScore)</span></td>
+                        <td><span class="zh-inline">无需后端、无需密钥；完整接口见 <a href="/sdk-docs.html">SDK 文档</a>。</span><span class="en-inline">No backend, no key; full API in the <a href="/sdk-docs.html">SDK docs</a>.</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="zh-inline">图标 / 封面</span><span class="en-inline">Icon / Cover</span></td>
+                        <td><span class="zh-inline">1:1 方形，建议 512×512，最大 1024×1024，≤2 MB</span><span class="en-inline">1:1 square, 512×512 recommended, max 1024×1024, ≤2 MB</span></td>
+                        <td><span class="zh-inline">PNG / JPG / WebP / LSFP；图标须能独立辨识，不能用被裁断的横幅局部。</span><span class="en-inline">PNG / JPG / WebP / LSFP; the icon must stand alone, not be a cropped banner fragment.</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="zh-inline">横幅</span><span class="en-inline">Banner</span></td>
+                        <td><span class="zh-inline">16:9</span><span class="en-inline">16:9</span></td>
+                        <td><span class="zh-inline">用于详情页与合集展示。</span><span class="en-inline">Used on the detail page and collections.</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="zh-inline">截图</span><span class="en-inline">Screenshots</span></td>
+                        <td><span class="zh-inline">1–8 张实机画面</span><span class="en-inline">1–8 real in-game captures</span></td>
+                        <td><span class="zh-inline">不接受带标题排版的宣传图、带页眉页脚的拼接图。</span><span class="en-inline">No key art with title typography, and no collages with headers/footers.</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="zh-inline">投稿包</span><span class="en-inline">Package</span></td>
+                        <td><span class="zh-inline">.lgpkg 单文件，≤10 MB，纯静态可直接打开</span><span class="en-inline">Single .lgpkg, ≤10 MB, static and opens directly</span></td>
+                        <td><span class="zh-inline">编辑器内整理代码与素材后导出；外链包不放源码。不接受需要构建的 React / Vue / Angular 工程，也不接受 .zip / .rar / .7z 压缩包改名冒充。</span><span class="en-inline">Organize code and assets in the editor and export; external packages hold no source. No build-required React / Vue / Angular projects, and no renamed .zip / .rar / .7z archives.</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="zh-inline">外链地址</span><span class="en-inline">External link</span></td>
+                        <td><span class="zh-inline">HTTPS、地址稳定、手机可访问</span><span class="en-inline">HTTPS, stable URL, mobile-accessible</span></td>
+                        <td><span class="zh-inline">外链游戏的内容、存档与版本更新由作者自行维护。</span><span class="en-inline">For linked games, the author maintains content, saves, and updates.</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tips">
+                <div class="tip">
+                    <strong>⚠️ <span class="zh-inline">IP 与原创</span><span class="en-inline">IP &amp; originality</span></strong>
+                    <span class="zh-inline">角色名、世界观、剧情设定不要套用第三方商业作品；素材必须原创或已获得合法授权并注明来源。</span>
+                    <span class="en-inline">Do not reuse characters, worlds, or plots from third-party commercial works; assets must be original or properly licensed and credited.</span>
+                </div>
+                <div class="tip">
+                    <strong>⚠️ <span class="zh-inline">素材不能缺</span><span class="en-inline">No missing assets</span></strong>
+                    <span class="zh-inline">封面、横幅、截图缺一不可；缺图的投稿会被退回补齐。</span>
+                    <span class="en-inline">Cover, banner, and screenshots are all required; submissions missing images are sent back for completion.</span>
+                </div>
+                <div class="tip ok">
+                    <strong>✅ <span class="zh-inline">分数上报</span><span class="en-inline">Score reporting</span></strong>
+                    <span class="zh-inline">需要排行榜/成绩体验的游戏，记得在结算流程里接入 submitScore。</span>
+                    <span class="en-inline">Games with leaderboards or score-based play should call submitScore in the round-end flow.</span>
+                </div>
+                <div class="tip">
+                    <strong>⚠️ <span class="zh-inline">第三方脚本要披露</span><span class="en-inline">Disclose third-party scripts</span></strong>
+                    <span class="zh-inline">页面若含第三方广告、统计或追踪脚本，投稿时须如实说明。</span>
+                    <span class="en-inline">Any third-party ads, analytics, or tracking scripts must be declared at submission.</span>
+                </div>
+            </div>
+
+            <p class="note-inline" style="margin-top:1.2rem;">
+                <span class="zh-inline">更多规范见 <a href="/game_rules.html">游戏守则</a> 与 <a href="/developer_docs.html">开发者文档</a>。</span>
+                <span class="en-inline">Full rules: <a href="/game_rules.html">Game Rules</a> and <a href="/developer_docs.html">Developer Docs</a>.</span>
+            </p>
+        </section>
+
+        <section class="block" id="agent-prompt">
+            <span class="block-tag">
+                <span class="zh-inline">给你自己的 AI agent</span>
+                <span class="en-inline">For your own AI agent</span>
+            </span>
+            <h2>
+                <span class="zh-inline">把这份 Prompt 发给你的 AI agent 辅助投稿</span>
+                <span class="en-inline">Send this prompt to your AI agent to help with submission</span>
+            </h2>
+            <p class="block-sub">
+                <span class="zh-inline">下面是一份脱敏后的辅助清单，可复制保存为 TXT，连同你自己的 AI agent 一起使用；agent 会对照清单帮你备料、自查问题。里面不包含任何内部实现细节。</span>
+                <span class="en-inline">A desensitized checklist you can copy and save as a TXT, then use with your own AI agent. It helps prepare materials and spot issues; it contains no internal implementation details.</span>
+            </p>
+            <div class="agent-prompt-actions">
+                <a class="btn primary" href="/submission-agent-prompt.txt" download="submission-agent-prompt.txt">⬇️ <span class="zh-inline">下载 Prompt（TXT）</span><span class="en-inline">Download prompt (TXT)</span></a>
+                <button type="button" class="btn ghost" id="btn-copy-prompt">📋 <span class="zh-inline">复制全文</span><span class="en-inline">Copy full text</span></button>
+            </div>
+        </section>
+
+        <footer class="foot">
+            <span class="zh-inline">本页仅说明作者侧操作流程；审核与收录结果以平台通知为准。</span>
+            <span class="en-inline">This page describes the author-side flow only; review and listing results follow platform notifications.</span>
+        </footer>
+    </div>
+
+    <script>
+        // ===== 语言切换（沿用站点惯例） =====
+        function setLang(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+            document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+            });
+            try { localStorage.setItem('lelele_lang', lang); } catch (e) {}
+            renderWizard();
+        }
+
+        // ===== 向导状态机 =====
+        // first 两步是账号登录、认证；勾选「已有账号并已认证」时裁剪掉，向导只留投稿链路。
+        var wizardSteps = [
+            {
+                account: true,
+                zh: { title: '登录开发者账号', text: '先打开登录页，注册或登录你的开发者账号。没有账号的新用户按页面提示注册即可。', target: '/login.html', targetLabel: '/login.html' },
+                en: { title: 'Sign in to your account', text: 'Open the login page and sign in, or register a new account if you do not have one yet.', target: '/login.html', targetLabel: '/login.html' }
+            },
+            {
+                account: true,
+                zh: { title: '完成开发者认证', text: '进入认证申请页，填写作者昵称与简介等公开资料，阅读认证规则后提交申请。', target: '/apply-certification.html', targetLabel: '/apply-certification.html' },
+                en: { title: 'Complete certification', text: 'Open the certification page, fill in your public profile (nickname, bio), read the rules, and submit.', target: '/apply-certification.html', targetLabel: '/apply-certification.html' }
+            },
+            {
+                zh: { title: '准备素材并接入 SDK', text: '备齐名称、封面、横幅、截图、简介、代码包或外链；需要成绩排行的游戏，在结算时接入分数上报。', target: '#flow-sdk', targetLabel: 'SDK 与素材要求' },
+                en: { title: 'Prepare assets & SDK', text: 'Gather name, cover, banner, screenshots, bio, code package or link; wire up score reporting for score-based games.', target: '#flow-sdk', targetLabel: 'SDK & Assets' }
+            },
+            {
+                zh: { title: '填写新游戏并导出投稿包', text: '在新建编辑器里逐项填写、选择代码或外链，实时预览；先在 SDK Lab 自测通过，再导出 .lgpkg 上传到投稿表单。', target: '/dev/new.html', targetLabel: '/dev/new.html' },
+                en: { title: 'Fill in and export the package', text: 'Fill the new-game editor with live preview, choose code or external, test in the SDK Lab first, then export the .lgpkg and upload it to the form.', target: '/dev/new.html', targetLabel: '/dev/new.html' }
+            },
+            {
+                zh: { title: '等待审核结果', text: '平台在 7 个工作日内完成审核并通过预留联系方式通知结果；未通过按反馈修改后重新提交。', target: '#flow-new', targetLabel: '新游戏投稿' },
+                en: { title: 'Wait for review', text: 'Review completes within 7 working days; you are notified via your contact. If rejected, fix the feedback and resubmit.', target: '#flow-new', targetLabel: 'New Submission' }
+            }
+        ];
+        var wizardIndex = 0;
+        var wizardHideAccount = false;
+
+        function wizardVisibleSteps() {
+            return wizardSteps.filter(function (s) { return !(wizardHideAccount && s.account); });
+        }
+
+        function wizardToggleAccount(checked) {
+            wizardHideAccount = checked;
+            wizardIndex = 0;
+            renderWizard();
+        }
+
+        function wizardIsEn() {
+            return document.documentElement.getAttribute('data-lang') === 'en';
+        }
+
+        function renderWizard() {
+            var stage = document.getElementById('wizardStage');
+            var dots = document.getElementById('wizardProgress');
+            var visible = wizardVisibleSteps();
+            if (wizardIndex >= visible.length) wizardIndex = 0;
+            var step = visible[wizardIndex];
+            var t = wizardIsEn() ? step.en : step.zh;
+
+            // 进度条圆点
+            dots.innerHTML = visible.map(function (_, i) {
+                var cls = i < wizardIndex ? 'done' : (i === wizardIndex ? 'active' : '');
+                return '<span class="wizard-dot ' + cls + '"></span>';
+            }).join('');
+
+            stage.innerHTML =
+                '<div class="wizard-panel active">' +
+                '<div class="wizard-step-badge">' + (wizardIndex + 1) + '</div>' +
+                '<h3>' + t.title + '</h3>' +
+                '<p>' + t.text + '</p>' +
+                '<a class="wizard-target" href="' + t.target + '">↗ ' + t.targetLabel + '</a>' +
+                '</div>';
+
+            document.getElementById('wizardBack').disabled = wizardIndex === 0;
+            var nextBtn = document.getElementById('wizardNext');
+            nextBtn.innerHTML = wizardIndex === visible.length - 1
+                ? (wizardIsEn() ? 'Finish' : '完成')
+                : (wizardIsEn() ? 'Next' : '下一步');
+        }
+
+        function wizardNext() {
+            var visible = wizardVisibleSteps();
+            if (wizardIndex < visible.length - 1) {
+                wizardIndex++;
+                renderWizard();
+            } else {
+                wizardIndex = 0;
+                renderWizard();
+            }
+        }
+
+        function wizardPrev() {
+            if (wizardIndex > 0) {
+                wizardIndex--;
+                renderWizard();
+            }
+        }
+
+        function wizardSkip() {
+            wizardIndex = 0;
+            renderWizard();
+            document.getElementById('flow-new').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ===== 复制 Prompt 全文 =====
+        function bindCopyPrompt() {
+            var btn = document.getElementById('btn-copy-prompt');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                fetch('/submission-agent-prompt.txt', { cache: 'no-store' })
+                    .then(function (r) { return r.text(); })
+                    .then(function (text) {
+                        var done = function () {
+                            var old = btn.innerHTML;
+                            btn.innerHTML = wizardIsEn() ? '✅ Copied' : '✅ 已复制';
+                            setTimeout(function () { btn.innerHTML = old; }, 1600);
+                        };
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+                        } else {
+                            fallbackCopy(text, done);
+                        }
+                    })
+                    .catch(function () {});
+            });
+            function fallbackCopy(text, cb) {
+                var ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                ta.remove(); cb && cb();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            setLang(wizardIsEn() ? 'en' : 'zh');
+            renderWizard();
+            bindCopyPrompt();
+        });
+    </script>
+</body>
+</html>
