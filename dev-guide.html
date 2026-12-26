@@ -483,10 +483,6 @@
                             <span class="zh-inline">导出投稿包</span><span class="en-inline">Export package</span>
                         </span></div>
                     </div>
-                    <div class="shot-ph">
-                        <span class="zh-inline">真实截图占位：编辑器预览与投稿表单页截图（上线前由真实截图替换）</span>
-                        <span class="en-inline">Screenshot placeholder: editor preview and submission form (replaced with real screenshots before launch)</span>
-                    </div>
                 </li>
                 <li class="step">
                     <div class="step-head"><span class="step-no">3</span><h3>
@@ -797,7 +793,7 @@
             document.getElementById('wizardBack').disabled = wizardIndex === 0;
             var nextBtn = document.getElementById('wizardNext');
             nextBtn.innerHTML = wizardIndex === visible.length - 1
-                ? (wizardIsEn() ? 'Finish' : '完成')
+                ? (wizardIsEn() ? 'Finish & continue ↓' : '完成，查看投稿步骤 ↓')
                 : (wizardIsEn() ? 'Next' : '下一步');
         }
 
@@ -806,9 +802,17 @@
             if (wizardIndex < visible.length - 1) {
                 wizardIndex++;
                 renderWizard();
+                return;
+            }
+            // 末步不再重置回第一步：进入该步指向的位置（页内锚点平滑滚动，外链直接跳转）
+            var step = visible[wizardIndex];
+            var target = step ? (wizardIsEn() ? step.en.target : step.zh.target) : '';
+            if (!target) { wizardIndex = 0; renderWizard(); return; }
+            if (target.charAt(0) === '#') {
+                var el = document.querySelector(target);
+                if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
             } else {
-                wizardIndex = 0;
-                renderWizard();
+                window.location.href = target;
             }
         }
 
