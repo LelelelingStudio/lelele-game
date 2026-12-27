@@ -1,0 +1,72 @@
+{
+  "id": 55,
+  "name_zh": "魔法捕宠记 · 捕宠球大作战",
+  "name_en": "Magic Pet Catch · Ball Battle",
+  "icon": "🐾",
+  "category_zh": "休闲",
+  "category_en": "Casual",
+  "type": "internal",
+  "ageRating_zh": "全年龄",
+  "ageRating_en": "All Ages",
+  "version": "v1.9.0",
+  "author": "24",
+  "url": "https://pet-catch.pages.leleleling.site/",
+  "trial": {
+    "status": "trial",
+    "start": "2026-12-27",
+    "until": "2026-12-30"
+  },
+  "beta": {
+    "percent": 100
+  },
+  "banner": "https://gamepic.surge.sh/pet-catch-banner.lsfp",
+  "screenshots": [
+    "https://gamepic.surge.sh/pet-catch-shot-1.lsfp",
+    "https://gamepic.surge.sh/pet-catch-shot-2.lsfp",
+    "https://gamepic.surge.sh/pet-catch-shot-3.lsfp",
+    "https://gamepic.surge.sh/pet-catch-shot-4.lsfp",
+    "https://gamepic.surge.sh/pet-catch-shot-5.lsfp",
+    "https://gamepic.surge.sh/pet-catch-shot-6.lsfp"
+  ],
+  "videos": [],
+  "description_zh": "无限地图捕宠收集：在 20 种随机区域里左右走动、跳跃，按住蓄力、松开投出捕宠球，收服 100 只原创魔法精灵。精灵分普通、稀有、史诗、传说四档，各有技能与属性克制；召唤出战精灵进入战斗面板一决胜负，打赢后野生精灵变虚弱，一球即可收服。还能骑乘会飞的精灵探索高空，收集异色闪光精灵，培养自己的训练师等级。支持键盘与触屏操作。",
+  "description_en": "An endless-map pet-catching collector: roam 20 random biomes, walk and jump, hold to charge and release to throw a capture ball, and collect 100 original magic creatures. Creatures come in Common, Rare, Epic and Legendary tiers, each with moves and type matchups. Summon your fighter into a battle panel; once a wild creature faints it becomes weak enough to catch in one ball. Ride flying pets to take to the skies, chase shiny variants, and level up your trainer. Keyboard and touch controls supported.",
+  "updateLog_zh": [
+    {
+      "version": "v1.9.0",
+      "date": "2026-12-27",
+      "content": "首发上线（公测期 3 天，之后全员开放），由了了了岭工作室通过 LelelePages 托管部署；游戏已接入平台 SDK（成绩上报）。收录 100 只原创精灵、技能与属性克制、召唤对战面板、骑乘飞行与图鉴收集。"
+    }
+  ],
+  "updateLog_en": [
+    {
+      "version": "v1.9.0",
+      "date": "2026-12-27",
+      "content": "Initial release (3-day public trial, then open to everyone), hosted and deployed by Leleleling Studio on LelelePages; the game integrates the platform SDK (score submission). Includes 100 original creatures, moves and type matchups, summon battle panels, flying mounts, and a collection index."
+    }
+  ],
+  "summary": "无限地图捕宠：蓄力投球收服 100 只原创精灵，属性克制对战、骑乘飞行、收集异色。",
+  "summary_en": "Endless-map pet catching: charge and throw balls to collect 100 original creatures, with type-matchup battles, flying mounts, and shiny hunting.",
+  "authorName": "limoonhaha",
+  "legal_urls": {
+    "eula": "",
+    "privacy": "",
+    "terms": ""
+  },
+  "tags": {
+    "zh": [
+      "收集",
+      "捕宠",
+      "对战",
+      "养成",
+      "无限地图"
+    ],
+    "en": [
+      "Collection",
+      "Catch",
+      "Battle",
+      "Progression",
+      "Endless Map"
+    ]
+  }
+}
