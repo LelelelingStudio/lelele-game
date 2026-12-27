@@ -119,7 +119,7 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - Stats dashboard: https://game.leleleling.site/stats.html
 
 <!-- GEO:CATALOGUE:START · 由 tools/build_game_pages.py 生成，勿手改 -->
-## Game catalogue — 53 games
+## Game catalogue — 54 games
 
 - [Browse all games](https://game.leleleling.site/): filter by category and tag
 - [Submit a game](https://game.leleleling.site/dev/new.html): free, no contract
@@ -177,6 +177,7 @@ Ranking score ("rank points") = net favorites × 5 + plays.
 - [Mall Monopoly 3D · 商场大富翁3D](https://game.leleleling.site/en/g/52.html): A first-person 3D mall Monopoly: stroll through a neon-lit multi-level mall, roll the dice, buy stores, upgrad
 - [Avalanche Escape · 逃离雪崩](https://game.leleleling.site/en/g/53.html): An endless snowboard runner in the browser: after takeoff you ride down the slope automatically, with the aval
 - [Hallway Echoes · 走廊余影](https://game.leleleling.site/en/g/54.html): An endless three-lane runner: switch lanes, leap barriers, slide under beams, and dodge incoming black fog. Ev
+- [Magic Pet Catch · Ball Battle · 魔法捕宠记 · 捕宠球大作战](https://game.leleleling.site/en/g/55.html): An endless-map pet-catching collector: roam 20 random biomes, walk and jump, hold to charge and release to thr
 
 ## Static snapshot pages (for crawlers that do not run JavaScript)
 

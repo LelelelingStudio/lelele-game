@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.9",
+    "date": "2026-12-27",
+    "content_zh": "新游戏上架：魔法捕宠记 · 捕宠球大作战（id 55，Magic Pet Catch · Ball Battle），作者 limoonhaha。无限地图捕宠收集游戏：20 种随机区域、100 只原创精灵、技能与属性克制、召唤对战面板、骑乘飞行与图鉴收集，由工作室通过 LelelePages 托管部署，已接入平台 SDK 上报本局积分。",
+    "content_en": "New game: Magic Pet Catch · Ball Battle (id 55), by limoonhaha. An endless-map pet-catching collector with 20 random biomes, 100 original creatures, moves and type matchups, summon battle panels, flying mounts and a collection index, hosted by the studio on LelelePages; the platform SDK score submission has been integrated."
+  },
+  {
     "version": "4.11.8",
     "date": "2026-12-24",
     "content_zh": "新游戏上架：走廊余影（id 54，Hallway Echoes），作者 limoonhaha。像素风轻度惊悚生存躲避游戏，由工作室通过 LelelePages 托管部署，已接入平台 SDK 上报本局积分与成绩分享。",
