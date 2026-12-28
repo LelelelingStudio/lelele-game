@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.81 —— 投稿判重哈希 + lgpkg 入口提示：新增 tools/code_hash.py（仅算源码 .html/.js/.css，SHA-256 前 16 位判重指纹，外链留空）；game/data 条目与台账加 code_hash 字段，check_data 加格式告警；首页投稿须知弹窗中英去掉旧「前端包打包上传」口径，加醒目横幅强调仅 .lgpkg、不收 .zip/.rar/.7z 改名包。首页在预缓存清单，故升 CACHE_NAME。
  * ★ v2.80 —— 新游戏 id 55《魔法捕宠记 · 捕宠球大作战 / Magic Pet Catch · Ball Battle》（作者 limoonhaha，内部人员代发）：工作室通过 LelelePages 托管部署，已接入平台 SDK（成绩上报），3 天发布公测、全年龄休闲。改了 main_game_data.json / game/data/55.json / zh|en/g/55.html / sitemap，升 CACHE_NAME 清旧快照缓存。
  * ★ v2.79 —— 新手投稿体验检测热修：sdk-lab 页头加「返回投稿引导」入口（本页在预缓存清单，故升版）；dev/update.html 去掉「.zip 仍可交」的旧提示、改为 .lgpkg 引导并标注 12-29 生效与缓冲期，修正更新弹窗英文判断（window.lelele_lang → data-lang）；dev-guide.html 移除「上线前替换截图」占位文案，向导末步由重置改为滚动到对应投稿步骤。dev/ 与 dev-guide 不预缓存。
  * ★ v2.78 —— 投稿链路收口为编辑器导出 .lgpkg：新增投稿流程引导页 dev-guide.html 与作者 AI prompt（submission-agent-prompt.txt，运行时按需取，不预缓存）；dashboard / developer_docs / game_rules 投稿口径与入口更新；开发者编辑器 core.js 加 SDK Lab 自测入口（dev/ 不预缓存）；新增玩家公告与开发者定向告示。升 CACHE_NAME 刷新预缓存的 dashboard / developer_docs / game_rules。
@@ -444,7 +445,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.80';
+const CACHE_NAME = 'lelele-pwa-v2.81';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。

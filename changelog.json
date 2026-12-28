@@ -6,6 +6,12 @@
     "content_en": "New game: Magic Pet Catch · Ball Battle (id 55), by limoonhaha. An endless-map pet-catching collector with 20 random biomes, 100 original creatures, moves and type matchups, summon battle panels, flying mounts and a collection index, hosted by the studio on LelelePages; the platform SDK score submission has been integrated."
   },
   {
+    "version": "4.11.10",
+    "date": "2026-12-28",
+    "content_zh": "投稿判重机制：新增源码哈希工具，仅对游戏代码（HTML/JS/CSS）取 SHA-256 前 16 位作为判重指纹，与线上一致即判为重复提交；投稿须知弹窗明确投稿包必须由编辑器导出为 .lgpkg，不再接受 .zip/.rar/.7z 源码压缩包，改后缀名也不予受理。",
+    "content_en": "Submission dedup: a source-hash tool fingerprints the code (HTML/JS/CSS) as a 16-hex SHA-256 prefix; a match with the live build is treated as a duplicate. The submission guide clarifies that the package must be a .lgpkg exported from the editor; source archives in .zip/.rar/.7z, including renamed ones, are no longer accepted."
+  },
+  {
     "version": "4.11.8",
     "date": "2026-12-24",
     "content_zh": "新游戏上架：走廊余影（id 54，Hallway Echoes），作者 limoonhaha。像素风轻度惊悚生存躲避游戏，由工作室通过 LelelePages 托管部署，已接入平台 SDK 上报本局积分与成绩分享。",
