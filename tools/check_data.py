@@ -153,6 +153,10 @@ def check_main_and_details():
         if ou and not str(d.get("origin_name", "")).strip():
             warn("game/data/%s.json 有 origin_url 但没有 origin_name" % gid)
 
+        ch = str(d.get("code_hash", "")).strip()
+        if ch and not re.fullmatch(r"[0-9a-f]{16}", ch):
+            warn("game/data/%s.json code_hash 应为 16 位十六进制小写：%s" % (gid, ch))
+
     return main, detail_ids
 
 
