@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.11",
+    "date": "2026-12-30",
+    "content_zh": "冬季主题修复与氛围加重：活动 Banner 因控制条改版选择器失配而消失，已兼容新旧类名恢复挂载；Banner 与雪人/圣诞树彩蛋改为懒加载、低优先级，不阻塞首屏；图片加载缓慢或失败时不再显示裂图，先显示双语提示「您的地区有点偏远，冬日气氛正在赶来的路上」，图加载成功后自动替换；背景遮罩减轻、飘雪加量加大，窄屏彩蛋缩小保留。",
+    "content_en": "Winter theme fix and richer vibe: the activity Banner had disappeared after the control-bar rename broke its selector; it now works with both old and new class names. Banner and snowman/tree stickers load lazily at low priority and never block the first paint. While images load slowly or fail, no broken image is shown — a bilingual placeholder reads \"You seem a little remote — the winter vibe is on its way,\" replaced once the image loads. Background overlay is lightened, snowfall is denser and larger, and stickers stay visible (smaller) on narrow screens."
+  },
+  {
     "version": "4.11.9",
     "date": "2026-12-27",
     "content_zh": "新游戏上架：魔法捕宠记 · 捕宠球大作战（id 55，Magic Pet Catch · Ball Battle），作者 limoonhaha。无限地图捕宠收集游戏：20 种随机区域、100 只原创精灵、技能与属性克制、召唤对战面板、骑乘飞行与图鉴收集，由工作室通过 LelelePages 托管部署，已接入平台 SDK 上报本局积分。",
