@@ -886,7 +886,8 @@ function leleleOnReady(fn) {
                 const bannerImg = document.createElement('img');
                 bannerImg.src = config.assets.banner;
                 bannerImg.alt = tr('冬日活动 Banner', 'Winter activity banner');
-                bannerImg.loading = 'lazy';
+                // 不用 loading=lazy：隐藏元素上懒加载可能不触发下载，一直卡在占位态；
+                // 保留 fetchPriority=low 让它低优先级、不抢占首屏关键资源。
                 bannerImg.fetchPriority = 'low';
                 // 注意：不能用 display:none 隐藏——隐藏图浏览器不发起请求，onload 永不触发，会卡死在占位态。
                 // 用 visibility:hidden：保留布局且仍会下载图片，加载成功后再显示。
@@ -908,7 +909,7 @@ function leleleOnReady(fn) {
                     img.src = src;
                     img.className = 'activity-sticker ' + cls;
                     img.alt = '';
-                    img.loading = 'lazy';
+                    // 不用 loading=lazy：隐藏元素上懒加载可能不触发下载；保留低优先级。
                     img.fetchPriority = 'low';
                     img.addEventListener('error', () => { img.remove(); });
                     return img;
