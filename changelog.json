@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.13",
+    "date": "2026-12-30",
+    "content_zh": "修复冬日 Banner 与雪人/圣诞树彩蛋在加载后仍不显示的问题：懒加载在隐藏元素上不触发下载，已改为正常加载、仅保持低优先级，图加载成功后自动替换占位提示。",
+    "content_en": "Fixed the winter Banner and snowman/tree stickers staying hidden after load: lazy loading did not trigger downloads on hidden elements. They now load normally at low priority and replace the placeholder once decoded."
+  },
+  {
     "version": "4.11.12",
     "date": "2026-12-30",
     "content_zh": "修正活动 Banner 占位框与图片的横排挤压问题，容器改为纵向堆叠，占位提示与 Banner 图各占整宽。",
