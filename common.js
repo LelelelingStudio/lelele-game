@@ -849,6 +849,8 @@ function leleleOnReady(fn) {
             setTimeout(() => {
                 document.querySelectorAll('img').forEach(img => {
                     if (img.src.includes('lelelegame') && !img.src.includes('-winter')) {
+                        const original = img.src;
+                        img.addEventListener('error', () => { img.src = original; });
                         img.src = config.assets.logo;
                     }
                 });
@@ -861,36 +863,56 @@ function leleleOnReady(fn) {
                 const bgUrl = config.assets.background;
                 style.innerHTML = `
                     html.activity-mode body {
-                        background: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)), url('${bgUrl}') no-repeat center center fixed !important;
+                        background: linear-gradient(rgba(255,255,255,0.04), rgba(255,255,255,0.04)), url('${bgUrl}') no-repeat center center fixed !important;
                         background-size: cover !important;
                     }
                     html.dark-mode.activity-mode body {
-                        background: linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.85)), url('${bgUrl}') no-repeat center center fixed !important;
+                        background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('${bgUrl}') no-repeat center center fixed !important;
                         background-size: cover !important;
                     }
                 `;
                 document.head.appendChild(style);
             }
 
-            if (document.getElementById('gamesGrid') && document.querySelector('.controls')) {
-                if (!document.querySelector('.activity-banner-container')) {
-                    const bannerDiv = document.createElement('div');
-                    bannerDiv.className = 'activity-banner-container';
-                    bannerDiv.innerHTML = `<img src="${config.assets.banner}" alt="Activity Banner">`;
-                    const controls = document.querySelector('.controls');
-                    controls.parentNode.insertBefore(bannerDiv, controls.nextSibling);
-                }
+            const controlsBar = document.querySelector('.controls-inline, .controls');
+            if (document.getElementById('gamesGrid') && controlsBar && !document.querySelector('.activity-banner-container')) {
+                const bannerDiv = document.createElement('div');
+                bannerDiv.className = 'activity-banner-container';
+
+                const placeholder = document.createElement('div');
+                placeholder.className = 'activity-banner-placeholder';
+                placeholder.textContent = tr('您的地区有点偏远，冬日气氛正在赶来的路上', 'You seem a little remote — the winter vibe is on its way.');
+
+                const bannerImg = document.createElement('img');
+                bannerImg.src = config.assets.banner;
+                bannerImg.alt = tr('冬日活动 Banner', 'Winter activity banner');
+                bannerImg.loading = 'lazy';
+                bannerImg.fetchPriority = 'low';
+                bannerImg.style.display = 'none';
+                bannerImg.addEventListener('load', () => {
+                    placeholder.style.display = 'none';
+                    bannerImg.style.display = '';
+                });
+                bannerImg.addEventListener('error', () => { bannerImg.remove(); });
+
+                bannerDiv.appendChild(placeholder);
+                bannerDiv.appendChild(bannerImg);
+                controlsBar.parentNode.insertBefore(bannerDiv, controlsBar.nextSibling);
             }
 
             if (!document.querySelector('.activity-sticker')) {
-                const snowman = document.createElement('img');
-                snowman.src = config.assets.snowman;
-                snowman.className = 'activity-sticker snowman';
-                const tree = document.createElement('img');
-                tree.src = config.assets.tree;
-                tree.className = 'activity-sticker tree';
-                document.body.appendChild(snowman);
-                document.body.appendChild(tree);
+                const makeSticker = (src, cls) => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.className = 'activity-sticker ' + cls;
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.fetchPriority = 'low';
+                    img.addEventListener('error', () => { img.remove(); });
+                    return img;
+                };
+                document.body.appendChild(makeSticker(config.assets.snowman, 'snowman'));
+                document.body.appendChild(makeSticker(config.assets.tree, 'tree'));
             }
 
             if (config.enableSnowfall) initSnowfall();
@@ -916,12 +938,12 @@ function leleleOnReady(fn) {
         var layer = document.createElement('div');
         layer.id = 'snowfall-layer';
         layer.setAttribute('aria-hidden', 'true');
-        var count = window.innerWidth < 768 ? 16 : 34;
+        var count = window.innerWidth < 768 ? 24 : 48;
         var frag = document.createDocumentFragment();
         for (var i = 0; i < count; i++) {
             var f = document.createElement('i');
             f.className = 'snowflake';
-            var size = (1.5 + Math.random() * 2.5).toFixed(1);
+            var size = (1.8 + Math.random() * 3).toFixed(1);
             f.style.width = size + 'px';
             f.style.height = size + 'px';
             f.style.left = (Math.random() * 100).toFixed(2) + '%';
