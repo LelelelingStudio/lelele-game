@@ -888,10 +888,12 @@ function leleleOnReady(fn) {
                 bannerImg.alt = tr('冬日活动 Banner', 'Winter activity banner');
                 bannerImg.loading = 'lazy';
                 bannerImg.fetchPriority = 'low';
-                bannerImg.style.display = 'none';
+                // 注意：不能用 display:none 隐藏——隐藏图浏览器不发起请求，onload 永不触发，会卡死在占位态。
+                // 用 visibility:hidden：保留布局且仍会下载图片，加载成功后再显示。
+                bannerImg.style.visibility = 'hidden';
                 bannerImg.addEventListener('load', () => {
                     placeholder.style.display = 'none';
-                    bannerImg.style.display = '';
+                    bannerImg.style.visibility = 'visible';
                 });
                 bannerImg.addEventListener('error', () => { bannerImg.remove(); });
 

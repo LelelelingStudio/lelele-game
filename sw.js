@@ -1,6 +1,7 @@
 /* ==========================================================================
  * lelele-game Service Worker
  *
+ * ★ v2.83 —— 修复 Banner 懒加载死锁：初版给 Banner 图设 display:none，浏览器对隐藏图不发起请求、onload 永不触发，导致一直卡在占位态；改为 visibility:hidden（保留布局且仍下载），加载成功后再显示。改了 common.js，预缓存清单内，故升 CACHE_NAME。
  * ★ v2.82 —— 冬季主题修复与氛围加重：① 修复活动 Banner 挂载选择器失配（控制条改版后 .controls → .controls-inline，兼容新旧类名），Banner 恢复挂到首页控制条下方；② Banner/彩蛋图懒加载 + fetchpriority=low，不阻塞首屏；③ 图加载失败/缓慢时不显示裂图，占位显示双语提示「您的地区有点偏远，冬日气氛正在赶来的路上」，onload 后替换；④ 减轻背景白遮罩让冰蓝雪花底更显，飘雪 24/48 片、尺寸加大，雪人/圣诞树窄屏缩小保留。改了 common.js / common.css，均在预缓存清单，故升 CACHE_NAME。
  * ★ v2.81 —— 投稿判重哈希 + lgpkg 入口提示：新增 tools/code_hash.py（仅算源码 .html/.js/.css，SHA-256 前 16 位判重指纹，外链留空）；game/data 条目与台账加 code_hash 字段，check_data 加格式告警；首页投稿须知弹窗中英去掉旧「前端包打包上传」口径，加醒目横幅强调仅 .lgpkg、不收 .zip/.rar/.7z 改名包。首页在预缓存清单，故升 CACHE_NAME。
  * ★ v2.80 —— 新游戏 id 55《魔法捕宠记 · 捕宠球大作战 / Magic Pet Catch · Ball Battle》（作者 limoonhaha，内部人员代发）：工作室通过 LelelePages 托管部署，已接入平台 SDK（成绩上报），3 天发布公测、全年龄休闲。改了 main_game_data.json / game/data/55.json / zh|en/g/55.html / sitemap，升 CACHE_NAME 清旧快照缓存。
@@ -446,7 +447,7 @@
 // v1.85：公告弹窗重构（右上角小提示条 + 当前/历史 双标签大弹窗），common.js / common.css 字节变化
 // v1.88：新增外链安全检查中转页 checkurl.html；play.html 接入守卫（顶栏新标签 / 同源游戏内链接与 window.open）
 // v1.89：play.html 增加跨域游戏「内部翻页」提示条（回到游戏），可选 blockInner 自动拉回一次
-const CACHE_NAME = 'lelele-pwa-v2.82';
+const CACHE_NAME = 'lelele-pwa-v2.83';
 
 // 仅预缓存轻量核心资源。重型第三方库（vendor/*.js）改为运行时按需缓存，
 // 避免 install 阶段一次性下载 1.5MB 拖慢首访。
