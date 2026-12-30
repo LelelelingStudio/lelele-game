@@ -1,5 +1,11 @@
 [
   {
+    "version": "4.11.12",
+    "date": "2026-12-30",
+    "content_zh": "修正活动 Banner 占位框与图片的横排挤压问题，容器改为纵向堆叠，占位提示与 Banner 图各占整宽。",
+    "content_en": "Fixed the activity Banner layout: the placeholder and image were squeezed side by side; the container now stacks them vertically so each spans the full width."
+  },
+  {
     "version": "4.11.11",
     "date": "2026-12-30",
     "content_zh": "冬季主题修复与氛围加重：活动 Banner 因控制条改版选择器失配而消失，已兼容新旧类名恢复挂载；Banner 与雪人/圣诞树彩蛋改为懒加载、低优先级，不阻塞首屏；图片加载缓慢或失败时不再显示裂图，先显示双语提示「您的地区有点偏远，冬日气氛正在赶来的路上」，图加载成功后自动替换；背景遮罩减轻、飘雪加量加大，窄屏彩蛋缩小保留。",
